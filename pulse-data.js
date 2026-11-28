@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Nov 28, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "No Account, No Upload, No Install — What Each One Costs",
+  link: "https://www.linkedin.com/feed/update/urn:li:activity:7532423780846014464/"
+},
+  {
+  date: "Nov 28, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
