@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Nov 28, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "No Account, No Upload, No Install — What Each One Costs",
+  link: "https://nitroide.hashnode.dev/no-account-no-upload-no-install-what-each-one-costs"
+},
+  {
   date: "Nov 27, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
