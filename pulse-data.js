@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Nov 29, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Your code never leaves your machine",
+  link: "https://peerlist.io/scroll/post/ACTHGNQ7NMMREARAA1M67EP6K68J9R"
+},
+  {
+  date: "Nov 29, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
