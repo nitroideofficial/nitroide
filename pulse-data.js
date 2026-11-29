@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Nov 29, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Your Code Never Leaves Your Machine — What Actually Happens When You Hit Share",
+  link: "https://nitroide.hashnode.dev/your-code-never-leaves-your-machine-what-actually-happens-when-you-hit-share"
+},
+  {
   date: "Nov 28, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
