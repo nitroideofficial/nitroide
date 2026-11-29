@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Nov 29, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Your Code Never Leaves Your Machine — What Actually Happens When You Hit Share",
+  link: "https://www.linkedin.com/feed/update/urn:li:activity:7532783127992107008/"
+},
+  {
+  date: "Nov 29, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
