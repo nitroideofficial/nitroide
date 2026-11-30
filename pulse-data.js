@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Nov 30, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "What did you open your editor for today?",
+  link: "https://www.linkedin.com/feed/update/urn:li:activity:7533146876565442560/"
+},
+  {
+  date: "Nov 30, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
