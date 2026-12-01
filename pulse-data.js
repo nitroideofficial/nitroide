@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 1, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE",
+  link: "https://peerlist.io/scroll/post/ACTHBARK7P7JJ9P6B1P777K6LNK9NL"
+},
+  {
+  date: "Dec 1, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
