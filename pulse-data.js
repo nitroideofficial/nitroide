@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 1, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE",
+  link: "https://nitroide.hashnode.dev/how-nitroide-stays-fast-on-a-4-gb-machine-the-memory-budget-of-a-browser-ide"
+},
+  {
+  date: "Dec 1, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
