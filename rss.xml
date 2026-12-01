@@ -9,6 +9,13 @@
     <description>Deep dives into client-side architecture, frontend tutorials, and official patch notes for your favorite browser IDE.</description>
     <language>en-us</language>
 <item>
+      <title>How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE | NitroIDE</title>
+      <link>https://nitroide.com/blog/fast-on-a-4-gb-machine.html</link>
+      <guid>https://nitroide.com/blog/fast-on-a-4-gb-machine.html</guid>
+      <description>Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.</description>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
       <title>How NitroIDE Versions in Public: The Honest Changelog Habit | NitroIDE</title>
       <link>https://nitroide.com/blog/versions-in-public.html</link>
       <guid>https://nitroide.com/blog/versions-in-public.html</guid>

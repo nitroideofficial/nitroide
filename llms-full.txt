@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-11-27 (v30.5). This file is updated on every release.
+> Version: 2026-12-01 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 56 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 57 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 105 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 106 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -155,6 +155,7 @@
 - The PWA Recipe: Manifest, Service Worker, and Install Prompt for a Static Site: https://nitroide.com/blog/pwa-recipe.html
 - The ?code= URL, Part Two: What URL-Encoded Code Can't Do: https://nitroide.com/blog/code-url-part-two.html
 - How NitroIDE Versions in Public: The Honest Changelog Habit: https://nitroide.com/blog/versions-in-public.html
+- How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE: https://nitroide.com/blog/fast-on-a-4-gb-machine.html
 
 ## Full article text
 
@@ -3652,6 +3653,84 @@ Removals are the entries that prove the rest of the list is real. A changelog th
 ### How do users find out about a new version?
 
 They don't have to open the changelog page. When the service worker activates a new version, the site shows a "New version available" toast with a Refresh button and a dismiss X. The changelog is the record; the toast is the delivery.
+
+---
+
+### How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE
+Source: https://nitroide.com/blog/fast-on-a-4-gb-machine.html
+Date: December 2026
+
+A browser IDE on a 4 GB machine has to earn its place. Four gigabytes is the whole computer — the OS, the browser, every other tab, and then your editor. An IDE that treats memory as free will stutter, and a stuttering editor is an editor you close.
+
+NitroIDE runs on machines like that. The answer isn't one trick. It's a budget: a list of things that never load, things that load once, things that get disposed, and work that waits its turn. Here is the budget, line by line, with the numbers from the actual code.
+
+## The biggest line item never loads
+
+The editor is Monaco — the same core VS Code uses — and it weighs 9.7 MB. That's nearly the entire 11 MB vendor folder. Everything else combined is under 1.5 MB: Tailwind's local copy, the fonts, JSZip, the icons, the share-link compressor.
+
+So the first budget decision is the simplest one: the homepage never loads Monaco at all. The homepage has no Monaco script tag. The editor lives on its own page, and only that page loads the Monaco loader. A visitor who reads the homepage and leaves downloads zero bytes of editor.
+
+That wasn't always true. The service worker used to precache Monaco during install, which meant every homepage visitor downloaded all ~10 MB of it in the background, whether they ever opened the IDE or not. That stopped in October 2026. Now Monaco is runtime-cached on first IDE use instead: the first time you open the editor it comes down from the network, and then the cache keeps it.
+
+## Load once, keep forever (almost)
+
+Keeping it is its own decision. The service worker runs two caches with different lifetimes. The app-shell cache holds the pages, the stylesheet, the main script — and it gets wiped on every deploy. The vendor cache holds Monaco and the other vendor files, and it only gets bumped when a file under /vendor/ actually changes.
+
+That split exists because of a real failure. When both lived in one cache, every deploy wiped Monaco along with everything else, and the next editor visit re-downloaded all 10 MB. Every re-download was another chance for a transient network failure to kill the editor — and Sentry spent November 2026 logging exactly those failures. Now the vendor cache survives deploys, and vendor fetches get one retry after ~400 ms if the first attempt fails. Download once, keep it until the code actually changes.
+
+## Three languages, because the editor edits three
+
+The v29 release cut 3.5 MB in one pass: nine unused Monaco language packs (1.7 MB), 77 unneeded editor languages, the JSON language service, and two icon font weights nobody used. Zero features touched.
+
+Today the language folder holds exactly three entries: HTML, CSS, JavaScript. That's not minimalism for its own sake — it's the product's actual scope. The editor edits three languages, so it ships three. Every language pack you don't ship is RAM and download time your users never spend, and a language nobody can open in the editor is dead weight by definition.
+
+## Three editors, three models, created once
+
+Inside the IDE there are three Monaco editors — one per pane — and each gets exactly one text model at startup. Switching files doesn't create a new editor or a new model. It calls setValue on the same model with the new file's contents. The model is the expensive part; reusing it is the whole point.
+
+The one place models do get disposed is the AI diff view. Its models live in a list that gets explicitly disposed when you close the view or switch files, and the diff editor itself is disposed too. The main editors are never disposed — because they are never recreated. Dispose what is temporary; keep what is permanent. That asymmetry is deliberate.
+
+## Work waits its turn — and the wait is adaptive
+
+Typing shouldn't rebuild the preview on every keystroke, so every edit goes through a debounce. But the delay isn't one number anymore. A CSS-only edit waits 150 ms, then sends a message that patches just the CSS inside the live preview iframe — no iframe rebuild at all. A full run waits 200 ms. Other triggers wait 500 ms.
+
+The November 23 post put the pause at 550 ms. A reader suggested making it adaptive, and it is now: the wait depends on what changed. A stylesheet tweak is cheap to apply, so it waits the least and rebuilds nothing. A full run costs more, so it waits a little longer to make sure you're done typing.
+
+The preview itself is double-buffered. Each run builds a fresh iframe, and the swap only happens once the new frame has both loaded and painted — guarded by a generation counter and a 1.5-second paint guard. A slow older render can never overwrite a newer one. On a weak machine, that guard is the difference between a preview that flickers and one that just updates.
+
+## Storage has a budget too
+
+Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, the save routine evicts the oldest projects — never the current one — until the write fits, and tells you with a toast that it did. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.
+
+## What's still heavy
+
+Honesty requires the other side. The first time you open the IDE, ~10 MB of Monaco still comes down. There is no way around that — it's the cost of a real editor, paid once and then cached. And I haven't run a formal heap profile, so this budget is structural, not a benchmark: it's enforced by what never loads, what gets disposed, and what gets debounced. No RAM number in this article is a measurement, because none was taken.
+
+One more boundary: the AI features send code to the provider you choose, when you use them. The editor is local; the AI call isn't. That's a BYOK design, and the tradeoff is stated wherever the feature is, not hidden.
+
+## Why bother
+
+On a 4 GB machine, the budget is the feature. Nothing here is exotic — no exotic API, no clever compression. It's a list of refusals: don't load the editor on the homepage, don't re-download it on every deploy, don't ship languages nobody edits, don't create models you already have, don't rebuild what a message can patch, don't write to disk on every keystroke. Each refusal is small. Together they're the reason the IDE stays usable on the machine it was built for.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Why doesn't the homepage load the Monaco editor?
+
+Because most visitors never open the IDE, and Monaco weighs 9.7 MB. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it.
+
+### Does NitroIDE really run well on 4 GB of RAM?
+
+The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause.
+
+### What happens when localStorage fills up?
+
+Saves are debounced, and when a write hits the quota, the save routine evicts the oldest projects one by one — never the current one — until the write fits, and shows a toast saying it did. Running out of storage is handled as a normal event, not an error.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.

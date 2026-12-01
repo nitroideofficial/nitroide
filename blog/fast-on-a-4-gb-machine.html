@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE</title>
+  <meta name="title" content="How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE">
+  <meta name="description" content="Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.">
+  <meta name="keywords" content="NitroIDE performance, browser IDE memory budget, Monaco editor size, low RAM IDE, 4GB machine coding, service worker vendor cache, localStorage quota, adaptive debounce">
+  <meta name="author" content="NitroIDE">
+  <meta name="theme-color" content="#f59e0b">
+  <link rel="canonical" href="https://nitroide.com/blog/fast-on-a-4-gb-machine.html">
+  <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nitroide.com/blog/fast-on-a-4-gb-machine.html">
+  <meta property="og:title" content="How NitroIDE Versions in Public: The Honest Changelog Habit">
+  <meta property="og:description" content="Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.">
+  <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fast on 4 GB — the memory budget of a browser IDE.">
+  <meta property="og:site_name" content="NitroIDE">
+  <meta property="article:published_time" content="2026-12-01">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://nitroide.com/blog/fast-on-a-4-gb-machine.html">
+  <meta name="twitter:title" content="How NitroIDE Versions in Public: The Honest Changelog Habit">
+  <meta name="twitter:description" content="Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.">
+  <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp","headline":"How NitroIDE Versions in Public: The Honest Changelog Habit","description":"Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","mainEntityOfPage":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","datePublished":"2026-12-01","dateModified":"2026-12-01"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't the homepage load the Monaco editor?", "acceptedAnswer": {"@type": "Answer", "text": "Because most visitors never open the IDE, and Monaco weighs 9.7 MB. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it."}}, {"@type": "Question", "name": "Does NitroIDE really run well on 4 GB of RAM?", "acceptedAnswer": {"@type": "Answer", "text": "The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "Saves are debounced, and when a write hits the quota, the save routine evicts the oldest projects one by one — never the current one — until the write fits, and shows a toast saying it did. Running out of storage is handled as a normal event, not an error."}}]}
+  </script>
+
+  <link rel="icon" type="image/png" href="../logo/logo_white.png">
+  <link rel="apple-touch-icon" href="../logo/logo_white.png">
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<nitro-header></nitro-header>
+
+<div class="bg-grid"></div>
+<div class="ambient-glow"></div>
+
+<main id="main" tabindex="-1" class="docs-container relative-z">
+  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+
+    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+
+    <div style="font-size: 0.85rem; color: #f59e0b; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">PERFORMANCE • <time datetime="2026-12-01">December 1, 2026</time></div>
+
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-01">December 1, 2026</time></div>
+
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE.</h1>
+
+<p>A browser IDE on a 4 GB machine has to earn its place. Four gigabytes is the whole computer — the OS, the browser, every other tab, and then your editor. An IDE that treats memory as free will stutter, and a stuttering editor is an editor you close.</p>
+
+<p>NitroIDE runs on machines like that. The answer isn't one trick. It's a budget: a list of things that never load, things that load once, things that get disposed, and work that waits its turn. Here is the budget, line by line, with the numbers from the actual code.</p>
+
+<h2>The biggest line item never loads</h2>
+<p>The editor is Monaco — the same core VS Code uses — and it weighs 9.7 MB. That's nearly the entire 11 MB vendor folder. Everything else combined is under 1.5 MB: Tailwind's local copy, the fonts, JSZip, the icons, the share-link compressor.</p>
+<p>So the first budget decision is the simplest one: the homepage never loads Monaco at all. The homepage has no Monaco script tag. The editor lives on its own page, and only that page loads the Monaco loader. A visitor who reads the homepage and leaves downloads zero bytes of editor.</p>
+<p>That wasn't always true. The service worker used to precache Monaco during install, which meant every homepage visitor downloaded all ~10 MB of it in the background, whether they ever opened the IDE or not. That stopped in October 2026. Now Monaco is runtime-cached on first IDE use instead: the first time you open the editor it comes down from the network, and then the cache keeps it.</p>
+
+<h2>Load once, keep forever (almost)</h2>
+<p>Keeping it is its own decision. The service worker runs two caches with different lifetimes. The app-shell cache holds the pages, the stylesheet, the main script — and it gets wiped on every deploy. The vendor cache holds Monaco and the other vendor files, and it only gets bumped when a file under <code>/vendor/</code> actually changes.</p>
+<p>That split exists because of a real failure. When both lived in one cache, every deploy wiped Monaco along with everything else, and the next editor visit re-downloaded all 10 MB. Every re-download was another chance for a transient network failure to kill the editor — and Sentry spent November 2026 logging exactly those failures. Now the vendor cache survives deploys, and vendor fetches get one retry after ~400 ms if the first attempt fails. Download once, keep it until the code actually changes.</p>
+
+<h2>Three languages, because the editor edits three</h2>
+<p>The v29 release cut 3.5 MB in one pass: nine unused Monaco language packs (1.7 MB), 77 unneeded editor languages, the JSON language service, and two icon font weights nobody used. Zero features touched.</p>
+<p>Today the language folder holds exactly three entries: HTML, CSS, JavaScript. That's not minimalism for its own sake — it's the product's actual scope. The editor edits three languages, so it ships three. Every language pack you don't ship is RAM and download time your users never spend, and a language nobody can open in the editor is dead weight by definition.</p>
+
+<h2>Three editors, three models, created once</h2>
+<p>Inside the IDE there are three Monaco editors — one per pane — and each gets exactly one text model at startup. Switching files doesn't create a new editor or a new model. It calls <code>setValue</code> on the same model with the new file's contents. The model is the expensive part; reusing it is the whole point.</p>
+<p>The one place models do get disposed is the AI diff view. Its models live in a list that gets explicitly disposed when you close the view or switch files, and the diff editor itself is disposed too. The main editors are never disposed — because they are never recreated. Dispose what is temporary; keep what is permanent. That asymmetry is deliberate.</p>
+
+<h2>Work waits its turn — and the wait is adaptive</h2>
+<p>Typing shouldn't rebuild the preview on every keystroke, so every edit goes through a debounce. But the delay isn't one number anymore. A CSS-only edit waits 150 ms, then sends a message that patches just the CSS inside the live preview iframe — no iframe rebuild at all. A full run waits 200 ms. Other triggers wait 500 ms.</p>
+<p>The November 23 post put the pause at 550 ms. A reader suggested making it adaptive, and it is now: the wait depends on what changed. A stylesheet tweak is cheap to apply, so it waits the least and rebuilds nothing. A full run costs more, so it waits a little longer to make sure you're done typing.</p>
+<p>The preview itself is double-buffered. Each run builds a fresh iframe, and the swap only happens once the new frame has both loaded and painted — guarded by a generation counter and a 1.5-second paint guard. A slow older render can never overwrite a newer one. On a weak machine, that guard is the difference between a preview that flickers and one that just updates.</p>
+
+<h2>Storage has a budget too</h2>
+<p>Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, the save routine evicts the oldest projects — never the current one — until the write fits, and tells you with a toast that it did. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.</p>
+
+<h2>What's still heavy</h2>
+<p>Honesty requires the other side. The first time you open the IDE, ~10 MB of Monaco still comes down. There is no way around that — it's the cost of a real editor, paid once and then cached. And I haven't run a formal heap profile, so this budget is structural, not a benchmark: it's enforced by what never loads, what gets disposed, and what gets debounced. No RAM number in this article is a measurement, because none was taken.</p>
+<p>One more boundary: the AI features send code to the provider you choose, when you use them. The editor is local; the AI call isn't. That's a BYOK design, and the tradeoff is stated wherever the feature is, not hidden.</p>
+
+<h2>Why bother</h2>
+<p>On a 4 GB machine, the budget is the feature. Nothing here is exotic — no exotic API, no clever compression. It's a list of refusals: don't load the editor on the homepage, don't re-download it on every deploy, don't ship languages nobody edits, don't create models you already have, don't rebuild what a message can patch, don't write to disk on every keystroke. Each refusal is small. Together they're the reason the IDE stays usable on the machine it was built for.</p>
+
+<h2>Try it</h2>
+<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-01" style="color: #f59e0b; text-decoration: none;">nitroide.com</a></p>
+
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f59e0b; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why doesn't the homepage load the Monaco editor?</h3>
+<p>Because most visitors never open the IDE, and Monaco weighs 9.7 MB. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it.</p>
+<h3>Does NitroIDE really run well on 4 GB of RAM?</h3>
+<p>The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause.</p>
+<h3>What happens when localStorage fills up?</h3>
+<p>Saves are debounced, and when a write hits the quota, the save routine evicts the oldest projects one by one — never the current one — until the write fits, and shows a toast saying it did. Running out of storage is handled as a normal event, not an error.</p>
+
+    <!-- Newsletter signup -->
+    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
+      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
+        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+      </form>
+      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+    </div>
+    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="measuring-feedback-loop.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End</a></li>
+      <li><a href="pwa-recipe.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">The PWA Recipe: Manifest, Service Worker, and Install Prompt for a Static Site</a></li>
+      <li><a href="code-url-part-two.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">The ?code= URL, Part Two: What URL-Encoded Code Can't Do</a></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<nitro-footer></nitro-footer>
+<nitro-modals></nitro-modals>
+<script src="../script.js" defer></script>
+
+</body>
+</html>
