@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 1, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE",
+  link: "https://www.linkedin.com/feed/update/urn:li:activity:7533510297391726592/"
+},
+  {
   date: "Nov 30, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
