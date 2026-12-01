@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 1, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE",
+  link: "https://coderlegion.com/36848/how-nitroide-stays-fast-on-a-4-gb-machine-the-memory-budget-of-a-browser-ide"
+},
+  {
+  date: "Dec 1, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
   color: "#00aa45",
