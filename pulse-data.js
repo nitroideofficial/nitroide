@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 2, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The Console Is the Debugger: Three Habits That Beat Breakpoints",
+  link: "https://nitroide.hashnode.dev/the-console-is-the-debugger-three-habits-that-beat-breakpoints"
+},
+  {
   date: "Dec 1, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
