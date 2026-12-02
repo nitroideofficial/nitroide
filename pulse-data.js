@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 2, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "The Console Is the Debugger: Three Habits That Beat Breakpoints",
+  link: "https://www.linkedin.com/feed/update/urn:li:activity:7533871082525831168/"
+},
+  {
+  date: "Dec 2, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
