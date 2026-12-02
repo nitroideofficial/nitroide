@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 2, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The console is the debugger",
+  link: "https://peerlist.io/scroll/post/ACTH8OE6NPGLA6ODL3DB7K7JQ6RROK"
+},
+  {
+  date: "Dec 2, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
