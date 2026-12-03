@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs</title>
+  <meta name="title" content="The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs">
+  <meta name="description" content="Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.">
+  <meta name="keywords" content="Monaco editor, VS Code editor core, NitroIDE editor, AMD loader, web workers, Emmet plugin, browser IDE architecture, editor options">
+  <meta name="author" content="NitroIDE">
+  <meta name="theme-color" content="#8b5cf6">
+  <link rel="canonical" href="https://nitroide.com/blog/monaco-hidden-plumbing.html">
+  <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nitroide.com/blog/monaco-hidden-plumbing.html">
+  <meta property="og:title" content="The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs">
+  <meta property="og:description" content="Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.">
+  <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-03-monaco-hidden-plumbing.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Monaco, under the hood — what VS Code's editor gives you for free, and what it costs.">
+  <meta property="og:site_name" content="NitroIDE">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://nitroide.com/blog/monaco-hidden-plumbing.html">
+  <meta name="twitter:title" content="The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs">
+  <meta name="twitter:description" content="Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.">
+  <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-03-monaco-hidden-plumbing.webp">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-03-monaco-hidden-plumbing.webp","headline":"The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs","description":"Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/monaco-hidden-plumbing.html","mainEntityOfPage":"https://nitroide.com/blog/monaco-hidden-plumbing.html","datePublished":"2026-12-03","dateModified":"2026-12-03"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is automaticLayout off in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "Because the panes resize constantly — draggable splits and panel toggles — so layout is explicit instead: a ResizeObserver watches the panels and a layout function runs the editors, with a 300 ms guard after a panel toggle. Auto-layout would be fighting the splitter; manual layout owns it."}}, {"@type": "Question", "name": "Why is the minimap off by default?", "acceptedAnswer": {"@type": "Answer", "text": "A minimap on a three-pane layout is pixels spent twice — a shrunken copy of code you can already see. It stays off until someone asks for it, and flipping the checkbox just calls updateOptions on all three editors."}}, {"@type": "Question", "name": "What happens if Monaco fails to load?", "acceptedAnswer": {"@type": "Answer", "text": "There is no editor — plain textareas were replaced by Monaco outright, so there is no fallback editor. The mitigation is a single session-guarded auto-reload, then an 'Editor failed to load' card with a reload link rendered into each of the three panes. That failure still fires in Sentry, and the planned Monaco upgrade is deferred because the data doesn't prove it would fix it."}}]}
+  </script>
+
+  <link rel="icon" type="image/png" href="../logo/logo_white.png">
+  <link rel="apple-touch-icon" href="../logo/logo_white.png">
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<nitro-header></nitro-header>
+
+<div class="bg-grid"></div>
+<div class="ambient-glow"></div>
+
+<main id="main" tabindex="-1" class="docs-container relative-z">
+  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+
+    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+
+    <div style="font-size: 0.85rem; color: #8b5cf6; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">EDITOR • <time datetime="2026-12-03">December 3, 2026</time></div>
+
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-03">December 3, 2026</time></div>
+
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs.</h1>
+
+<p>NitroIDE's editor is Monaco — the same core VS Code uses. I didn't build an editor; I adopted one. That choice gave me an enormous amount for free, and it quietly set the terms for everything around it: 9.7 MB of code, four background workers, an AMD loader, and a load-failure mode that still shows up in my error tracker. Here is the plumbing, piece by piece — what Monaco hands you, what NitroIDE configures, and what it all costs.</p>
+
+<h2>The free part is enormous</h2>
+<p>Monaco arrives as a complete editor. Syntax highlighting, IntelliSense and completions, hover information, diagnostics (the red squiggles), a find-and-replace widget, multi-cursor editing, code folding, bracket matching, word wrap, a minimap, themes. I never wrote a tokenizer, a completion engine, or a find widget, and I never will — that work shipped in the dependency.</p>
+<p>The language services are the part people underestimate. NitroIDE loads three explicitly after the editor starts: the TypeScript mode, the HTML mode, and the CSS mode. The TypeScript worker is what gives the JavaScript pane its IntelliSense, and it goes further than basic completion — it handles React JSX natively and automatically fetches TypeScript definitions when you inject a CDN like jQuery or GSAP. HTML and CSS get their own workers with tag, attribute, and property completion. None of that is NitroIDE code. It's Monaco's language machinery, pointed at three languages.</p>
+<p>The proof of how much is free is in NitroIDE's own options object. It's short — about fifteen settings, spread into all three editors. Everything else runs at Monaco defaults, because I never turned any of it off. Adopting an editor means the editor was done on day one; the work became integration.</p>
+
+<h2>Three editors, one model each</h2>
+<p>Inside the IDE there are three Monaco editors — HTML, CSS, JavaScript — and each gets exactly one text model at startup, addressed by an in-memory URI. Switching files doesn't create a new editor or a new model. It calls <code>setValue</code> on the same model with the new file's contents. The model is the expensive part; reusing it is the whole point.</p>
+<p>The one place models do get disposed is the AI diff view, which uses a fourth editor — a diff editor with the minimap disabled and read-only on. Its models get explicitly disposed when you close the view. The main editors are never disposed, because they are never recreated. Dispose what is temporary; keep what is permanent.</p>
+
+<h2>Two deliberate deviations</h2>
+<p>The options object is short, but two of its choices are deliberate, and both are about refusing Monaco defaults.</p>
+<p>First, <code>automaticLayout</code> is off. Monaco can watch its container and re-lay itself out, but NitroIDE's panes resize constantly — draggable splits, panel toggles — so layout is explicit instead: a ResizeObserver watches the panels and a layout function runs the editors, with a 300 ms guard after a panel toggle so a flurry of resizes doesn't thrash them. Auto-layout would be fighting the splitter; manual layout owns it.</p>
+<p>Second, the minimap is off by default. The checkbox in the settings is unchecked unless you turn it on, and flipping it just calls <code>updateOptions</code> on all three editors. A minimap on a three-pane layout is pixels spent twice — a shrunken copy of code you can already see — so it stays off until someone asks for it.</p>
+<p>The rest of the options are taste, not architecture: font size 14 by default (remembered in localStorage), JetBrains Mono with Fira Code and Consolas as fallbacks, tab size 2, 15 pixels of top padding, smooth caret, smooth blinking, smooth scrolling, the whole current line highlighted, line numbers kept to two characters wide. And themes: three custom ones defined in code — toolbox-dark as the dark default, plus cyberpunk and tokyo-night — with the stock light theme when the site is in light mode. The editor background is transparent, so the site theme shows through instead of fighting it.</p>
+
+<h2>What Monaco doesn't give you: Emmet</h2>
+<p>Here's a clean boundary. Emmet — the <code>div&gt;ul&gt;li*3</code> plus Tab expansion — is not Monaco. It's a separate plugin, wired in with two calls after the editors start. The default template even invites you to try it. Monaco gives you the editing surface; the workflow sugar is layered on top, and knowing which is which matters when something breaks: an Emmet bug is my plugin wiring, a completion bug is Monaco's language service.</p>
+
+<h2>Four workers, off the main thread</h2>
+<p>Every language service runs in its own web worker, and so does the editor core itself. NitroIDE preloads four worker files — the core worker, plus HTML, CSS, and TypeScript — each with one retry after 400 ms if the first fetch fails. The worker URL is a blob: a tiny script that sets the base URL and imports the real worker file. That's why typing stays smooth while IntelliSense is working — the completion engine lives on another thread entirely.</p>
+<p>It's also a cost. Four workers means four background threads with their own memory, plus the 9.7 MB download that pays for all of it the first time you open the IDE. The Dec 1 article covered the caching side — the vendor cache keeps Monaco across deploys — but the threads are per-session, every session.</p>
+
+<h2>The AMD loader is the part that fights back</h2>
+<p>Monaco loads through an AMD loader: a <code>require.config</code> pointing at the vendor folder, then a <code>require</code> of the editor main module. That global <code>require</code> is the oldest-feeling part of the stack, and it's the part that has caused the most debugging.</p>
+<p>The best example is from November 2. JSZip — the library behind ZIP export — ships a UMD wrapper. When it loaded, it saw Monaco's global <code>require</code>, concluded it was in an AMD environment, and registered itself as an anonymous module instead of a global. ZIP export broke. The fix was ordering: load JSZip before Monaco and shield the loader. It's the kind of bug you only get from adopting a big dependency with its own module system — the editor works fine, and the thing next to it breaks.</p>
+
+<h2>The price, honestly</h2>
+<p>So what does it cost, all in? The download is 9.7 MB once, cached across deploys. The v29 release cut the language folder down to exactly three entries — HTML, CSS, JavaScript — by removing nine unused language packs, 77 unneeded editor languages, and the JSON language service. Four workers per session. One global AMD loader that your other libraries have to be shielded from.</p>
+<p>And one failure mode that is still open. If <code>editor.main</code> fails to load, there is no editor — the changelog notes that plain textareas were replaced by Monaco outright, so there is no fallback editor to fall back to. The mitigation in code is a single session-guarded auto-reload, and then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry — it was still occurring at the Dec 1 re-check — and the planned Monaco upgrade is deferred, because the data doesn't prove it would fix it.</p>
+<p>I haven't claimed a Monaco version number anywhere in this article, because I didn't verify one in the code. The "free" list is Monaco defaults my options object never disables — verified by reading that options object, not by testing each feature in a browser. That's the honest boundary of what I checked.</p>
+
+<h2>Why adopt instead of build</h2>
+<p>Building a tokenizer, a completion engine, a find widget, and folding from scratch would have been the whole product. Adopting Monaco meant the editor was done on day one, and the real editor work became plumbing: themes, workers, manual layout, failure handling, and knowing exactly where Monaco ends and NitroIDE begins. Everything users experience as "the editor" is Monaco defaults plus about fifteen options and a plugin. The plumbing is the product's real editor work — and most of it is deciding what to leave alone.</p>
+
+<h2>Try it</h2>
+<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-03" style="color: #8b5cf6; text-decoration: none;">nitroide.com</a></p>
+
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #8b5cf6; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why is automaticLayout off in NitroIDE?</h3>
+<p>Because the panes resize constantly — draggable splits and panel toggles — so layout is explicit instead: a ResizeObserver watches the panels and a layout function runs the editors, with a 300 ms guard after a panel toggle. Auto-layout would be fighting the splitter; manual layout owns it.</p>
+<h3>Why is the minimap off by default?</h3>
+<p>A minimap on a three-pane layout is pixels spent twice — a shrunken copy of code you can already see. It stays off until someone asks for it, and flipping the checkbox just calls updateOptions on all three editors.</p>
+<h3>What happens if Monaco fails to load?</h3>
+<p>There is no editor — plain textareas were replaced by Monaco outright, so there is no fallback editor. The mitigation is a single session-guarded auto-reload, then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry, and the planned Monaco upgrade is deferred because the data doesn't prove it would fix it.</p>
+
+    <!-- Newsletter signup -->
+    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
+      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
+        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+      </form>
+      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+    </div>
+    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="codebox-engine.html" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
+      <li><a href="fast-on-a-4-gb-machine.html" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE</a></li>
+      <li><a href="error-messages-that-teach.html" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes</a></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<nitro-footer></nitro-footer>
+<nitro-modals></nitro-modals>
+<script src="../script.js" defer></script>
+
+</body>
+</html>

@@ -610,5 +610,11 @@
     "u": "/blog/fast-on-a-4-gb-machine.html",
     "d": "Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages — the memory budget, line by line.",
     "c": "Blog"
+  },
+  {
+    "t": "The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs",
+    "u": "/blog/monaco-hidden-plumbing.html",
+    "d": "Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.",
+    "c": "Blog"
   }
 ]

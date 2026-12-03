@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-01 (v30.5). This file is updated on every release.
+> Version: 2026-12-03 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 57 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 58 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 106 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 107 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -156,6 +156,7 @@
 - The ?code= URL, Part Two: What URL-Encoded Code Can't Do: https://nitroide.com/blog/code-url-part-two.html
 - How NitroIDE Versions in Public: The Honest Changelog Habit: https://nitroide.com/blog/versions-in-public.html
 - How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE: https://nitroide.com/blog/fast-on-a-4-gb-machine.html
+- The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs: https://nitroide.com/blog/monaco-hidden-plumbing.html
 
 ## Full article text
 
@@ -3731,6 +3732,86 @@ The budget is structural, not a benchmark: no formal heap profile has been run, 
 ### What happens when localStorage fills up?
 
 Saves are debounced, and when a write hits the quota, the save routine evicts the oldest projects one by one — never the current one — until the write fits, and shows a toast saying it did. Running out of storage is handled as a normal event, not an error.
+
+---
+
+### The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs
+Source: https://nitroide.com/blog/monaco-hidden-plumbing.html
+Date: December 2026
+
+NitroIDE's editor is Monaco — the same core VS Code uses. I didn't build an editor; I adopted one. That choice gave me an enormous amount for free, and it quietly set the terms for everything around it: 9.7 MB of code, four background workers, an AMD loader, and a load-failure mode that still shows up in my error tracker. Here is the plumbing, piece by piece — what Monaco hands you, what NitroIDE configures, and what it all costs.
+
+## The free part is enormous
+
+Monaco arrives as a complete editor. Syntax highlighting, IntelliSense and completions, hover information, diagnostics (the red squiggles), a find-and-replace widget, multi-cursor editing, code folding, bracket matching, word wrap, a minimap, themes. I never wrote a tokenizer, a completion engine, or a find widget, and I never will — that work shipped in the dependency.
+
+The language services are the part people underestimate. NitroIDE loads three explicitly after the editor starts: the TypeScript mode, the HTML mode, and the CSS mode. The TypeScript worker is what gives the JavaScript pane its IntelliSense, and it goes further than basic completion — it handles React JSX natively and automatically fetches TypeScript definitions when you inject a CDN like jQuery or GSAP. HTML and CSS get their own workers with tag, attribute, and property completion. None of that is NitroIDE code. It's Monaco's language machinery, pointed at three languages.
+
+The proof of how much is free is in NitroIDE's own options object. It's short — about fifteen settings, spread into all three editors. Everything else runs at Monaco defaults, because I never turned any of it off. Adopting an editor means the editor was done on day one; the work became integration.
+
+## Three editors, one model each
+
+Inside the IDE there are three Monaco editors — HTML, CSS, JavaScript — and each gets exactly one text model at startup, addressed by an in-memory URI. Switching files doesn't create a new editor or a new model. It calls setValue on the same model with the new file's contents. The model is the expensive part; reusing it is the whole point.
+
+The one place models do get disposed is the AI diff view, which uses a fourth editor — a diff editor with the minimap disabled and read-only on. Its models get explicitly disposed when you close the view. The main editors are never disposed, because they are never recreated. Dispose what is temporary; keep what is permanent.
+
+## Two deliberate deviations
+
+The options object is short, but two of its choices are deliberate, and both are about refusing Monaco defaults.
+
+First, automaticLayout is off. Monaco can watch its container and re-lay itself out, but NitroIDE's panes resize constantly — draggable splits, panel toggles — so layout is explicit instead: a ResizeObserver watches the panels and a layout function runs the editors, with a 300 ms guard after a panel toggle so a flurry of resizes doesn't thrash them. Auto-layout would be fighting the splitter; manual layout owns it.
+
+Second, the minimap is off by default. The checkbox in the settings is unchecked unless you turn it on, and flipping it just calls updateOptions on all three editors. A minimap on a three-pane layout is pixels spent twice — a shrunken copy of code you can already see — so it stays off until someone asks for it.
+
+The rest of the options are taste, not architecture: font size 14 by default (remembered in localStorage), JetBrains Mono with Fira Code and Consolas as fallbacks, tab size 2, 15 pixels of top padding, smooth caret, smooth blinking, smooth scrolling, the whole current line highlighted, line numbers kept to two characters wide. And themes: three custom ones defined in code — toolbox-dark as the dark default, plus cyberpunk and tokyo-night — with the stock light theme when the site is in light mode. The editor background is transparent, so the site theme shows through instead of fighting it.
+
+## What Monaco doesn't give you: Emmet
+
+Here's a clean boundary. Emmet — the div>ul>li*3 plus Tab expansion — is not Monaco. It's a separate plugin, wired in with two calls after the editors start. The default template even invites you to try it. Monaco gives you the editing surface; the workflow sugar is layered on top, and knowing which is which matters when something breaks: an Emmet bug is my plugin wiring, a completion bug is Monaco's language service.
+
+## Four workers, off the main thread
+
+Every language service runs in its own web worker, and so does the editor core itself. NitroIDE preloads four worker files — the core worker, plus HTML, CSS, and TypeScript — each with one retry after 400 ms if the first fetch fails. The worker URL is a blob: a tiny script that sets the base URL and imports the real worker file. That's why typing stays smooth while IntelliSense is working — the completion engine lives on another thread entirely.
+
+It's also a cost. Four workers means four background threads with their own memory, plus the 9.7 MB download that pays for all of it the first time you open the IDE. The Dec 1 article covered the caching side — the vendor cache keeps Monaco across deploys — but the threads are per-session, every session.
+
+## The AMD loader is the part that fights back
+
+Monaco loads through an AMD loader: a require.config pointing at the vendor folder, then a require of the editor main module. That global require is the oldest-feeling part of the stack, and it's the part that has caused the most debugging.
+
+The best example is from November 2. JSZip — the library behind ZIP export — ships a UMD wrapper. When it loaded, it saw Monaco's global require, concluded it was in an AMD environment, and registered itself as an anonymous module instead of a global. ZIP export broke. The fix was ordering: load JSZip before Monaco and shield the loader. It's the kind of bug you only get from adopting a big dependency with its own module system — the editor works fine, and the thing next to it breaks.
+
+## The price, honestly
+
+So what does it cost, all in? The download is 9.7 MB once, cached across deploys. The v29 release cut the language folder down to exactly three entries — HTML, CSS, JavaScript — by removing nine unused language packs, 77 unneeded editor languages, and the JSON language service. Four workers per session. One global AMD loader that your other libraries have to be shielded from.
+
+And one failure mode that is still open. If editor.main fails to load, there is no editor — the changelog notes that plain textareas were replaced by Monaco outright, so there is no fallback editor to fall back to. The mitigation in code is a single session-guarded auto-reload, and then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry — it was still occurring at the Dec 1 re-check — and the planned Monaco upgrade is deferred, because the data doesn't prove it would fix it.
+
+I haven't claimed a Monaco version number anywhere in this article, because I didn't verify one in the code. The "free" list is Monaco defaults my options object never disables — verified by reading that options object, not by testing each feature in a browser. That's the honest boundary of what I checked.
+
+## Why adopt instead of build
+
+Building a tokenizer, a completion engine, a find widget, and folding from scratch would have been the whole product. Adopting Monaco meant the editor was done on day one, and the real editor work became plumbing: themes, workers, manual layout, failure handling, and knowing exactly where Monaco ends and NitroIDE begins. Everything users experience as "the editor" is Monaco defaults plus about fifteen options and a plugin. The plumbing is the product's real editor work — and most of it is deciding what to leave alone.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Why is automaticLayout off in NitroIDE?
+
+Because the panes resize constantly — draggable splits and panel toggles — so layout is explicit instead: a ResizeObserver watches the panels and a layout function runs the editors, with a 300 ms guard after a panel toggle. Auto-layout would be fighting the splitter; manual layout owns it.
+
+### Why is the minimap off by default?
+
+A minimap on a three-pane layout is pixels spent twice — a shrunken copy of code you can already see. It stays off until someone asks for it, and flipping the checkbox just calls updateOptions on all three editors.
+
+### What happens if Monaco fails to load?
+
+There is no editor — plain textareas were replaced by Monaco outright, so there is no fallback editor. The mitigation is a single session-guarded auto-reload, then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry, and the planned Monaco upgrade is deferred because the data doesn't prove it would fix it.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.

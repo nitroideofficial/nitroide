@@ -9,6 +9,13 @@
     <description>Deep dives into client-side architecture, frontend tutorials, and official patch notes for your favorite browser IDE.</description>
     <language>en-us</language>
 <item>
+      <title>The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs | NitroIDE</title>
+      <link>https://nitroide.com/blog/monaco-hidden-plumbing.html</link>
+      <guid>https://nitroide.com/blog/monaco-hidden-plumbing.html</guid>
+      <description>Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
       <title>How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE | NitroIDE</title>
       <link>https://nitroide.com/blog/fast-on-a-4-gb-machine.html</link>
       <guid>https://nitroide.com/blog/fast-on-a-4-gb-machine.html</guid>
