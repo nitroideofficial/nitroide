@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 3, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs",
+  link: "https://nitroide.hashnode.dev/the-editor-s-hidden-plumbing-what-monaco-gives-you-for-free-and-what-it-costs"
+},
+  {
+  date: "Dec 3, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
