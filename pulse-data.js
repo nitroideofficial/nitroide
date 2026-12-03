@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 3, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs",
+  link: "https://peerlist.io/scroll/post/ACTH9OB7PDDE7EGEJFGD67N6E99867"
+},
+  {
+  date: "Dec 3, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
