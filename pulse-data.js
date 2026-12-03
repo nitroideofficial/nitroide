@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 3, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs",
+  link: "https://coderlegion.com/37084/the-editors-hidden-plumbing-what-monaco-gives-you-for-free-and-what-it-costs"
+},
+  {
   date: "Dec 2, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
