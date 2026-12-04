@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 4, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Templates Are Opinions: Which Starter You Pick Says What You're Building",
+  link: "https://nitroide.hashnode.dev/templates-are-opinions-which-starter-you-pick-says-what-you-re-building"
+},
+  {
   date: "Dec 3, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
