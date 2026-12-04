@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 4, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Templates Are Opinions: Which Starter You Pick Says What You're Building",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7534595433319534593/"
+},
+  {
+  date: "Dec 4, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
