@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 5, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "The button you never press",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7534956966159458304/"
+},
+  {
   date: "Dec 4, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
