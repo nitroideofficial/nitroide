@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 5, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The Button You Never Press: Auto-Run Is the Real Run Button",
+  link: "https://nitroide.hashnode.dev/the-button-you-never-press-auto-run-is-the-real-run-button"
+},
+  {
+  date: "Dec 5, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
