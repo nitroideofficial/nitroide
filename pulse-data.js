@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 5, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The button you never press",
+  link: "https://peerlist.io/scroll/post/ACTH7B8NKGPAQG7691J79LJG7M6EKM"
+},
+  {
+  date: "Dec 5, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
