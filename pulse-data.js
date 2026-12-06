@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 6, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Your browser already has an IDE",
+  link: "https://peerlist.io/scroll/post/ACTHKKDBPAP6PKNJMFQ6OEQMGD6RNB"
+},
+  {
+  date: "Dec 6, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
