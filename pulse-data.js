@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 6, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Your Browser Already Has an IDE — It's Just Hiding Behind a Tab",
+  link: "https://nitroide.hashnode.dev/your-browser-already-has-an-ide-it-s-just-hiding-behind-a-tab"
+},
+  {
+  date: "Dec 6, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
