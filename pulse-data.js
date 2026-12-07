@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 7, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Blank page or template?",
+  link: "https://peerlist.io/scroll/post/ACTHQ7MLPJE96GNQNFOBNKOA66G9JP"
+},
+  {
+  date: "Dec 7, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
