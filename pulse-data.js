@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 7, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Blank Page or Template: Which One Actually Gets You Building?",
+  link: "https://nitroide.hashnode.dev/blank-page-or-template-which-one-actually-gets-you-building"
+},
+  {
+  date: "Dec 7, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
