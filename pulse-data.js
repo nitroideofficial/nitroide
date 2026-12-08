@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 8, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "One File, Three Panes: How the Workspace State Model Stays Boring on Purpose",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7536045929200771072/"
+},
+  {
   date: "Dec 7, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
