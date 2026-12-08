@@ -616,5 +616,11 @@
     "u": "/blog/monaco-hidden-plumbing.html",
     "d": "Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.",
     "c": "Blog"
+  },
+  {
+    "t": "One File, Three Panes: How the Workspace State Model Stays Boring on Purpose",
+    "u": "/blog/one-file-three-panes.html",
+    "d": "A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button \u2014 and why that's the right call.",
+    "c": "Blog"
   }
 ]

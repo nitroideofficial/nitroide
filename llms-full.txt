@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-03 (v30.5). This file is updated on every release.
+> Version: 2026-12-08 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 58 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 59 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 107 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 108 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -157,6 +157,7 @@
 - How NitroIDE Versions in Public: The Honest Changelog Habit: https://nitroide.com/blog/versions-in-public.html
 - How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE: https://nitroide.com/blog/fast-on-a-4-gb-machine.html
 - The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs: https://nitroide.com/blog/monaco-hidden-plumbing.html
+- One File, Three Panes: How the Workspace State Model Stays Boring on Purpose: https://nitroide.com/blog/one-file-three-panes.html
 
 ## Full article text
 
@@ -3812,6 +3813,92 @@ A minimap on a three-pane layout is pixels spent twice — a shrunken copy of co
 ### What happens if Monaco fails to load?
 
 There is no editor — plain textareas were replaced by Monaco outright, so there is no fallback editor. The mitigation is a single session-guarded auto-reload, then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry, and the planned Monaco upgrade is deferred because the data doesn't prove it would fix it.
+
+---
+
+### One File, Three Panes: How the Workspace State Model Stays Boring on Purpose
+Source: https://nitroide.com/blog/one-file-three-panes.html
+Date: December 2026
+
+Every IDE has a workspace model. VS Code has folders, workspace files, settings files, and an extension host to keep them all in sync. NitroIDE has one JSON object.
+
+A project is {id, name, vfs, activeFiles, cdnLinks, lastModified}. That's the whole model. This article is about why the boring choice is the right one for a browser IDE with no backend — and what it costs.
+
+## The whole workspace is one flat object
+
+vfs stands for virtual file system, but there is nothing virtual or systematic about it. It is a plain JavaScript object: filename as the key, file contents as a string value. index.html, style.css, script.js — three keys, three strings. The file sidebar renders straight from those keys, because the model has no nesting to render. There are no folders, no tree, no paths. A file is a key.
+
+activeFiles is the second half of the trick. It's just {html, css, js} — three filenames naming which file each of the three panes is currently showing. The HTML pane shows vfs[activeFiles.html]. The CSS pane shows vfs[activeFiles.css]. The JavaScript pane shows vfs[activeFiles.js]. Switching files doesn't open anything; it copies a string into the editor that's already there. Three Monaco editors, one model each, and switching files is a setValue on the same model — the Dec 3 article covered the editor side; the state side is this object.
+
+Three core files always exist. A function called ensureCoreFiles guarantees index.html, style.css, and script.js are present, and anything imported without one gets a placeholder comment in its place. The model never has to handle a missing pane.
+
+## Persistence is one key
+
+Every project you have lives in a single localStorage key: nitro_projects, one JSON array of project objects. A second key, nitro_current_project_id, names the one that's open. On load, the app parses the array, finds the current project, and sets two variables: vfs = currentProject.vfs, activeFiles = currentProject.activeFiles. That's the entire restore path.
+
+Older versions of NitroIDE stored the workspace in two flat keys, nitro_vfs and nitro_active_files. When the projects array is empty on first run, the app builds a project called "Default Workspace" out of those legacy keys — or out of the default template if they don't exist. One migration, done once, in the startup code, and then the old keys are history. No migration framework, no versioned schemas. The old shape became the first project in the new shape.
+
+## There is no Save button
+
+This is the part people don't believe until they read the code. There is no save command in NitroIDE. Saving is a side effect of previewing.
+
+Every time the auto-run fires — 150 milliseconds after a CSS-only change, 200 after a full edit, 500 for the rest — a function called smartRun copies all three editors into vfs, stamps lastModified with the current time, replaces the project in the array, and writes the whole array back to localStorage. The status line flips to "Saved". You never press anything. You type, the preview updates, and the save already happened — because the save is the same function as the preview.
+
+That also means the save is all-or-nothing by construction. There is no "unsaved changes" state to track, no dirty flag, no save icon to forget. If the tab closes mid-keystroke, the worst case is the last 200 milliseconds of typing. The debounce is the save interval.
+
+## Switching projects reboots the app
+
+Switching projects is the most honest function in the codebase. It sets nitro_current_project_id to the new project's id — and then reloads the entire page.
+
+There is no in-memory project switching. No unloading the old models and loading the new ones, no state to reset, no stale references to chase. The app reboots and rebuilds itself from storage, exactly like a fresh visit. It's the slowest possible way to switch projects and the most reliable one: the restore path is the only path, so it gets exercised on every switch instead of rotting in a corner.
+
+Creating a project is the same shape: prompt for a name, deep-copy the default three files, give it an id of proj_ plus a timestamp. Deleting one is a confirm dialog, a filter on the array, and a switch to the first project left. File operations are object operations — deleting a file is literally delete vfs[name], and if you deleted the file the JavaScript pane was showing, it falls back to script.js. Renaming is a prompt, and you can't change the file extension, because the extension is what decides which pane owns the file.
+
+## When storage runs out, it eats its own
+
+localStorage has a quota, and a browser IDE that stores every project as JSON will hit it eventually. The save function handles that with the bluntest possible fallback: if the write throws, it deletes your other projects one at a time until the write fits, and shows a toast saying so — "Storage full — oldest projects removed to save your work." Your current project is deleted last, never first. If even the current project alone doesn't fit, it gives up with a different toast: "Storage is full — changes could not be saved."
+
+No compression layer, no eviction policy, no settings page for storage. The failure mode is a sentence in plain English and a deletion you can see. It's ugly, and it's the correct amount of engineering for a quota you hit by storing megabytes of code in a browser.
+
+## The share link is the same object
+
+Here's where the boring model pays off twice. The ?code= share link is the vfs object, LZString-compressed into a URL. Opening a shared link decompresses it and hands it to the exact same code path as loading a project. Gist imports, raw-URL imports, and template imports all return the same shape — {vfs, activeFiles} — because the import boundary speaks the same shape as storage. There is one shape everywhere: in memory, in localStorage, in the URL, in the template file. Every feature is a small function over that shape, and none of them needs to know about the others.
+
+## The one exception
+
+There is exactly one piece of state that lives outside the project object: Time Machine snapshots. They sit under a separate key, nitro_time_machine_<projectId>, one per project. History is a separate key so the project object stays small, and so history can be wiped — deleting a project removes its snapshots too — without touching the workspace itself. The exception proves the rule: the only thing that escaped the flat object is the one thing that grows without bound.
+
+## What it costs, honestly
+
+No folders, by design. If your project needs a directory tree, this model says no — three panes, one flat list. The ceiling is the browser's localStorage quota; the code handles the failure but sets no number of its own, so I won't claim one. A project is only as portable as a JSON string: export it and it's a file, share it and it's a URL, and both are the same object.
+
+And the model has no version number. If the shape ever needs to change, the migration is the same trick as the last one — read the old shape, build the new shape, keep going. The flat object is the export format already.
+
+## Why boring wins
+
+Every feature NitroIDE has added — projects, sharing, snapshots, templates, imports — is a small function over one flat object. There is no migration layer, no schema registry, no sync engine, no conflict resolution, because there is nothing to migrate, version, sync, or conflict. The state model is boring on purpose, and boring is what lets a one-person project keep shipping: the less the model can do, the fewer ways it can break, and the less code stands between your keystroke and the preview.
+
+One file per pane. One object per project. One key per browser. That's the whole workspace.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Why are there no folders in NitroIDE?
+
+By design. The workspace model is a flat map — filename as the key, file contents as a string — so there is no tree to render and no nesting to maintain. If a project needs a directory tree, this model says no: three panes, one flat list.
+
+### How does saving work without a Save button?
+
+Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says "Saved".
+
+### What happens when localStorage fills up?
+
+The save routine deletes your other projects one at a time until the write fits — current work deleted last, never first — and shows a toast saying so. If even the current project alone doesn't fit, it gives up with a toast: "Storage is full — changes could not be saved."
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.
