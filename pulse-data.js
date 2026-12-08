@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 8, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "One File, Three Panes: How the Workspace State Model Stays Boring on Purpose",
+  link: "https://nitroide.hashnode.dev/one-file-three-panes-how-the-workspace-state-model-stays-boring-on-purpose"
+},
+  {
+  date: "Dec 8, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
