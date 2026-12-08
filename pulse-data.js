@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 8, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "One File, Three Panes: How the Workspace State Model Stays Boring on Purpose",
+  link: "https://coderlegion.com/37654/one-file-three-panes-how-the-workspace-state-model-stays-boring-on-purpose"
+},
+  {
+  date: "Dec 8, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
   color: "#00aa45",
