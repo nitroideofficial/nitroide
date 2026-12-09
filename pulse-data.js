@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 9, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Free, No Signup, No Catch — So What's the Catch?",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7536407097392132096/"
+},
+  {
   date: "Dec 8, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
