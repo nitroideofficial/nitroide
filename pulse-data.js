@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 9, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Free, no signup, no catch — so what's the catch?",
+  link: "https://peerlist.io/scroll/post/ACTHBARK9DARQKEBLIOKO8GGQKD9LL"
+},
+  {
+  date: "Dec 9, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
