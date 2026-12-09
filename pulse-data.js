@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 9, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Free, No Signup, No Catch — So What's the Catch?",
+  link: "https://nitroide.hashnode.dev/free-no-signup-no-catch-so-what-s-the-catch"
+},
+  {
+  date: "Dec 9, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
