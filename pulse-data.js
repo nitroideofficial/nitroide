@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 10, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7536773298752311296/"
+},
+  {
+  date: "Dec 10, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
