@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 10, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code",
+  link: "https://peerlist.io/scroll/post/ACTH9OB7QKQKO6OMRH6EDG6AQQ7E7P"
+},
+  {
+  date: "Dec 10, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
