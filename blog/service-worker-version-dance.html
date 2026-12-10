@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code</title>
+  <meta name="title" content="The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code">
+  <meta name="description" content="NitroIDE's service worker bumps its cache version about four times a day. Two caches — a disposable app shell and a stable vendor cache — keep Monaco downloaded once while fresh code still wins on every refresh.">
+  <meta name="keywords" content="NitroIDE service worker, PWA, cache versioning, skipWaiting, clients.claim, Monaco, vendor cache, offline-first, browser IDE">
+  <meta name="author" content="NitroIDE">
+  <meta name="theme-color" content="#f97316">
+  <link rel="canonical" href="https://nitroide.com/blog/service-worker-version-dance.html">
+  <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nitroide.com/blog/service-worker-version-dance.html">
+  <meta property="og:title" content="The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code">
+  <meta property="og:description" content="NitroIDE's service worker bumps its cache version about four times a day. Two caches — a disposable app shell and a stable vendor cache — keep Monaco downloaded once while fresh code still wins on every refresh.">
+  <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-10-service-worker-version-dance.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The service worker version dance — shipping updates without trapping users on old code.">
+  <meta property="og:site_name" content="NitroIDE">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://nitroide.com/blog/service-worker-version-dance.html">
+  <meta name="twitter:title" content="The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code">
+  <meta name="twitter:description" content="NitroIDE's service worker bumps its cache version about four times a day. Two caches — a disposable app shell and a stable vendor cache — keep Monaco downloaded once while fresh code still wins on every refresh.">
+  <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-10-service-worker-version-dance.webp">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-10-service-worker-version-dance.webp","headline":"The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code","description":"NitroIDE's service worker bumps its cache version about four times a day. Two caches — a disposable app shell and a stable vendor cache — keep Monaco downloaded once while fresh code still wins on every refresh.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/service-worker-version-dance.html","mainEntityOfPage":"https://nitroide.com/blog/service-worker-version-dance.html","datePublished":"2026-12-10","dateModified":"2026-12-10"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does every Pulse post bump the service worker version?", "acceptedAnswer": {"@type": "Answer", "text": "Because the version is the cache name. The publishing pipeline bumps the number in sw.js on every Pulse update — roughly four times a day — so the browser installs a new worker and the new app shell ships with it."}}, {"@type": "Question", "name": "Why is Monaco cached separately from the app shell?", "acceptedAnswer": {"@type": "Answer", "text": "Monaco is about 10 MB. When one cache held everything, every version bump wiped it and returning visitors re-downloaded the whole editor. A stable vendor cache means Monaco downloads once and survives deploys; only the app shell wipes on every update."}}, {"@type": "Question", "name": "Why doesn't the update toast appear on my first visit?", "acceptedAnswer": {"@type": "Answer", "text": "The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open."}}]}
+  </script>
+
+  <link rel="icon" type="image/png" href="../logo/logo_white.png">
+  <link rel="apple-touch-icon" href="../logo/logo_white.png">
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<nitro-header></nitro-header>
+
+<div class="bg-grid"></div>
+<div class="ambient-glow"></div>
+
+<main id="main" tabindex="-1" class="docs-container relative-z">
+  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+
+    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+
+    <div style="font-size: 0.85rem; color: #f97316; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">PWA • <time datetime="2026-12-10">December 10, 2026</time></div>
+
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-10">December 10, 2026</time></div>
+
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code.</h1>
+<p>NitroIDE ships about four updates a day. Not because I'm pushing features four times a day — because every post on the site's Ecosystem Pulse bumps the service worker to a new version. The version number is currently v430, and it is a deployment counter, not a changelog.</p>
+<p>The trick isn't shipping fast. The trick is making sure nobody gets trapped on old code — and that shipping fast doesn't make the editor slower. This article is the full story of the dance: how a version bump travels from a commit to a visitor's browser, the expensive mistake that made every update re-download a 10 MB editor, and the two-cache split that fixed it.</p>
+<h2>The version is a cache name</h2>
+<p>The entire update mechanism hangs off one line:</p>
+<pre><code>const CACHE = 'nitroide-v430';</code></pre>
+<p>The publishing pipeline bumps that number on every Pulse update — roughly four times a day. A new cache name means a new service worker, and the browser handles the rest: it downloads the new worker, installs it, and the old one keeps serving until the new one is ready.</p>
+<p>The dance itself is four moves. On install, the worker precaches the app shell — the homepage, the codebox, styles, script, fonts, icons — then calls <code>self.skipWaiting()</code>, which says "don't wait for the old worker's tabs to close, take over now." On activate, it deletes every cache except the two current ones, then calls <code>self.clients.claim()</code> to grab the open tabs. And on the page, a <code>controllerchange</code> listener fires when the new worker takes control of a page that already had one — that's the moment a small toast appears: "New version available", with a Refresh button and a dismiss.</p>
+<p>I verified that toast end to end in September: fresh profile, old worker controlling the page, pushed a new version, and on the next navigation the toast appeared. It only fires when a previous worker existed — first visit, no toast, because there's nothing to update from.</p>
+<h2>The expensive mistake: one cache for everything</h2>
+<p>For months, the dance had a hidden cost. One cache held everything — the app shell and the vendor files, including Monaco, the editor, at roughly 10 MB. Every version bump wiped the whole cache. So every Pulse post, four times a day, meant every returning visitor re-downloaded the entire editor on their next codebox visit.</p>
+<p>That's not just slow. Every re-download is another chance for a transient network failure to kill the editor — and in November, Sentry proved it was happening. The worker-error family (JAVASCRIPT-5, -7, -8) was firing on real visitors: the worker dying at birth, the dead worker knocking on a service that wasn't there. The version dance was shipping updates and breaking editors in the same motion.</p>
+<p>The fix, shipped November 8, was to split the dance into two caches with two lifetimes:</p>
+<pre><code>const CACHE = 'nitroide-v430';           // app shell — wiped on every deploy
+const VENDOR_CACHE = 'nitroide-vendor-v2'; // vendor — stable across deploys</code></pre>
+<p>The app-shell cache still wipes on every deploy — that's what makes updates land. But vendor files (Monaco, fonts, icons) live in a cache that survives deploys, bumped only when a file under <code>/vendor/</code> actually changes. Monaco downloads once, then stays. The November 27 v4 fix added a one-time clear of that vendor cache to drop any poisoned or truncated entries left over from the bad era — activate deletes v1, and v2 starts clean.</p>
+<h2>Two strategies, not one</h2>
+<p>The worker doesn't treat all requests the same. There are two strategies, and the split is the whole design:</p>
+<p><strong>Network-first for pages and the main logic bundle.</strong> Documents, <code>script.js</code>, and <code>styles.css</code> always try the network first. A deploy shows up on the next refresh instead of hiding behind the cache; the cache is the offline fallback. This is what "shipping updates" actually means — the fresh code wins, and the stale copy is only there for when the network is gone.</p>
+<p><strong>Cache-first for vendor assets.</strong> Fonts, icons, and Monaco serve from the cache first and only hit the network on a miss. These files barely change and cost the most to fetch, so the cache wins by default. Monaco isn't even precached anymore — since October, a homepage visitor who never opens the IDE doesn't download 10 MB during install. It's runtime-cached on first IDE use instead. Precaching is for the app shell, not for the heaviest thing you own.</p>
+<p>Both branches share one rule, added in an October audit: never cache a failed response. A cached 404 or 500 would keep serving the failure after the network recovers — so only <code>response.ok</code> gets stored.</p>
+<h2>The small fixes that hold it together</h2>
+<p><strong>Share links can't bloat the cache.</strong> Every <code>?code=</code> share link is a unique URL serving the same HTML shell. The worker caches document navigations under the bare path, so a thousand share links are one cache entry, not a thousand.</p>
+<p><strong>Vendor fetches retry once.</strong> A <code>/vendor/</code> fetch that fails gets one retry after about 400 ms — and the retry covers HTTP 500 and 404 responses too, not just network rejections. <code>fetch()</code> resolves for HTTP errors, so a catch-only retry never fired for them. It only helps returning visitors, though: a first-visit load isn't intercepted by the service worker at all, so it can't benefit from the retry.</p>
+<p><strong>A failed precache fails the install, loudly.</strong> If one file in the app shell 404s during install, the worker throws, the old worker keeps serving, and the browser retries the install on the next navigation. A half-populated cache is worse than no update at all — the old design skipped waiting into a half-filled cache, and the audit killed that.</p>
+<p><strong>Some things are never cached.</strong> The forms backend (<code>/api/*</code>), <code>ads.txt</code>, <code>llms.txt</code>, the RSS feeds, and the dev.to snapshot all bypass the worker entirely. Submissions and stats have to be live on every request; a cached form submission is a contradiction.</p>
+<h2>What it costs, honestly</h2>
+<p>The dance has limits, and they're worth naming. The toast only appears on navigation — a user who keeps one tab open forever never gets the new version, because nothing ever tells their page to check. The vendor retry can't help a first visit. And v430 is a deployment counter: it tells you how many times the worker changed, not what changed. The changelog is still the place for that.</p>
+<p>But the shape is right now. One number per deploy, two caches with two lifetimes, fresh code winning by default, heavy files fetched once, and failures that fail loudly instead of silently serving stale copies. The version dance is boring infrastructure — and boring infrastructure is the kind that lets you ship four times a day without thinking about it.</p>
+<h2>Try it</h2>
+<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-10" style="color: #f97316; text-decoration: none;">nitroide.com</a></p>
+
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f97316; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<h2>Frequently asked questions</h2>
+<h3>Why does every Pulse post bump the service worker version?</h3>
+<p>Because the version is the cache name. The publishing pipeline bumps the number in sw.js on every Pulse update — roughly four times a day — so the browser installs a new worker and the new app shell ships with it.</p>
+<h3>Why is Monaco cached separately from the app shell?</h3>
+<p>Monaco is about 10 MB. When one cache held everything, every version bump wiped it and returning visitors re-downloaded the whole editor. A stable vendor cache means Monaco downloads once and survives deploys; only the app shell wipes on every update.</p>
+<h3>Why doesn't the update toast appear on my first visit?</h3>
+<p>The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open.</p>
+
+        <!-- Newsletter signup -->
+    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
+      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
+        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+      </form>
+      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+    </div>
+    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="monaco-hidden-plumbing.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs</a></li>
+      <li><a href="pwa-recipe.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The PWA Recipe: Manifest, Service Worker, and Install Prompt for a Static Site</a></li>
+      <li><a href="fast-on-a-4-gb-machine.html" style="color: #f97316; text-decoration: none; font-weight: 500;">How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE</a></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<nitro-footer></nitro-footer>
+<nitro-modals></nitro-modals>
+<script src="../script.js" defer></script>
+
+</body>
+</html>

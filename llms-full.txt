@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-08 (v30.5). This file is updated on every release.
+> Version: 2026-12-10 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 59 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 60 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 108 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 109 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -158,6 +158,7 @@
 - How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE: https://nitroide.com/blog/fast-on-a-4-gb-machine.html
 - The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs: https://nitroide.com/blog/monaco-hidden-plumbing.html
 - One File, Three Panes: How the Workspace State Model Stays Boring on Purpose: https://nitroide.com/blog/one-file-three-panes.html
+- The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code: https://nitroide.com/blog/service-worker-version-dance.html
 
 ## Full article text
 
@@ -3899,6 +3900,85 @@ Saving is a side effect of previewing. Every auto-run copies the three editors i
 ### What happens when localStorage fills up?
 
 The save routine deletes your other projects one at a time until the write fits — current work deleted last, never first — and shows a toast saying so. If even the current project alone doesn't fit, it gives up with a toast: "Storage is full — changes could not be saved."
+
+---
+
+### The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code
+Source: https://nitroide.com/blog/service-worker-version-dance.html
+Date: December 2026
+
+NitroIDE ships about four updates a day. Not because I'm pushing features four times a day — because every post on the site's Ecosystem Pulse bumps the service worker to a new version. The version number is currently v430, and it is a deployment counter, not a changelog.
+
+The trick isn't shipping fast. The trick is making sure nobody gets trapped on old code — and that shipping fast doesn't make the editor slower. This article is the full story of the dance: how a version bump travels from a commit to a visitor's browser, the expensive mistake that made every update re-download a 10 MB editor, and the two-cache split that fixed it.
+
+## The version is a cache name
+
+The entire update mechanism hangs off one line:
+
+const CACHE = 'nitroide-v430';
+The publishing pipeline bumps that number on every Pulse update — roughly four times a day. A new cache name means a new service worker, and the browser handles the rest: it downloads the new worker, installs it, and the old one keeps serving until the new one is ready.
+
+The dance itself is four moves. On install, the worker precaches the app shell — the homepage, the codebox, styles, script, fonts, icons — then calls self.skipWaiting(), which says "don't wait for the old worker's tabs to close, take over now." On activate, it deletes every cache except the two current ones, then calls self.clients.claim() to grab the open tabs. And on the page, a controllerchange listener fires when the new worker takes control of a page that already had one — that's the moment a small toast appears: "New version available", with a Refresh button and a dismiss.
+
+I verified that toast end to end in September: fresh profile, old worker controlling the page, pushed a new version, and on the next navigation the toast appeared. It only fires when a previous worker existed — first visit, no toast, because there's nothing to update from.
+
+## The expensive mistake: one cache for everything
+
+For months, the dance had a hidden cost. One cache held everything — the app shell and the vendor files, including Monaco, the editor, at roughly 10 MB. Every version bump wiped the whole cache. So every Pulse post, four times a day, meant every returning visitor re-downloaded the entire editor on their next codebox visit.
+
+That's not just slow. Every re-download is another chance for a transient network failure to kill the editor — and in November, Sentry proved it was happening. The worker-error family (JAVASCRIPT-5, -7, -8) was firing on real visitors: the worker dying at birth, the dead worker knocking on a service that wasn't there. The version dance was shipping updates and breaking editors in the same motion.
+
+The fix, shipped November 8, was to split the dance into two caches with two lifetimes:
+
+const CACHE = 'nitroide-v430'; // app shell — wiped on every deploy
+const VENDOR_CACHE = 'nitroide-vendor-v2'; // vendor — stable across deploys
+The app-shell cache still wipes on every deploy — that's what makes updates land. But vendor files (Monaco, fonts, icons) live in a cache that survives deploys, bumped only when a file under /vendor/ actually changes. Monaco downloads once, then stays. The November 27 v4 fix added a one-time clear of that vendor cache to drop any poisoned or truncated entries left over from the bad era — activate deletes v1, and v2 starts clean.
+
+## Two strategies, not one
+
+The worker doesn't treat all requests the same. There are two strategies, and the split is the whole design:
+
+Network-first for pages and the main logic bundle. Documents, script.js, and styles.css always try the network first. A deploy shows up on the next refresh instead of hiding behind the cache; the cache is the offline fallback. This is what "shipping updates" actually means — the fresh code wins, and the stale copy is only there for when the network is gone.
+
+Cache-first for vendor assets. Fonts, icons, and Monaco serve from the cache first and only hit the network on a miss. These files barely change and cost the most to fetch, so the cache wins by default. Monaco isn't even precached anymore — since October, a homepage visitor who never opens the IDE doesn't download 10 MB during install. It's runtime-cached on first IDE use instead. Precaching is for the app shell, not for the heaviest thing you own.
+
+Both branches share one rule, added in an October audit: never cache a failed response. A cached 404 or 500 would keep serving the failure after the network recovers — so only response.ok gets stored.
+
+## The small fixes that hold it together
+
+Share links can't bloat the cache. Every ?code= share link is a unique URL serving the same HTML shell. The worker caches document navigations under the bare path, so a thousand share links are one cache entry, not a thousand.
+
+Vendor fetches retry once. A /vendor/ fetch that fails gets one retry after about 400 ms — and the retry covers HTTP 500 and 404 responses too, not just network rejections. fetch() resolves for HTTP errors, so a catch-only retry never fired for them. It only helps returning visitors, though: a first-visit load isn't intercepted by the service worker at all, so it can't benefit from the retry.
+
+A failed precache fails the install, loudly. If one file in the app shell 404s during install, the worker throws, the old worker keeps serving, and the browser retries the install on the next navigation. A half-populated cache is worse than no update at all — the old design skipped waiting into a half-filled cache, and the audit killed that.
+
+Some things are never cached. The forms backend (/api/*), ads.txt, llms.txt, the RSS feeds, and the dev.to snapshot all bypass the worker entirely. Submissions and stats have to be live on every request; a cached form submission is a contradiction.
+
+## What it costs, honestly
+
+The dance has limits, and they're worth naming. The toast only appears on navigation — a user who keeps one tab open forever never gets the new version, because nothing ever tells their page to check. The vendor retry can't help a first visit. And v430 is a deployment counter: it tells you how many times the worker changed, not what changed. The changelog is still the place for that.
+
+But the shape is right now. One number per deploy, two caches with two lifetimes, fresh code winning by default, heavy files fetched once, and failures that fail loudly instead of silently serving stale copies. The version dance is boring infrastructure — and boring infrastructure is the kind that lets you ship four times a day without thinking about it.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Why does every Pulse post bump the service worker version?
+
+Because the version is the cache name. The publishing pipeline bumps the number in sw.js on every Pulse update — roughly four times a day — so the browser installs a new worker and the new app shell ships with it.
+
+### Why is Monaco cached separately from the app shell?
+
+Monaco is about 10 MB. When one cache held everything, every version bump wiped it and returning visitors re-downloaded the whole editor. A stable vendor cache means Monaco downloads once and survives deploys; only the app shell wipes on every update.
+
+### Why doesn't the update toast appear on my first visit?
+
+The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.

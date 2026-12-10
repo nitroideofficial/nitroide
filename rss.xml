@@ -9,6 +9,13 @@
     <description>Deep dives into client-side architecture, frontend tutorials, and official patch notes for your favorite browser IDE.</description>
     <language>en-us</language>
 <item>
+      <title>The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code | NitroIDE</title>
+      <link>https://nitroide.com/blog/service-worker-version-dance.html</link>
+      <guid>https://nitroide.com/blog/service-worker-version-dance.html</guid>
+      <description>NitroIDE's service worker bumps its cache version about four times a day. Two caches — a disposable app shell and a stable vendor cache — keep Monaco downloaded once while fresh code still wins on every refresh.</description>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
       <title>One File, Three Panes: How the Workspace State Model Stays Boring on Purpose | NitroIDE</title>
       <link>https://nitroide.com/blog/one-file-three-panes.html</link>
       <guid>https://nitroide.com/blog/one-file-three-panes.html</guid>

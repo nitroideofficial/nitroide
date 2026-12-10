@@ -622,5 +622,11 @@
     "u": "/blog/one-file-three-panes.html",
     "d": "A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button \u2014 and why that's the right call.",
     "c": "Blog"
+  },
+  {
+    "t": "The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code",
+    "u": "/blog/service-worker-version-dance.html",
+    "d": "NitroIDE's service worker bumps its cache version about four times a day. Two caches \u2014 a disposable app shell and a stable vendor cache \u2014 keep Monaco downloaded once while fresh code still wins on every refresh.",
+    "c": "Blog"
   }
 ]

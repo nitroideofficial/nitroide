@@ -1,15 +1,15 @@
 # NitroIDE
 
-> Version: 2026-12-08 (v30.5). This file is updated on every release.
+> Version: 2026-12-10 (v30.5). This file is updated on every release.
 
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 59 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 60 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 108 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 109 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -134,6 +134,7 @@
 - [How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE](https://nitroide.com/blog/fast-on-a-4-gb-machine.html)
 - [The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs](https://nitroide.com/blog/monaco-hidden-plumbing.html)
 - [One File, Three Panes: How the Workspace State Model Stays Boring on Purpose](https://nitroide.com/blog/one-file-three-panes.html)
+- [The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code](https://nitroide.com/blog/service-worker-version-dance.html)
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall. The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See [pricing](https://nitroide.com/pricing.md).
