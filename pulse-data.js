@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 10, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code",
+  link: "https://coderlegion.com/37896/the-service-worker-version-dance-shipping-updates-without-trapping-users-on-old-code"
+},
+  {
+  date: "Dec 10, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
