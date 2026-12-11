@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 11, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "11 Weeks of Daily Posts: What 77 Days of Showing Up Taught Me",
+  link: "https://nitroide.hashnode.dev/11-weeks-of-daily-posts-what-77-days-of-showing-up-taught-me"
+},
+  {
   date: "Dec 10, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
