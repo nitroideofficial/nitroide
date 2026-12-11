@@ -1,13 +1,14 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
 const CACHE = 'nitroide-v438';
-// Vendor runtime cache: stable across app deploys. Monaco (~10MB) and other
+// Vendor runtime cache: stable across app deploys. Monaco (~15.2MB on disk,
+// lazy chunks included) and other
 // /vendor/* files are fetched once and kept here. The app-shell CACHE above is
 // wiped on every deploy — Pulse bumps it ~4x/day — which used to force a full
 // Monaco re-download on the next codebox visit, and every re-download is
 // another chance for a transient failure to kill the editor (Sentry
 // JAVASCRIPT-5/-7/-8, Nov 2026). Bump VENDOR_CACHE only when a file under
 // /vendor/ actually changes.
-const VENDOR_CACHE = 'nitroide-vendor-v3'; // v3 (2026-12-11, Monaco 0.44.0 -> 0.58.0): vendor tree replaced wholesale (chunked hashed layout); activate() deletes v2 so returning visitors cannot mix old/new Monaco files.
+const VENDOR_CACHE = 'nitroide-vendor-v3'; // v3 (2026-12-11, Monaco 0.44.0 -> 0.58.0): vendor tree replaced wholesale (chunked hashed layout); activate() deletes v2. A navigation during the SW update window can still briefly mix new HTML/script with cached old Monaco until the new worker activates; the update toast refresh resolves it.
 
 const APP_SHELL = [
   '/',
@@ -24,11 +25,11 @@ const APP_SHELL = [
   '/vendor/lz-string/lz-string.min.js',
   // Self-hosted JSZip (ZIP export/import, MIT) — was jsdelivr CDN, self-hosted 2026-11-01 so export works without a third-party host
   '/vendor/jszip/jszip.min.js',
-  // NOTE (2026-10-13): Monaco (~9.9MB) is NOT precached anymore — a homepage
+  // NOTE (2026-10-13): Monaco is NOT precached — a homepage
   // visitor who never opens the IDE used to download all of it during SW install.
   // Monaco is runtime-cached on first IDE use instead (see the cache-first
   // branch in the fetch handler below: first use fetches from network, then
-  // stores the response in this same cache).
+  // stores the response in VENDOR_CACHE).
   // Self-hosted fonts (vendor/fonts)
   '/vendor/fonts/Inter-400.woff2',
   '/vendor/fonts/Inter-500.woff2',
@@ -62,7 +63,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== VENDOR_CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('nitroide-') === 0 && k !== CACHE && k !== VENDOR_CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -87,10 +88,42 @@ function fetchWithVendorRetry(request, isVendor) {
   });
 }
 
+// Scoped cache lookup: vendor files check VENDOR_CACHE first, then the app
+// cache (precached lz-string/jszip/fonts/icons live there). Everything else
+// only checks the app cache, so a stale vendor entry can never answer a
+// non-vendor request (or vice versa).
+function matchScopedCache(cacheKey, isVendor) {
+  if (!isVendor) return caches.open(CACHE).then((cache) => cache.match(cacheKey));
+  return caches.open(VENDOR_CACHE)
+    .then((cache) => cache.match(cacheKey))
+    .then((hit) => hit || caches.open(CACHE).then((cache) => cache.match(cacheKey)));
+}
+
+// Store a response copy without floating the promise: waitUntil keeps the
+// worker alive for large vendor files (ts.worker is ~7MB), and the catch
+// keeps quota/206 failures from surfacing as unhandled rejections.
+function putInCache(event, cacheName, cacheKey, response) {
+  try {
+    const copy = response.clone();
+    const done = caches.open(cacheName)
+      .then((cache) => cache.put(cacheKey, copy))
+      .catch(() => {});
+    try { event.waitUntil(done); } catch (e) {}
+  } catch (e) {}
+}
+
+function offlineResponse() {
+  return new Response('You are offline and this page is not cached yet.', {
+    status: 503,
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+  });
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   // Only intercept same-origin GET requests (all core assets are self-hosted now)
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  if (request.headers && request.headers.has('range')) return;
   // ads.txt must always be served fresh (AdSense crawler + account verification).
   // devto-latest.json too: it is the same-origin fallback for the dev.to API
   // fetch, refreshed by the publishing pipeline on every Pulse update.
@@ -104,7 +137,7 @@ self.addEventListener('fetch', (event) => {
   try {
     var u = new URL(request.url);
     isDocument = (request.mode === 'navigate' || request.destination === 'document');
-    if (u.search && isDocument) cacheKey = u.origin + u.pathname;
+    if (u.search && (isDocument || u.pathname === '/script.js' || u.pathname === '/styles.css')) cacheKey = u.origin + u.pathname;
   } catch (e) {}
   // Network-first for pages and the main logic bundle: deploys show up on the
   // next refresh instead of hiding behind the cache. Cache is offline fallback.
@@ -117,12 +150,11 @@ self.addEventListener('fetch', (event) => {
       fetch(request).then(function (response) {
         // Audit 2026-10-31 (#15): never cache a failed response — a cached
         // 404/500 would keep serving the failure after the network recovers.
-        if (response.ok) {
-          var copy = response.clone();
-          caches.open(CACHE).then(function (cache) { cache.put(cacheKey, copy); });
-        }
+        if (response.ok) putInCache(event, CACHE, cacheKey, response);
         return response;
-      }).catch(function () { return caches.match(cacheKey); })
+      }).catch(function () {
+        return matchScopedCache(cacheKey, false).then(function (hit) { return hit || offlineResponse(); });
+      })
     );
     return;
   }
@@ -131,16 +163,13 @@ self.addEventListener('fetch', (event) => {
   var isVendor = false;
   try { isVendor = new URL(request.url).pathname.indexOf('/vendor/') === 0; } catch (e) {}
   event.respondWith(
-    caches.match(cacheKey).then((cached) =>
+    matchScopedCache(cacheKey, isVendor).then((cached) =>
       cached || fetchWithVendorRetry(request, isVendor).then((response) => {
         // Audit 2026-10-31 (#15): same rule as the network-first branch —
         // only cache successful responses.
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(isVendor ? VENDOR_CACHE : CACHE).then((cache) => cache.put(cacheKey, copy));
-        }
+        if (response.ok) putInCache(event, isVendor ? VENDOR_CACHE : CACHE, cacheKey, response);
         return response;
-      }).catch(() => caches.match(cacheKey))
+      }).catch(() => matchScopedCache(cacheKey, isVendor).then((hit) => hit || offlineResponse()))
     )
   );
 });
