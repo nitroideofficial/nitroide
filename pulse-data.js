@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 11, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "11 weeks of daily posts — what 77 days taught me",
+  link: "https://peerlist.io/scroll/post/ACTH8OE67AMLQM6672RLL6KOEONAOL"
+},
+  {
+  date: "Dec 11, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
