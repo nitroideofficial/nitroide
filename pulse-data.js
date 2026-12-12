@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 12, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "The First Five Minutes: What a New User Should Be Able to Do Before Any Tutorial",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7537494330840829952/"
+},
+  {
+  date: "Dec 12, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
