@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 12, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The First Five Minutes: What a New User Should Be Able to Do Before Any Tutorial",
+  link: "https://nitroide.hashnode.dev/the-first-five-minutes-what-a-new-user-should-be-able-to-do-before-any-tutorial"
+},
+  {
   date: "Dec 11, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
