@@ -1,6 +1,6 @@
 # NitroIDE
 
-> Version: 2026-12-10 (v30.5). This file is updated on every release.
+> Version: 2026-12-13 (v30.5). This file is updated on every release.
 
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 

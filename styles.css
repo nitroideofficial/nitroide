@@ -366,6 +366,29 @@
   contain: layout paint size;
 }
 
+/* Monaco 0.58 renders context menus in a body-level shadow root. The
+   --vscode-* variables normally defined on .monaco-editor do not reach that
+   host, which left the menu transparent with black text. Re-supply the menu
+   palette from site tokens so it follows dark/light mode. */
+.shadow-root-host,
+.context-view.fixed {
+  --vscode-menu-background: var(--card);
+  --vscode-menu-foreground: var(--text);
+  --vscode-menu-border: var(--border);
+  --vscode-menu-separatorBackground: var(--border);
+  --vscode-menu-selectionBackground: var(--border);
+  --vscode-menu-selectionForeground: var(--text);
+  --vscode-menu-selectionBorder: transparent;
+  --vscode-editorHoverWidget-background: var(--card);
+  --vscode-editorHoverWidget-foreground: var(--text);
+  --vscode-editorHoverWidget-border: var(--border);
+  --vscode-focusBorder: var(--brand-alt);
+  --vscode-shadow-lg: 0 12px 32px rgba(0,0,0,.45);
+  --vscode-cornerRadius-large: 8px;
+  --vscode-cornerRadius-small: 5px;
+  color: var(--text);
+}
+
 .workspace-body .editor-header-pill {
   top: 8px;
   right: 12px;
