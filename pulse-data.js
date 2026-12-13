@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 13, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "One link, three uses — friend, teacher, client",
+  link: "https://peerlist.io/scroll/post/ACTHEOGNN6OLAQQL8F9JNJJKRKMDLL"
+},
+  {
+  date: "Dec 13, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
