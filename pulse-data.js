@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 13, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "One Link, Three Uses: A Friend, a Teacher, and a Client Open the Same Running App",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7537856594324152320/"
+},
+  {
+  date: "Dec 13, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
