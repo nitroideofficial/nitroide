@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 13, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "One Link, Three Uses: A Friend, a Teacher, and a Client Open the Same Running App",
+  link: "https://nitroide.hashnode.dev/one-link-three-uses-a-friend-a-teacher-and-a-client-open-the-same-running-app"
+},
+  {
   date: "Dec 12, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
