@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 14, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "What Did You Break Today That Taught You More Than a Tutorial?",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7538218870331977728/"
+},
+  {
+  date: "Dec 14, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
