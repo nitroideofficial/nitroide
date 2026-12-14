@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 14, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "What Did You Break Today That Taught You More Than a Tutorial?",
+  link: "https://nitroide.hashnode.dev/what-did-you-break-today-that-taught-you-more-than-a-tutorial"
+},
+  {
   date: "Dec 13, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
