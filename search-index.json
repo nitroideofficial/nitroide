@@ -628,5 +628,11 @@
     "u": "/blog/service-worker-version-dance.html",
     "d": "NitroIDE's service worker bumps its cache version about four times a day. Two caches \u2014 a disposable app shell and a stable vendor cache \u2014 keep Monaco downloaded once while fresh code still wins on every refresh.",
     "c": "Blog"
+  },
+  {
+    "t": "The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You",
+    "u": "/blog/share-link-threat-model.html",
+    "d": "A NitroIDE share link runs someone else's JS on click. The payload is unencrypted LZString JSON with no expiry; the opaque-origin preview can't read saved projects — but it can fake UI, phone home, and replace your current workspace.",
+    "c": "Blog"
   }
 ]

@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-13 (v30.5). This file is updated on every release.
+> Version: 2026-12-15 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 60 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 61 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 109 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 110 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -159,6 +159,7 @@
 - The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs: https://nitroide.com/blog/monaco-hidden-plumbing.html
 - One File, Three Panes: How the Workspace State Model Stays Boring on Purpose: https://nitroide.com/blog/one-file-three-panes.html
 - The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code: https://nitroide.com/blog/service-worker-version-dance.html
+- The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You: https://nitroide.com/blog/share-link-threat-model.html
 
 ## Full article text
 
@@ -3979,6 +3980,70 @@ Monaco is about 10 MB. When one cache held everything, every version bump wiped 
 ### Why doesn't the update toast appear on my first visit?
 
 The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open.
+
+---
+
+### The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You
+Source: https://nitroide.com/blog/share-link-threat-model.html
+Date: December 2026
+
+A NitroIDE share link is a URL that runs someone else's JavaScript in your browser the moment you open it. That is the feature. No account, no upload, no server holding the project — the whole workspace travels inside the link itself, and the preview renders it on click.
+
+So the honest question is the threat model: if a stranger sends you one of these links, what exactly can it do to you? I build NitroIDE, so I went through the current code and wrote down both columns — what the link can do, and what it structurally cannot.
+
+## What is actually inside the link
+
+The payload is boring on purpose. When you hit Share, the app takes three things — the virtual file system (your HTML/CSS/JS files), which file is active in each pane, and your CDN link list — JSON-stringifies them, compresses the result with LZString, and puts it in a ?code= parameter.
+
+Two consequences follow from that design, and neither is a bug:
+
+The link is a copy, not a key. There is no encryption and no signature. Anyone holding the link can decompress it and read every file, modify the code, and re-encode a new link. There is no expiry and no revocation, because there is no server record to revoke. Treat a share link like you treat the code itself: if the code contains a secret, the link contains the secret.
+
+The link cleans up after itself — partially. After a successful load, the app strips ?code= from the address bar with history.replaceState, so the payload doesn't sit in your URL bar waiting to be copy-pasted onward. Analytics never see it either: the GA4 page location is rebuilt from origin, pathname, and utm_* parameters only. But the original link still exists wherever it was sent — chat logs, email, browser history on the sender's side. The cleanup is hygiene, not secrecy.
+
+On the receiving side, the payload is treated as untrusted input. Decompression and JSON.parse run inside a try/catch; the payload must be a plain object with a plain-object file map; only string file values survive; the active-file pointers must name files that actually exist in the payload; CDN entries must be strings. A malformed or hostile-shaped payload fails closed — the error is logged and your current workspace stays as it was.
+
+## The wall: an opaque-origin preview
+
+The shared code runs in the preview iframe, and the iframe is the whole security story:
+
+<iframe id="liveIframe" title="Live preview"
+ sandbox="allow-scripts allow-modals allow-popups allow-forms"></iframe>
+Read what's missing: no allow-same-origin, no allow-top-navigation. Without allow-same-origin, the preview document runs on an opaque origin — the browser treats it as a stranger. It cannot read the parent page's DOM. It cannot read the parent's localStorage, which is where your saved NitroIDE projects live. It cannot redirect the top page out from under you. This isn't a promise in a privacy policy; it's the browser enforcing a boundary the preview code cannot argue with.
+
+The preview still needs to talk to the editor — console logs, errors, state-watcher updates — so there is a postMessage bridge, and bridges are where sandbox stories usually get hand-wavy. Here is exactly what this one accepts: clear the console, a state-watch update, a "preview painted" signal, and two keyboard shortcuts (save-and-run, command palette). Everything else is treated as a console log line and passed through a sanitizer that escapes all HTML, then restores only a small allowlist of styling spans. State names and values are escaped the same way before rendering.
+
+The honest residual: the listener trusts the shape of the message, not the identity of the sender. A hostile sender who can post messages to the tab could spam or clear your console, pop the command palette, or trigger a save-and-run. That's nuisance territory, not data access — the sanitizer is what keeps it there — but "the bridge accepts four message types" is the real claim, not "the preview cannot affect the parent at all."
+
+## What a hostile link can still do
+
+A sandbox that sounds absolute is a lie, so here is the other column. Code in the preview can:
+
+And one more, which is the item most "your projects are safe" write-ups would skip:
+
+## The model, in one table
+
+That last row is the design trade in full. Zero-backend sharing means the link is the project — portable, instant, and impossible to take back. The sandbox is what makes clicking one safe for your data. The table is what keeps "safe" honest.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Can a NitroIDE share link read my saved projects?
+
+No. The preview iframe has no allow-same-origin, so it runs on an opaque origin and cannot read the parent page's DOM or the localStorage where saved projects live.
+
+### Is a share link encrypted or revocable?
+
+No. The payload is JSON compressed with LZString — no encryption, no signature, no expiry, and no revocation. Anyone holding the link can decode and modify it, so treat it like the code itself.
+
+### What happens to my current project when I open a share link?
+
+The shared files load into your workspace and the first automatic run saves them into your current project. Your other saved projects are not mutated, but export or duplicate the current project first if it matters.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.

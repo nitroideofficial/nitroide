@@ -9,6 +9,13 @@
     <description>Deep dives into client-side architecture, frontend tutorials, and official patch notes for your favorite browser IDE.</description>
     <language>en-us</language>
 <item>
+      <title>The Share-Link Threat Model: What a ?code= URL Can and Can&#x27;t Do to You | NitroIDE</title>
+      <link>https://nitroide.com/blog/share-link-threat-model.html</link>
+      <guid>https://nitroide.com/blog/share-link-threat-model.html</guid>
+      <description>A NitroIDE share link runs someone else&#x27;s JS on click. The payload is unencrypted LZString JSON with no expiry; the opaque-origin preview can&#x27;t read saved projects — but it can fake UI, phone home, and replace your current workspace.</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
       <title>The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code | NitroIDE</title>
       <link>https://nitroide.com/blog/service-worker-version-dance.html</link>
       <guid>https://nitroide.com/blog/service-worker-version-dance.html</guid>
