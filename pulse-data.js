@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 15, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The share-link threat model: what a ?code= URL can and can't do to you",
+  link: "https://peerlist.io/scroll/post/ACTHP6LKD8NRJ8L893K8A9G7KJDAOL"
+},
+  {
+  date: "Dec 15, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
