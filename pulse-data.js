@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 15, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You",
+  link: "https://nitroide.hashnode.dev/the-share-link-threat-model-what-a-code-url-can-and-can-t-do-to-you"
+},
+  {
+  date: "Dec 15, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
