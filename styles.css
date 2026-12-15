@@ -363,7 +363,10 @@
 
 .workspace-body .editor-panel {
   background: color-mix(in srgb, var(--workspace-surface) 96%, transparent);
-  contain: layout paint size;
+  /* size only: layout/paint containment makes the panel the containing
+     block for Monaco's fixed-position overflow widgets (suggest, hover)
+     and clips them to the panel, which hid CSS/JS autocomplete entirely. */
+  contain: size;
 }
 
 /* Monaco 0.58 renders context menus in a body-level shadow root. The
