@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 15, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You",
+  link: "https://coderlegion.com/38439/the-share-link-threat-model-what-a-code-url-can-and-cant-do-to-you"
+},
+  {
   date: "Dec 14, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
