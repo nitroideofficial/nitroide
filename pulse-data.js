@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 16, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Honest Limitation: NitroIDE's ZIP Export Is Flat by Design",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7538944118941626368/"
+},
+  {
+  date: "Dec 16, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
