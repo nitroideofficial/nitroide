@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 16, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Honest Limitation: NitroIDE's ZIP Export Is Flat by Design",
+  link: "https://nitroide.hashnode.dev/honest-limitation-nitroide-s-zip-export-is-flat-by-design"
+},
+  {
   date: "Dec 15, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
