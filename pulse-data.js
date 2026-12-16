@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 16, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "ZIP export is flat by design",
+  link: "https://peerlist.io/scroll/post/ACTH9OB7NJ68PDA9GHAJRBLOG6BDBB"
+},
+  {
+  date: "Dec 16, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
