@@ -9,6 +9,13 @@
     <description>Deep dives into client-side architecture, frontend tutorials, and official patch notes for your favorite browser IDE.</description>
     <language>en-us</language>
 <item>
+      <title>Building a Console Panel That Talks to a Sandboxed Iframe | NitroIDE</title>
+      <link>https://nitroide.com/blog/console-panel-sandboxed-iframe.html</link>
+      <guid>https://nitroide.com/blog/console-panel-sandboxed-iframe.html</guid>
+      <description>NitroIDE&#x27;s preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
       <title>The Share-Link Threat Model: What a ?code= URL Can and Can&#x27;t Do to You | NitroIDE</title>
       <link>https://nitroide.com/blog/share-link-threat-model.html</link>
       <guid>https://nitroide.com/blog/share-link-threat-model.html</guid>

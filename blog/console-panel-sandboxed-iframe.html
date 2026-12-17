@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Building a Console Panel That Talks to a Sandboxed Iframe</title>
+  <meta name="title" content="Building a Console Panel That Talks to a Sandboxed Iframe">
+  <meta name="description" content="NitroIDE&#x27;s preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.">
+  <meta name="keywords" content="NitroIDE console panel, sandboxed iframe, postMessage bridge, opaque origin, allow-same-origin, console serialization, browser IDE">
+  <meta name="author" content="NitroIDE">
+  <meta name="theme-color" content="#22d3ee">
+  <link rel="canonical" href="https://nitroide.com/blog/console-panel-sandboxed-iframe.html">
+  <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nitroide.com/blog/console-panel-sandboxed-iframe.html">
+  <meta property="og:title" content="Building a Console Panel That Talks to a Sandboxed Iframe">
+  <meta property="og:description" content="NitroIDE&#x27;s preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.">
+  <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-17-console-panel-sandboxed-iframe.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The console panel — talking to a sandboxed iframe.">
+  <meta property="og:site_name" content="NitroIDE">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://nitroide.com/blog/console-panel-sandboxed-iframe.html">
+  <meta name="twitter:title" content="Building a Console Panel That Talks to a Sandboxed Iframe">
+  <meta name="twitter:description" content="NitroIDE&#x27;s preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.">
+  <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-17-console-panel-sandboxed-iframe.webp">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "image": "https://nitroide.com/assets/pulse/2026-12-17-console-panel-sandboxed-iframe.webp", "headline": "Building a Console Panel That Talks to a Sandboxed Iframe", "description": "NitroIDE's preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.", "author": {"@type": "Person", "name": "Yash Panchal", "url": "https://nitroide.com/about.html#author"}, "publisher": {"@type": "Organization", "name": "NitroIDE", "logo": {"@type": "ImageObject", "url": "https://nitroide.com/logo/logo_white.png"}}, "url": "https://nitroide.com/blog/console-panel-sandboxed-iframe.html", "mainEntityOfPage": "https://nitroide.com/blog/console-panel-sandboxed-iframe.html", "datePublished": "2026-12-17", "dateModified": "2026-12-17"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't the editor just read the preview's console directly?", "acceptedAnswer": {"@type": "Answer", "text": "The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console \u2014 the console has to report itself across a postMessage bridge injected before user code runs."}}, {"@type": "Question", "name": "Why does the parent check event.source instead of event.origin?", "acceptedAnswer": {"@type": "Answer", "text": "An opaque-origin frame reports event.origin as the string \"null\", so there is no origin to allowlist. The parent verifies event.source is the contentWindow of an iframe inside the codebox \u2014 plural, because previews are double-buffered and the incoming frame posts before it becomes live."}}, {"@type": "Question", "name": "What are the console panel's honest limits?", "acceptedAnswer": {"@type": "Answer", "text": "Only four console methods are bridged (no table, dir, group, or timers), objects are JSON snapshots rather than live references, rendering appends with innerHTML += with no entry cap, and the preview's eval listener does not verify event.source \u2014 the sandbox is the boundary."}}]}
+  </script>
+
+  <link rel="icon" type="image/png" href="../logo/logo_white.png">
+  <link rel="apple-touch-icon" href="../logo/logo_white.png">
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<nitro-header></nitro-header>
+
+<div class="bg-grid"></div>
+<div class="ambient-glow"></div>
+
+<main id="main" tabindex="-1" class="docs-container relative-z">
+  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+
+    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+
+    <div style="font-size: 0.85rem; color: #22d3ee; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-12-17">December 17, 2026</time></div>
+
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-17">December 17, 2026</time></div>
+
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Building a Console Panel That Talks to a Sandboxed Iframe.</h1>
+<p>Every browser IDE has the same awkward problem: the code you run and the console you read live in two different worlds. In NitroIDE, user code runs in a preview iframe with <code>sandbox=&quot;allow-scripts allow-modals allow-popups allow-forms&quot;</code> — and deliberately no <code>allow-same-origin</code>. That makes the preview an opaque origin. The editor page cannot reach into it, cannot read its DOM, and cannot peek at its console.</p>
+<p>Which is exactly what you want for safety, and exactly what breaks the obvious implementation of a console panel. So the console is not read. It is <em>reported</em>, across a <code>postMessage</code> bridge, by code injected into the preview before your code runs. Here is how that bridge actually works, including the parts that are not pretty.</p>
+<h2>Step 1: override the console inside the preview</h2>
+<p>The preview document is assembled as a string: CDN tags, your CSS, a bridge script, your HTML, then your JS. The bridge goes in before your code, and its first job is to replace the console:</p>
+<pre><code>const ogLog = console.log, ogWarn = console.warn,
+      ogErr = console.error, ogClear = console.clear;
+console.log = function(...a) {
+  window.parent.postMessage({type: &#x27;log&#x27;, msg: a.map(serialize).join(&#x27; &#x27;)}, &#x27;*&#x27;);
+  ogLog.apply(console, a);
+};</code></pre>
+<p>Same pattern for <code>warn</code>, <code>error</code>, and <code>clear</code> — each one posts to the parent, then still calls the original, so the real DevTools console keeps working too. There is one deliberate filter: a <code>console.warn</code> containing &quot;should not be used in production&quot; is dropped, because React&#x27;s development build shouts that into every preview and it teaches the user nothing.</p>
+<p>Errors get three more hooks: <code>window.onerror</code> for runtime errors, <code>unhandledrejection</code> for promises nobody caught, and a capture-phase <code>error</code> listener for resources that fail to load (a broken script or image tag reports the tag name and URL instead of failing silently).</p>
+<p>Honest scope note: only four console methods cross the bridge. There is no <code>console.table</code>, no <code>console.dir</code>, no groups, no timers. If you call them, they work in DevTools and simply never appear in the panel. That is a real gap, not a design philosophy.</p>
+<h2>Step 2: serialize before you send</h2>
+<p>You cannot postMessage a DOM element or a circular object graph and expect a readable panel, so values are turned into typed HTML <em>inside</em> the preview, where the real objects still exist:</p>
+<ul>
+<li><code>null</code> and <code>undefined</code> get their own muted span</li>
+<li>functions render as <code>ƒ name()</code> — the name, not the source</li>
+<li>an <code>HTMLElement</code> renders as its <code>outerHTML</code>, truncated to 50 characters, so logging <code>document.body</code> doesn&#x27;t flood the panel</li>
+<li>strings, numbers, and booleans get type-colored spans</li>
+<li>everything else goes through <code>JSON.stringify</code> with two-space indent and a <code>WeakSet</code> replacer that swaps circular references for the literal string <code>&quot;[Circular]&quot;</code> instead of throwing</li>
+</ul>
+<p>The JSON route has JSON&#x27;s limits, and the panel inherits them: functions and <code>undefined</code> inside an object silently vanish, a <code>BigInt</code> makes <code>stringify</code> throw and the fallback is <code>String(arg)</code> — the dreaded <code>[object Object]</code>. A real DevTools console keeps live object references you can expand later; this panel gets a snapshot string. For a playground, the snapshot is the right trade. But it is a trade.</p>
+<h2>Step 3: make error lines point at the user&#x27;s code</h2>
+<p>The assembled preview document has a head full of CDN tags, styles, and the bridge script before your first line of JS. So when <code>window.onerror</code> reports &quot;line 214&quot;, that number is meaningless in the editor.</p>
+<p>The fix is arithmetic. Before the document is handed to the iframe, the parent counts the lines in everything that precedes the user script and rewrites a constant in the bridge:</p>
+<pre><code>window.onerror = function(m, u, l) {
+  let realLine = l - JS_OFFSET;
+  if (realLine &lt; 1) realLine = null;
+  window.parent.postMessage({type: &#x27;error&#x27;, msg: m, line: realLine, tab: &#x27;jsEditor&#x27;}, &#x27;*&#x27;);
+  return true;
+};</code></pre>
+<p>The parent renders a clickable <code>[Line N]</code> next to the error that jumps the editor cursor there. If the mapped line falls before line 1 — an error inside the bridge or a CDN script — the link is dropped rather than pointing at the wrong place. A wrong line link is worse than none; it sends you debugging code that never ran.</p>
+<h2>Step 4: the parent trusts a window, not an origin</h2>
+<p>Here is the part the sandbox makes interesting. An opaque-origin frame reports <code>event.origin</code> as the string <code>&quot;null&quot;</code> — there is no origin to allowlist. And <code>postMessage</code> has to use <code>&#x27;*&#x27;</code> as the target origin for the same reason.</p>
+<p>So the parent checks identity instead: <code>event.source</code> must be the <code>contentWindow</code> of an iframe inside the codebox. Plural iframes, because previews are double-buffered — the next preview is built in a second iframe behind the current one and swapped in once it has painted, so there is no white flash on every keystroke. The incoming frame starts posting console messages and its &quot;preview painted&quot; signal <em>before</em> it becomes the live one, so the guard accepts any codebox iframe and rejects everything else. A generation counter makes sure a slow, stale preview can&#x27;t swap itself in over a newer one.</p>
+<p>Then, because the preview is running arbitrary code and could send anything, the message body is treated as hostile. The serializer in the preview only escapes <code>&lt;</code>, which is not enough. The parent runs every message through a sanitizer that escapes <code>&amp;</code>, <code>&lt;</code>, <code>&gt;</code>, and <code>&quot;</code> — everything — and then restores only a small allowlist: the typed spans the serializer legitimately produces (<code>con-str</code>, <code>con-num</code>, <code>con-key</code>, and friends) and the JSON <code>pre</code> block. A preview that tries to inject markup into the editor page gets its payload rendered as inert, visible text. The console panel is the one place untrusted output is <em>supposed</em> to appear, which makes it exactly the place that needs the strictest rendering rule.</p>
+<h2>Step 5: typing back — eval across the wall</h2>
+<p>The panel has an input, and it works in reverse: the parent posts <code>{type: &#x27;eval&#x27;, cmd}</code> to the preview, the preview evals it in its own context — where your variables actually live — and posts back the serialized return value, rendered with a little return-arrow marker. Command history rides on ArrowUp/ArrowDown, like a real console.</p>
+<p>Some commands never cross the wall. <code>install tailwind</code>, <code>theme dark</code>, <code>export --zip</code>, <code>help</code>, <code>clear</code> are handled by the parent, because they act on the IDE, not the preview. Only input the parent doesn&#x27;t recognize is treated as code.</p>
+<p>The honest limit here: the preview&#x27;s message listener does not verify <code>event.source</code> before evaling. Anything that can post a message to that preview window can run code inside it. The blast radius is the sandbox itself — opaque origin, no access to the editor&#x27;s DOM or the <code>localStorage</code> where projects live — so the worst case is messing with your own preview. But &quot;bounded&quot; is the accurate word, not &quot;checked&quot;, and I&#x27;d rather print that than imply a guard that isn&#x27;t there.</p>
+<h2>The limits, collected</h2>
+<ul>
+<li>Four console methods bridged; <code>table</code>/<code>dir</code>/<code>group</code>/<code>time</code> never reach the panel.</li>
+<li>Objects are JSON snapshots: nested functions vanish, <code>BigInt</code> degrades to <code>[object Object]</code>, nothing is live-expandable.</li>
+<li>Rendering appends with <code>innerHTML +=</code>, which reparses the whole list on every entry, and there is no cap on entries. A <code>while (true) console.log(...)</code> loop makes the panel itself the bottleneck — the console becomes the thing that hangs.</li>
+<li>The eval listener trusts any sender; the sandbox is the boundary, not a source check.</li>
+</ul>
+<p>None of that makes the bridge a bad design. It makes it a <em>sized</em> one: a few hundred lines, no server, no build step, and a console that is honest about being a snapshot reporter rather than a DevTools clone. The sandbox decides what is possible; the bridge is just how you live with the decision.</p>
+<h2>Try it</h2>
+<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-17" style="color: #f97316; text-decoration: none;">nitroide.com</a></p>
+
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f97316; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<h2>Frequently asked questions</h2>
+<h3>Why can&#x27;t the editor just read the preview&#x27;s console directly?</h3>
+<p>The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console — the console has to report itself across a postMessage bridge injected before user code runs.</p>
+<h3>Why does the parent check event.source instead of event.origin?</h3>
+<p>An opaque-origin frame reports event.origin as the string &quot;null&quot;, so there is no origin to allowlist. The parent verifies event.source is the contentWindow of an iframe inside the codebox — plural, because previews are double-buffered and the incoming frame posts before it becomes live.</p>
+<h3>What are the console panel&#x27;s honest limits?</h3>
+<p>Only four console methods are bridged (no table, dir, group, or timers), objects are JSON snapshots rather than live references, rendering appends with innerHTML += with no entry cap, and the preview&#x27;s eval listener does not verify event.source — the sandbox is the boundary.</p>
+
+        <!-- Newsletter signup -->
+    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
+      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
+        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+      </form>
+      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+    </div>
+    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="share-link-threat-model.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You</a></li>
+      <li><a href="error-messages-that-teach.html" style="color: #f97316; text-decoration: none; font-weight: 500;">Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes</a></li>
+      <li><a href="one-file-three-panes.html" style="color: #f97316; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<nitro-footer></nitro-footer>
+<nitro-modals></nitro-modals>
+<script src="../script.js" defer></script>
+
+</body>
+</html>

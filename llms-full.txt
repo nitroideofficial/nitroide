@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-15 (v30.5). This file is updated on every release.
+> Version: 2026-12-17 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 61 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 62 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 110 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 111 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -160,6 +160,7 @@
 - One File, Three Panes: How the Workspace State Model Stays Boring on Purpose: https://nitroide.com/blog/one-file-three-panes.html
 - The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code: https://nitroide.com/blog/service-worker-version-dance.html
 - The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You: https://nitroide.com/blog/share-link-threat-model.html
+- Building a Console Panel That Talks to a Sandboxed Iframe: https://nitroide.com/blog/console-panel-sandboxed-iframe.html
 
 ## Full article text
 
@@ -4044,6 +4045,92 @@ No. The payload is JSON compressed with LZString — no encryption, no signature
 ### What happens to my current project when I open a share link?
 
 The shared files load into your workspace and the first automatic run saves them into your current project. Your other saved projects are not mutated, but export or duplicate the current project first if it matters.
+
+---
+
+### Building a Console Panel That Talks to a Sandboxed Iframe
+Source: https://nitroide.com/blog/console-panel-sandboxed-iframe.html
+Date: December 2026
+
+Every browser IDE has the same awkward problem: the code you run and the console you read live in two different worlds. In NitroIDE, user code runs in a preview iframe with sandbox="allow-scripts allow-modals allow-popups allow-forms" — and deliberately no allow-same-origin. That makes the preview an opaque origin. The editor page cannot reach into it, cannot read its DOM, and cannot peek at its console.
+
+Which is exactly what you want for safety, and exactly what breaks the obvious implementation of a console panel. So the console is not read. It is reported, across a postMessage bridge, by code injected into the preview before your code runs. Here is how that bridge actually works, including the parts that are not pretty.
+
+## Step 1: override the console inside the preview
+
+The preview document is assembled as a string: CDN tags, your CSS, a bridge script, your HTML, then your JS. The bridge goes in before your code, and its first job is to replace the console:
+
+const ogLog = console.log, ogWarn = console.warn,
+ ogErr = console.error, ogClear = console.clear;
+console.log = function(...a) {
+ window.parent.postMessage({type: 'log', msg: a.map(serialize).join(' ')}, '*');
+ ogLog.apply(console, a);
+};
+Same pattern for warn, error, and clear — each one posts to the parent, then still calls the original, so the real DevTools console keeps working too. There is one deliberate filter: a console.warn containing "should not be used in production" is dropped, because React's development build shouts that into every preview and it teaches the user nothing.
+
+Errors get three more hooks: window.onerror for runtime errors, unhandledrejection for promises nobody caught, and a capture-phase error listener for resources that fail to load (a broken script or image tag reports the tag name and URL instead of failing silently).
+
+Honest scope note: only four console methods cross the bridge. There is no console.table, no console.dir, no groups, no timers. If you call them, they work in DevTools and simply never appear in the panel. That is a real gap, not a design philosophy.
+
+## Step 2: serialize before you send
+
+You cannot postMessage a DOM element or a circular object graph and expect a readable panel, so values are turned into typed HTML inside the preview, where the real objects still exist:
+
+The JSON route has JSON's limits, and the panel inherits them: functions and undefined inside an object silently vanish, a BigInt makes stringify throw and the fallback is String(arg) — the dreaded [object Object]. A real DevTools console keeps live object references you can expand later; this panel gets a snapshot string. For a playground, the snapshot is the right trade. But it is a trade.
+
+## Step 3: make error lines point at the user's code
+
+The assembled preview document has a head full of CDN tags, styles, and the bridge script before your first line of JS. So when window.onerror reports "line 214", that number is meaningless in the editor.
+
+The fix is arithmetic. Before the document is handed to the iframe, the parent counts the lines in everything that precedes the user script and rewrites a constant in the bridge:
+
+window.onerror = function(m, u, l) {
+ let realLine = l - JS_OFFSET;
+ if (realLine < 1) realLine = null;
+ window.parent.postMessage({type: 'error', msg: m, line: realLine, tab: 'jsEditor'}, '*');
+ return true;
+};
+The parent renders a clickable [Line N] next to the error that jumps the editor cursor there. If the mapped line falls before line 1 — an error inside the bridge or a CDN script — the link is dropped rather than pointing at the wrong place. A wrong line link is worse than none; it sends you debugging code that never ran.
+
+## Step 4: the parent trusts a window, not an origin
+
+Here is the part the sandbox makes interesting. An opaque-origin frame reports event.origin as the string "null" — there is no origin to allowlist. And postMessage has to use '*' as the target origin for the same reason.
+
+So the parent checks identity instead: event.source must be the contentWindow of an iframe inside the codebox. Plural iframes, because previews are double-buffered — the next preview is built in a second iframe behind the current one and swapped in once it has painted, so there is no white flash on every keystroke. The incoming frame starts posting console messages and its "preview painted" signal before it becomes the live one, so the guard accepts any codebox iframe and rejects everything else. A generation counter makes sure a slow, stale preview can't swap itself in over a newer one.
+
+Then, because the preview is running arbitrary code and could send anything, the message body is treated as hostile. The serializer in the preview only escapes <, which is not enough. The parent runs every message through a sanitizer that escapes &, <, >, and " — everything — and then restores only a small allowlist: the typed spans the serializer legitimately produces (con-str, con-num, con-key, and friends) and the JSON pre block. A preview that tries to inject markup into the editor page gets its payload rendered as inert, visible text. The console panel is the one place untrusted output is supposed to appear, which makes it exactly the place that needs the strictest rendering rule.
+
+## Step 5: typing back — eval across the wall
+
+The panel has an input, and it works in reverse: the parent posts {type: 'eval', cmd} to the preview, the preview evals it in its own context — where your variables actually live — and posts back the serialized return value, rendered with a little return-arrow marker. Command history rides on ArrowUp/ArrowDown, like a real console.
+
+Some commands never cross the wall. install tailwind, theme dark, export --zip, help, clear are handled by the parent, because they act on the IDE, not the preview. Only input the parent doesn't recognize is treated as code.
+
+The honest limit here: the preview's message listener does not verify event.source before evaling. Anything that can post a message to that preview window can run code inside it. The blast radius is the sandbox itself — opaque origin, no access to the editor's DOM or the localStorage where projects live — so the worst case is messing with your own preview. But "bounded" is the accurate word, not "checked", and I'd rather print that than imply a guard that isn't there.
+
+## The limits, collected
+
+None of that makes the bridge a bad design. It makes it a sized one: a few hundred lines, no server, no build step, and a console that is honest about being a snapshot reporter rather than a DevTools clone. The sandbox decides what is possible; the bridge is just how you live with the decision.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Why can't the editor just read the preview's console directly?
+
+The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console — the console has to report itself across a postMessage bridge injected before user code runs.
+
+### Why does the parent check event.source instead of event.origin?
+
+An opaque-origin frame reports event.origin as the string "null", so there is no origin to allowlist. The parent verifies event.source is the contentWindow of an iframe inside the codebox — plural, because previews are double-buffered and the incoming frame posts before it becomes live.
+
+### What are the console panel's honest limits?
+
+Only four console methods are bridged (no table, dir, group, or timers), objects are JSON snapshots rather than live references, rendering appends with innerHTML += with no entry cap, and the preview's eval listener does not verify event.source — the sandbox is the boundary.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.
