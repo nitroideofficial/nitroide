@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 17, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Building a Console Panel That Talks to a Sandboxed Iframe",
+  link: "https://nitroide.hashnode.dev/building-a-console-panel-that-talks-to-a-sandboxed-iframe"
+},
+  {
+  date: "Dec 17, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
