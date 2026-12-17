@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 17, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Building a console panel that talks to a sandboxed iframe",
+  link: "https://peerlist.io/scroll/post/ACTHJKNAERKALD8R62ABMAKLADLEO9"
+},
+  {
+  date: "Dec 17, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
