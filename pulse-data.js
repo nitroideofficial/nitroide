@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 17, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "Building a Console Panel That Talks to a Sandboxed Iframe",
+  link: "https://coderlegion.com/38784/building-a-console-panel-that-talks-to-a-sandboxed-iframe"
+},
+  {
   date: "Dec 16, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
