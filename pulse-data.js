@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 18, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Where Your NitroIDE Project Actually Lives",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7539668566879662081/"
+},
+  {
+  date: "Dec 18, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
