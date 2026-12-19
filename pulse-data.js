@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 19, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Your Chromebook already has an IDE",
+  link: "https://peerlist.io/scroll/post/ACTH6A7MDJKLPDGPP3R797JKBENR6G"
+},
+  {
+  date: "Dec 19, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
