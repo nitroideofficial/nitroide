@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 19, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Your School or Work Chromebook Already Has an IDE",
+  link: "https://nitroide.hashnode.dev/your-school-or-work-chromebook-already-has-an-ide"
+},
+  {
   date: "Dec 18, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
