@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 20, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Bring Your Own AI Key: Your Key, Your Model, No Markup in the Middle",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7540393752062857216/"
+},
+  {
+  date: "Dec 20, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
