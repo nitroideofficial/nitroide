@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 20, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Bring Your Own AI Key: Your Key, Your Model, No Markup in the Middle",
+  link: "https://nitroide.hashnode.dev/bring-your-own-ai-key-your-key-your-model-no-markup-in-the-middle"
+},
+  {
   date: "Dec 19, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
