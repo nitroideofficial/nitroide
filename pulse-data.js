@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 21, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Hello World, or Straight to the Real Project?",
+  link: "https://nitroide.hashnode.dev/hello-world-or-straight-to-the-real-project"
+},
+  {
   date: "Dec 20, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
