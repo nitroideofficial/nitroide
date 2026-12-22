@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 22, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The AI Diff View: How Surgical Edits Get Reviewed Before They Land",
+  link: "https://nitroide.hashnode.dev/the-ai-diff-view-how-surgical-edits-get-reviewed-before-they-land"
+},
+  {
+  date: "Dec 22, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
