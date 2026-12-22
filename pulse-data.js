@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 22, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "The AI Diff View: How Surgical Edits Get Reviewed Before They Land",
+  link: "https://coderlegion.com/39437/the-ai-diff-view-how-surgical-edits-get-reviewed-before-they-land"
+},
+  {
   date: "Dec 21, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
