@@ -640,5 +640,11 @@
     "u": "/blog/console-panel-sandboxed-iframe.html",
     "d": "NitroIDE's preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.",
     "c": "Blog"
+  },
+  {
+    "t": "The AI Diff View: How Surgical Edits Get Reviewed Before They Land",
+    "u": "/blog/ai-diff-view.html",
+    "d": "NitroIDE's AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.",
+    "c": "Blog"
   }
 ]

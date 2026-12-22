@@ -9,6 +9,13 @@
     <description>Deep dives into client-side architecture, frontend tutorials, and official patch notes for your favorite browser IDE.</description>
     <language>en-us</language>
 <item>
+      <title>The AI Diff View: How Surgical Edits Get Reviewed Before They Land | NitroIDE</title>
+      <link>https://nitroide.com/blog/ai-diff-view.html</link>
+      <guid>https://nitroide.com/blog/ai-diff-view.html</guid>
+      <description>NitroIDE&#x27;s AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.</description>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
       <title>Building a Console Panel That Talks to a Sandboxed Iframe | NitroIDE</title>
       <link>https://nitroide.com/blog/console-panel-sandboxed-iframe.html</link>
       <guid>https://nitroide.com/blog/console-panel-sandboxed-iframe.html</guid>

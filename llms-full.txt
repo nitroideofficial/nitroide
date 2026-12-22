@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-17 (v30.5). This file is updated on every release.
+> Version: 2026-12-22 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 62 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 63 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 111 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 112 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -161,6 +161,7 @@
 - The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code: https://nitroide.com/blog/service-worker-version-dance.html
 - The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You: https://nitroide.com/blog/share-link-threat-model.html
 - Building a Console Panel That Talks to a Sandboxed Iframe: https://nitroide.com/blog/console-panel-sandboxed-iframe.html
+- The AI Diff View: How Surgical Edits Get Reviewed Before They Land: https://nitroide.com/blog/ai-diff-view.html
 
 ## Full article text
 
@@ -4131,6 +4132,84 @@ An opaque-origin frame reports event.origin as the string "null", so there is no
 ### What are the console panel's honest limits?
 
 Only four console methods are bridged (no table, dir, group, or timers), objects are JSON snapshots rather than live references, rendering appends with innerHTML += with no entry cap, and the preview's eval listener does not verify event.source — the sandbox is the boundary.
+
+---
+
+### The AI Diff View: How Surgical Edits Get Reviewed Before They Land
+Source: https://nitroide.com/blog/ai-diff-view.html
+Date: December 2026
+
+Most AI coding tools have the same trust problem: the model proposes a change, and your choices are "accept" or "reject" based on a chat bubble. In NitroIDE, auto-apply is off by default — the stored preference has to be exactly '1' before anything lands without you — so the normal path is review first. Every AI code block and every surgical edit card carries a Diff button. This is what sits behind it, including the parts that are not finished.
+
+## A fourth editor that can't touch your file
+
+NitroIDE already runs three Monaco editors (HTML, CSS, JS). The diff view is a fourth, created on demand inside a modal:
+
+aiDiffEditor = monaco.editor.createDiffEditor(el, {
+ ariaLabel: 'AI suggested changes diff editor',
+ theme: lightMode ? 'vs' : 'vs-dark',
+ renderSideBySide: window.innerWidth > 700,
+ readOnly: true,
+ automaticLayout: true,
+ scrollBeyondLastLine: false,
+ minimap: { enabled: false }
+});
+aiDiffEditor.setModel({ original: origModel, modified: modModel });
+Two decisions matter here. First, readOnly: true — the review surface cannot edit, so what you approve is exactly what was proposed. Second, original and modified are throwaway text models on inmemory://model/ai-diff-orig-<file> URIs, never your live editor models. Reviewing a change physically cannot mutate your file, because the diff never holds a reference to it. Side-by-side only above 700px; below that Monaco's inline diff is the only readable option.
+
+Monaco models are resources, not values. Create them without disposing and they leak — and worse, reusing a URI that still has a live model throws. So the modal owns its models explicitly: opening a diff, switching file tabs, or closing the modal disposes the previous editor and both models first. Boring bookkeeping, but it's the difference between a diff view that works the fiftieth time and one that dies on the third.
+
+## Previewing edits without applying them
+
+The interesting path is surgical edits. The AI doesn't return whole files; it returns EDIT / FIND / REPLACE blocks — find this exact code, replace it with that. Before you apply, the preview computes the result without applying:
+
+function aiPreviewEdits(editIdx){
+ const edits = aiEditStore[editIdx] || [];
+ // group by file, then run the SAME matcher the real apply uses
+ return Object.keys(byFile).map(function(fname){
+ const original = editorFor(fname).getModel().getValue();
+ const res = aiApplyEditsToContent(original, byFile[fname]);
+ return { file: fname, original, modified: res.content,
+ okCount, failCount, total };
+ });
+}
+Running the real matcher for the preview — not a simplified copy — means the diff you review is the outcome you'd actually get. Multi-file edit sets get tabs, one per file, and the header tells you the score before you commit: script.js (2/3 edits match), with a stats line reading "2 of 3 edits found their target (1 not found)". Failures are visible before applying, not explained afterwards in an error card.
+
+## The matcher refuses to guess
+
+A FIND target has to match exactly once. Zero matches: "target not found". Two or more: "ambiguous (N matches)" — the edit is refused rather than applied to whichever copy came first. There's a fuzzy fallback (line-by-line matching that ignores trailing whitespace, for when the model gets indentation slightly wrong), and it has the same rule: exactly one candidate or no edit.
+
+On top of that, malformed output gets warnings — unclosed edit blocks, edits naming files that don't exist, empty FIND targets, two edits targeting the same code. Warned output can still be diffed, so you can see what the model tried. But the Apply button is disabled. Review is always allowed; applying something the validator flagged is not.
+
+## Apply re-runs the match — it doesn't paste the preview
+
+One subtlety I care about: clicking Apply inside the diff does not write the previewed modified text into your file. It re-runs the matcher against the editor's current content. If you edited the file while the diff was open, a FIND that no longer matches fails safely instead of the stale preview silently overwriting your newer code. The preview is a picture; the apply is a fresh computation.
+
+And before any of it lands, a checkpoint snapshots all your files (the last 10 are kept), with a Restore link posted in chat. Review, then apply, then undo if you were wrong — three separate chances to change your mind.
+
+## The limits, collected
+
+None of that makes the diff view decorative. It makes it sized: one extra editor, a preview that runs the real matcher, a refusal to guess, and an undo that exists before you need it. An AI edit you can inspect is a tool. One you can only accept is a slot machine.
+
+## Try it
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: nitroide.com
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Can reviewing an AI diff in NitroIDE change my file?
+
+No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file.
+
+### What happens if an AI edit's FIND target matches twice?
+
+It is refused as ambiguous. A FIND target must match exactly once — zero matches is "target not found", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule.
+
+### What are the AI diff view's honest limits?
+
+Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.

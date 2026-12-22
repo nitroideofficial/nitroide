@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The AI Diff View: How Surgical Edits Get Reviewed Before They Land</title>
+  <meta name="title" content="The AI Diff View: How Surgical Edits Get Reviewed Before They Land">
+  <meta name="description" content="NitroIDE&#x27;s AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.">
+  <meta name="keywords" content="NitroIDE AI diff view, Monaco diff editor, AI surgical edits, FIND REPLACE matcher, BYOK AI IDE, browser IDE">
+  <meta name="author" content="NitroIDE">
+  <meta name="theme-color" content="#a78bfa">
+  <link rel="canonical" href="https://nitroide.com/blog/ai-diff-view.html">
+  <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nitroide.com/blog/ai-diff-view.html">
+  <meta property="og:title" content="The AI Diff View: How Surgical Edits Get Reviewed Before They Land">
+  <meta property="og:description" content="NitroIDE&#x27;s AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.">
+  <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-22-ai-diff-view.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI diff view — review before it lands.">
+  <meta property="og:site_name" content="NitroIDE">
+  <meta property="article:published_time" content="2026-12-22">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://nitroide.com/blog/ai-diff-view.html">
+  <meta name="twitter:title" content="The AI Diff View: How Surgical Edits Get Reviewed Before They Land">
+  <meta name="twitter:description" content="NitroIDE&#x27;s AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.">
+  <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-22-ai-diff-view.webp">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "image": "https://nitroide.com/assets/pulse/2026-12-22-ai-diff-view.webp", "headline": "The AI Diff View: How Surgical Edits Get Reviewed Before They Land", "description": "NitroIDE's AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply \u2014 and no per-hunk accept yet.", "author": {"@type": "Person", "name": "Yash Panchal", "url": "https://nitroide.com/about.html#author"}, "publisher": {"@type": "Organization", "name": "NitroIDE", "logo": {"@type": "ImageObject", "url": "https://nitroide.com/logo/logo_white.png"}}, "url": "https://nitroide.com/blog/ai-diff-view.html", "mainEntityOfPage": "https://nitroide.com/blog/ai-diff-view.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can reviewing an AI diff in NitroIDE change my file?", "acceptedAnswer": {"@type": "Answer", "text": "No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file."}}, {"@type": "Question", "name": "What happens if an AI edit's FIND target matches twice?", "acceptedAnswer": {"@type": "Answer", "text": "It is refused as ambiguous. A FIND target must match exactly once \u2014 zero matches is \"target not found\", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule."}}, {"@type": "Question", "name": "What are the AI diff view's honest limits?", "acceptedAnswer": {"@type": "Answer", "text": "Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only."}}]}
+  </script>
+
+  <link rel="icon" type="image/png" href="../logo/logo_white.png">
+  <link rel="apple-touch-icon" href="../logo/logo_white.png">
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<nitro-header></nitro-header>
+
+<div class="bg-grid"></div>
+<div class="ambient-glow"></div>
+
+<main id="main" tabindex="-1" class="docs-container relative-z">
+  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+
+    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+
+    <div style="font-size: 0.85rem; color: #a78bfa; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-12-22">December 22, 2026</time></div>
+
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-22">December 22, 2026</time></div>
+
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The AI Diff View: How Surgical Edits Get Reviewed Before They Land.</h1>
+<p>Most AI coding tools have the same trust problem: the model proposes a change, and your choices are &quot;accept&quot; or &quot;reject&quot; based on a chat bubble. In NitroIDE, auto-apply is off by default — the stored preference has to be exactly <code>&#x27;1&#x27;</code> before anything lands without you — so the normal path is review first. Every AI code block and every surgical edit card carries a <strong>Diff</strong> button. This is what sits behind it, including the parts that are not finished.</p>
+<h2>A fourth editor that can&#x27;t touch your file</h2>
+<p>NitroIDE already runs three Monaco editors (HTML, CSS, JS). The diff view is a fourth, created on demand inside a modal:</p>
+<pre><code>aiDiffEditor = monaco.editor.createDiffEditor(el, {
+  ariaLabel: &#x27;AI suggested changes diff editor&#x27;,
+  theme: lightMode ? &#x27;vs&#x27; : &#x27;vs-dark&#x27;,
+  renderSideBySide: window.innerWidth &gt; 700,
+  readOnly: true,
+  automaticLayout: true,
+  scrollBeyondLastLine: false,
+  minimap: { enabled: false }
+});
+aiDiffEditor.setModel({ original: origModel, modified: modModel });</code></pre>
+<p>Two decisions matter here. First, <code>readOnly: true</code> — the review surface cannot edit, so what you approve is exactly what was proposed. Second, <code>original</code> and <code>modified</code> are throwaway text models on <code>inmemory://model/ai-diff-orig-&lt;file&gt;</code> URIs, never your live editor models. Reviewing a change physically cannot mutate your file, because the diff never holds a reference to it. Side-by-side only above 700px; below that Monaco&#x27;s inline diff is the only readable option.</p>
+<p>Monaco models are resources, not values. Create them without disposing and they leak — and worse, reusing a URI that still has a live model throws. So the modal owns its models explicitly: opening a diff, switching file tabs, or closing the modal disposes the previous editor <em>and</em> both models first. Boring bookkeeping, but it&#x27;s the difference between a diff view that works the fiftieth time and one that dies on the third.</p>
+<h2>Previewing edits without applying them</h2>
+<p>The interesting path is surgical edits. The AI doesn&#x27;t return whole files; it returns <code>EDIT / FIND / REPLACE</code> blocks — find this exact code, replace it with that. Before you apply, the preview computes the result <em>without</em> applying:</p>
+<pre><code>function aiPreviewEdits(editIdx){
+  const edits = aiEditStore[editIdx] || [];
+  // group by file, then run the SAME matcher the real apply uses
+  return Object.keys(byFile).map(function(fname){
+    const original = editorFor(fname).getModel().getValue();
+    const res = aiApplyEditsToContent(original, byFile[fname]);
+    return { file: fname, original, modified: res.content,
+             okCount, failCount, total };
+  });
+}</code></pre>
+<p>Running the real matcher for the preview — not a simplified copy — means the diff you review is the outcome you&#x27;d actually get. Multi-file edit sets get tabs, one per file, and the header tells you the score before you commit: <code>script.js (2/3 edits match)</code>, with a stats line reading &quot;2 of 3 edits found their target (1 not found)&quot;. Failures are visible <em>before</em> applying, not explained afterwards in an error card.</p>
+<h2>The matcher refuses to guess</h2>
+<p>A FIND target has to match exactly once. Zero matches: &quot;target not found&quot;. Two or more: &quot;ambiguous (N matches)&quot; — the edit is refused rather than applied to whichever copy came first. There&#x27;s a fuzzy fallback (line-by-line matching that ignores trailing whitespace, for when the model gets indentation slightly wrong), and it has the same rule: exactly one candidate or no edit.</p>
+<p>On top of that, malformed output gets warnings — unclosed edit blocks, edits naming files that don&#x27;t exist, empty FIND targets, two edits targeting the same code. Warned output can still be <em>diffed</em>, so you can see what the model tried. But the Apply button is disabled. Review is always allowed; applying something the validator flagged is not.</p>
+<h2>Apply re-runs the match — it doesn&#x27;t paste the preview</h2>
+<p>One subtlety I care about: clicking Apply inside the diff does not write the previewed <code>modified</code> text into your file. It re-runs the matcher against the editor&#x27;s <em>current</em> content. If you edited the file while the diff was open, a FIND that no longer matches fails safely instead of the stale preview silently overwriting your newer code. The preview is a picture; the apply is a fresh computation.</p>
+<p>And before any of it lands, a checkpoint snapshots all your files (the last 10 are kept), with a Restore link posted in chat. Review, then apply, then undo if you were wrong — three separate chances to change your mind.</p>
+<h2>The limits, collected</h2>
+<ul>
+<li><strong>All-or-nothing apply.</strong> There is no per-hunk accept/reject. Want 2 of the 3 edits? Apply all and fix, or regenerate. This is the biggest missing piece.</li>
+<li><strong>Read-only means read-only.</strong> You can&#x27;t fix a typo in the AI&#x27;s code inside the diff. Edit after applying, or ask again.</li>
+<li><strong>The code-block path can compare against the wrong file.</strong> A plain code block gets labeled with whatever file was active when the reply rendered, and diffs against whatever is active when you open it. Switch tabs in between and the comparison is meaningless. Surgical edits don&#x27;t have this problem — they name their file — which is one more reason they&#x27;re the primary format.</li>
+<li><strong>Extension-only highlighting.</strong> The diff models guess language from the filename: HTML, CSS, and everything else is JavaScript. Fine for a three-file IDE, wrong the day that changes.</li>
+</ul>
+<p>None of that makes the diff view decorative. It makes it <em>sized</em>: one extra editor, a preview that runs the real matcher, a refusal to guess, and an undo that exists before you need it. An AI edit you can inspect is a tool. One you can only accept is a slot machine.</p>
+<h2>Try it</h2>
+<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-22" style="color: #f97316; text-decoration: none;">nitroide.com</a></p>
+
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f97316; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<h2>Frequently asked questions</h2>
+<h3>Can reviewing an AI diff in NitroIDE change my file?</h3>
+<p>No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file.</p>
+<h3>What happens if an AI edit's FIND target matches twice?</h3>
+<p>It is refused as ambiguous. A FIND target must match exactly once — zero matches is "target not found", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule.</p>
+<h3>What are the AI diff view's honest limits?</h3>
+<p>Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only.</p>
+
+        <!-- Newsletter signup -->
+    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
+      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
+        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+      </form>
+      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+    </div>
+    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="console-panel-sandboxed-iframe.html" style="color: #f97316; text-decoration: none; font-weight: 500;">Building a Console Panel That Talks to a Sandboxed Iframe</a></li>
+      <li><a href="share-link-threat-model.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You</a></li>
+      <li><a href="one-file-three-panes.html" style="color: #f97316; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<nitro-footer></nitro-footer>
+<nitro-modals></nitro-modals>
+<script src="../script.js" defer></script>
+
+</body>
+</html>
