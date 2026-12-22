@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 22, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "The AI Diff View: How Surgical Edits Get Reviewed Before They Land",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7541119281254633472/"
+},
+  {
+  date: "Dec 22, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
