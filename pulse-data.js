@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 22, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The AI diff view: reviewing surgical edits before they land",
+  link: "https://peerlist.io/scroll/post/ACTHJKN67LPEJGKALCORMP78QE69RO"
+},
+  {
+  date: "Dec 22, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
