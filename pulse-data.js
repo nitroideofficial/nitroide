@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 23, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Your Work Stays Yours: Shared Links Now Open in a Scratch Project",
+  link: "https://nitroide.hashnode.dev/your-work-stays-yours-shared-links-now-open-in-a-scratch-project"
+},
+  {
   date: "Dec 22, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
