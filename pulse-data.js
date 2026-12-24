@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 24, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
+  link: "https://coderlegion.com/39792/the-contact-form-with-no-backend-one-cloudflare-worker-instead-of-a-form-service"
+},
+  {
   date: "Dec 23, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
