@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 24, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
+  link: "https://nitroide.hashnode.dev/the-contact-form-with-no-backend-one-cloudflare-worker-instead-of-a-form-service"
+},
+  {
+  date: "Dec 24, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
