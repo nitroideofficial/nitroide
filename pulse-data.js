@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 24, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7541846669806673920/"
+},
+  {
+  date: "Dec 24, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
