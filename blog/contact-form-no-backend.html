@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service</title>
+  <meta name="title" content="The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service">
+  <meta name="description" content="NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.">
+  <meta name="keywords" content="NitroIDE contact form, Cloudflare Worker form, Resend, serverless contact form, honeypot spam defence, Workers KV, browser IDE">
+  <meta name="author" content="NitroIDE">
+  <meta name="theme-color" content="#f97316">
+  <link rel="canonical" href="https://nitroide.com/blog/contact-form-no-backend.html">
+  <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://nitroide.com/blog/contact-form-no-backend.html">
+  <meta property="og:title" content="The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service">
+  <meta property="og:description" content="NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.">
+  <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-24-contact-form-no-backend.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The contact form with no backend — one Worker, no form service.">
+  <meta property="og:site_name" content="NitroIDE">
+  <meta property="article:published_time" content="2026-12-24">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://nitroide.com/blog/contact-form-no-backend.html">
+  <meta name="twitter:title" content="The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service">
+  <meta name="twitter:description" content="NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.">
+  <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-24-contact-form-no-backend.webp">
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BlogPosting", "image": "https://nitroide.com/assets/pulse/2026-12-24-contact-form-no-backend.webp", "headline": "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service", "description": "NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery \u2014 and its honest limits.", "author": {"@type": "Person", "name": "Yash Panchal", "url": "https://nitroide.com/about.html#author"}, "publisher": {"@type": "Organization", "name": "NitroIDE", "logo": {"@type": "ImageObject", "url": "https://nitroide.com/logo/logo_white.png"}}, "url": "https://nitroide.com/blog/contact-form-no-backend.html", "mainEntityOfPage": "https://nitroide.com/blog/contact-form-no-backend.html", "datePublished": "2026-12-24", "dateModified": "2026-12-24"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE's contact form use a third-party form service?", "acceptedAnswer": {"@type": "Answer", "text": "No. Submissions POST to a Cloudflare Worker at nitroide.com/api/contact, are archived in Workers KV, and are emailed via Resend. The form service that used to see and store every submission is gone from the path; Resend only delivers the mail."}}, {"@type": "Question", "name": "How does the form stop spam without a CAPTCHA?", "acceptedAnswer": {"@type": "Answer", "text": "Four cheap layers: a honeypot field that returns fake success to bots, server-side 10–5,000 character limits, a tripwire rejecting messages with more than 3 URLs, and a Cloudflare rate limit of 10 requests per 10 seconds per IP."}}, {"@type": "Question", "name": "What are the honest limits of the no-backend contact form?", "acceptedAnswer": {"@type": "Answer", "text": "Resend still delivers the mail, the KV archive and auto-reply are best-effort so a mail outage can cause a duplicate on retry, base64 attachments inflate payloads by roughly a third, and anonymous feedback sometimes arrives with no way to follow up."}}]}
+  </script>
+
+  <link rel="icon" type="image/png" href="../logo/logo_white.png">
+  <link rel="apple-touch-icon" href="../logo/logo_white.png">
+  <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+</head>
+<body>
+
+<nitro-header></nitro-header>
+
+<div class="bg-grid"></div>
+<div class="ambient-glow"></div>
+
+<main id="main" tabindex="-1" class="docs-container relative-z">
+  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+
+    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+
+    <div style="font-size: 0.85rem; color: #f97316; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-12-24">December 24, 2026</time></div>
+
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-24">December 24, 2026</time></div>
+
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service.</h1>
+<p>NitroIDE is a static site. The IDE runs entirely in your browser, the pages are plain HTML on GitHub Pages behind Cloudflare, and there is no server anywhere in the stack. That architecture is the product&#x27;s whole promise — your code never leaves your machine — but it creates one embarrassingly ordinary problem: a contact form needs something to POST to.</p>
+<p>For a long time that something was Web3Forms. It worked. It also meant every message someone sent me — bug reports, feature requests, the occasional &quot;your site ate my project&quot; — passed through and was stored by a third-party form service. For a product whose pitch is &quot;nothing leaves your machine,&quot; having the one channel where users talk to me routed through someone else&#x27;s database started to feel like the wrong trade. So in October I replaced it with about 400 lines of Cloudflare Worker. Here&#x27;s how it works, including where it&#x27;s deliberately crude.</p>
+<h2>One endpoint, two forms</h2>
+<p>The Worker is routed at <code>nitroide.com/api/*</code>, and there is exactly one public endpoint:</p>
+<pre><code>POST /api/contact   { form: &quot;contact&quot; | &quot;feedback&quot;, name, email, message, source, attachments, website }</code></pre>
+<p>The <code>form</code> field switches between the contact page (name, email, message) and the feedback modal inside the IDE (message only — no name, no email, deliberately anonymous). One endpoint means one validation path, one spam defence, one place to fix things. CORS is an allowlist of exactly two origins: <code><a href="https://nitroide.com</code>" style="color: #f97316; text-decoration: none;">https://nitroide.com</code></a> and <code><a href="https://www.nitroide.com</code>." style="color: #f97316; text-decoration: none;">https://www.nitroide.com</code>.</a> Everything else gets the first allowed origin echoed back, which the browser then rejects — a quiet no instead of an informative one.</p>
+<p>What the Worker does with a valid submission, in order: archive it in Workers KV, then email it to me via Resend&#x27;s HTTP API from <code>forms@nitroide.com</code> on a DKIM/SPF-verified domain. The Resend API key lives as an encrypted Worker secret. It has never been in the repo, and the form service that used to see and store every submission is simply gone from the path.</p>
+<h2>Spam defence, kept boring</h2>
+<p>There is no CAPTCHA. There are four cheap layers instead:</p>
+<ul>
+<li><strong>A honeypot.</strong> An off-screen <code>website</code> field with <code>tabindex=&quot;-1&quot;</code> that humans never see and bots reliably fill. If it contains anything, the Worker returns <code>{ success: true }</code> and drops the submission. Pretend success, so the bot learns nothing about why it failed.</li>
+<li><strong>Server-side length limits.</strong> Messages must be 10–5,000 characters, enforced in the Worker. The client checks too, but client checks are UX, not security — anyone can POST directly to the endpoint, so the Worker is the authority.</li>
+<li><strong>A link tripwire.</strong> More than 3 URLs in the message and it&#x27;s rejected. Crude, and I&#x27;ll own the false positive: a legit user pasting four links gets bounced. In practice, real bug reports have zero or one.</li>
+<li><strong>A rate-limit rule at the edge.</strong> Cloudflare caps the endpoint at 10 requests per 10 seconds per IP, and both clients translate the resulting 429 into &quot;Too many messages sent too quickly. Please wait a minute and try again.&quot; instead of showing a raw status code.</li>
+</ul>
+<p>None of this stops a determined human spammer. It stops the automated flood, which is the actual threat model for an indie contact form, and it costs legitimate users nothing — no puzzle, no checkbox, no third-party script watching them type.</p>
+<h2>Attachments without an upload service</h2>
+<p>Bug reports are better with screenshots, so the contact form accepts up to 3 files, 3 MB each. There&#x27;s no upload endpoint and no object storage: the browser reads each file as base64 and sends it inside the same JSON body. The Worker re-checks the caps (4 MB of base64 per file, 8 MB total), sanitizes filenames down to a safe character set, and forwards them as email attachments through Resend. Base64 inflates payloads by roughly a third, which is exactly why the caps are small — this is a screenshot pipe, not a file-sharing service.</p>
+<h2>The email is the dashboard</h2>
+<p>The notification that lands in my inbox is branded HTML: the message in a card, every user-supplied value HTML-escaped before it goes anywhere near the template, Reply-To set to the sender so hitting reply just works, and a small meta table — which form, the optional &quot;how did you hear about us&quot; answer, time in IST, referring page, country, user agent. Contact submissions also trigger a branded auto-reply (&quot;we usually reply within a couple of days&quot;); feedback doesn&#x27;t, because there&#x27;s no address to reply to.</p>
+<p>Behind that, submissions are archived in Workers KV under timestamped keys, with token-gated admin endpoints for listing recent submissions, stats by form/day/source, and a CSV export. If the admin token isn&#x27;t configured, those endpoints return 404 — as far as the internet is concerned, they don&#x27;t exist. That&#x27;s the whole backend: an archive I own, an inbox I already read, and no vendor dashboard to log into.</p>
+<h2>Client-side manners</h2>
+<p>Both forms wrap the fetch in a 30-second <code>AbortController</code> timeout, because a hung request leaving a button stuck on &quot;Sending...&quot; forever is how users conclude your form is broken and never write again. Errors are translated, never surfaced raw: timeout becomes &quot;Sending timed out. Please check your connection and try again,&quot; rate-limiting becomes &quot;wait a minute,&quot; and anything unexpected falls back to &quot;please email us directly&quot; with the address right there. The form failing should never be a dead end.</p>
+<h2>The honest limits</h2>
+<ul>
+<li><strong>There is still a third party.</strong> Resend delivers the mail. What disappeared is the form service that saw and stored every submission; a mail relay only sees what an email provider has to see. &quot;No backend&quot; means no server of mine, not no infrastructure at all.</li>
+<li><strong>Best-effort means best-effort.</strong> The KV archive write and the auto-reply are wrapped so they can never fail a submission — losing a message because the archive hiccuped would be the worst outcome. But the archive happens before the email send, so if Resend is down, the user is told it failed and may retry into a duplicate in the archive. Acceptable, not invisible.</li>
+<li><strong>Anonymous feedback cuts both ways.</strong> No email field means zero friction and honest reports — and some bug reports I physically cannot follow up on. I keep choosing the friction-free version, but it&#x27;s a real cost.</li>
+<li><strong>The tripwire is a tripwire.</strong> Four links, rejected. A smarter spam filter would need either a service (the thing I removed) or a model call per submission (cost and latency for a contact form). Crude and predictable beats clever and opaque here.</li>
+</ul>
+<p>A contact form is the smallest possible backend, which makes it a good test of whether &quot;no backend&quot; is an architecture or a slogan. Four hundred lines of Worker, a KV namespace, and a mail API turned out to be the whole thing — and now the only party storing what users send me is me.</p>
+<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24" style="color: #f97316; text-decoration: none;">https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24</a> — and the form itself is at <a href="https://nitroide.com/contact.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24" style="color: #f97316; text-decoration: none;">https://nitroide.com/contact.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24</a></p>
+<h2>Try it</h2>
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f97316; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<h2>Frequently asked questions</h2>
+<h3>Does NitroIDE&#x27;s contact form use a third-party form service?</h3>
+<p>No. Submissions POST to a Cloudflare Worker at nitroide.com/api/contact, are archived in Workers KV, and are emailed via Resend. The form service that used to see and store every submission is gone from the path; Resend only delivers the mail.</p>
+<h3>How does the form stop spam without a CAPTCHA?</h3>
+<p>Four cheap layers: a honeypot field that returns fake success to bots, server-side 10–5,000 character limits, a tripwire rejecting messages with more than 3 URLs, and a Cloudflare rate limit of 10 requests per 10 seconds per IP.</p>
+<h3>What are the honest limits of the no-backend contact form?</h3>
+<p>Resend still delivers the mail, the KV archive and auto-reply are best-effort so a mail outage can cause a duplicate on retry, base64 attachments inflate payloads by roughly a third, and anonymous feedback sometimes arrives with no way to follow up.</p>
+
+        <!-- Newsletter signup -->
+    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
+      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
+      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
+        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+      </form>
+      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+    </div>
+    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
+      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
+      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="ai-diff-view.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The AI Diff View: How Surgical Edits Get Reviewed Before They Land</a></li>
+      <li><a href="zero-backend-accounts.html" style="color: #f97316; text-decoration: none; font-weight: 500;">Zero-Backend Accounts</a></li>
+      <li><a href="one-file-three-panes.html" style="color: #f97316; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+      </ul>
+    </div>
+
+  </div>
+</main>
+
+<nitro-footer></nitro-footer>
+<nitro-modals></nitro-modals>
+<script src="../script.js" defer></script>
+
+</body>
+</html>

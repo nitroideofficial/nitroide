@@ -1,6 +1,6 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-22 (v30.5). This file is updated on every release.
+> Version: 2026-12-24 (v30.5). This file is updated on every release.
 > NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
 
 ## Scope (important)
@@ -14,10 +14,10 @@
 
 ## What's new in v30.5 (October 2026)
 - Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 63 articles.
+- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 64 articles.
 - Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
 - Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 112 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
+- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 113 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
 - Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
 - Templates "Open in NitroIDE" buttons readable in both themes.
 
@@ -162,6 +162,7 @@
 - The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You: https://nitroide.com/blog/share-link-threat-model.html
 - Building a Console Panel That Talks to a Sandboxed Iframe: https://nitroide.com/blog/console-panel-sandboxed-iframe.html
 - The AI Diff View: How Surgical Edits Get Reviewed Before They Land: https://nitroide.com/blog/ai-diff-view.html
+- The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service: https://nitroide.com/blog/contact-form-no-backend.html
 
 ## Full article text
 
@@ -4210,6 +4211,69 @@ It is refused as ambiguous. A FIND target must match exactly once — zero match
 ### What are the AI diff view's honest limits?
 
 Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only.
+
+---
+
+### The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service
+Source: https://nitroide.com/blog/contact-form-no-backend.html
+Date: December 2026
+
+NitroIDE is a static site. The IDE runs entirely in your browser, the pages are plain HTML on GitHub Pages behind Cloudflare, and there is no server anywhere in the stack. That architecture is the product's whole promise — your code never leaves your machine — but it creates one embarrassingly ordinary problem: a contact form needs something to POST to.
+
+For a long time that something was Web3Forms. It worked. It also meant every message someone sent me — bug reports, feature requests, the occasional "your site ate my project" — passed through and was stored by a third-party form service. For a product whose pitch is "nothing leaves your machine," having the one channel where users talk to me routed through someone else's database started to feel like the wrong trade. So in October I replaced it with about 400 lines of Cloudflare Worker. Here's how it works, including where it's deliberately crude.
+
+## One endpoint, two forms
+
+The Worker is routed at nitroide.com/api/*, and there is exactly one public endpoint:
+
+POST /api/contact { form: "contact" | "feedback", name, email, message, source, attachments, website }
+The form field switches between the contact page (name, email, message) and the feedback modal inside the IDE (message only — no name, no email, deliberately anonymous). One endpoint means one validation path, one spam defence, one place to fix things. CORS is an allowlist of exactly two origins: " style="color: #f97316; text-decoration: none;">https://nitroide.com and ." style="color: #f97316; text-decoration: none;">https://www.nitroide.com. Everything else gets the first allowed origin echoed back, which the browser then rejects — a quiet no instead of an informative one.
+
+What the Worker does with a valid submission, in order: archive it in Workers KV, then email it to me via Resend's HTTP API from forms@nitroide.com on a DKIM/SPF-verified domain. The Resend API key lives as an encrypted Worker secret. It has never been in the repo, and the form service that used to see and store every submission is simply gone from the path.
+
+## Spam defence, kept boring
+
+There is no CAPTCHA. There are four cheap layers instead:
+
+None of this stops a determined human spammer. It stops the automated flood, which is the actual threat model for an indie contact form, and it costs legitimate users nothing — no puzzle, no checkbox, no third-party script watching them type.
+
+## Attachments without an upload service
+
+Bug reports are better with screenshots, so the contact form accepts up to 3 files, 3 MB each. There's no upload endpoint and no object storage: the browser reads each file as base64 and sends it inside the same JSON body. The Worker re-checks the caps (4 MB of base64 per file, 8 MB total), sanitizes filenames down to a safe character set, and forwards them as email attachments through Resend. Base64 inflates payloads by roughly a third, which is exactly why the caps are small — this is a screenshot pipe, not a file-sharing service.
+
+## The email is the dashboard
+
+The notification that lands in my inbox is branded HTML: the message in a card, every user-supplied value HTML-escaped before it goes anywhere near the template, Reply-To set to the sender so hitting reply just works, and a small meta table — which form, the optional "how did you hear about us" answer, time in IST, referring page, country, user agent. Contact submissions also trigger a branded auto-reply ("we usually reply within a couple of days"); feedback doesn't, because there's no address to reply to.
+
+Behind that, submissions are archived in Workers KV under timestamped keys, with token-gated admin endpoints for listing recent submissions, stats by form/day/source, and a CSV export. If the admin token isn't configured, those endpoints return 404 — as far as the internet is concerned, they don't exist. That's the whole backend: an archive I own, an inbox I already read, and no vendor dashboard to log into.
+
+## Client-side manners
+
+Both forms wrap the fetch in a 30-second AbortController timeout, because a hung request leaving a button stuck on "Sending..." forever is how users conclude your form is broken and never write again. Errors are translated, never surfaced raw: timeout becomes "Sending timed out. Please check your connection and try again," rate-limiting becomes "wait a minute," and anything unexpected falls back to "please email us directly" with the address right there. The form failing should never be a dead end.
+
+## The honest limits
+
+A contact form is the smallest possible backend, which makes it a good test of whether "no backend" is an architecture or a slogan. Four hundred lines of Worker, a KV namespace, and a mail API turned out to be the whole thing — and now the only party storing what users send me is me.
+
+I build NitroIDE — a browser-based IDE where your code never leaves your machine: https://nitroide.com?utm_source=blog&utm_medium=article&utm_campaign=daily-2026-12-24 — and the form itself is at https://nitroide.com/contact.html?utm_source=blog&utm_medium=article&utm_campaign=daily-2026-12-24
+
+## Try it
+
+⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
+
+## Frequently asked questions
+
+### Does NitroIDE's contact form use a third-party form service?
+
+No. Submissions POST to a Cloudflare Worker at nitroide.com/api/contact, are archived in Workers KV, and are emailed via Resend. The form service that used to see and store every submission is gone from the path; Resend only delivers the mail.
+
+### How does the form stop spam without a CAPTCHA?
+
+Four cheap layers: a honeypot field that returns fake success to bots, server-side 10–5,000 character limits, a tripwire rejecting messages with more than 3 URLs, and a Cloudflare rate limit of 10 requests per 10 seconds per IP.
+
+### What are the honest limits of the no-backend contact form?
+
+Resend still delivers the mail, the KV archive and auto-reply are best-effort so a mail outage can cause a duplicate on retry, base64 attachments inflate payloads by roughly a third, and anonymous feedback sometimes arrives with no way to follow up.
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.

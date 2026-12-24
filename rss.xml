@@ -1,5 +1,12 @@
 <?xml version='1.0' encoding='utf-8'?>
 <!-- VALIDATION GATE: before committing this file, run ~/workspace/nitroide-publishing/bin/validate-rss.sh (it must exit 0). A missing <item>
+      <title>The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service | NitroIDE</title>
+      <link>https://nitroide.com/blog/contact-form-no-backend.html</link>
+      <guid>https://nitroide.com/blog/contact-form-no-backend.html</guid>
+      <description>NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.</description>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 +0000</pubDate>
+    </item>
+<item>
 
 <item> tag broke this feed 3 times. -->
 <rss version="2.0">

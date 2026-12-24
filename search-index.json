@@ -646,5 +646,11 @@
     "u": "/blog/ai-diff-view.html",
     "d": "NitroIDE's AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.",
     "c": "Blog"
+  },
+  {
+      "t": "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
+      "u": "/blog/contact-form-no-backend.html",
+      "d": "NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.",
+      "c": "Blog"
   }
 ]
