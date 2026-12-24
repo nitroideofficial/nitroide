@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 24, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "The contact form with no backend: one Worker instead of a form service",
+  link: "https://peerlist.io/scroll/post/ACTH7B8LD68JA6PPB3696KLA8R7N7N"
+},
+  {
+  date: "Dec 24, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
