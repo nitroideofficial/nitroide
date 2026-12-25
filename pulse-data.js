@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 25, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "React in a Browser Tab, No Build Step — and the Three Months It Was Broken",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7542205924971700224/"
+},
+  {
+  date: "Dec 25, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
