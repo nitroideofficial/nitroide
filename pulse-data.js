@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 25, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "React in a Browser Tab, No Build Step — and the Three Months It Was Broken",
+  link: "https://nitroide.hashnode.dev/react-in-a-browser-tab-no-build-step-and-the-three-months-it-was-broken"
+},
+  {
   date: "Dec 24, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
