@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 26, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Do You Read the Changelog Before Updating, or Just Hit Refresh?",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7542567520411537408/"
+},
+  {
+  date: "Dec 26, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
