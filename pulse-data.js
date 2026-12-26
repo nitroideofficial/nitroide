@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 26, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Do You Read the Changelog Before Updating, or Just Hit Refresh?",
+  link: "https://nitroide.hashnode.dev/do-you-read-the-changelog-before-updating-or-just-hit-refresh"
+},
+  {
   date: "Dec 25, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
