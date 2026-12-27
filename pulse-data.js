@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 27, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Tailwind Without a Build: Utility Classes Compiled in a Browser Tab",
+  link: "https://nitroide.hashnode.dev/tailwind-without-a-build-utility-classes-compiled-in-a-browser-tab"
+},
+  {
   date: "Dec 26, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
