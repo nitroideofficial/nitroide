@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 27, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Tailwind Without a Build: Utility Classes Compiled in a Browser Tab",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7542930193649188865/"
+},
+  {
+  date: "Dec 27, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
