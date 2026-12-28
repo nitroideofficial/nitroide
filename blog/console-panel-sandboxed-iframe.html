@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #22d3ee; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-12-17">December 17, 2026</time></div>
+    <div class="post-kicker">ENGINEERING • <time datetime="2026-12-17">December 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Building a Console Panel That Talks to a Sandboxed Iframe.</h1>
+    <h1>Building a Console Panel That Talks to a Sandboxed Iframe.</h1>
 <p>Every browser IDE has the same awkward problem: the code you run and the console you read live in two different worlds. In NitroIDE, user code runs in a preview iframe with <code>sandbox=&quot;allow-scripts allow-modals allow-popups allow-forms&quot;</code> — and deliberately no <code>allow-same-origin</code>. That makes the preview an opaque origin. The editor page cannot reach into it, cannot read its DOM, and cannot peek at its console.</p>
 <p>Which is exactly what you want for safety, and exactly what breaks the obvious implementation of a console panel. So the console is not read. It is <em>reported</em>, across a <code>postMessage</code> bridge, by code injected into the preview before your code runs. Here is how that bridge actually works, including the parts that are not pretty.</p>
 <h2>Step 1: override the console inside the preview</h2>
@@ -109,9 +109,9 @@ console.log = function(...a) {
 </ul>
 <p>None of that makes the bridge a bad design. It makes it a <em>sized</em> one: a few hundred lines, no server, no build step, and a console that is honest about being a snapshot reporter rather than a DevTools clone. The sandbox decides what is possible; the bridge is just how you live with the decision.</p>
 <h2>Try it</h2>
-<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-17" style="color: #f97316; text-decoration: none;">nitroide.com</a></p>
+<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-17">nitroide.com</a></p>
 
-<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f97316; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 <h2>Frequently asked questions</h2>
 <h3>Why can&#x27;t the editor just read the preview&#x27;s console directly?</h3>
 <p>The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console — the console has to report itself across a postMessage bridge injected before user code runs.</p>
@@ -121,21 +121,21 @@ console.log = function(...a) {
 <p>console.dir, groups and timers are not bridged, objects are JSON snapshots rather than live references, there is no cap on entries, and the preview&#x27;s eval listener does not verify event.source — the sandbox is the boundary.</p>
 
         <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="share-link-threat-model.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You</a></li>
-      <li><a href="error-messages-that-teach.html" style="color: #f97316; text-decoration: none; font-weight: 500;">Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes</a></li>
-      <li><a href="one-file-three-panes.html" style="color: #f97316; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="share-link-threat-model.html">The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You</a></li>
+      <li><a href="error-messages-that-teach.html">Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes</a></li>
+      <li><a href="one-file-three-panes.html">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
       </ul>
     </div>
 

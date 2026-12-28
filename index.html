@@ -72,7 +72,7 @@
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "softwareVersion": "31.1",
+    "softwareVersion": "31.2",
     "isAccessibleForFree": true,
     "browserRequirements": "Requires a modern browser with JavaScript enabled",
     "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
@@ -196,13 +196,13 @@
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
         <div class="reveal-1 badge badge-primary">
-          <i class="ph-bold ph-rocket-launch"></i> v31.1
+          <i class="ph-bold ph-rocket-launch"></i> v31.2
         </div>
         <div class="reveal-1 badge badge-secondary">
           <i class="ph-bold ph-check"></i> Free, no account
         </div>
-        <a class="reveal-1 badge badge-secondary" href="https://github.com/nitroideofficial/nitroide" target="_blank" rel="noopener" aria-label="NitroIDE on GitHub" style="text-decoration:none;color:inherit"><i class="ph-bold ph-star"></i> <img src="https://img.shields.io/github/stars/nitroideofficial/nitroide" alt="GitHub stars" width="76" height="20" loading="lazy" onerror="this.replaceWith('GitHub')"></a>
-        <a class="reveal-1 badge badge-secondary" href="https://www.trustpilot.com/evaluate/nitroide.com" target="_blank" rel="noopener" aria-label="Review NitroIDE on Trustpilot" title="Review us on Trustpilot" style="text-decoration:none;color:inherit"><i class="ph-bold ph-star"></i> Trustpilot</a>
+        <a class="reveal-1 badge badge-secondary" href="https://github.com/nitroideofficial/nitroide" target="_blank" rel="noopener" aria-label="NitroIDE on GitHub"><i class="ph-bold ph-star"></i> <img src="https://img.shields.io/github/stars/nitroideofficial/nitroide" alt="GitHub stars" width="76" height="20" loading="lazy" onerror="this.replaceWith('GitHub')"></a>
+        <a class="reveal-1 badge badge-secondary" href="https://www.trustpilot.com/evaluate/nitroide.com" target="_blank" rel="noopener" aria-label="Review NitroIDE on Trustpilot" title="Review us on Trustpilot"><i class="ph-bold ph-star"></i> Trustpilot</a>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -288,7 +288,7 @@
           <i class="ph-duotone ph-plugs-connected bento-icon"></i>
           <h2>React & CDN Playground</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Add browser-ready libraries from a CDN. Prototype <a href="tools/codebox.html?env=react" style="color: var(--brand); text-decoration: underline; text-decoration-color: rgba(0,229,255,.45); text-underline-offset: 3px;">React applications</a> or <a href="landing/test-tailwind-css-online.html" style="color: var(--brand); text-decoration: underline; text-underline-offset: 3px;">Tailwind</a> without a build step.</p>
+            <p class="bento-text">Add browser-ready libraries from a CDN. Prototype <a href="tools/codebox.html?env=react">React applications</a> or <a href="landing/test-tailwind-css-online.html">Tailwind</a> without a build step.</p>
             <div class="bento-code">
               <span class="code-prompt">&gt;</span> install tailwind<br>
               <span style="color: var(--success);">⚡ Success: Injected tailwind.</span><br><br>
@@ -315,7 +315,7 @@
           <i class="ph-duotone ph-file-archive bento-icon"></i>
           <h2>Export Code to ZIP</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Download your entire frontend workspace as a <a href="tools/codebox.html" style="color: var(--brand); text-decoration: underline; text-decoration-color: rgba(0,229,255,.45); text-underline-offset: 3px;">ZIP</a> or a single HTML file that runs anywhere.</p>
+            <p class="bento-text">Download your entire frontend workspace as a <a href="tools/codebox.html">ZIP</a> or a single HTML file that runs anywhere.</p>
             <div class="bento-code">
               <span class="code-keyword">const</span> zip = <span class="code-keyword">new</span> JSZip();<br>
               zip.file(<span class="code-string">"index.html"</span>, code);<br>
@@ -329,7 +329,7 @@
           <i class="ph-duotone ph-lock-key bento-icon"></i>
           <h2>Your Code Stays in Your Browser</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Projects are saved in this browser and run in a sandboxed preview. Code leaves only when you share a link, deploy, or send it to an AI provider using your own key. The site itself loads Google Analytics, AdSense and Sentry; none of them receive your code. <a href="legal.html" style="color: var(--brand); text-decoration: underline; text-underline-offset: 3px;">Privacy details</a></p>
+            <p class="bento-text">Projects are saved in this browser and run in a sandboxed preview. Code leaves only when you share a link, deploy, or send it to an AI provider using your own key. The site itself loads Google Analytics, AdSense and Sentry; none of them receive your code. <a href="legal.html">Privacy details</a></p>
             <div class="bento-code">
               <span class="code-comment">// Local Execution Sandbox</span><br>
               <span class="code-keyword">const</span> frame = document.createElement(<span class="code-string">'iframe'</span>);<br>
@@ -521,14 +521,6 @@
   </div>
 </section>
 
-<style>
-  /* Homepage FAQ — page-scoped; mirrors the FAQPage JSON-LD in <head> verbatim. */
-  .home-faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
-  .home-faq-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-  .home-faq-card h3 { font-size: 1rem; margin: 0 0 8px; }
-  .home-faq-card p { margin: 0; color: var(--text-muted); font-size: .95rem; line-height: 1.6; }
-  @media (max-width: 768px) { .home-faq-grid { grid-template-columns: 1fr; } }
-</style>
 
 <section class="content-section reveal-8" aria-labelledby="home-faq-title">
   <div class="section-header">

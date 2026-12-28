@@ -141,16 +141,16 @@
 <button class="dropdown-item hide-on-desktop" onclick="openDashboard()"><i class="ph-bold ph-kanban"></i> Project Manager</button>
 <div class="dropdown-divider hide-on-desktop"></div>
           <div class="dropdown-category">Command</div>
-          <button class="dropdown-item" onclick="toggleOptions();toggleCmdK()"><i class="ph-bold ph-command"></i> Command Palette <span style="margin-left:auto;opacity:.5;font-size:.75rem;">Ctrl+K</span></button>
+          <button class="dropdown-item" onclick="toggleOptions();toggleCmdK()"><i class="ph-bold ph-command"></i> Command Palette <span class="hint">Ctrl+K</span></button>
           <button class="dropdown-item" onclick="toggleOptions();openAiSetupModal()"><i class="ph-bold ph-faders"></i> AI Key & Model</button>
           <div class="dropdown-divider"></div>
           <div class="dropdown-category">Editor</div>
           <label class="toggle-wrap" title="Slide-out code map">
-            <div style="display:flex; gap:8px; align-items:center;"><i class="ph-bold ph-map-trifold"></i> Code Minimap</div> 
+            <div><i class="ph-bold ph-map-trifold"></i> Code Minimap</div> 
             <input type="checkbox" id="minimapToggle" onchange="toggleMinimap()">
           </label>
           <label class="toggle-wrap" title="Auto-run code">
-            <div style="display:flex; gap:8px; align-items:center;"><i class="ph-bold ph-lightning"></i> Auto-Run</div> 
+            <div><i class="ph-bold ph-lightning"></i> Auto-Run</div> 
             <input type="checkbox" id="autoRunToggle" checked onchange="handleAutoRunToggle()">
           </label>
           <button class="dropdown-item" onclick="changeFontSize(2)"><i class="ph-bold ph-plus"></i> Increase Font Size</button>
@@ -184,12 +184,12 @@
       </header>
 
       <div id="cdnManager" class="cdn-manager">
-        <div style="display: flex; gap: 10px; max-width: 600px;">
-          <input type="text" id="cdnInput" aria-label="Paste unpkg/cdnjs link" placeholder="Paste unpkg/cdnjs link here..." style="margin:0; padding: 8px; font-size: 0.8rem; border-radius: 4px;">
+        <div class="cdn-row">
+          <input type="text" id="cdnInput" aria-label="Paste unpkg/cdnjs link" placeholder="Paste unpkg/cdnjs link here...">
           <button class="btn btn-compact" onclick="addCDN()">Add</button>
         </div>
         <div class="quick-add-cdns">
-          <span style="color: var(--text-muted); font-size: 0.75rem;">Quick Add:</span>
+          <span>Quick Add:</span>
           <button onclick="addSpecificCDN('/vendor/tailwindcss/play-cdn-3.4.17.min.js')">+ Tailwind</button>
           <button onclick="addSpecificCDN('https://code.jquery.com/jquery-3.7.1.min.js')">+ jQuery</button>
           <button onclick="addSpecificCDN('https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js')">+ GSAP</button>
@@ -203,14 +203,14 @@
 
         <div id="fileSidebar" class="file-sidebar collapsed">
           <div class="sidebar-header">
-            <span>EXPLORER</span>
-            <button class="btn btn-compact btn-outline" onclick="toggleSidebar('close')" style="border:none; padding:2px;" title="Collapse" aria-label="Collapse"><i class="ph-bold ph-caret-left"></i></button>
+            <span>Explorer</span>
+            <button class="btn btn-compact btn-outline" onclick="toggleSidebar('close')" title="Collapse" aria-label="Collapse"><i class="ph-bold ph-caret-left"></i></button>
           </div>
           <div class="file-list" id="vfsList"></div>
         </div>
 
         <main class="ide-split" id="ideMainSplit">
-          <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">NitroIDE Codebox — browser code editor workspace</h1>
+          <h1 class="sr-only">NitroIDE Codebox — browser code editor workspace</h1>
 
           <div id="mobileTabs" class="mobile-vfs-tabs hide-on-desktop"></div>
 
@@ -261,13 +261,13 @@
             
             <div id="outConsole" class="console-wrap">
               <div class="console-header">
-                 <div class="console-filters" style="display: flex; gap: 5px;">
+                 <div class="console-filters">
                    <button class="filter-btn active" onclick="filterConsole('all', this)">All</button>
                    <button class="filter-btn" onclick="filterConsole('log', this)">Logs</button>
                    <button class="filter-btn" onclick="filterConsole('warn', this)">Warnings</button>
                    <button class="filter-btn" onclick="filterConsole('error', this)">Errors</button>
                  </div>
-                 <button class="btn btn-compact btn-outline" onclick="clearConsole(true)" style="border:none; padding: 4px;" title="Clear Console" aria-label="Clear Console"><i class="ph-bold ph-trash"></i></button>
+                 <button class="btn btn-compact btn-outline" onclick="clearConsole(true)" title="Clear Console" aria-label="Clear Console"><i class="ph-bold ph-trash"></i></button>
               </div>
               <div id="consoleLogs" class="console-logs"><div class="console-entry con-log-line"><div class="console-content" style="color: var(--text-muted); font-style: italic;">// Developer Console initialized.</div></div></div>
               <div class="console-input-wrap">
@@ -278,10 +278,10 @@
 
             <div id="outState" class="console-wrap">
               <div class="console-header">
-                  <div style="color: var(--text-muted); font-size: 0.8rem; font-style: italic;">
-                      <i class="ph-bold ph-info"></i> Bind variables via: <span style="color: var(--text); font-weight: bold;">Nitro.watch('Label', yourData)</span>
+                  <div class="console-hint">
+                      Bind variables via: <code>Nitro.watch('Label', yourData)</code>
                   </div>
-                  <button class="btn btn-compact btn-outline" onclick="clearState()" style="border:none; padding: 4px;" title="Clear State Cache" aria-label="Clear State Cache"><i class="ph-bold ph-trash"></i></button>
+                  <button class="btn btn-compact btn-outline" onclick="clearState()" title="Clear State Cache" aria-label="Clear State Cache"><i class="ph-bold ph-trash"></i></button>
               </div>
               <div id="stateVisualizer" style="padding: 15px; overflow: auto; flex: 1;"></div>
             </div>
@@ -303,7 +303,7 @@
                 <button class="ai-hbtn" onclick="aiToggleSidebar(false)" title="Close" aria-label="Close AI sidebar"><i class="ph-bold ph-x"></i></button>
               </div>
               </div>
-              <div class="ai-side-header-model"><span id="aiChatModelLabel" class="ai-chat-model-label"></span></div>
+              <div class="ai-side-header-model"><button type="button" id="aiChatModelLabel" class="ai-chat-model-label" onclick="openAiSetupModal()" title="Change key or model"></button></div>
             </div>
             <div id="aiChatMessages" class="ai-chat-messages"></div>
             <div id="aiChatContext" class="ai-chat-context"></div>
@@ -318,15 +318,15 @@
 </div>
 
 <div class="feedback-backdrop" id="aiDiffModal" role="dialog" aria-modal="true" aria-labelledby="aiDiffHeading" tabindex="-1">
-  <div class="feedback-card" style="max-width:min(960px,94vw);width:94vw;height:min(80dvh,720px);display:flex;flex-direction:column;padding:0;overflow:hidden;">
-    <div class="feedback-header" style="padding:14px 18px;margin:0;border-bottom:1px solid var(--border);">
-      <h2 id="aiDiffHeading" style="display:flex;align-items:center;gap:8px;"><i class="ph-bold ph-files" style="color:#00e5ff;"></i> Review Changes <span id="aiDiffFile" style="font-family:ui-monospace,monospace;font-size:.78rem;color:var(--text-muted);font-weight:400;"></span></h2>
+  <div class="feedback-card">
+    <div class="feedback-header">
+      <h2 id="aiDiffHeading"><i class="ph-bold ph-files"></i> Review Changes <span id="aiDiffFile"></span></h2>
       <button onclick="aiDiffClose()" aria-label="Close"><i class="ph-bold ph-x"></i></button>
     </div>
-    <div id="aiDiffTabs" style="display:none;gap:6px;padding:8px 18px 0;"></div>
-    <div id="aiDiffEditor" style="flex:1;min-height:0;"></div>
-    <div style="display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--border);align-items:center;">
-      <span id="aiDiffStats" style="font-size:.76rem;color:var(--text-muted);margin-right:auto;"></span>
+    <div id="aiDiffTabs" style="display:none;"></div>
+    <div id="aiDiffEditor"></div>
+    <div class="ai-diff-foot">
+      <span id="aiDiffStats"></span>
       <button class="btn btn-compact btn-outline" onclick="aiDiffClose()">Discard</button>
       <button class="btn btn-compact primary-btn" onclick="aiDiffApply()"><i class="ph-bold ph-check"></i> Apply Changes</button>
     </div>
@@ -351,16 +351,16 @@
       <span><b>Your keys are stored in this browser</b> and sent only to the AI provider you chose (SambaNova passes through a non-storing proxy). We don't store them or log them, and code goes only to the AI provider you choose, never to NitroIDE. Remove a key anytime and it's gone.<br><span style="opacity:.85;">Gemini note: Google's API authentication sends your key as part of the request URL. Depending on your browser environment, URLs may be retained in browser history or related browser records. NitroIDE does not store your key on its own servers.</span></span>
     </div>
     <div class="feedback-body">
-      <label for="aiSetupKey" style="font-size:.78rem;font-weight:600;">API Key</label>
-      <input id="aiSetupKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key — provider auto-detected" oninput="aiSetupKeyTyped()" style="font-family:ui-monospace,monospace;font-size:.82rem;">
+      <label for="aiSetupKey">API Key</label>
+      <input id="aiSetupKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key — provider auto-detected" oninput="aiSetupKeyTyped()">
       <div id="aiSetupDetected" class="ai-chat-detected"></div>
       <div id="aiSetupKeysList" class="ai-keys-list"></div>
-      <label for="aiSetupModel" style="font-size:.78rem;font-weight:600;">Model</label>
+      <label for="aiSetupModel">Model</label>
       <select id="aiSetupModel"><option value="">Paste a key first...</option></select>
       <p class="ai-chat-help">Free keys, no card: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> &middot; <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a></p>
       <div class="ai-setup-actions">
         <button class="btn btn-compact primary-btn" onclick="aiSetupSave()"><i class="ph-bold ph-check"></i> Save</button>
-        <button class="btn btn-compact btn-outline" onclick="aiSetupClearKey()" style="color:var(--error);">Remove key</button>
+        <button class="btn btn-compact btn-outline danger-btn" onclick="aiSetupClearKey()">Remove key</button>
       </div>
     </div>
   </div>
@@ -379,24 +379,16 @@
   </div>
 </div>
 
-<div id="dragOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; justify-content:center; align-items:center; flex-direction:column; color:#00e5ff; font-size:2rem; backdrop-filter:blur(8px); border:4px dashed #00e5ff;">
-    <i class="ph-bold ph-download-simple" style="font-size:4rem; margin-bottom:15px; animation: subtleFloat 2s infinite;"></i>
-    <div style="font-weight: 700; font-family: 'Inter', sans-serif;">Drop ZIP or Files to Import</div>
+<div id="dragOverlay" style="display:none;">
+    <i class="ph-bold ph-download-simple"></i>
+    <div>Drop ZIP or Files to Import</div>
 </div>
 
 <style>
-  .proj-card { background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px; padding: 15px; display: flex; flex-direction: column; gap: 10px; transition: 0.2s;}
-  .proj-card:hover { border-color: var(--text-muted); }
-  .proj-card.active { border-color: #00e5ff; box-shadow: 0 0 15px rgba(0,229,255,0.1); }
-  .proj-card h3 { margin: 0; font-size: 1.1rem; color: var(--text); }
-  .proj-card p { margin: 0; font-size: 0.8rem; color: var(--text-muted); }
-  .proj-actions { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border); }
-  .proj-badge { background: rgba(0,229,255,0.1); color: #00e5ff; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; }
-  /* Mobile: the AI setup card is taller than small viewports — let the
-     backdrop scroll instead of clipping the header/close button off-screen. */
+  /* The key dialog is taller than small screens: the backdrop scrolls. */
   @media (max-width: 640px) {
     #aiSetupModal { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px; }
-    #aiSetupModal .feedback-card { margin: 8px auto; max-width: 100% !important; }
+    #aiSetupModal .feedback-card { margin: 8px auto; max-width: 100% !important; max-height: none; }
   }
 </style>
 <div class="feedback-backdrop" id="timeMachineModal" role="dialog" aria-modal="true" aria-labelledby="timeMachineHeading" tabindex="-1" onclick="handleTimeMachineBackdrop(event)">
@@ -415,35 +407,35 @@
   </div>
 </div>
 <div class="feedback-backdrop" id="projectDashboard" role="dialog" aria-modal="true" aria-labelledby="projectDashboardHeading" tabindex="-1">
-  <div class="feedback-card" style="max-width: 800px; width: 90%;">
+  <div class="feedback-card" style="max-width:800px;">
     <div class="feedback-header">
       <h2 id="projectDashboardHeading"><i class="ph-bold ph-kanban"></i> Project Manager</h2>
       <button onclick="closeDashboard()" aria-label="Close dashboard"><i class="ph-bold ph-x"></i></button>
     </div>
     <div class="feedback-body">
-      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:20px;">
-          <p class="feedback-desc" style="margin:0; flex:1 1 230px;">Projects are saved in this browser only. To keep a copy or move to another computer, back them up, then import that ZIP there.</p>
+      <div class="proj-bar">
+          <p class="feedback-desc">Projects are saved in this browser only. To keep a copy or move to another computer, back them up, then import that ZIP there.</p>
           <button class="btn btn-compact btn-outline" onclick="backupProject(true)">Back Up All</button>
           <button class="btn btn-compact primary-btn" onclick="createNewProject()"><i class="ph-bold ph-plus"></i> New Project</button>
       </div>
-      <div id="projectGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:15px; max-height:60vh; overflow-y:auto; padding-right:5px;">
+      <div id="projectGrid">
           </div>
     </div>
   </div>
 </div>
-<div id="onboardOverlay" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
-  <div role="dialog" aria-modal="true" aria-labelledby="onboardTitle" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 26px 22px;max-width:400px;width:100%;color:var(--text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6);">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-      <h2 id="onboardTitle" style="margin:0;font-size:18px;font-weight:700;">Welcome to NitroIDE</h2>
-      <button id="onboardClose" aria-label="Dismiss onboarding" style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;padding:4px;">&times;</button>
+<div id="onboardOverlay" style="display:none;">
+  <div role="dialog" aria-modal="true" aria-labelledby="onboardTitle" class="onboard-card">
+    <div class="feedback-header">
+      <h2 id="onboardTitle">Welcome to NitroIDE</h2>
+      <button id="onboardClose" aria-label="Dismiss onboarding"><i class="ph-bold ph-x"></i></button>
     </div>
-    <p style="margin:0 0 16px;font-size:14px;color:var(--text-muted);">Type in any pane and the preview updates. Your work saves in this browser.</p>
-    <ol style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;">
-      <li><a id="onboardTemplateLink" href="?template=todo-app" style="color:var(--brand);font-weight:600;">1. Open a template</a><span style="color:var(--text-muted);font-size:13px;"> &mdash; start from a working app</span></li>
-      <li><button type="button" id="onboardShare" style="background:none;border:none;padding:0;font:inherit;color:var(--brand);font-weight:600;text-decoration:underline;cursor:pointer;">2. Get a share link</button><span style="color:var(--text-muted);font-size:13px;"> &mdash; or download the website, both in the top bar</span></li>
-      <li class="onboard-kbd"><span style="font-weight:600;">3. Press <kbd style="background:var(--input-bg);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-family:inherit;">Ctrl+K</kbd></span><span style="color:var(--text-muted);font-size:13px;"> &mdash; every command in one place</span></li>
+    <p>Type in any pane and the preview updates. Your work saves in this browser.</p>
+    <ol>
+      <li><a id="onboardTemplateLink" href="?template=todo-app">1. Open a template</a> &mdash; start from a working app</li>
+      <li><button type="button" id="onboardShare">2. Get a share link</button> &mdash; or download the website, both in the top bar</li>
+      <li class="onboard-kbd"><b>3. Press <kbd class="key">Ctrl+K</kbd></b> &mdash; every command in one place</li>
     </ol>
-    <button id="onboardDone" style="width:100%;background:#22d3ee;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;color:#09090b;cursor:pointer;">Start coding</button>
+    <button id="onboardDone" class="btn primary-btn">Start coding</button>
   </div>
 </div>
 <div class="feedback-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareHeading" tabindex="-1">
@@ -478,34 +470,34 @@
       <button onclick="deployCloseModal()" aria-label="Close deploy"><i class="ph-bold ph-x"></i></button>
     </div>
     <div class="feedback-body">
-      <div style="display:flex;gap:8px;margin-bottom:16px;">
+      <div class="deploy-tabs">
         <button id="deployTabGhBtn" class="filter-btn active" onclick="deploySwitchTab('github')">GitHub Pages</button>
         <button id="deployTabNlBtn" class="filter-btn" onclick="deploySwitchTab('netlify')">Netlify</button>
       </div>
-      <div id="deployTabGh">
-        <p class="feedback-desc" style="font-size:.82rem;">Free hosting at <strong>username.github.io/repo</strong>. Needs a classic personal access token with the <strong>repo</strong> scope (broad — it can touch all your repos, so use a short expiry).<br><a href="https://github.com/settings/tokens/new?scopes=repo&description=NitroIDE%20deploy" target="_blank" rel="noopener" style="color:#00e5ff;">Create token &rarr;</a></p>
-        <label for="ghToken" style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--text);">GitHub Token</label>
-        <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_..." style="width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:ui-monospace,monospace;font-size:.85rem;margin-bottom:12px;">
-        <label for="ghRepo" style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--text);">Repo / Site Name</label>
-        <input id="ghRepo" type="text" autocomplete="off" spellcheck="false" placeholder="my-awesome-site" style="width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:.9rem;margin-bottom:14px;">
+      <div id="deployTabGh" class="deploy-pane">
+        <p class="feedback-desc">Free hosting at <strong>username.github.io/repo</strong>. Needs a classic personal access token with the <strong>repo</strong> scope (broad — it can touch all your repos, so use a short expiry).<br><a href="https://github.com/settings/tokens/new?scopes=repo&description=NitroIDE%20deploy" target="_blank" rel="noopener">Create token &rarr;</a></p>
+        <label for="ghToken">GitHub Token</label>
+        <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_...">
+        <label for="ghRepo">Repo / Site Name</label>
+        <input id="ghRepo" type="text" autocomplete="off" spellcheck="false" placeholder="my-awesome-site">
         <button id="ghDeployBtn" class="btn btn-compact primary-btn" onclick="deployToGitHub()"><i class="ph-bold ph-rocket-launch"></i> Deploy to GitHub Pages</button>
       </div>
-      <div id="deployTabNl" style="display:none;">
-        <p class="feedback-desc" style="font-size:.82rem;">Free hosting at <strong>name.netlify.app</strong> with instant CDN. Needs a personal access token — note it has <strong>full account access</strong>, so use a short expiry and delete it after.<br><a href="https://app.netlify.com/user/applications/personal" target="_blank" rel="noopener" style="color:#00e5ff;">Create token &rarr;</a></p>
-        <label for="nlToken" style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--text);">Netlify Token</label>
-        <input id="nlToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste token..." style="width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-family:ui-monospace,monospace;font-size:.85rem;margin-bottom:12px;">
-        <label for="nlSite" style="display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--text);">Site Name (optional)</label>
-        <input id="nlSite" type="text" autocomplete="off" spellcheck="false" placeholder="leave empty for a random name" style="width:100%;box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:.9rem;margin-bottom:14px;">
+      <div id="deployTabNl" class="deploy-pane" style="display:none;">
+        <p class="feedback-desc">Free hosting at <strong>name.netlify.app</strong> with instant CDN. Needs a personal access token — note it has <strong>full account access</strong>, so use a short expiry and delete it after.<br><a href="https://app.netlify.com/user/applications/personal" target="_blank" rel="noopener">Create token &rarr;</a></p>
+        <label for="nlToken">Netlify Token</label>
+        <input id="nlToken" type="password" autocomplete="off" spellcheck="false" placeholder="Paste token...">
+        <label for="nlSite">Site Name (optional)</label>
+        <input id="nlSite" type="text" autocomplete="off" spellcheck="false" placeholder="leave empty for a random name">
         <button id="nlDeployBtn" class="btn btn-compact primary-btn" onclick="deployToNetlify()"><i class="ph-bold ph-rocket-launch"></i> Deploy to Netlify</button>
       </div>
-      <div id="deployLog" style="margin-top:14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 12px;max-height:180px;overflow-y:auto;font-family:ui-monospace,monospace;"></div>
+      <div id="deployLog" class="deploy-log"></div>
       <div id="deployResult"></div>
-      <p class="feedback-desc" style="font-size:.78rem;margin-top:12px;opacity:.7;">Your token goes only to GitHub/Netlify for this deploy and is cleared from the form after. It never goes to NitroIDE.</p>
+      <p class="fine-print">Your token goes only to GitHub/Netlify for this deploy and is cleared from the form after. It never goes to NitroIDE.</p>
     </div>
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="../script.js?v=312" defer></script>
+<script src="../script.js?v=313" defer></script>
 <script>
 // v27: mobile editor pass -----------------------------------------------
 // PWA install: header button when installable (no floating overlap on mobile),

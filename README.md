@@ -50,7 +50,20 @@ It does not run npm projects, TypeScript, back ends or other languages.
 
 ---
 
-## 🆕 What's New — v31.1 "The Accuracy Update" (December 2026)
+## 🆕 What's New — v31.2 "The Refinement Update" (December 2026)
+
+* **Code font** — The editor now shows code in JetBrains Mono, where every character has the same width. A site-wide style had replaced it with the font used for normal text.
+* **First line of code** — File names sit in their own strip above each editor. They used to cover the end of the first line.
+* **Homepage cards** — Text no longer disappears when you point at a card. The example shows below it, and sections no longer wait for scrolling before they appear.
+* **Preview background** — A page without its own background now previews on white, as it does after export. In dark theme it used to show black text on black.
+* **One design** — The editor, website, articles, docs and dialogs now share the same colours, type, spacing and controls in light and dark themes. Cyan marks what is active or linked.
+* **Calmer pages** — Glow, tilt, moving buttons and looping animations are gone.
+* **AI chat** — A suggested edit has a dashed outline until you apply it. Click the model name to change your key or model.
+* **Accessibility** — Better contrast in light theme, clearer keyboard focus, larger touch controls on phones, and wide code blocks can be scrolled with the keyboard.
+
+---
+
+## v31.1 "The Accuracy Update" (December 2026)
 
 * **Exports work offline** — The first time you open the editor, it now also stores the ZIP library. Before, ZIP export and backups failed without a connection unless you had used them once online.
 * **Articles that promised too much** — Eleven older articles described features NitroIDE does not have, including Vim mode, live collaboration, encrypted storage, monorepo support and Redux DevTools. They have been rewritten, along with the React and Tailwind guides, and each one says what was wrong.

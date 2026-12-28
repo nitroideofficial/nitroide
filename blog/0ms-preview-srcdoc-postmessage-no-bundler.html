@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">SYSTEM ARCHITECTURE • <time datetime="2026-09-26">September 26, 2026</time></div>
+    <div class="post-kicker">SYSTEM ARCHITECTURE • <time datetime="2026-09-26">September 26, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">A Live Preview With No Server: srcdoc + postMessage, No Bundler.</h1>
+    <h1>A Live Preview With No Server: srcdoc + postMessage, No Bundler.</h1>
 
     <p>In an IDE that runs your project on a cloud machine, the preview pipeline looks like this: keystroke → websocket → cloud container → bundler → HMR diff → back to your tab. Every hop adds milliseconds, and a cold container adds seconds. It's a good system. It's also a Rube Goldberg machine for the specific job of <em>showing you what your HTML looks like</em>.</p>
     <p>NitroIDE does the same job with one iframe and zero network. There is no network leg. Your code goes from keystroke to pixels inside a single browser tab. This post is the full architecture: how the preview is built, why it never flickers, and the tradeoffs I accepted to get there.</p>
@@ -67,7 +67,7 @@
     <p>The preview is a single <code>&lt;iframe&gt;</code>. The entire document — your HTML, your CSS in a <code>&lt;style&gt;</code> block, your JS in a <code>&lt;script&gt;</code> block, plus any CDN libraries you've injected — is assembled as one string and assigned to the iframe's <code>srcdoc</code> attribute.</p>
     <p>If you haven't used <code>srcdoc</code> much: it tells the browser "parse this string as a complete HTML document," in-process, synchronously. No HTTP request happens. Nothing is fetched, uploaded, or proxied. The first render is just:</p>
 
-    <div class="docs-code" style="border-color: #00e5ff; color: #e4e4e7;">
+    <div class="docs-code">
 <span class="code-comment">// The entire render pipeline:</span>
 iframe.<span class="code-attr">srcdoc</span> = documentText;
     </div>
@@ -78,7 +78,7 @@ iframe.<span class="code-attr">srcdoc</span> = documentText;
     <p>Setting <code>srcdoc</code> on the <em>live</em> frame works, but it has a visible cost: the browser tears down the old document and paints the new one, and between those two moments there's a white flash. On a preview that re-renders constantly, that flash is maddening.</p>
     <p>So NitroIDE never re-renders the live frame directly. Instead it builds a <em>second</em> iframe offscreen — absolutely positioned over the live one, <code>opacity: 0</code>, <code>pointer-events: none</code> — sets <code>srcdoc</code> on the hidden frame, and only swaps it in when the <code>load</code> event fires:</p>
 
-    <div class="docs-code" style="border-color: #00e5ff; color: #e4e4e7;">
+    <div class="docs-code">
 <span class="code-comment">// Double-buffering, applied to an iframe</span>
 <span class="code-keyword">const</span> next = document.<span class="code-func">createElement</span>(<span class="code-string">'iframe'</span>);
 next.<span class="code-func">setAttribute</span>(<span class="code-string">'sandbox'</span>, current.<span class="code-func">getAttribute</span>(<span class="code-string">'sandbox'</span>));
@@ -99,8 +99,8 @@ next.srcdoc = documentText;
     </ul>
     <p>HTML and JavaScript edits take the full rebuild path instead. Markup <em>used</em> to patch <code>document.body.innerHTML</code> in place, but that orphaned any DOM references the page's own scripts had cached — a clock's <code>getElementById</code> handles, for example — freezing live widgets on every keystroke. A clean rebuild is the only correct behavior for structural changes.</p>
 
-    <div class="pro-tip" style="border-color: rgba(0, 229, 255, 0.3); background: rgba(0, 229, 255, 0.05);">
-      <i class="ph-fill ph-lightning" style="color: #00e5ff;"></i>
+    <div class="pro-tip">
+      <i class="ph-fill ph-lightning"></i>
       <div>
         <p><strong>Why incremental matters:</strong> a full rebuild is cheap for the machine but expensive for <em>you</em> — it resets scroll, focus, and runtime state. Patching CSS in place keeps your context alive while you iterate on styles.</p>
       </div>
@@ -118,44 +118,44 @@ next.srcdoc = documentText;
     <p>Mid-session you can inject Tailwind or any CDN library with one click. Implementation-wise it's the boring kind of elegant: the library's <code>&lt;script&gt;</code>/<code>&lt;link&gt;</code> tags are just folded into the <code>srcdoc</code> document string before render. The browser fetches them like any normal page would. No proxy, no bundler plugin and no config file. For how edits reach a page that is already running, see <a href="hmr-without-a-bundler.html">HMR without a bundler</a>.</p>
 
     <h2>Why this beats the cloud pipeline on latency</h2>
-    <div style="overflow-x: auto; margin: 24px 0;">
-    <table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.92rem;">
+    <div class="table-wrap">
+    <table>
       <thead>
         <tr style="background: rgba(0,229,255,0.08);">
-          <th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);"></th>
-          <th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">Cloud IDE (container or VM)</th>
-          <th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">StackBlitz</th>
-          <th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #00e5ff;">NitroIDE</th>
+          <th></th>
+          <th>Cloud IDE (container or VM)</th>
+          <th>StackBlitz</th>
+          <th>NitroIDE</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Where code runs</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">A remote machine</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">WebContainers (WASM)</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Your tab</td>
+          <td>Where code runs</td>
+          <td>A remote machine</td>
+          <td>WebContainers (WASM)</td>
+          <td>Your tab</td>
         </tr>
         <tr>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Preview transport</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Websocket + HMR</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">In-browser Node</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);"><code>srcdoc</code> string</td>
+          <td>Preview transport</td>
+          <td>Websocket + HMR</td>
+          <td>In-browser Node</td>
+          <td><code>srcdoc</code> string</td>
         </tr>
         <tr>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Network leg</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No (but WASM boot cost)</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); color: #00e5ff;"><strong>None</strong></td>
+          <td>Network leg</td>
+          <td>Yes</td>
+          <td>No (but WASM boot cost)</td>
+          <td><strong>None</strong></td>
         </tr>
         <tr>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Cold start</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Seconds</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Seconds</td>
-          <td style="padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">None. The editor itself has to load once</td>
+          <td>Cold start</td>
+          <td>Seconds</td>
+          <td>Seconds</td>
+          <td>None. The editor itself has to load once</td>
         </tr>
       </tbody>
     </table>
-    <p style="font-size: 0.85rem; color: var(--text-muted); margin: 8px 0 0;">Reviewed 28 December 2026. CodeSandbox also offers browser-only sandboxes that do not use a remote machine.</p>
+    <p class="fine-print">Reviewed 28 December 2026. CodeSandbox also offers browser-only sandboxes that do not use a remote machine.</p>
     </div>
     <p>The honest footnote: no network does not mean no delay. NitroIDE waits 150 ms after a CSS edit and 500 ms after an HTML or JavaScript edit before it updates, and layout and paint still take time. <a href="measuring-feedback-loop.html">We measured</a> about 150 ms for CSS and 550 ms for HTML on a small page. But every <em>avoidable</em> millisecond (round trips, bundler transforms, container wake-ups) is gone, and the avoidable ones were always the big ones.</p>
 
@@ -172,10 +172,10 @@ next.srcdoc = documentText;
     <p>NitroIDE is free, no signup, and the preview described above is the actual product: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-09-26">nitroide.com</a>. If you want the security half of this story, the v25 hardening post covers the sandbox design, and the <a href="https://nitroide.com/changelog.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-09-26">full changelog</a> has the details. Questions about the architecture — there's a newsletter signup in the footer if you want these writeups in your inbox.</p>
 
     <!-- PERFECTLY CENTERED CTA BOX -->
-    <div style="background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Try the Live Preview.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Type, pause and watch it update. No bundler and no server.</p>
-      <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none;">Launch the IDE <i class="ph-bold ph-terminal-window"></i></a>
+    <div class="post-cta">
+      <h3>Try the Live Preview.</h3>
+      <p>Type, pause and watch it update. No bundler and no server.</p>
+      <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn">Launch the IDE <i class="ph-bold ph-terminal-window"></i></a>
     </div>
     <h2>Frequently asked questions</h2>
     <h3>How does the preview update so fast?</h3>
@@ -188,21 +188,21 @@ next.srcdoc = documentText;
     <p>User code in the preview that touches <code>localStorage</code> gets a <code>SecurityError</code> in every browser. That is the price of making share links safe by construction.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
-      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
-      <li><a href="offline-first-browser-ide-pwa.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Coding on a Plane: Offline HTML, CSS and JavaScript Checklist</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="zero-latency-local-browser-ide-architecture.html">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
+      <li><a href="browser-security-webcrypto-sandboxing-guide.html">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
+      <li><a href="offline-first-browser-ide-pwa.html">Coding on a Plane: Offline HTML, CSS and JavaScript Checklist</a></li>
       </ul>
     </div>
 

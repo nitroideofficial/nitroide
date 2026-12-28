@@ -81,22 +81,42 @@
 <div class="changelog-container" id="main">
   <h1 class="changelog-title">Changelog</h1>
   
-  <div class="newsletter-block" style="max-width: 640px; margin: 0 auto 40px; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-    <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-    <p style="margin: 0 0 16px; font-size: 14px; opacity: 0.65;">One short email when we publish. No spam, unsubscribe anytime.</p>
-    <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-      <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+  <div class="newsletter-block">
+    <p>Get new articles in your inbox</p>
+    <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+    <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+      <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+      <button type="submit">Subscribe</button>
     </form>
   </div>
 
   <div class="timeline">
 
-    <!-- V31.1 UPDATE -->
+    <!-- V31.2 UPDATE -->
     <div class="log-entry">
       <div class="log-dot"></div>
       <span class="log-date">December 2026</span>
-      <h2 class="log-version" id="v31.1">v31.1 <span class="log-badge">The Accuracy Update</span></h2>
+      <h2 class="log-version" id="v31.2">v31.2 <span class="log-badge">The Refinement Update</span></h2>
+      <div class="log-content">
+        <p class="changelog-desc">A visual refinement of the whole site and editor. Your projects, files and shortcuts work as before.</p>
+        <ul>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Code font:</strong> The editor now shows code in JetBrains Mono, where every character has the same width. A site-wide style had replaced it with the font used for normal text.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>First line of code:</strong> File names sit in their own strip above each editor. They used to cover the end of the first line.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Homepage cards:</strong> Text no longer disappears when you point at a card. The example shows below it, and sections no longer wait for scrolling before they appear.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Preview background:</strong> A page without its own background now previews on white, as it does after export. In dark theme it used to show black text on black.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>One design:</strong> The editor, website, articles, docs and dialogs now share the same colours, type, spacing and controls in light and dark themes. Cyan marks what is active or linked.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Calmer pages:</strong> Glow, tilt, moving buttons and looping animations are gone.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>AI chat:</strong> A suggested edit has a dashed outline until you apply it. Click the model name to change your key or model.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Accessibility:</strong> Better contrast in light theme, clearer keyboard focus, larger touch controls on phones, and wide code blocks can be scrolled with the keyboard.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- V31.1 UPDATE -->
+    <div class="log-entry">
+      <div class="log-dot dim"></div>
+      <span class="log-date">December 2026</span>
+      <h2 class="log-version dim-text" id="v31.1">v31.1 <span class="log-badge dim-badge">The Accuracy Update</span></h2>
       <div class="log-content">
         <p class="changelog-desc">This release corrects what the website says about the editor, and fixes one offline problem.</p>
         <ul>

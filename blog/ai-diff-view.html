@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #a78bfa; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-12-22">December 22, 2026</time></div>
+    <div class="post-kicker">ENGINEERING • <time datetime="2026-12-22">December 22, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-22">December 22, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-22">December 22, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The AI Diff View: How Surgical Edits Get Reviewed Before They Land.</h1>
+    <h1>The AI Diff View: How Surgical Edits Get Reviewed Before They Land.</h1>
 <p>Most AI coding tools have the same trust problem: the model proposes a change, and your choices are &quot;accept&quot; or &quot;reject&quot; based on a chat bubble. In NitroIDE, auto-apply is off by default — the stored preference has to be exactly <code>&#x27;1&#x27;</code> before anything lands without you — so the normal path is review first. Every AI code block and every surgical edit card carries a <strong>Diff</strong> button. This is what sits behind it, including the parts that are not finished.</p>
 <h2>A fourth editor that can&#x27;t touch your file</h2>
 <p>NitroIDE already runs three Monaco editors (HTML, CSS, JS). The diff view is a fourth, created on demand inside a modal:</p>
@@ -102,9 +102,9 @@ aiDiffEditor.setModel({ original: origModel, modified: modModel });</code></pre>
 </ul>
 <p>None of that makes the diff view decorative. It makes it <em>sized</em>: one extra editor, a preview that runs the real matcher, a refusal to guess, and an undo that exists before you need it. An AI edit you can inspect is a tool. One you can only accept is a slot machine.</p>
 <h2>Try it</h2>
-<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-22" style="color: #f97316; text-decoration: none;">nitroide.com</a></p>
+<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-22">nitroide.com</a></p>
 
-<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f97316; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 <h2>Frequently asked questions</h2>
 <h3>Can reviewing an AI diff in NitroIDE change my file?</h3>
 <p>No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file.</p>
@@ -114,21 +114,21 @@ aiDiffEditor.setModel({ original: origModel, modified: modModel });</code></pre>
 <p>Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only.</p>
 
         <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="console-panel-sandboxed-iframe.html" style="color: #f97316; text-decoration: none; font-weight: 500;">Building a Console Panel That Talks to a Sandboxed Iframe</a></li>
-      <li><a href="share-link-threat-model.html" style="color: #f97316; text-decoration: none; font-weight: 500;">The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You</a></li>
-      <li><a href="one-file-three-panes.html" style="color: #f97316; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="console-panel-sandboxed-iframe.html">Building a Console Panel That Talks to a Sandboxed Iframe</a></li>
+      <li><a href="share-link-threat-model.html">The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You</a></li>
+      <li><a href="one-file-three-panes.html">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
       </ul>
     </div>
 

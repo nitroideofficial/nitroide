@@ -53,29 +53,29 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
     
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">EDUCATION &amp; ONBOARDING • <time datetime="2026-07-17">July 17, 2026</time></div>
+    <div class="post-kicker">EDUCATION &amp; ONBOARDING • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">A Free Online IDE for Students: What It Does, and When to Use Something Else.</h1>
+    <h1>A Free Online IDE for Students: What It Does, and When to Use Something Else.</h1>
     
     <!-- THE ARTICLE CONTENT -->
 <p><strong>Short answer:</strong> NitroIDE suits a class or bootcamp unit on HTML, CSS and JavaScript. It opens in a browser tab, needs no account and keeps working offline after the first visit. It does not run Python, Java or a back end, and two people cannot edit the same project live.</p>
 <p><strong>Correction, 28 December 2026:</strong> an earlier version of this article described free live collaboration between classmates. NitroIDE has no live collaboration. The article has been rewritten.</p>
 <h2>Is it right for your course?</h2>
-<div style="overflow-x: auto; margin: 20px 0;">
-<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
-<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Your course uses</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Use NitroIDE?</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Otherwise consider</th></tr></thead>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Your course uses</th><th scope="col">Use NitroIDE?</th><th scope="col">Otherwise consider</th></tr></thead>
 <tbody>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">HTML, CSS and JavaScript pages</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Yes</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"></td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Simple React or Tailwind 3 examples</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Yes, with a connection for React</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A local setup once you need npm packages</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Python, Java, C or databases</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">No</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A cloud IDE or compiler that runs those languages</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Live pair programming</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">No</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A tool built for shared editing</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Grading, classes and progress tracking</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">No</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A classroom platform such as CodeHS</td></tr>
+<tr><td>HTML, CSS and JavaScript pages</td><td>Yes</td><td></td></tr>
+<tr><td>Simple React or Tailwind 3 examples</td><td>Yes, with a connection for React</td><td>A local setup once you need npm packages</td></tr>
+<tr><td>Python, Java, C or databases</td><td>No</td><td>A cloud IDE or compiler that runs those languages</td></tr>
+<tr><td>Live pair programming</td><td>No</td><td>A tool built for shared editing</td></tr>
+<tr><td>Grading, classes and progress tracking</td><td>No</td><td>A classroom platform such as CodeHS</td></tr>
 </tbody>
 </table>
 </div>
@@ -119,21 +119,21 @@
 <p>Yes. There is no paid plan and no account.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="best-online-ide-free-2026-comparison.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE</a></li>
-      <li><a href="templates-gallery-tour.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">12 Starters, Zero Blank Pages: Template Gallery Tour</a></li>
-      <li><a href="migrate-replit-to-nitroide-tutorial.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Move a Project from Replit to NitroIDE (Manual Guide)</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="best-online-ide-free-2026-comparison.html">6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE</a></li>
+      <li><a href="templates-gallery-tour.html">12 Starters, Zero Blank Pages: Template Gallery Tour</a></li>
+      <li><a href="migrate-replit-to-nitroide-tutorial.html">Move a Project from Replit to NitroIDE (Manual Guide)</a></li>
       </ul>
     </div>
 

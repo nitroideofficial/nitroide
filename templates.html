@@ -42,36 +42,6 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css">
   </noscript>
 
-  <style>
-    .tpl-hero { text-align: center; padding: 90px 20px 30px; max-width: 760px; margin: 0 auto; }
-    .tpl-hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -2px; margin-bottom: 14px; color: var(--text); }
-    .tpl-hero h1 span { background: linear-gradient(90deg, #00e5ff, #bb9af7); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .tpl-hero p { color: var(--text-muted); font-size: 1.05rem; }
-    .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; max-width: 1200px; margin: 40px auto 90px; padding: 0 20px; }
-    .tpl-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 12px; transition: transform .25s, border-color .25s, box-shadow .25s; }
-    .tpl-card:hover { transform: translateY(-5px); border-color: rgba(0, 229, 255, .45); box-shadow: 0 18px 45px rgba(0, 0, 0, .45); }
-    .tpl-icon { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; color: #00e5ff; background: rgba(0, 229, 255, .08); border: 1px solid rgba(0, 229, 255, .22); }
-    .tpl-card h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -.5px; color: var(--text); margin: 0; }
-    .tpl-card p { color: var(--text-muted); font-size: .95rem; flex: 1; margin: 0; }
-    .tpl-slug { font-family: "JetBrains Mono", monospace; font-size: .75rem; color: var(--text-muted); opacity: .7; }
-    .tpl-open { display: inline-flex; align-items: center; gap: 8px; justify-content: center; background: var(--accent); color: var(--bg); font-weight: 700; padding: 12px 20px; border-radius: 999px; text-decoration: none; transition: opacity .2s, transform .2s; }
-    .tpl-open:hover { opacity: .9; transform: scale(1.02); }
-    .tpl-note { text-align: center; color: var(--text-muted); font-size: .9rem; max-width: 640px; margin: -50px auto 90px; padding: 0 20px; }
-
-    .tpl-thumb { display: block; margin: -28px -28px 16px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); aspect-ratio: 1200 / 630; background: #0b0e14; }
-    .tpl-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .tpl-filters { max-width: 1200px; margin: 10px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-    .tpl-search { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 0 18px; height: 46px; min-width: 260px; flex: 1; max-width: 380px; box-sizing: border-box; }
-    .tpl-search i { color: var(--text-muted); font-size: 1rem; }
-    .tpl-search input { flex: 1; min-width: 0; height: 100%; background: none; border: none; outline: none; color: var(--text); font-size: .92rem; font-family: inherit; padding: 0; margin: 0; }
-    .tpl-search input::placeholder { color: var(--text-muted); }
-    .tpl-pills { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tpl-pill { background: var(--card); border: 1px solid var(--border); color: var(--text-muted); border-radius: 999px; padding: 10px 18px; font-size: .9rem; font-weight: 600; cursor: pointer; transition: all .2s; font-family: inherit; }
-    .tpl-pill:hover { border-color: rgba(0,229,255,.45); color: var(--text); }
-    .tpl-pill.active { background: var(--accent); color: var(--bg); border-color: transparent; }
-    .tpl-empty { text-align: center; color: var(--text-muted); padding: 40px 20px 90px; font-size: 1rem; }
-    @media (max-width: 640px) { .tpl-filters { flex-direction: column; align-items: stretch; } .tpl-search { max-width: none; } }
-  </style>
 
   <script type="application/ld+json">
   {
@@ -251,16 +221,16 @@
   <p class="tpl-empty" id="tplEmpty" hidden>No templates match your search. Try a different keyword.</p>
 
   <p class="tpl-note">Every template is three files — <code>index.html</code>, <code>style.css</code> and <code>script.js</code> — that load straight into the editor. Remix them freely; everything runs locally in your browser.</p>
-  <p class="tpl-note" style="margin-top: -60px;">Have a starter worth sharing? <a href="https://github.com/nitroideofficial/nitroide/issues/new" style="color: var(--brand);">Submit a template</a> via a GitHub issue.</p>
+  <p class="tpl-note">Have a starter worth sharing? <a href="https://github.com/nitroideofficial/nitroide/issues/new">Submit a template</a> via a GitHub issue.</p>
 
-  <section class="content-section reveal-5" aria-label="Submit your template">
+  <section class="content-section tpl-guide reveal-5" aria-label="Submit your template">
     <div class="section-header">
       <h2>Submit your template.</h2>
       <p class="about-hero-subtitle">Built a starter worth sharing? You do not need to send us any files. Open your project in NitroIDE with a share link — <code>?gist=YOUR_GIST_ID</code> for a GitHub Gist, or <code>?url=YOUR_RAW_FILE_URL</code> for any publicly accessible raw file URL — then share that link in a GitHub issue on the NitroIDE repository and we will take a look. Templates that ship stay free, in the browser, and remixable like the rest of the gallery.</p>
     </div>
   </section>
 
-  <section class="content-section reveal-5" aria-label="How templates work" style="margin-top: 56px;">
+  <section class="content-section tpl-guide reveal-5" aria-label="How templates work" style="margin-top: 56px;">
     <div class="section-header">
       <h2>How templates work.</h2>
       <p class="about-hero-subtitle" style="margin-top: 8px; max-width: 640px;">Pick a starting point, not a blank page. Each template opens directly in the NitroIDE workspace with all three files loaded and the preview running — websites, apps and tools, and small experiments, all remixable and exportable.</p>
@@ -294,7 +264,7 @@
 
 <!-- Phase C CTA band -->
 <section class="container">
-  <div class="section-header content-section reveal-5">
+  <div class="section-header content-section tpl-guide tpl-end reveal-5">
     <h2>Remix one right now.</h2>
     <a href="tools/codebox.html" class="btn-launch magnetic-btn primary-btn">Open in NitroIDE <i class="ph-bold ph-terminal"></i></a>
   </div>

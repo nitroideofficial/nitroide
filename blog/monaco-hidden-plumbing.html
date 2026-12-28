@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #8b5cf6; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">EDITOR • <time datetime="2026-12-03">December 3, 2026</time></div>
+    <div class="post-kicker">EDITOR • <time datetime="2026-12-03">December 3, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs.</h1>
+    <h1>The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs.</h1>
 
 <p>NitroIDE's editor is Monaco — the same core VS Code uses. I didn't build an editor; I adopted one. That choice gave me an enormous amount for free, and it quietly set the terms for everything around it: about 15 MB of files on disk, four background workers, an AMD loader, and a load-failure mode that still shows up in my error tracker. Here is the plumbing, piece by piece — what Monaco hands you, what NitroIDE configures, and what it all costs.</p>
 
@@ -97,9 +97,9 @@
 <p>Building a tokenizer, a completion engine, a find widget, and folding from scratch would have been the whole product. Adopting Monaco meant the editor was done on day one, and the real editor work became plumbing: themes, workers, manual layout, failure handling, and knowing exactly where Monaco ends and NitroIDE begins. Everything users experience as "the editor" is Monaco defaults plus about fifteen options and a plugin. The plumbing is the product's real editor work — and most of it is deciding what to leave alone.</p>
 
 <h2>Try it</h2>
-<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-03" style="color: #8b5cf6; text-decoration: none;">nitroide.com</a></p>
+<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-03">nitroide.com</a></p>
 
-<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #8b5cf6; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
 <h2>Frequently asked questions</h2>
 <h3>Why is automaticLayout off in NitroIDE?</h3>
@@ -110,21 +110,21 @@
 <p>There is no editor — plain textareas were replaced by Monaco outright, so there is no fallback editor. The mitigation is a single session-guarded auto-reload, then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry, and the planned Monaco upgrade is deferred because the data doesn't prove it would fix it.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="codebox-engine.html" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
-      <li><a href="fast-on-a-4-gb-machine.html" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE</a></li>
-      <li><a href="error-messages-that-teach.html" style="color: #8b5cf6; text-decoration: none; font-weight: 500;">Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="codebox-engine.html">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
+      <li><a href="fast-on-a-4-gb-machine.html">How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE</a></li>
+      <li><a href="error-messages-that-teach.html">Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes</a></li>
       </ul>
     </div>
 

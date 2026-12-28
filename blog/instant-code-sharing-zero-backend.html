@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #22d3ee; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">NO-SERVER ARCHITECTURE • <time datetime="2026-09-29">September 29, 2026</time></div>
+    <div class="post-kicker">NO-SERVER ARCHITECTURE • <time datetime="2026-09-29">September 29, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">I deleted my share backend and replaced it with a URL.</h1>
+    <h1>I deleted my share backend and replaced it with a URL.</h1>
 
     <p>Every "share" feature you've ever used is really three servers in a trench coat: a database to store the thing, an auth system to gate it, and an API to move it around. When I set out to add code sharing to NitroIDE, I had a problem: NitroIDE has no servers that store your code. The whole IDE runs in your browser — editor, live preview, console — no code telemetry. So I did the dumbest thing that could possibly work: I stuffed the entire shared project <em>into the URL itself</em>.</p>
     <p>It worked so well I never built the backend.</p>
@@ -66,7 +66,7 @@
     <h2>The 30-second pitch</h2>
     <p>Open NitroIDE, write some code, hit "Copy share link." What you get looks like this:</p>
 
-    <div class="docs-code" style="border-color: #22d3ee; color: #e4e4e7;">
+    <div class="docs-code">
 nitroide.com/tools/codebox.html?code=eJx…(a few thousand characters)…
     </div>
 
@@ -98,10 +98,10 @@ nitroide.com/tools/codebox.html?code=eJx…(a few thousand characters)…
     <p>NitroIDE is free, no signup, and the share engine described above is the actual product: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-09-29">nitroide.com</a>. Creating a link uploads nothing. Opening one sends the address, including the compressed code, to our web host, and we do not store it. Questions about the architecture — there's a newsletter signup in the footer if you want these writeups in your inbox.</p>
 
     <!-- PERFECTLY CENTERED CTA BOX -->
-    <div style="background: rgba(34, 211, 238, 0.05); border: 1px solid rgba(34, 211, 238, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Share code without a server.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Compress, encode, copy a link. Your code runs only in your browser.</p>
-      <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none;">Launch the IDE <i class="ph-bold ph-terminal-window"></i></a>
+    <div class="post-cta">
+      <h3>Share code without a server.</h3>
+      <p>Compress, encode, copy a link. Your code runs only in your browser.</p>
+      <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn">Launch the IDE <i class="ph-bold ph-terminal-window"></i></a>
     </div>
     <h2>Frequently asked questions</h2>
     <h3>How do NitroIDE share links work?</h3>
@@ -114,21 +114,21 @@ nitroide.com/tools/codebox.html?code=eJx…(a few thousand characters)…
     <p>No — nothing is stored or logged, so open counts aren't tracked. (Page-view)</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Live Preview Without a Server: srcdoc + postMessage</a></li>
-      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html">Live Preview Without a Server: srcdoc + postMessage</a></li>
+      <li><a href="browser-security-webcrypto-sandboxing-guide.html">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
       </ul>
     </div>
 

@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #3178c6; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">COMPARISONS • <time datetime="2026-11-13">November 13, 2026</time></div>
+    <div class="post-kicker">COMPARISONS • <time datetime="2026-11-13">November 13, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-11-13">November 13, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-11-13">November 13, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">TypeScript Online: What Compiles It, and What Only Checks It.</h1>
+    <h1>TypeScript Online: What Compiles It, and What Only Checks It.</h1>
 
 <p>If you searched for a TypeScript online compiler and landed here, here is the honest answer in one line: NitroIDE does not compile TypeScript. It has no <code>tsc</code>, no emit step, and it can't open a <code>.ts</code> file. If compiling is what you came for, you are thirty seconds from the tool that does it — and it isn't this one. This page exists to tell you which tool that is, and to say plainly what NitroIDE is actually good for once your code exists.</p>
 
@@ -67,7 +67,7 @@
 
 <h2>What NitroIDE actually does with TypeScript</h2>
 <p>Here is the true part, stated plainly. The JavaScript pane in NitroIDE is powered by Monaco's TypeScript language service — the same engine that powers VS Code. That buys you three real things while you type: red squiggles under type errors the moment you make them, autocomplete that knows the shapes of the values you're working with, and hover tooltips that show you a function's signature. Write a function, call it with the wrong type, and the editor flags it before you ever run anything:</p>
-<pre style="overflow-x: auto; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><code>function greet(name: string): string {
+<pre><code>function greet(name: string): string {
   return `Hello, ${name}!`;
 }
 
@@ -77,7 +77,7 @@ greet(42); // red squiggle: Argument of type 'number' is not
 
 <h2>Compile it for real: the TS Playground, in two minutes</h2>
 <p>The official TS Playground is the browser tool for this job, and it's free. Open <a href="https://www.typescriptlang.org/play" target="_blank" rel="noopener">typescriptlang.org/play</a>, paste your code, and watch the JavaScript it compiles to appear in the panel beside it. Take the example above — the Playground turns it into:</p>
-<pre style="overflow-x: auto; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><code>function greet(name) {
+<pre><code>function greet(name) {
   return `Hello, ${name}!`;
 }</code></pre>
 <p>The types are gone — that's what compiling does — and you can run the result right there. One file, nothing to install, no account. That is what an online TypeScript compiler actually looks like, and the Playground is the honest answer to the search that brought you here.</p>
@@ -91,29 +91,29 @@ greet(42); // red squiggle: Argument of type 'number' is not
 <p>Don't paste TypeScript into NitroIDE's JavaScript pane and expect it to run. The file creator takes <code>.html</code>, <code>.css</code> and <code>.js</code> files only — anything else is rejected with "Only .js, .css, and .html files supported." And the code itself won't survive the trip either: a type annotation like <code>const x: number = 1</code> is a syntax error to the JavaScript parser, so the preview breaks. That breakage is the tool working as designed, not a bug. If you want a scratchpad for TypeScript, the Playground holds it. What NitroIDE gives you is the checked JavaScript and the page around it, not the compilation.</p>
 
 <h2>The honest comparison</h2>
-<div style="overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
-<table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.92rem;">
+<div class="table-wrap">
+<table>
 <thead>
 <tr style="background: rgba(49,120,198,0.08);">
-<th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);"></th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">TS Playground</th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">StackBlitz</th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">Local tsc</th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">NitroIDE</th>
+<th></th><th>TS Playground</th><th>StackBlitz</th><th>Local tsc</th><th>NitroIDE</th>
 </tr>
 </thead>
 <tbody>
-<tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Compiles TypeScript</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, in the browser</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, real Node in the browser</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, on your machine</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No — type-checks only (noEmit)</td></tr>
-<tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Runs the result</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, in the Playground</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, full dev server</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, with Node</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Runs JavaScript only</td></tr>
-<tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Multi-file projects</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No — single file</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes — HTML, CSS, JS files</td></tr>
-<tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Needs installing</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes — Node.js + npm</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td></tr>
-<tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Needs an account</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No for basic use</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td></tr>
-<tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Best for</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Compiling a snippet fast</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">A real project, no setup</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Serious local development</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Type-checked JavaScript and the page around it</td></tr>
+<tr><td>Compiles TypeScript</td><td>Yes, in the browser</td><td>Yes, real Node in the browser</td><td>Yes, on your machine</td><td>No — type-checks only (noEmit)</td></tr>
+<tr><td>Runs the result</td><td>Yes, in the Playground</td><td>Yes, full dev server</td><td>Yes, with Node</td><td>Runs JavaScript only</td></tr>
+<tr><td>Multi-file projects</td><td>No — single file</td><td>Yes</td><td>Yes</td><td>Yes — HTML, CSS, JS files</td></tr>
+<tr><td>Needs installing</td><td>No</td><td>No</td><td>Yes — Node.js + npm</td><td>No</td></tr>
+<tr><td>Needs an account</td><td>No</td><td>No for basic use</td><td>No</td><td>No</td></tr>
+<tr><td>Best for</td><td>Compiling a snippet fast</td><td>A real project, no setup</td><td>Serious local development</td><td>Type-checked JavaScript and the page around it</td></tr>
 </tbody>
 </table>
 </div>
 <p>The pattern to take from that table is a pipeline, not a rivalry: the Playground compiles the snippet, StackBlitz grows it into a project, local <code>tsc</code> runs it for real — and NitroIDE builds the page people actually use, with TypeScript-grade checking on the JavaScript inside it. No one tool in that row does the whole job, and the honest article is the one that says so instead of pretending its own tool is the whole pipeline.</p>
 
 <h2>Try it</h2>
-<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=typescript-2026-11-13" style="color: #3178c6; text-decoration: none;">nitroide.com</a></p>
+<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=typescript-2026-11-13">nitroide.com</a></p>
 
-<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #3178c6; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+<p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
 <h2>Frequently asked questions</h2>
 <h3>Does NitroIDE compile TypeScript?</h3>
@@ -124,21 +124,21 @@ greet(42); // red squiggle: Argument of type 'number' is not
 <p>The official TS Playground at typescriptlang.org/play. Paste your code, it compiles to JavaScript in the panel, and you can run it right there — single file, free, no account. For a multi-file project, use StackBlitz.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="prototype-react-vue-typescript-browser-cdn-guide.html" style="color: #3178c6; text-decoration: none; font-weight: 500;">Prototype React, Vue &amp; TypeScript — No Build Step | NitroIDE</a></li>
-      <li><a href="privacy-as-a-feature.html" style="color: #3178c6; text-decoration: none; font-weight: 500;">Privacy as a Feature: What Stays on Your Device</a></li>
-      <li><a href="codebox-engine.html" style="color: #3178c6; text-decoration: none; font-weight: 500;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="prototype-react-vue-typescript-browser-cdn-guide.html">Prototype React, Vue &amp; TypeScript — No Build Step | NitroIDE</a></li>
+      <li><a href="privacy-as-a-feature.html">Privacy as a Feature: What Stays on Your Device</a></li>
+      <li><a href="codebox-engine.html">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
       </ul>
     </div>
 

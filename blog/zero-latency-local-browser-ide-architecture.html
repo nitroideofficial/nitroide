@@ -53,29 +53,29 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
     
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">SYSTEM ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
+    <div class="post-kicker">SYSTEM ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Browser IDE Architecture: How NitroIDE Runs Your Code Without a Server.</h1>
+    <h1>Browser IDE Architecture: How NitroIDE Runs Your Code Without a Server.</h1>
     
     <!-- THE ARTICLE CONTENT -->
 <p><strong>Short answer:</strong> NitroIDE is a static website. The editor, the preview and the storage all run in your browser. Nothing you type has to travel to a server to be edited, run or saved.</p>
 <p><strong>Correction, 28 December 2026:</strong> an earlier version of this article called this "zero latency" and said projects were stored in IndexedDB. There is a short, deliberate delay before each preview, and projects are stored in localStorage. The article has been rewritten.</p>
 <h2>The five parts</h2>
-<div style="overflow-x: auto; margin: 20px 0;">
-<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
-<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Part</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">What it does</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Where it runs</th></tr></thead>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Part</th><th scope="col">What it does</th><th scope="col">Where it runs</th></tr></thead>
 <tbody>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Monaco</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Editing, autocomplete, error checking</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">The page, plus background workers</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Builder</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Joins your files into one HTML document</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">The page</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Preview</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Runs that document</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A sandboxed iframe</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Storage</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Saves projects, history and settings</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">localStorage</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Service worker</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Opens the editor offline</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A background worker</td></tr>
+<tr><td>Monaco</td><td>Editing, autocomplete, error checking</td><td>The page, plus background workers</td></tr>
+<tr><td>Builder</td><td>Joins your files into one HTML document</td><td>The page</td></tr>
+<tr><td>Preview</td><td>Runs that document</td><td>A sandboxed iframe</td></tr>
+<tr><td>Storage</td><td>Saves projects, history and settings</td><td>localStorage</td></tr>
+<tr><td>Service worker</td><td>Opens the editor offline</td><td>A background worker</td></tr>
 </tbody>
 </table>
 </div>
@@ -118,21 +118,21 @@
 <p>Close to it. NitroIDE waits 150 ms after a CSS edit and 500 ms after an HTML or JavaScript edit, then updates.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="codebox-engine.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
-      <li><a href="measuring-feedback-loop.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End</a></li>
-      <li><a href="preview-sandbox-shared-links.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="codebox-engine.html">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
+      <li><a href="measuring-feedback-loop.html">Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End</a></li>
+      <li><a href="preview-sandbox-shared-links.html">How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects</a></li>
       </ul>
     </div>
 

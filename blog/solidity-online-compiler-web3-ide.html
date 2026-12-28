@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #6366f1; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">COMPARISONS • <time datetime="2026-11-12">November 12, 2026</time></div>
+    <div class="post-kicker">COMPARISONS • <time datetime="2026-11-12">November 12, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-11-12">November 12, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-11-12">November 12, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Compile Solidity in Remix. Build the Frontend Here.</h1>
+    <h1>Compile Solidity in Remix. Build the Frontend Here.</h1>
 
 <p>If you searched for a Solidity online compiler and landed here, here is the honest answer in one line: NitroIDE does not compile Solidity. It can't open a <code>.sol</code> file, it has no compiler, no EVM, and no deploy button. If compiling is what you came for, you are thirty seconds from the tool that does it — and it isn't this one. This page exists to tell you which tool that is, and to say plainly what NitroIDE is actually good for once your contract exists.</p>
 
@@ -67,7 +67,7 @@
 
     <h2>Compile it in Remix, in five minutes</h2>
     <p>Remix IDE is the browser tool for this job, and it's free. Open <a href="https://remix.ethereum.org/" target="_blank" rel="noopener">remix.ethereum.org</a>, create a new file called <code>Storage.sol</code>, and paste this in:</p>
-    <pre style="overflow-x: auto; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><code>// SPDX-License-Identifier: MIT
+    <pre><code>// SPDX-License-Identifier: MIT
 pragma solidity ^0.8.0;
 
 contract Storage {
@@ -90,7 +90,7 @@ contract Storage {
     <h2>Where NitroIDE actually fits: the frontend</h2>
     <p>Once your contract is deployed, the thing most Solidity developers still need is a page that talks to it — a button that reads a value, a form that writes one. That page is plain HTML and JavaScript, and that is exactly what NitroIDE is built for. You write the page, preview it live, share it as a link, or export the whole thing as a ZIP. The contract stays where it belongs — compiled in Remix — and the frontend lives here.</p>
     <p>The pattern is short. Load ethers.js v6 from a CDN, connect to the wallet, and call the contract:</p>
-    <pre style="overflow-x: auto; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><code>&lt;script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"&gt;&lt;/script&gt;
+    <pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"&gt;&lt;/script&gt;
 &lt;script&gt;
   async function readValue() {
     const provider = new ethers.BrowserProvider(window.ethereum);
@@ -110,28 +110,28 @@ contract Storage {
     <p>Don't paste Solidity into NitroIDE's JavaScript pane and expect it to run. The editor takes <code>.html</code>, <code>.css</code> and <code>.js</code> files only, so your contract gets treated as JavaScript — and Solidity is not JavaScript. The preview will try to run it as JavaScript, it will break, and that breakage is the tool working as designed, not a bug. If you want a scratchpad for contract code, any text editor will hold it. What NitroIDE gives you is the page around the contract, not the contract itself.</p>
 
     <h2>The honest comparison</h2>
-    <div style="overflow-x: auto; margin: 24px 0; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
-    <table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 0.92rem;">
+    <div class="table-wrap">
+    <table>
       <thead>
         <tr style="background: rgba(99,102,241,0.08);">
-          <th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);"></th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">Remix IDE</th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">Hardhat</th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">Foundry</th><th style="text-align: left; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.1);">NitroIDE</th>
+          <th></th><th>Remix IDE</th><th>Hardhat</th><th>Foundry</th><th>NitroIDE</th>
         </tr>
       </thead>
       <tbody>
-        <tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Compiles Solidity</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, in the browser</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, locally</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, locally</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td></tr>
-        <tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Deploys to a chain</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, Remix VM + injected wallet</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, scripts + local network</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes, forge script</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td></tr>
-        <tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Needs installing</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes — Node.js + npm</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Yes — install forge</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td></tr>
-        <tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Needs an account</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">No</td></tr>
-        <tr><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); font-weight: 600;">Best for</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Compiling and testing a contract fast</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Serious local development and tests</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">Fast local testing, Solidity-native tests</td><td style="padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.06);">The dApp frontend that talks to your contract</td></tr>
+        <tr><td>Compiles Solidity</td><td>Yes, in the browser</td><td>Yes, locally</td><td>Yes, locally</td><td>No</td></tr>
+        <tr><td>Deploys to a chain</td><td>Yes, Remix VM + injected wallet</td><td>Yes, scripts + local network</td><td>Yes, forge script</td><td>No</td></tr>
+        <tr><td>Needs installing</td><td>No</td><td>Yes — Node.js + npm</td><td>Yes — install forge</td><td>No</td></tr>
+        <tr><td>Needs an account</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+        <tr><td>Best for</td><td>Compiling and testing a contract fast</td><td>Serious local development and tests</td><td>Fast local testing, Solidity-native tests</td><td>The dApp frontend that talks to your contract</td></tr>
       </tbody>
     </table>
     </div>
     <p>The pattern to take from that table is a pipeline, not a rivalry: Remix compiles it, Hardhat or Foundry grows it, NitroIDE builds the page people actually use. No one tool in that row does the whole job, and the honest article is the one that says so instead of pretending its own tool is the whole pipeline.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=solidity-2026-11-12" style="color: #6366f1; text-decoration: none;">nitroide.com</a></p>
+    <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=solidity-2026-11-12">nitroide.com</a></p>
 
-    <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #6366f1; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+    <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
     <h2>Frequently asked questions</h2>
     <h3>Does NitroIDE compile Solidity?</h3>
@@ -143,21 +143,21 @@ contract Storage {
 
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="privacy-as-a-feature.html" style="color: #6366f1; text-decoration: none; font-weight: 500;">Privacy as a Feature: What Stays on Your Device</a></li>
-      <li><a href="export-to-zip.html" style="color: #6366f1; text-decoration: none; font-weight: 500;">Export to ZIP: From Browser Session to Deployed Site</a></li>
-      <li><a href="no-server-architecture.html" style="color: #6366f1; text-decoration: none; font-weight: 500;">No-Server IDE: Your Code Runs Only in Your Browser</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="privacy-as-a-feature.html">Privacy as a Feature: What Stays on Your Device</a></li>
+      <li><a href="export-to-zip.html">Export to ZIP: From Browser Session to Deployed Site</a></li>
+      <li><a href="no-server-architecture.html">No-Server IDE: Your Code Runs Only in Your Browser</a></li>
       </ul>
     </div>
 

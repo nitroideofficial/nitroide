@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #f472b6; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">WEB SECURITY • <time datetime="2026-10-03">October 3, 2026</time></div>
+    <div class="post-kicker">WEB SECURITY • <time datetime="2026-10-03">October 3, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-10-03">October 3, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-10-03">October 3, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">postMessage Sanitizer: A Recipe for Building iframe Tools</h1>
+    <h1>postMessage Sanitizer: A Recipe for Building iframe Tools</h1>
 
     <p>When I security-audited NitroIDE for the v25 release, the worst hole I found wasn't in the iframe sandbox. It was in the trust my own parent page placed in its own iframe.</p>
 
@@ -69,7 +69,7 @@
     <h2>Step 1: check the origin — then assume the message is still hostile</h2>
     <p>Every <code>postMessage</code> tutorial tells you to validate <code>event.origin</code>. Do that. It's necessary. It's just not sufficient.</p>
 
-    <div class="docs-code" style="border-color: #f472b6; color: #e4e4e7;">
+    <div class="docs-code">
 <span class="code-func">window</span>.<span class="code-func">addEventListener</span>(<span class="code-string">"message"</span>, (event) => {<br>
 &nbsp;&nbsp;<span class="code-keyword">if</span> (event.origin !== window.location.origin) <span class="code-keyword">return</span>;<br>
 &nbsp;&nbsp;<span class="code-comment">// Origin is trusted. The payload is not.</span><br>
@@ -83,7 +83,7 @@
     <p>The golden rule: a message payload must never be concatenated into HTML. The old code did exactly that — building console rows with template literals around payload fields. The fix is structural, not a bigger regex: serialize to <strong>tokens</strong>, not HTML.</p>
     <p>On the iframe side, serialize every console entry as a typed token list:</p>
 
-    <div class="docs-code" style="border-color: #f472b6; color: #e4e4e7;">
+    <div class="docs-code">
 <span class="code-comment">// iframe side: produce tokens, never markup</span><br>
 <span class="code-keyword">function</span> <span class="code-func">serializeConsoleEntry</span>(entry) {<br>
 &nbsp;&nbsp;<span class="code-keyword">return</span> entry.parts.<span class="code-func">map</span>((part) => ({<br>
@@ -96,7 +96,7 @@
 
     <p>On the parent side, render tokens against a strict allowlist:</p>
 
-    <div class="docs-code" style="border-color: #f472b6; color: #e4e4e7;">
+    <div class="docs-code">
 <span class="code-comment">// parent side: render from an allowlist, never innerHTML</span><br>
 <span class="code-keyword">const</span> ALLOWED_CLASSES = <span class="code-keyword">new</span> <span class="code-func">Set</span>([<span class="code-string">"log-error"</span>, <span class="code-string">"log-warn"</span>, <span class="code-string">"log-info"</span>, <span class="code-string">"log-dim"</span>]);<br>
 <br>
@@ -134,9 +134,9 @@
     <p>Denylist thinking fails here. You cannot enumerate every way HTML can execute JavaScript — the list of event handlers, SVG tricks, and parser quirks grows faster than your regex. Allowlists survive because they default to <em>doing nothing</em>: unknown input renders as nothing, and nothing is always safe.</p>
     <p>So if you're building iframe tools — playgrounds, embeds, previews, anything that runs someone else's code next to your UI — steal this recipe: origin check, token serialization, allowlist rendering, hostile field validation, try/catch parses, and an attack suite you run before every ship. It's about forty lines of boring code. It closes a hole that would have let a share link own my whole page.</p>
 
-    <p>NitroIDE is free, no signup, and your code runs only in your browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-03" style="color: #f472b6; text-decoration: none;">nitroide.com</a></p>
+    <p>NitroIDE is free, no signup, and your code runs only in your browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-03">nitroide.com</a></p>
 
-    <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f472b6; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+    <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
     <h2>Frequently asked questions</h2>
     <h3>Why can't a preview iframe be trusted?</h3>
@@ -149,21 +149,21 @@
     <p>Like the attacker — throw hostile payloads at it, including messages with a valid origin carrying poisoned data.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #f472b6; text-decoration: none; font-weight: 500;">Live Preview Without a Server: srcdoc + postMessage</a></li>
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #f472b6; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
-      <li><a href="instant-code-sharing-zero-backend.html" style="color: #f472b6; text-decoration: none; font-weight: 500;">I Replaced My Share Backend With a URL | NitroIDE</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html">Live Preview Without a Server: srcdoc + postMessage</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
+      <li><a href="instant-code-sharing-zero-backend.html">I Replaced My Share Backend With a URL | NitroIDE</a></li>
       </ul>
     </div>
 

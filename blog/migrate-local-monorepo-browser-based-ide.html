@@ -53,28 +53,28 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
     
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENTERPRISE ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
+    <div class="post-kicker">ENTERPRISE ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Monorepos in a Browser Editor: What Works and What Does Not.</h1>
+    <h1>Monorepos in a Browser Editor: What Works and What Does Not.</h1>
     
     <!-- THE ARTICLE CONTENT -->
 <p><strong>Short answer:</strong> NitroIDE is not a tool for monorepos. It has no terminal, no npm, no Git client and no way to import a repository. It is useful for a smaller job: taking one piece of front-end code out of a big project and working on it alone.</p>
 <p><strong>Correction, 28 December 2026:</strong> an earlier version of this article said NitroIDE could check out a monorepo, run <code>npx turbo build</code> in a terminal and index packages in the background. None of that existed. The article has been rewritten.</p>
 <h2>Match the tool to the job</h2>
-<div style="overflow-x: auto; margin: 20px 0;">
-<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
-<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">What you need</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Tool to consider</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Why</th></tr></thead>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">What you need</th><th scope="col">Tool to consider</th><th scope="col">Why</th></tr></thead>
 <tbody>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Read or edit files across a repository</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">github.dev</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A web editor for repositories on GitHub. It has no terminal and does not run your code</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Install packages, run Turborepo, Nx or tests</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://docs.github.com/en/codespaces">GitHub Codespaces</a> or your own machine</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A real computer with a terminal. Check the current free allowance</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Try one JavaScript package in the browser</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">StackBlitz</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Runs Node.js tooling in the browser. Large workspaces may still be too heavy</td></tr>
-<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Rework one component or page layout</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">NitroIDE</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Opens at once and has a live preview, but handles plain HTML, CSS and JavaScript only</td></tr>
+<tr><td>Read or edit files across a repository</td><td><a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">github.dev</a></td><td>A web editor for repositories on GitHub. It has no terminal and does not run your code</td></tr>
+<tr><td>Install packages, run Turborepo, Nx or tests</td><td><a href="https://docs.github.com/en/codespaces">GitHub Codespaces</a> or your own machine</td><td>A real computer with a terminal. Check the current free allowance</td></tr>
+<tr><td>Try one JavaScript package in the browser</td><td>StackBlitz</td><td>Runs Node.js tooling in the browser. Large workspaces may still be too heavy</td></tr>
+<tr><td>Rework one component or page layout</td><td>NitroIDE</td><td>Opens at once and has a live preview, but handles plain HTML, CSS and JavaScript only</td></tr>
 </tbody>
 </table>
 </div>
@@ -104,29 +104,29 @@
 <p>No. NitroIDE has no terminal and no package manager. Use Codespaces or your own machine.</p>
 
     <!-- THE DYNAMIC, PERFECTLY ALIGNED CTA BOX -->
-    <div style="background: #8b5cf61A; border: 1px solid #8b5cf64D; border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Prototype one component.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Paste its HTML and CSS into a live preview. Nothing to install.</p>
-      <a href="../tools/codebox.html" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none; color: #000; background: #8b5cf6;">
+    <div class="post-cta">
+      <h3>Prototype one component.</h3>
+      <p>Paste its HTML and CSS into a live preview. Nothing to install.</p>
+      <a href="../tools/codebox.html" class="btn-launch primary-btn">
         Connect GitHub <i class="ph-bold ph-github-logo"></i>
       </a>
     </div>
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="codesandbox-stackblitz-alternative-local-webcontainers.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">CodeSandbox &amp; StackBlitz Alternative: No-Cloud Frontend IDE</a></li>
-      <li><a href="one-file-three-panes.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
-      <li><a href="export-to-zip.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Export to ZIP: From Browser Session to Deployed Site</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="codesandbox-stackblitz-alternative-local-webcontainers.html">CodeSandbox &amp; StackBlitz Alternative: No-Cloud Frontend IDE</a></li>
+      <li><a href="one-file-three-panes.html">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+      <li><a href="export-to-zip.html">Export to ZIP: From Browser Session to Deployed Site</a></li>
       </ul>
     </div>
 

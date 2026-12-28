@@ -50,15 +50,15 @@
 <div class="ambient-glow"></div>
 
 <main id="main" tabindex="-1" class="docs-container relative-z">
-  <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
+  <div class="docs-content post">
 
-    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" class="post-back"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
-    <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">AI • <time datetime="2026-10-06">October 6, 2026</time></div>
+    <div class="post-kicker">AI • <time datetime="2026-10-06">October 6, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">An AI Code Editor That Uses Your Own API Key.</h1>
+    <h1>An AI Code Editor That Uses Your Own API Key.</h1>
 
     <p>The most useful bug report I got this year was one sentence long: <em>"AI always add and change things in script."</em> Not a stack trace, not a repro — just the lived experience of every developer who has watched an AI assistant confidently rewrite the wrong file, touch code it wasn't asked about, and leave no way back.</p>
 
@@ -71,15 +71,15 @@
     <li>Pick a model from the list. It comes from your own account.</li>
     <li>Ask for something small, such as "make the button green". Read the diff, then press Apply.</li>
     </ol>
-    <div style="overflow-x: auto; margin: 20px 0;">
-    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
-    <thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Provider</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Get a key</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Free use</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Where requests go</th></tr></thead>
+    <div class="table-wrap">
+    <table>
+    <thead><tr><th scope="col">Provider</th><th scope="col">Get a key</th><th scope="col">Free use</th><th scope="col">Where requests go</th></tr></thead>
     <tbody>
-    <tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Groq</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://console.groq.com/keys">console.groq.com/keys</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Free tier with limits</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Straight to Groq</td></tr>
-    <tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Google Gemini</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Free tier with limits</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Straight to Google</td></tr>
-    <tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">OpenRouter</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://openrouter.ai/keys">openrouter.ai/keys</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Some free models</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Straight to OpenRouter</td></tr>
-    <tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">OpenAI</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">No, pay per use</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Straight to OpenAI</td></tr>
-    <tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">SambaNova</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://cloud.sambanova.ai/">cloud.sambanova.ai</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Check their site</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Through our proxy, which does not store it</td></tr>
+    <tr><td>Groq</td><td><a href="https://console.groq.com/keys">console.groq.com/keys</a></td><td>Free tier with limits</td><td>Straight to Groq</td></tr>
+    <tr><td>Google Gemini</td><td><a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></td><td>Free tier with limits</td><td>Straight to Google</td></tr>
+    <tr><td>OpenRouter</td><td><a href="https://openrouter.ai/keys">openrouter.ai/keys</a></td><td>Some free models</td><td>Straight to OpenRouter</td></tr>
+    <tr><td>OpenAI</td><td><a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a></td><td>No, pay per use</td><td>Straight to OpenAI</td></tr>
+    <tr><td>SambaNova</td><td><a href="https://cloud.sambanova.ai/">cloud.sambanova.ai</a></td><td>Check their site</td><td>Through our proxy, which does not store it</td></tr>
     </tbody>
     </table>
     </div>
@@ -110,7 +110,7 @@
       <li><strong>No wrong-file edits.</strong> The AI sees all attached files and picks the right one from your request — styling goes to <code>style.css</code>, structure to <code>index.html</code>, logic to <code>script.js</code>. There is no "active editor" fallback that can silently dump a change into whatever file you last clicked.</li>
       <li><strong>Edit-intent gating.</strong> The AI doesn't get file context or edit powers until your message actually asks for a code change. Questions get answers, not diffs.</li>
     </ul>
-    <p>The engine behind this passed 70+ adversarial tests: ambiguous matches blocked, malicious output validated, XSS escaped, checkpoints covering all files. See also <a href="ai-diff-view.html">how the diff view works</a>. The full hardening notes are in the <a href="https://nitroide.com/changelog.html" style="color: #00e5ff; text-decoration: none;">v30 changelog entry</a>.</p>
+    <p>The engine behind this passed 70+ adversarial tests: ambiguous matches blocked, malicious output validated, XSS escaped, checkpoints covering all files. See also <a href="ai-diff-view.html">how the diff view works</a>. The full hardening notes are in the <a href="https://nitroide.com/changelog.html">v30 changelog entry</a>.</p>
 
     <h2>Small details that help</h2>
     <ul>
@@ -123,9 +123,9 @@
     <h2>Try it</h2>
     <p>Open the workspace, hit the AI button in the sidebar, paste a key, and ask it to change something small — a button color, a layout tweak. Watch it pick the right file, show you the diff, and wait for your approval. That pause, that diff, that Restore button: that's the whole design.</p>
 
-    <p>NitroIDE is free, no signup, and AI requests go to the provider you choose: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-03" style="color: #00e5ff; text-decoration: none;">nitroide.com</a></p>
+    <p>NitroIDE is free, no signup, and AI requests go to the provider you choose: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-03">nitroide.com</a></p>
 
-    <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #00e5ff; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
+    <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
     <h2>Frequently asked questions</h2>
     <h3>What does bring-your-own-key mean?</h3>
@@ -140,21 +140,21 @@
     <p>NitroIDE charges nothing for AI — you use your own provider key, and Groq, Gemini, and OpenRouter all have free tiers.</p>
 
     <!-- Newsletter signup -->
-    <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
-      <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
-      <p style="margin: 0 0 16px; font-size: 14px; color: var(--text-muted);">One short email when we publish. No spam, unsubscribe anytime.</p>
-      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 520px; margin: 0 auto;">
-        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address" style="flex: 1 1 240px; min-width: 0; height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); background: rgba(0,0,0,0.4); color: #fff; font-size: 15px; box-sizing: border-box;">
-        <button type="submit" style="flex: 0 0 auto; height: 50px; padding: 0 26px; border-radius: 10px; border: none; background: #fff; color: #000; font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">Subscribe</button>
+    <div class="post-news">
+      <p>Get new articles in your inbox</p>
+      <p>One short email when we publish. No spam, unsubscribe anytime.</p>
+      <form action="https://buttondown.email/api/emails/embed-subscribe/nitroide" method="post">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
       </form>
-      <p style="margin: 12px 0 0; font-size: 13px; color: var(--text-muted);">Your email is used only for new-article notifications — see the <a href="../legal.html" style="color: inherit; text-decoration: underline;">privacy policy</a>.</p>
+      <p>Your email is used only for new-article notifications — see the <a href="../legal.html">privacy policy</a>.</p>
     </div>
-    <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
-      <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
-      <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Live Preview Without a Server: srcdoc + postMessage</a></li>
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
-      <li><a href="postmessage-sanitizer.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">postMessage Sanitizer: A Recipe for Building iframe Tools</a></li>
+    <div class="related-articles post-foot">
+      <h3>Related articles</h3>
+      <ul>
+      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html">Live Preview Without a Server: srcdoc + postMessage</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
+      <li><a href="postmessage-sanitizer.html">postMessage Sanitizer: A Recipe for Building iframe Tools</a></li>
       </ul>
     </div>
 

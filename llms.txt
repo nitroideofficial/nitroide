@@ -1,8 +1,18 @@
 # NitroIDE
 
-> Version: 2026-12-28 (v31.1). This file is updated on every release.
+> Version: 2026-12-28 (v31.2). This file is updated on every release.
 
 > NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.
+
+## What's new in v31.2 (December 2026)
+- **Code font** — The editor now shows code in JetBrains Mono, where every character has the same width. A site-wide style had replaced it with the font used for normal text.
+- **First line of code** — File names sit in their own strip above each editor. They used to cover the end of the first line.
+- **Homepage cards** — Text no longer disappears when you point at a card. The example shows below it, and sections no longer wait for scrolling before they appear.
+- **Preview background** — A page without its own background now previews on white, as it does after export. In dark theme it used to show black text on black.
+- **One design** — The editor, website, articles, docs and dialogs now share the same colours, type, spacing and controls in light and dark themes. Cyan marks what is active or linked.
+- **Calmer pages** — Glow, tilt, moving buttons and looping animations are gone.
+- **AI chat** — A suggested edit has a dashed outline until you apply it. Click the model name to change your key or model.
+- **Accessibility** — Better contrast in light theme, clearer keyboard focus, larger touch controls on phones, and wide code blocks can be scrolled with the keyboard.
 
 ## What's new in v31.1 (December 2026)
 - **Exports work offline** — The first time you open the editor, it now also stores the ZIP library. Before, ZIP export and backups failed without a connection unless you had used them once online.
