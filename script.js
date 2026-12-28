@@ -259,7 +259,8 @@ var _nitroRunIntent,_nitroImport;
    nothing cached the editor and offline failed until a second visit. Re-request what
    this page used (served from the HTTP cache) so the worker can store it. */
 function nitroWarmOfflineCache(){if(!("serviceWorker"in navigator)||"https:"!==location.protocol)return;
-  const run=()=>{const seen={};performance.getEntriesByType("resource").forEach(r=>{const u=r.name.split("#")[0];0===u.indexOf(location.origin+"/vendor/")&&(seen[u]=1)});
+  const run=()=>{const seen={};/* JSZip loads on demand, so a page that has not exported yet has not requested it. */
+    seen[location.origin+"/vendor/jszip/jszip.min.js?v=284"]=1;performance.getEntriesByType("resource").forEach(r=>{const u=r.name.split("#")[0];0===u.indexOf(location.origin+"/vendor/")&&(seen[u]=1)});
     caches.open("nitroide-vendor-v4"/* = VENDOR_CACHE in sw.js */).then(c=>c.keys()).then(ks=>{const have={};ks.forEach(k=>have[k.url]=1);Object.keys(seen).filter(u=>!have[u]).forEach(u=>fetch(u,{cache:"force-cache"}).catch(()=>{}))}).catch(()=>{})};
   const later=()=>setTimeout(run,3e3);navigator.serviceWorker.controller&&later(),navigator.serviceWorker.addEventListener("controllerchange",later)}
 function nitroFlushOnHide(){if(isIdeInitialized&&!isEmbedMode&&_nitroDirty)nitroSyncVfs(),nitroCommitProject()}

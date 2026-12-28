@@ -52,6 +52,7 @@ It does not run npm projects, TypeScript, back ends or other languages.
 
 ## 🆕 What's New — v31.1 "The Accuracy Update" (December 2026)
 
+* **Exports work offline** — The first time you open the editor, it now also stores the ZIP library. Before, ZIP export and backups failed without a connection unless you had used them once online.
 * **Articles that promised too much** — Eleven older articles described features NitroIDE does not have, including Vim mode, live collaboration, encrypted storage, monorepo support and Redux DevTools. They have been rewritten, along with the React and Tailwind guides, and each one says what was wrong.
 * **Examples that did not work in the preview** — The hardware and web worker guides now say which examples cannot run in the sandboxed preview, and one broken worker example is corrected.
 * **Clearer limits** — Pages now state how storage, offline use, embeds, share links, AI keys, React and Tailwind really work. Embeds show the preview only, projects are stored unencrypted in your browser, and CSS and HTML edits have their own measured update times.

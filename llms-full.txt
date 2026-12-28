@@ -8,7 +8,7 @@
 - Does not have: npm, TypeScript or Sass compiling, a terminal, other languages, a back end, accounts, sync, live collaboration, Vim or Emacs modes, encrypted storage, repository import, folders, hosting.
 - Storage: projects and AI keys are kept unencrypted in this browser's localStorage. Clearing site data deletes them. Back Up Project saves an editable copy.
 - Preview: a sandboxed iframe with no storage access. localStorage, cookies, IndexedDB and OPFS raise a SecurityError inside it. CSS edits apply after about 150 ms; HTML and JavaScript edits after about 550 ms on a small page (measured 28 December 2026).
-- Versions: Monaco 0.58, Tailwind CSS 3.4.17 (included, works offline), React 18 with Babel (from a CDN, needs a connection).
+- Versions: Monaco 0.58, Tailwind CSS 3.4.17 (included with the editor) and React 18 with Babel (from a CDN). Both need a connection in the preview.
 - Share links: carry the compressed project in the address, up to about 8,000 characters. Embeds show the live preview only.
 - Frontend-only: HTML, CSS, and JavaScript. No Node.js, no backend, no database.
 - NitroIDE cannot run server-side code, host APIs, or replace CodeSandbox/Replit-style backends.
@@ -19,6 +19,7 @@
 - The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See https://nitroide.com/pricing.md
 
 ## What's new in v31.1 (December 2026)
+- **Exports work offline** — The first time you open the editor, it now also stores the ZIP library. Before, ZIP export and backups failed without a connection unless you had used them once online.
 - **Articles that promised too much** — Eleven older articles described features NitroIDE does not have, including Vim mode, live collaboration, encrypted storage, monorepo support and Redux DevTools. They have been rewritten, along with the React and Tailwind guides, and each one says what was wrong.
 - **Examples that did not work in the preview** — The hardware and web worker guides now say which examples cannot run in the sandboxed preview, and one broken worker example is corrected.
 - **Clearer limits** — Pages now state how storage, offline use, embeds, share links, AI keys, React and Tailwind really work. Embeds show the preview only, projects are stored unencrypted in your browser, and CSS and HTML edits have their own measured update times.
@@ -4978,9 +4979,9 @@ Do not use a private window. Browsers delete its stored files when it closes.
 
 | Works offline | Needs a connection |
 | Editing with autocomplete and Emmet | The first visit |
-| Live preview and console | React from the starter, and any other CDN library |
+| Live preview and console | React, Tailwind and any other library |
 | Saving, projects and Time Machine | The AI assistant |
-| Tailwind 3.4, which is included with the editor | Opening share links, Gists and raw files |
+| Plain HTML, CSS and JavaScript of any kind | Opening share links, Gists and raw files |
 | ZIP, single-file and backup export | Deploying to GitHub Pages or Netlify |
 
 A CDN library you used recently may still load from the browser's own cache. Do not count on it. Download the file and paste it into your project if you need it in the air.
@@ -5609,7 +5610,7 @@ Correction, 28 December 2026: an earlier version of this article described a cus
 
 ## The quickest way to try it
 
-Open the Tailwind workspace in NitroIDE. Tailwind 3.4 is already loaded, and because the file is part of NitroIDE, it also works offline after your first visit. Paste this into the HTML pane:
+Open the Tailwind workspace in NitroIDE. Tailwind 3.4 is already loaded. Paste this into the HTML pane:
 
 ```
 <script>
@@ -5642,7 +5643,7 @@ Tailwind 4 has a different script and is configured with CSS instead of JavaScri
 <button class="bg-brand text-white px-4 py-2 rounded-lg">Save</button>
 ```
 
-The version 4 example also runs in the NitroIDE preview if you paste it into a plain workspace. It needs a connection, because NitroIDE includes only version 3. Do not load both versions in one page.
+The version 4 example also runs in the NitroIDE preview if you paste it into a plain workspace. Both versions need a connection. Do not load both versions in one page.
 
 ## How it works
 
@@ -5679,7 +5680,7 @@ Version 3.4.17. You can load version 4 yourself from a CDN in a plain workspace.
 
 ### Does Tailwind work offline in NitroIDE?
 
-Yes, the included version 3.4 works offline after you have opened the editor once online.
+Not reliably. The editor works offline, but the preview is a sandboxed frame that cannot use the stored copy of Tailwind. Export the page with a built CSS file if you need it offline.
 
 ---
 

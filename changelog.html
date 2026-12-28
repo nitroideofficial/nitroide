@@ -98,8 +98,9 @@
       <span class="log-date">December 2026</span>
       <h2 class="log-version" id="v31.1">v31.1 <span class="log-badge">The Accuracy Update</span></h2>
       <div class="log-content">
-        <p class="changelog-desc">No editor changes. This release corrects what the website says about the editor.</p>
+        <p class="changelog-desc">This release corrects what the website says about the editor, and fixes one offline problem.</p>
         <ul>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Exports work offline:</strong> The first time you open the editor, it now also stores the ZIP library. Before, ZIP export and backups failed without a connection unless you had used them once online.</div></li>
           <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Articles that promised too much:</strong> Eleven older articles described features NitroIDE does not have, including Vim mode, live collaboration, encrypted storage, monorepo support and Redux DevTools. They have been rewritten, along with the React and Tailwind guides, and each one says what was wrong.</div></li>
           <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Examples that did not work in the preview:</strong> The hardware and web worker guides now say which examples cannot run in the sandboxed preview, and one broken worker example is corrected.</div></li>
           <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Clearer limits:</strong> Pages now state how storage, offline use, embeds, share links, AI keys, React and Tailwind really work. Embeds show the preview only, projects are stored unencrypted in your browser, and CSS and HTML edits have their own measured update times.</div></li>

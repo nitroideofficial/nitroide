@@ -5,6 +5,7 @@
 > NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.
 
 ## What's new in v31.1 (December 2026)
+- **Exports work offline** — The first time you open the editor, it now also stores the ZIP library. Before, ZIP export and backups failed without a connection unless you had used them once online.
 - **Articles that promised too much** — Eleven older articles described features NitroIDE does not have, including Vim mode, live collaboration, encrypted storage, monorepo support and Redux DevTools. They have been rewritten, along with the React and Tailwind guides, and each one says what was wrong.
 - **Examples that did not work in the preview** — The hardware and web worker guides now say which examples cannot run in the sandboxed preview, and one broken worker example is corrected.
 - **Clearer limits** — Pages now state how storage, offline use, embeds, share links, AI keys, React and Tailwind really work. Embeds show the preview only, projects are stored unencrypted in your browser, and CSS and HTML edits have their own measured update times.
@@ -138,7 +139,7 @@
 - Does not have: npm, TypeScript or Sass compiling, a terminal, other languages, a back end, accounts, sync, live collaboration, Vim or Emacs modes, encrypted storage, repository import, folders, hosting.
 - Storage: projects and AI keys are kept unencrypted in this browser's localStorage. Clearing site data deletes them. Back Up Project saves an editable copy.
 - Preview: a sandboxed iframe with no storage access. localStorage, cookies, IndexedDB and OPFS raise a SecurityError inside it. CSS edits apply after about 150 ms; HTML and JavaScript edits after about 550 ms on a small page (measured 28 December 2026).
-- Versions: Monaco 0.58, Tailwind CSS 3.4.17 (included, works offline), React 18 with Babel (from a CDN, needs a connection).
+- Versions: Monaco 0.58, Tailwind CSS 3.4.17 (included with the editor) and React 18 with Babel (from a CDN). Both need a connection in the preview.
 - Share links: carry the compressed project in the address, up to about 8,000 characters. Embeds show the live preview only.
 - Pricing: 100% free, no account required, no paywall. The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See [pricing](https://nitroide.com/pricing.md).
 - Limits: no accounts, sync or live collaboration; no npm, TypeScript compiling or ES module imports between project files; projects live in one browser.
