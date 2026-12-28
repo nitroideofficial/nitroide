@@ -1,5 +1,5 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
-const CACHE = 'nitroide-v499';
+const CACHE = 'nitroide-v500';
 // Vendor runtime cache: stable across app deploys. Monaco (~15.2MB on disk,
 // lazy chunks included) and other
 // /vendor/* files are fetched once and kept here. The app-shell CACHE above is
@@ -8,7 +8,7 @@ const CACHE = 'nitroide-v499';
 // another chance for a transient failure to kill the editor (Sentry
 // JAVASCRIPT-5/-7/-8, Nov 2026). Bump VENDOR_CACHE only when a file under
 // /vendor/ actually changes.
-const VENDOR_CACHE = 'nitroide-vendor-v3'; // v3 (2026-12-11, Monaco 0.44.0 -> 0.58.0): vendor tree replaced wholesale (chunked hashed layout); activate() deletes v2. A navigation during the SW update window can still briefly mix new HTML/script with cached old Monaco until the new worker activates; the update toast refresh resolves it.
+const VENDOR_CACHE = 'nitroide-vendor-v4'; // v4 (2026-12-28): refreshed once with script v303.
 
 const APP_SHELL = [
   '/',
