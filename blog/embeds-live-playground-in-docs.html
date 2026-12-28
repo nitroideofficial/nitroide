@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Embeds: Putting a Live NitroIDE Playground Inside Your Docs","item":"https://nitroide.com/blog/embeds-live-playground-in-docs.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #a78bfa; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-31">October 31, 2026</time></div>
 
@@ -59,7 +62,7 @@
 
     <p>Every tutorial has the same weak spot: the code sample. A static block shows what the code looks like. It cannot show what the code does. The reader has to copy it, open an editor, paste it, and run it — and every step in that chain is a step where a reader leaves.</p>
 
-    <p>A month ago I wrote about NitroIDE's share engine: the Share button compresses an entire workspace into a <code>?code=</code> URL parameter, and opening that link rebuilds the workspace locally in the reader's browser. Nothing is uploaded to a server. That post was about sending code to one person. This one is about the layer on top of it: embedding that workspace inside a page, so the reader never has to leave the tutorial at all.</p>
+    <p>A month ago I wrote about NitroIDE's share engine: the Share button compresses an entire workspace into a <code>?code=</code> URL parameter, and opening that link rebuilds the workspace in the reader's browser. We do not store the code, though it does pass through our web host as part of the address. That post was about sending code to one person. This one is about the layer on top of it: embedding that workspace inside a page, so the reader never has to leave the tutorial at all.</p>
 
     <h2>One parameter turns a share link into an embed</h2>
     <p>Take any NitroIDE share URL and add <code>?embed=1</code> to it. That is the whole API:</p>
@@ -127,7 +130,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

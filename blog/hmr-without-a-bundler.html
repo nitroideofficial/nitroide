@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>HMR Without a Bundler: How Instant Preview Updates Work</title>
   <meta name="title" content="HMR Without a Bundler: How Instant Preview Updates Work">
-  <meta name="description" content="No dev server, no WebSocket, no bundler. NitroIDE's preview loop: 200ms debounce, string-concatenated build, srcdoc swap, true CSS hot-patch. The full loop and">
+  <meta name="description" content="How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.">
   <meta name="keywords" content="hmr without bundler, instant preview, srcdoc, postMessage CSS hot reload, debounce, browser IDE, NitroIDE">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#38bdf8">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/hmr-without-a-bundler.html">
   <meta property="og:title" content="HMR Without a Bundler: How Instant Preview Updates Work">
-  <meta property="og:description" content="No dev server, no WebSocket, no bundler. NitroIDE's preview loop: 200ms debounce, string-concatenated build, srcdoc swap, true CSS hot-patch. The full loop and">
+  <meta property="og:description" content="How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,10 +24,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/hmr-without-a-bundler.html">
   <meta name="twitter:title" content="HMR Without a Bundler: How Instant Preview Updates Work">
-  <meta name="twitter:description" content="No dev server, no WebSocket, no bundler. NitroIDE's preview loop: 200ms debounce, string-concatenated build, srcdoc swap, true CSS hot-patch. The full loop and">
+  <meta name="twitter:description" content="How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp","headline":"HMR Without a Bundler: How Instant Preview Updates Work","description":"No dev server, no WebSocket, no bundler. NitroIDE's preview loop: 200ms debounce, string-concatenated build, srcdoc swap, true CSS hot-patch. The full loop and","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/hmr-without-a-bundler.html","mainEntityOfPage":"https://nitroide.com/blog/hmr-without-a-bundler.html","datePublished":"2026-10-13","dateModified":"2026-10-13"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp","headline":"HMR Without a Bundler: How Instant Preview Updates Work","description":"How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/hmr-without-a-bundler.html","mainEntityOfPage":"https://nitroide.com/blog/hmr-without-a-bundler.html","datePublished":"2026-10-13","dateModified":"2026-10-13"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE have real HMR?", "acceptedAnswer": {"@type": "Answer", "text": "For CSS, yes — the parent postMessages the fresh stylesheet and the preview swaps one style tag's text with no reload and no state loss. HTML and JS edits get a fast full reload instead, which is deliberately not called HMR."}}, {"@type": "Question", "name": "Why do HTML and JS edits reset the preview's state?", "acceptedAnswer": {"@type": "Answer", "text": "Because those edits rebuild the preview from scratch via srcdoc: the DOM is rebuilt, scripts re-run from the top, timers restart, and form state resets. That clean slate is the point — you always see a fresh run."}}, {"@type": "Question", "name": "Does NitroIDE use a dev server or bundler?", "acceptedAnswer": {"@type": "Answer", "text": "No. The build step is string concatenation of the in-memory files and the deploy step is assigning the result to the preview iframe's srcdoc attribute. There is no server, no watcher, and no config file."}}, {"@type": "Question", "name": "Why doesn't the preview flash white on every keystroke?", "acceptedAnswer": {"@type": "Answer", "text": "Rebuilds render into a hidden iframe first; after its load event plus two requestAnimationFrame ticks, the new iframe is promoted and the old one removed. A generation counter discards stale rebuilds overtaken by newer typing."}}]}
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"HMR Without a Bundler: How Instant Preview Updates Work","item":"https://nitroide.com/blog/hmr-without-a-bundler.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #38bdf8; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-13">October 13, 2026</time></div>
 
@@ -142,7 +145,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

@@ -2,22 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nitroide.com/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://nitroide.com/about.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/changelog.html</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nitroide.com/docs.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -27,107 +27,107 @@
   </url>
   <url>
     <loc>https://nitroide.com/legal.html</loc>
-    <lastmod>2026-09-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://nitroide.com/templates.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/tools/codebox.html</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/chromebook-code-editor-free.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/codepen-alternative-no-login.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/codesandbox-lightweight-alternative.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/codesandbox-vs-nitroide.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/codepen-vs-codesandbox.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/export-code-to-zip.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/html-css-js-editor.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/low-ram-code-editor.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/monaco-editor-online.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/offline-html-editor.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/private-code-editor-no-tracking.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/react-online-playground.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/responsive-design-tester.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/run-react-in-browser-no-install.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/tailwind-online-editor.html</loc>
-    <lastmod>2026-10-07</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/test-tailwind-css-online.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/vanilla-javascript-sandbox.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/vscode-online-alternative.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
@@ -157,7 +157,7 @@
   </url>
   <url>
     <loc>https://nitroide.com/blog/best-online-ide-free-2026-comparison.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -266,78 +266,18 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://nitroide.com/templates/portfolio.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/landing-page.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/css-art.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/mini-game.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/tailwind-demo.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/react-counter.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/todo-app.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/countdown.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/link-in-bio.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/clock.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/gradient-generator.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nitroide.com/templates/markdown-preview.html</loc>
-    <lastmod>2026-10-03</lastmod>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://nitroide.com/landing/replit-alternative-free.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/jsfiddle-alternative.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nitroide.com/landing/stackblitz-lightweight-alternative.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -367,12 +307,12 @@
   </url>
   <url>
     <loc>https://nitroide.com/roadmap.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nitroide.com/blog/instant-code-sharing-zero-backend.html</loc>
-    <lastmod>2026-10-03</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -417,17 +357,17 @@
   </url>
   <url>
     <loc>https://nitroide.com/llms.txt</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://nitroide.com/pricing.md</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://nitroide.com/llms-full.txt</loc>
-    <lastmod>2026-10-13</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -487,12 +427,12 @@
   </url>
   <url>
     <loc>https://nitroide.com/blog/solidity-online-compiler-web3-ide.html</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -527,7 +467,7 @@
   </url>
   <url>
     <loc>https://nitroide.com/blog/fast-on-a-4-gb-machine.html</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -537,7 +477,7 @@
   </url>
   <url>
     <loc>https://nitroide.com/blog/one-file-three-panes.html</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -547,7 +487,7 @@
   </url>
   <url>
     <loc>https://nitroide.com/blog/share-link-threat-model.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -562,7 +502,7 @@
   </url>
   <url>
     <loc>https://nitroide.com/blog/contact-form-no-backend.html</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>

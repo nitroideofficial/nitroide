@@ -107,7 +107,7 @@
       <pubDate>Tue, 17 Nov 2026 00:00:00 +0000</pubDate>
     </item>
 <item>
-      <title>TypeScript Online Compiler: The Honest Answer | NitroIDE</title>
+      <title>TypeScript Online: Where to Compile It (Not in NitroIDE) | NitroIDE</title>
       <link>https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html</link>
       <guid>https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html</guid>
       <description>NitroIDE doesn't compile TypeScript — no tsc, no emit, no .ts files. It type-checks your code. Compile in the TS Playground or StackBlitz. The honest setup.</description>
@@ -122,7 +122,7 @@
     </item>
 
 <item>
-      <title>Solidity Online Compiler: The Honest Answer | NitroIDE</title>
+      <title>Compile Solidity Online: Use Remix, Then Build the Frontend Here | NitroIDE</title>
       <link>https://nitroide.com/blog/solidity-online-compiler-web3-ide.html</link>
       <guid>https://nitroide.com/blog/solidity-online-compiler-web3-ide.html</guid>
       <description>NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.</description>
@@ -189,7 +189,7 @@
       <title>Offline-First on GitHub Pages: What Works, Where It Ends | NitroIDE</title>
       <link>https://nitroide.com/blog/offline-first-github-pages.html</link>
       <guid>https://nitroide.com/blog/offline-first-github-pages.html</guid>
-      <description>NitroIDE runs on GitHub Pages with no server, yet works offline after the first visit. The recipe: precache only the app shell, network-first for your own</description>
+      <description>How a GitHub Pages site works offline after the first visit: precache the app shell, go network-first for your own files, and cache vendor files.</description>
       <pubDate>Sat, 24 Oct 2026 00:00:00 +0000</pubDate>
     </item>
 
@@ -213,7 +213,7 @@
       <title>12 Starters, Zero Blank Pages: Template Gallery Tour | NitroIDE</title>
       <link>https://nitroide.com/blog/templates-gallery-tour.html</link>
       <guid>https://nitroide.com/blog/templates-gallery-tour.html</guid>
-      <description>Twelve starters, zero blank pages: a tour of every NitroIDE template — portfolios, landing pages, todo app, gradient generator, React and Tailwind without a</description>
+      <description>A tour of all twelve NitroIDE templates: portfolio, landing page, todo app, gradient generator, React and Tailwind, and when to use each one.</description>
       <pubDate>Sat, 17 Oct 2026 00:00:00 +0000</pubDate>
     </item>
 
@@ -221,7 +221,7 @@
       <title>Hardened Static Site: The Cloudflare Headers Recipe | NitroIDE</title>
       <link>https://nitroide.com/blog/cloudflare-security-headers-recipe.html</link>
       <guid>https://nitroide.com/blog/cloudflare-security-headers-recipe.html</guid>
-      <description>GitHub Pages can&apos;t set HTTP headers, so Cloudflare does: six headers, one Transform Rule — HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP + COEP —</description>
+      <description>GitHub Pages can&apos;t set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.</description>
       <pubDate>Thu, 15 Oct 2026 00:00:00 +0000</pubDate>
     </item>
 
@@ -229,7 +229,7 @@
       <title>HMR Without a Bundler: How Instant Preview Updates Work | NitroIDE</title>
       <link>https://nitroide.com/blog/hmr-without-a-bundler.html</link>
       <guid>https://nitroide.com/blog/hmr-without-a-bundler.html</guid>
-      <description>No dev server, no WebSocket, no bundler. NitroIDE&apos;s preview loop: 200ms debounce, string-concatenated build, srcdoc swap, true CSS hot-patch. The full loop and</description>
+      <description>How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.</description>
       <pubDate>Tue, 13 Oct 2026 00:00:00 +0000</pubDate>
     </item>
 
@@ -273,7 +273,7 @@
       <title>I Replaced My Share Backend With a URL | NitroIDE</title>
       <link>https://nitroide.com/blog/instant-code-sharing-zero-backend.html</link>
       <guid>https://nitroide.com/blog/instant-code-sharing-zero-backend.html</guid>
-      <description>NitroIDE&apos;s share links are compressed code stuffed into a ?code= URL — no database, no auth, no server. How the engine works, the honest limits, and the</description>
+      <description>NitroIDE share links hold your compressed project in a ?code= URL, with no database or login. How it works, and why links stop at about 8,000 characters.</description>
       <pubDate>Tue, 29 Sep 2026 00:00:00 +0000</pubDate>
     </item>
 
@@ -420,7 +420,7 @@
       <pubDate>Fri, 01 May 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>The Best Free Online IDEs in 2026: An Honest Comparison | NitroIDE</title>
+      <title>The Best 6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE</title>
       <link>https://nitroide.com/blog/best-online-ide-free-2026-comparison.html</link>
       <guid>https://nitroide.com/blog/best-online-ide-free-2026-comparison.html</guid>
       <description>The best free online IDEs of 2026, compared honestly: Replit, CodeSandbox, StackBlitz, GitHub Codespaces, CodePen, and NitroIDE — with our bias disclosed and our losses admitted.</description>

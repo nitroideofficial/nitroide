@@ -94,7 +94,7 @@
       "name": "Is NitroIDE really free, unlike Replit's credit system?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. NitroIDE runs 100% in your browser, so your code runs only in your browser with nothing to meter and no credits to burn. Every built-in feature is free; AI uses your own provider key (free tiers available)."
+        "text": "Yes. NitroIDE is front-end only and your code runs in your browser with nothing to meter and no credits to burn. Every built-in feature is free; AI uses your own provider key (free tiers available)."
       }
     },
     {
@@ -115,6 +115,9 @@
     }
   ]
 }
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Free Replit Alternative | NitroIDE","item":"https://nitroide.com/landing/replit-alternative-free.html"}]}
   </script>
 </head>
 <body>
@@ -182,7 +185,7 @@
           </tbody>
         </table>
       </div>
-      <p>Prices/features verified 2026-10-13.</p>
+      <p>Prices and features last checked 13 October 2026. Confirm on the vendor’s site.</p>
     </div>
 
     <div class="reveal-6 content-section">
@@ -225,7 +228,7 @@
           <i class="ph-duotone ph-lock-key bento-icon"></i>
           <h2>Private by Architecture</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">There's no server to leak from. Your code executes in your browser's memory and is stored in your browser's localStorage. Nothing is uploaded, tracked or sold — privacy isn't a plan tier, it's how the app is built.</p>
+            <p class="bento-text">There's no server to leak from. Your code executes in your browser's memory and is stored in your browser's localStorage. NitroIDE never receives it unless you open a share link, which carries the code in its address.</p>
           </div>
         </div>
         <div class="bento-card">
@@ -258,7 +261,7 @@
         <p>Straight answers before you switch.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>Is NitroIDE really free, unlike Replit's credit system?</h3><p>Yes. NitroIDE runs 100% in your browser, so your code runs only in your browser with nothing to meter and no credits to burn. Every built-in feature is free; AI uses your own provider key (free tiers available).</p></div>
+        <div class="faq-item"><h3>Is NitroIDE really free, unlike Replit's credit system?</h3><p>Yes. NitroIDE is front-end only and your code runs in your browser with nothing to meter and no credits to burn. Every built-in feature is free; AI uses your own provider key (free tiers available).</p></div>
         <div class="faq-item"><h3>How do I move my Replit project to NitroIDE?</h3><p>Copy your files into a public GitHub Gist, then open <code>nitroide.com/tools/codebox.html?gist=YOUR_GIST_ID</code>. Our <a href="../blog/migrate-replit-to-nitroide-tutorial.html">step-by-step migration tutorial</a> walks through the whole move.</p></div>
         <div class="faq-item"><h3>Can NitroIDE run my Replit backend code?</h3><p>Honestly: no. NitroIDE is a frontend workspace (HTML, CSS, JavaScript) — it doesn't run Python, Node servers or databases. If your project is pure frontend, you'll feel right at home; if you need a backend, Replit is still the better fit.</p></div>
       </div>
@@ -277,9 +280,9 @@
         </div>
         <div class="pricing-features">
           <div><i class="ph-bold ph-check-circle"></i> Local Projects, Limited Only by Browser Storage</div>
-          <div><i class="ph-bold ph-check-circle"></i> Complete Privacy (Client-Side Only)</div>
+          <div><i class="ph-bold ph-check-circle"></i> Projects Stay in Your Browser</div>
           <div><i class="ph-bold ph-check-circle"></i> Offline PWA Support</div>
-          <div><i class="ph-bold ph-check-circle"></i> 100% Free &amp; Open Source Codebase</div>
+          <div><i class="ph-bold ph-check-circle"></i> Free and Open Source (MIT)</div>
         </div>
         <a href="../tools/codebox.html" class="btn-launch primary-btn full-width">Launch Workspace</a>
       </div>
@@ -291,7 +294,27 @@
 
 <!-- INJECTED DYNAMIC FOOTER & SCRIPTS -->
 <footer>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
 <script defer src="../script.js"></script>

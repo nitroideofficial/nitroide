@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Solidity Online Compiler: The Honest Answer</title>
-  <meta name="title" content="Solidity Online Compiler: The Honest Answer">
+  <title>Compile Solidity Online: Use Remix, Then Build the Frontend Here</title>
+  <meta name="title" content="Compile Solidity Online: Use Remix, Then Build the Frontend Here">
   <meta name="description" content="NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.">
   <meta name="keywords" content="Solidity online compiler, compile Solidity online, Remix IDE Solidity compiler, Solidity browser compiler, Web3 dApp frontend, ethers.js contract frontend, smart contract compile deploy">
   <meta name="author" content="NitroIDE">
@@ -13,7 +13,7 @@
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/solidity-online-compiler-web3-ide.html">
-  <meta property="og:title" content="Solidity Online Compiler: The Honest Answer">
+  <meta property="og:title" content="Compile Solidity Online: Use Remix, Then Build the Frontend Here">
   <meta property="og:description" content="NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-11-12-solidity-online-compiler.webp">
   <meta property="og:image:width" content="1200">
@@ -23,11 +23,11 @@
   <meta property="article:published_time" content="2026-11-12">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/solidity-online-compiler-web3-ide.html">
-  <meta name="twitter:title" content="Solidity Online Compiler: The Honest Answer">
+  <meta name="twitter:title" content="Compile Solidity Online: Use Remix, Then Build the Frontend Here">
   <meta name="twitter:description" content="NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-12-solidity-online-compiler.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-12-solidity-online-compiler.webp","headline":"Solidity Online Compiler: The Honest Answer","description":"NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/solidity-online-compiler-web3-ide.html","mainEntityOfPage":"https://nitroide.com/blog/solidity-online-compiler-web3-ide.html","datePublished":"2026-11-12","dateModified":"2026-11-12"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-12-solidity-online-compiler.webp","headline":"Compile Solidity Online: Use Remix, Then Build the Frontend Here","description":"NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/solidity-online-compiler-web3-ide.html","mainEntityOfPage":"https://nitroide.com/blog/solidity-online-compiler-web3-ide.html","datePublished":"2026-11-12","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE compile Solidity?", "acceptedAnswer": {"@type": "Answer", "text": "No. It has no Solidity compiler, no EVM, and it can't open .sol files — the editor takes .html, .css and .js only. Compile in Remix, or locally with Hardhat or Foundry."}}, {"@type": "Question", "name": "Can I open a .sol file in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "No — the file creator rejects anything that isn't .html, .css or .js. If you paste Solidity into the JavaScript pane it gets treated as JavaScript and breaks. That's expected, not a bug."}}, {"@type": "Question", "name": "What's the fastest way to compile Solidity in a browser?", "acceptedAnswer": {"@type": "Answer", "text": "Remix IDE at remix.ethereum.org. New file, paste the contract, open the Solidity Compiler tab, pick 0.8.x, hit Compile — then Deploy & Run on the Remix VM to test it before spending real gas."}}]}
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Compile Solidity Online: Use Remix, Then Build the Frontend Here","item":"https://nitroide.com/blog/solidity-online-compiler-web3-ide.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,13 +52,13 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #6366f1; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">COMPARISONS • <time datetime="2026-11-12">November 12, 2026</time></div>
 
     <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-11-12">November 12, 2026</time></div>
 
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Solidity Online Compiler: What Compiles Your Contract, Honestly.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Compile Solidity in Remix. Build the Frontend Here.</h1>
 
 <p>If you searched for a Solidity online compiler and landed here, here is the honest answer in one line: NitroIDE does not compile Solidity. It can't open a <code>.sol</code> file, it has no compiler, no EVM, and no deploy button. If compiling is what you came for, you are thirty seconds from the tool that does it — and it isn't this one. This page exists to tell you which tool that is, and to say plainly what NitroIDE is actually good for once your contract exists.</p>
 
@@ -161,7 +164,27 @@ contract Storage {
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

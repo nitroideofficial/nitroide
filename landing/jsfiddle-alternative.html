@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSFiddle Alternative with Monaco Editor | NitroIDE</title>
   <meta name="title" content="JSFiddle Alternative with Monaco Editor | NitroIDE">
-  <meta name="description" content="A modern JSFiddle alternative: the Monaco editor, live preview, offline mode and multi-file workspaces — free, with no signup required.">
+  <meta name="description" content="A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/jsfiddle-alternative.html">
   <meta property="og:title" content="JSFiddle Alternative | NitroIDE">
-  <meta property="og:description" content="A modern JSFiddle alternative: the Monaco editor, live preview, offline mode and multi-file workspaces — free, with no signup required.">
+  <meta property="og:description" content="A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/jsfiddle-alternative.html">
   <meta property="twitter:title" content="JSFiddle Alternative | NitroIDE">
-  <meta property="twitter:description" content="A modern JSFiddle alternative: the Monaco editor, live preview, offline mode and multi-file workspaces — free, with no signup required.">
+  <meta property="twitter:description" content="A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -80,7 +80,7 @@
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "Any",
     "offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" },
-    "description": "A modern JSFiddle alternative: the Monaco editor, live preview, offline mode and multi-file workspaces — free, with no signup required."
+    "description": "A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import."
   }
   </script>
 
@@ -116,6 +116,9 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"JSFiddle Alternative | NitroIDE","item":"https://nitroide.com/landing/jsfiddle-alternative.html"}]}
+  </script>
 </head>
 <body>
 
@@ -150,7 +153,7 @@
       </h1>
 
       <p class="reveal-3 hero-subtitle">
-        JSFiddle is a classic for quick snippets — but it hasn't grown with you. NitroIDE keeps the instant-gratification playground and adds the Monaco editor, multi-file workspaces and offline mode.
+        JSFiddle is a classic for quick snippets. NitroIDE keeps that open-and-type simplicity and adds multiple files, offline mode and ZIP export, without an account.
       </p>
 
       <div class="reveal-5 hero-ctas">
@@ -158,6 +161,19 @@
         <a href="../docs.html" class="btn-secondary magnetic-btn"><i class="ph-bold ph-book-open"></i> Read the Docs</a>
       </div>
     </div>
+    <section class="content-section landing-intent">
+      <div class="section-header">
+        <h2>Moving a fiddle to NitroIDE</h2>
+        <p>A fiddle is one HTML, one CSS and one JavaScript box saved on JSFiddle. A NitroIDE project is the same three files plus any others you add, saved in your own browser. Most fiddles move over with three pastes.</p>
+      </div>
+      <div class="intent-grid">
+        <div class="faq-item"><h3>A good fit when</h3><ul class="feature-list"><li><i class="ph-bold ph-check"></i> <span>Your snippet is growing into a small project.</span></li><li><i class="ph-bold ph-check"></i> <span>You want to keep code private without a paid plan.</span></li><li><i class="ph-bold ph-check"></i> <span>You need to work offline or hand over a ZIP.</span></li></ul></div>
+        <div class="faq-item"><h3>Use something else when</h3><ul class="feature-list"><li><i class="ph-bold ph-x"></i> <span>You use JSFiddle's built-in framework boilerplates or collaboration.</span></li><li><i class="ph-bold ph-x"></i> <span>Others must find your code through a public profile.</span></li><li><i class="ph-bold ph-x"></i> <span>You need fiddle-style version history on a server. NitroIDE keeps up to 12 local restore points.</span></li></ul></div>
+        <div class="faq-item"><h3>Try it now</h3><ol class="intent-steps"><li><a href="../tools/codebox.html">Open the editor</a> and paste each box into its pane.</li><li>Re-add the fiddle's external resources under Menu &rarr; Manage Dependencies.</li><li>If the code is in a gist, open <code>codebox.html?gist=ID</code>. HTML, CSS and JS files are all imported.</li><li>Send a share link, or embed it read-only with <code>?embed=1</code>.</li></ol></div>
+      </div>
+      <p class="intent-links">Related: <a href="codepen-alternative-no-login.html">CodePen alternative</a> &middot; <a href="html-css-js-editor.html">HTML, CSS and JS editor</a> &middot; <a href="../docs.html">import and embed docs</a></p>
+    </section>
+
 
     <div class="reveal-6 content-section">
       <div class="section-header">
@@ -171,19 +187,17 @@
           </thead>
           <tbody>
             <tr><td>Sign-up required</td><td>Optional (to save fiddles)</td><td><span class="cmp-yes">Never</span></td></tr>
-            <tr><td>Editor engine</td><td>CodeMirror-based panes</td><td>Monaco (VS Code's engine)</td></tr>
             <tr><td>Live preview</td><td><span class="cmp-yes">Yes</span> (Result pane)</td><td><span class="cmp-yes">Yes</span> (live iframe + device modes)</td></tr>
             <tr><td>Multi-file projects</td><td>Single fiddle per snippet</td><td>Full virtual file system</td></tr>
             <tr><td>Works offline</td><td><span class="cmp-no">No</span></td><td><span class="cmp-yes">Yes</span></td></tr>
-            <tr><td>Code privacy</td><td>Fiddles stored on their servers</td><td>Local only; no code telemetry</td></tr>
-                      <tr><td>Price</td><td>See vendor pricing</td><td><span class="cmp-yes">$0</span></td></tr>
-            <tr><td>Where code runs</td><td>JSFiddle servers</td><td>Your browser only</td></tr>
+            <tr><td>Code privacy</td><td>Fiddles stored on their servers</td><td>Stored in your browser until you share</td></tr>
+                      <tr><td>Price</td><td>Free with ads; private fiddles need PRO (<a href="https://jsfiddle.net/pricing/" target="_blank" rel="noopener">current pricing</a>)</td><td><span class="cmp-yes">$0</span></td></tr>
+            <tr><td>Where code runs</td><td>Your browser</td><td>Your browser only</td></tr>
             <tr><td>Backend &amp; databases</td><td>Front-end only</td><td>Front-end only (HTML/CSS/JS)</td></tr>
-            <tr><td>Startup time</td><td><span class="cmp-yes">Instant</span></td><td><span class="cmp-yes">Near-instant</span></td></tr>
           </tbody>
         </table>
       </div>
-      <p>Prices/features verified 2026-10-13.</p>
+      <p>JSFiddle plan details checked 28 December 2026 from public pricing summaries. Confirm on its site.</p>
     </div>
 
     <div class="reveal-6 content-section">
@@ -196,7 +210,7 @@
           <i class="ph-duotone ph-github-logo bento-icon"></i>
           <h2>Import via Gist</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Paste any public Gist ID into <code>nitroide.com/tools/codebox.html?gist=YOUR_ID</code> and your code loads straight into the editor. No export dance.</p>
+            <p class="bento-text">Add any public Gist ID to <code>nitroide.com/tools/codebox.html?gist=YOUR_ID</code> and your code loads straight into the editor. No export dance.</p>
           </div>
         </div>
         <div class="bento-card">
@@ -219,14 +233,14 @@
     <div class="reveal-6 content-section">
       <div class="section-header">
         <h2>Why Developers Switch</h2>
-        <p>JSFiddle nailed the quick-share playground. NitroIDE takes that same instant loop and gives it a professional editor, real project structure and total privacy.</p>
+        <p>JSFiddle nailed the quick-share playground. NitroIDE keeps that loop and changes where your code lives and how much of it you can organise.</p>
       </div>
       <div class="bento-grid">
         <div class="bento-card bento-large">
           <i class="ph-duotone ph-lock-key bento-icon"></i>
           <h2>Private by Architecture</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">There's no server to leak from. Your code executes in your browser's memory and is stored in your browser's localStorage. Nothing is uploaded, tracked or sold — privacy isn't a plan tier, it's how the app is built.</p>
+            <p class="bento-text">There's no server to leak from. Your code executes in your browser's memory and is stored in your browser's localStorage. NitroIDE never receives it unless you open a share link, which carries the code in its address.</p>
           </div>
         </div>
         <div class="bento-card">
@@ -278,9 +292,9 @@
         </div>
         <div class="pricing-features">
           <div><i class="ph-bold ph-check-circle"></i> Local Projects, Limited Only by Browser Storage</div>
-          <div><i class="ph-bold ph-check-circle"></i> Complete Privacy (Client-Side Only)</div>
+          <div><i class="ph-bold ph-check-circle"></i> Projects Stay in Your Browser</div>
           <div><i class="ph-bold ph-check-circle"></i> Offline PWA Support</div>
-          <div><i class="ph-bold ph-check-circle"></i> 100% Free &amp; Open Source Codebase</div>
+          <div><i class="ph-bold ph-check-circle"></i> Free and Open Source (MIT)</div>
         </div>
         <a href="../tools/codebox.html" class="btn-launch primary-btn full-width">Launch Workspace</a>
       </div>
@@ -292,7 +306,27 @@
 
 <!-- INJECTED DYNAMIC FOOTER & SCRIPTS -->
 <footer>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
 <script defer src="../script.js"></script>

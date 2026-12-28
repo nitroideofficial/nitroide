@@ -66,7 +66,7 @@
 <div class="ambient-glow"></div>
 
 <div class="header-row fixed-nav">
-  <a href="index.html" class="logo">
+  <a href="/" class="logo">
     <img src="logo/logo_white.png" alt="NitroIDE" class="logo-dark">
     <img src="logo/logo_black.png" alt="NitroIDE" class="logo-light">
   </a>
@@ -80,28 +80,29 @@
   <h1>Privacy &amp; License</h1>
 
   <div class="highlight-box">
-    <p><i class="ph-bold ph-shield-check" style="font-size: 1.2rem; margin-right: 5px;"></i> <strong>TL;DR:</strong> Your code runs only in your browser — NitroIDE never sees it. NitroIDE does operate a small backend, but only for contact/feedback forms, the newsletter, analytics, error reporting, and ads, each disclosed below. We do not track your keystrokes and we do not sell your data.</p>
+    <p><i class="ph-bold ph-shield-check" style="font-size: 1.2rem; margin-right: 5px;"></i> <strong>TL;DR:</strong> Your code runs in your browser and NitroIDE does not collect it. It leaves your device only when you share a link, deploy, or use the AI assistant. The site does use a small form backend, a newsletter service, analytics, error reporting and ads, each described below. We do not track your keystrokes and we do not sell your data.</p>
   </div>
 
   <h2 id="privacy">1. Privacy Policy</h2>
-  <p><strong>Last updated:</strong> 1 November 2026. <strong>Controller:</strong> NitroIDE, operated by Yash Panchal. Contact: <a href="mailto:contactnitroide@gmail.com">contactnitroide@gmail.com</a>.</p>
+  <p><strong>Last updated:</strong> 28 December 2026. <strong>Controller:</strong> NitroIDE, operated by Yash Panchal. Contact: <a href="mailto:contactnitroide@gmail.com">contactnitroide@gmail.com</a>.</p>
 
   <h3>What stays on your device</h3>
-  <p>The IDE execution engine runs entirely in your browser (HTML5 <code>srcdoc</code> iframes and client-side JavaScript). The code you write, the files in the Virtual File System (VFS), and settings such as theme preferences are stored in your browser&apos;s <code>localStorage</code>. This data never leaves your device and is never sent to NitroIDE.</p>
-  <p><strong>Deleting local data:</strong> clearing your browser&apos;s cache or local storage permanently deletes unsaved workspaces. Use the Export features in the IDE to save your work to your hard drive.</p>
+  <p>The IDE execution engine runs entirely in your browser (HTML5 <code>srcdoc</code> iframes and client-side JavaScript). The code you write, the files in the Virtual File System (VFS), and settings such as theme preferences are stored in your browser&apos;s <code>localStorage</code>. It stays on your device unless you share a link, deploy, or use the AI assistant, as described below.</p>
+  <p><strong>Deleting local data:</strong> clearing this site&apos;s data in your browser permanently deletes your projects, their history, your settings and any saved AI keys. Use <strong>Back Up Project</strong> or <strong>Back Up All</strong> in the IDE to keep a copy.</p>
 
   <h3>What leaves your device (and why)</h3>
-  <p><strong>Contact &amp; feedback forms.</strong> When you submit the contact form or the in-site feedback form, your name, email address, message, and any attachments you add are sent to a Cloudflare Worker that forwards them by email (via Resend) to the operator so your message can be answered. Your details are used only to reply to your message. Form emails are kept only as long as needed to respond and are deleted on request.</p>
+  <p><strong>Contact &amp; feedback forms.</strong> When you submit the contact form or the in-site feedback form, your name, email address, message, and any attachments you add are sent to our Cloudflare Worker, together with your country, browser type, the page you came from and your answer to &quot;How did you hear about us?&quot; if you gave one. The Worker stores the submission in a private archive (Cloudflare Workers KV) and emails it to the operator through Resend. The contact form also sends you an automatic reply. We use this to answer you, prevent abuse and see which channels people come from. Submissions are deleted on request.</p>
   <p><strong>Newsletter.</strong> If you subscribe, your email address is sent to Buttondown, which delivers new-article notifications. You can unsubscribe at any time from any newsletter email.</p>
-  <p><strong>AI features (bring your own key).</strong> NitroIDE has no AI backend of its own. If you use the AI pair programmer, the code you choose to send goes directly to the AI provider you selected (Groq, Gemini, OpenRouter, or OpenAI) using the API key you entered. The one exception is SambaNova, which passes through a non-storing Cloudflare Worker proxy because the provider cannot be called directly from the browser. Your API keys are stored only in your browser, never on NitroIDE servers. Your use of each provider is governed by that provider&apos;s terms and privacy policy.</p>
-  <p><strong>Share links.</strong> The Share button compresses your workspace into the link itself (<code>?code=</code>). Nothing is uploaded to NitroIDE — but anyone who receives the link can open and read the code it contains, so share links only with people you trust.</p>
-  <p><strong>CDN injector.</strong> If you use the CDN injector to fetch external libraries (like React or Tailwind), your browser makes standard network requests to those CDN providers (e.g., unpkg, cdnjs). Those requests are governed by the respective providers&apos; privacy policies.</p>
+  <p><strong>AI features (bring your own key).</strong> NitroIDE has no AI backend of its own. If you use the AI pair programmer, each message you send includes your text, recent chat, the project files shown as chips above the message box (up to 8,000 characters of each), any selected code, and the last console error. Click a chip to leave it out. This goes directly from your browser to the AI provider you selected (Groq, Gemini, OpenRouter, or OpenAI) using your API key. If that provider is rate-limited or unavailable and you have saved a key for another provider, the same message is sent to that provider instead. Remove a saved key to prevent this. The one exception is SambaNova, which passes through a non-storing Cloudflare Worker proxy because the provider cannot be called directly from the browser. Your API keys are stored only in your browser, never on NitroIDE servers. Your use of each provider is governed by that provider&apos;s terms and privacy policy.</p>
+  <p><strong>Share links.</strong> The Share button compresses your workspace into the link itself (<code>?code=</code>). Creating a link uploads nothing. When someone opens it, the browser sends the full address, including the compressed code, to our web hosts (Cloudflare and GitHub Pages) as part of the page request, and it may appear in their short-term request logs. We do not collect or store it. Anyone who has the link can read the code, so share it only with people you trust.</p>
+  <p><strong>CDN injector.</strong> If you use the CDN injector to fetch external libraries (like React or Tailwind), your browser makes standard network requests to those CDN providers (e.g., unpkg, cdnjs). Adding some libraries also downloads their editor hints from unpkg. Those requests are governed by the respective providers&apos; privacy policies.</p>
+  <p><strong>Other outside requests.</strong> Importing a gist or a web address contacts GitHub or that address. The homepage and Ecosystem page load article data from dev.to, a star count from shields.io and badges from indietools.app. Like any web request, these reveal your IP address to those services. Code you run in the preview, including code from a link someone sent you, can also make its own requests.</p>
   <p><strong>Deploy.</strong> Deploying to GitHub Pages or Netlify uses your own token and your own account; NitroIDE never sees your credentials beyond passing them to the service you chose.</p>
 
   <h3>Analytics</h3>
-  <p>We use Google Analytics 4 to measure aggregate site usage (page views and sessions) so we can improve NitroIDE. Analytics loads for every visitor. There is no cookie banner and no consent prompt on this site. Analytics never sees your code: the page address sent to Google is reduced to the page path plus marketing (<code>utm_*</code>) parameters only — share-link contents, API keys, and everything else in the URL are stripped before any beacon is sent. GA4 event-data retention is 2 months. You can also opt out via <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google&apos;s Analytics opt-out add-on</a>; see also <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
+  <p>We use Google Analytics 4 to measure aggregate site usage (page views, sessions, and a few product actions: opening the editor, the first preview run, loading a template, creating or sending a share link, exporting, deploying, and saving an AI key) so we can improve NitroIDE. These events carry only fixed labels such as the template or provider name, never your code, file names or keys. Analytics loads for every visitor. There is no cookie banner and no consent prompt on this site. Analytics never sees your code: the page address sent to Google is reduced to the page path plus marketing (<code>utm_*</code>) parameters only — share-link contents, API keys, and everything else in the URL are stripped before any beacon is sent. GA4 event-data retention is 2 months. (Added in v31, 28 December 2026: the product-action events.) You can also opt out via <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google&apos;s Analytics opt-out add-on</a>; see also <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses data from partner sites</a>.</p>
   <h3>Error reporting</h3>
-  <p>We use Sentry for error reporting: when NitroIDE's own code throws an unexpected JavaScript error in your browser, an anonymous report — the error message, where in our code it happened, the page path, and your browser type — is sent to Sentry so we can fix it. Reports are sent only when an error happens; nothing is sent during normal use, and Sentry sets no cookies. Your code is never reported: code you write runs in a separate preview whose errors never reach Sentry, and the page address in a report has its query string stripped, so share-link contents are never sent. No account or identity information is attached. IP addresses are not stored — Sentry derives only a coarse city/country from the request and discards the address. Error reports are retained by Sentry for 30 days on the free plan.</p>
+  <p>We use Sentry for error reporting: when NitroIDE's own code throws an unexpected JavaScript error in your browser, a report is sent to Sentry so we can fix it. It contains the error message, where in our code it happened, the page path, your browser type, editor status such as which panels are open, and the site names of recent requests. The Sentry script loads for every visitor, but reports are sent only when an error happens, and Sentry sets no cookies. Your code is never reported: code you write runs in a separate preview whose errors never reach Sentry, and we remove query strings, clicked-element labels and full request addresses from reports, so share-link contents and file names are not sent. No account or identity information is attached. IP addresses are not stored — Sentry derives only a coarse city/country from the request and discards the address. Error reports are retained by Sentry for 30 days on the free plan.</p>
 
   <h3>Advertising &amp; Cookies</h3>
   <p>We use Google AdSense to display ads that keep NitroIDE free. The AdSense verification script loads for every visitor. Google uses cookies, including the DoubleClick cookie, to serve ads based on your prior visits to this and other websites. You may opt out of personalized advertising by visiting <a href="https://www.google.com/settings/ads" rel="noopener">Google Ads Settings</a>, or opt out of third-party vendor cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. For more information on how Google uses data, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">Google&apos;s partner-sites policy</a>.</p>
@@ -110,19 +111,19 @@
     <tbody>
       <tr><td>_ga, _ga_&lt;id&gt;</td><td>Google Analytics: distinguish visitors, count sessions</td><td>Up to 2 years</td><td>Google</td></tr>
       <tr><td>_gcl_au</td><td>Google Ads: measure ad conversions</td><td>Up to 90 days</td><td>Google</td></tr>
-      <tr><td>IDE preferences (theme, workspace)</td><td>Remember your editor settings and local projects</td><td>Until you clear browser storage (localStorage)</td><td>NitroIDE (first-party)</td></tr>
+      <tr><td>Projects, restore points, settings and AI keys</td><td>Keep your work and preferences in this browser</td><td>Until you clear browser storage (localStorage)</td><td>NitroIDE (first-party)</td></tr>
     </tbody>
   </table>
   <p>Google may set additional cookies as described in its own policies. There is no consent prompt on this site. You can still block analytics/advertising with Google&apos;s opt-out add-on (linked above) or your browser&apos;s cookie controls.</p>
 
   <h3>Sub-processors</h3>
-  <p>We rely on the following service providers, each only for the purpose listed: Google (Analytics and AdSense), Cloudflare (hosting, content delivery, and the form/AI-proxy Workers), Resend (form email delivery), Buttondown (newsletter delivery), Sentry (error reporting), and GitHub (site hosting via GitHub Pages).</p>
+  <p>We rely on the following service providers, each only for the purpose listed: Google (Analytics and AdSense), Cloudflare (content delivery, bot protection, and the form, form-archive and AI-proxy Workers), Resend (form email delivery), Buttondown (newsletter delivery), Sentry (error reporting), and GitHub (site hosting via GitHub Pages).</p>
 
   <h3>Your rights</h3>
   <p>You can ask us to access, correct, or delete personal data we hold about you (such as a form message or a newsletter subscription), or to receive a portable copy. Email <a href="mailto:contactnitroide@gmail.com">contactnitroide@gmail.com</a> and we will respond to reasonable requests. Local data in your browser (code, workspaces, settings) is under your control — clearing browser storage deletes it.</p>
   <p><strong>Do Not Sell:</strong> NitroIDE does not sell your personal information.</p>
   <p><strong>Children:</strong> NitroIDE is not directed at children under 13, and we do not knowingly collect personal data from children. There are no accounts and no age-gated signups.</p>
-  <p><strong>Retention summary:</strong> form messages — only as long as needed to respond (deleted on request); newsletter — until you unsubscribe; analytics — GA4 event data retained 2 months; error reports — retained by Sentry for 30 days on the free plan; local browser data — until you clear it.</p>
+  <p><strong>Retention summary:</strong> form messages — kept in the archive and mailbox until no longer needed, or deleted on request; newsletter — until you unsubscribe; analytics — GA4 event data retained 2 months; error reports — retained by Sentry for 30 days on the free plan; local browser data — until you clear it.</p>
   <p><strong>Changes:</strong> if this policy changes materially, we will update the &quot;Last updated&quot; date above and note the change in the changelog.</p>
 
   <h2 id="terms">2. Terms of Service</h2>
@@ -172,7 +173,27 @@
   }
   if (localStorage.getItem('theme') === 'light') document.getElementById('themeBtn').innerHTML = `<i class="ph-bold ph-moon"></i>`;
 </script>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script defer src="script.js"></script>
 </body>

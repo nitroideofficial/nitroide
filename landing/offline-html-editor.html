@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Offline HTML Editor | Code Without Wi-Fi</title>
   <meta name="title" content="Free Offline HTML Editor | Code Without Wi-Fi">
-  <meta name="description" content="Code anywhere. NitroIDE is a Progressive Web App that lets you write, preview, and save HTML, CSS, and JS projects entirely offline.">
+  <meta name="description" content="A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/offline-html-editor.html">
   <meta property="og:title" content="Free Offline HTML Editor | Code Without Wi-Fi | NitroIDE">
-  <meta property="og:description" content="Code anywhere. NitroIDE is a Progressive Web App that lets you write, preview, and save HTML, CSS, and JS projects entirely offline.">
+  <meta property="og:description" content="A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/offline-html-editor.html">
   <meta property="twitter:title" content="Free Offline HTML Editor | Code Without Wi-Fi | NitroIDE">
-  <meta property="twitter:description" content="Code anywhere. NitroIDE is a Progressive Web App that lets you write, preview, and save HTML, CSS, and JS projects entirely offline.">
+  <meta property="twitter:description" content="A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -91,7 +91,7 @@
       "price": "0.00",
       "priceCurrency": "USD"
     },
-    "description": "Code anywhere. NitroIDE is a Progressive Web App that lets you write, preview, and save HTML, CSS, and JS projects entirely offline."
+    "description": "A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed."
   }
   </script>
 
@@ -113,7 +113,7 @@
       "name": "Where is my code saved offline?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In your browser’s IndexedDB on your own device — close the tab, lose Wi-Fi, or reboot, and your code is still there."
+        "text": "In your browser’s localStorage on your own device. It survives closing the tab, losing Wi-Fi and rebooting. It does not survive clearing your browser’s site data, so back up anything important from the Menu."
       }
     },
     {
@@ -135,6 +135,9 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"NitroIDE - Offline HTML Editor","item":"https://nitroide.com/landing/offline-html-editor.html"}]}
+  </script>
 </head>
 <body>
 
@@ -155,7 +158,7 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v30.5 Live</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
         <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
       </div>
       
@@ -169,7 +172,7 @@
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        Once the page loads, you can disconnect from the internet. Build entire web applications on airplanes, trains, or in cafes with spotty Wi-Fi using local storage.
+        Open the editor once while you are online. After that you can write, preview and save HTML, CSS and JavaScript with no connection at all, on a plane, a train or a school network that keeps dropping.
       </p>
 
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -178,7 +181,7 @@
              <div class="code-keyword">function <span class="code-func">compile</span>() {</div>
              <div class="ml-1 code-text">engine.<span class="code-func">run</span>({</div>
              <div class="ml-2 code-string typewriter-line">target: "local_memory",</div>
-             <div class="ml-2 code-string">speed: "near-instant"</div>
+             <div class="ml-2 code-string">output: "live_preview"</div>
              <div class="ml-1 code-text">});</div>
              <div class="code-keyword">}</div>
            </div>
@@ -209,11 +212,24 @@
         </div>
       </div>
     </div>
+    <section class="content-section landing-intent">
+      <div class="section-header">
+        <h2>How the offline editor works</h2>
+        <p>NitroIDE is a web page that your browser keeps a copy of. A service worker stores the editor on your first visit, and your projects are saved in the same browser, so both are still there when the network is not.</p>
+      </div>
+      <div class="intent-grid">
+        <div class="faq-item"><h3>A good fit when</h3><ul class="feature-list"><li><i class="ph-bold ph-check"></i> <span>You travel or have unreliable Wi-Fi.</span></li><li><i class="ph-bold ph-check"></i> <span>You cannot install desktop software on this machine.</span></li><li><i class="ph-bold ph-check"></i> <span>You are writing plain HTML, CSS and JavaScript.</span></li></ul></div>
+        <div class="faq-item"><h3>Use something else when</h3><ul class="feature-list"><li><i class="ph-bold ph-x"></i> <span>Your page loads React, fonts or images from the internet. Those requests still need a connection.</span></li><li><i class="ph-bold ph-x"></i> <span>You want the same files on two devices. Projects do not sync; move them with a backup ZIP instead.</span></li><li><i class="ph-bold ph-x"></i> <span>You use private or incognito windows. Browsers discard the offline copy when the window closes.</span></li></ul></div>
+        <div class="faq-item"><h3>Try it now</h3><ol class="intent-steps"><li><a href="../tools/codebox.html">Open the editor</a> while online and wait for the preview to appear.</li><li>Give it about ten seconds to finish storing the editor.</li><li>Turn off Wi-Fi and reload the page to check.</li><li>Optional: install it from the browser menu to get its own window.</li></ol></div>
+      </div>
+      <p class="intent-links">Related: <a href="low-ram-code-editor.html">low-RAM code editor</a> &middot; <a href="chromebook-code-editor-free.html">Chromebook editor</a> &middot; <a href="private-code-editor-no-tracking.html">private code editor</a> &middot; <a href="../docs.html">documentation</a></p>
+    </section>
+
     
     <div class="reveal-6 content-section">
       <div class="section-header">
         <h2>Your Code, Saved Locally.</h2>
-        <p>Our proprietary Project Manager saves your Virtual File System directly to your browser's IndexedDB. Close the tab, lose Wi-Fi, reboot—your code will be exactly where you left it.</p>
+        <p>Projects auto-save to your browser's localStorage as you type. Close the tab, lose Wi-Fi or reboot, and your code is still there. Clearing site data deletes it, so back up anything you want to keep (Menu &rarr; Back Up Project).</p>
       </div>
       
       <div class="bento-grid">
@@ -221,7 +237,7 @@
           <i class="ph-duotone ph-code bento-icon"></i>
           <h2>The Official Monaco Editor Engine</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">NitroIDE doesn't just look like VS Code; it runs on the exact same open-source text editing core (Monaco). You get the identical syntax highlighting, multi-cursor editing, and bracket matching you are used to.</p>
+            <p class="bento-text">NitroIDE uses Monaco, the open-source editor component from VS Code: the same highlighting, multi-cursor editing and bracket matching. VS Code extensions do not run here.</p>
             <div class="bento-code">
               <span class="code-comment">// The exact same editing experience</span><br>
               <span class="code-keyword">import</span> * <span class="code-keyword">as</span> monaco <span class="code-keyword">from</span> <span class="code-string">'monaco-editor'</span>;<br>
@@ -234,7 +250,7 @@
           <i class="ph-duotone ph-keyboard bento-icon"></i>
           <h2>Native Emmet Pre-Installed</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">No extensions required. Emmet abbreviations are built natively into the compiler. Scaffold massive HTML trees and complex CSS properties with a single Tab press.</p>
+            <p class="bento-text">No extensions required. Type an Emmet abbreviation in the HTML or CSS pane and press Tab to expand it.</p>
             <div class="bento-code">
               <span class="code-comment">&lt;!-- Type: nav>ul>li*3>a --&gt;</span><br>
               <span class="code-prompt">&gt;</span> <span class="code-keyword">Press Tab</span>
@@ -244,21 +260,21 @@
         
         <div class="bento-card">
           <i class="ph-duotone ph-cpu bento-icon"></i>
-          <h2>Zero RAM Spikes</h2>
+          <h2>One Tab, Nothing to Install</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Tired of Electron apps consuming 4GB of RAM? NitroIDE runs exclusively within your browser's optimized V8 engine. Perfect for Chromebooks and older hardware.</p>
+            <p class="bento-text">There is no desktop app, local server or node_modules folder. In our test (Chromium, starter project, December 2026) the editor tab used about 300 MB of memory.</p>
             <div class="bento-code">
               <span class="code-prompt">&gt;</span> Task Manager<br>
-              <span style="color: var(--success);">⚡ NitroIDE: Low Memory Footprint</span>
+              <span style="color: var(--success);">⚡ NitroIDE: about 300 MB in our test</span>
             </div>
           </div>
         </div>
         
         <div class="bento-card">
           <i class="ph-duotone ph-wifi-slash bento-icon"></i>
-          <h2>100% Offline Capable</h2>
+          <h2>Works Offline</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Unlike VS Code Online or GitHub Codespaces, NitroIDE doesn't require a continuous server ping. Once the page loads, you can code complex logic entirely offline.</p>
+            <p class="bento-text">Open the workspace once while online and it is cached. After that the editor, preview and saved projects work without a connection. Libraries loaded from a CDN still need one.</p>
             <div class="bento-code">
               <span class="code-comment">// Network Status: Disconnected</span><br>
               <span class="code-func">compileLocal</span>(<span class="code-string">'index.html'</span>);<br>
@@ -269,9 +285,9 @@
         
         <div class="bento-card">
           <i class="ph-duotone ph-plugs-connected bento-icon"></i>
-          <h2>No "node_modules" Blackhole</h2>
+          <h2>Libraries Without npm</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Skip the heavy local setup. Use our integrated CDN manager to inject React, GSAP, or Tailwind directly into the browser without touching a terminal.</p>
+            <p class="bento-text">Add React, GSAP, jQuery or Tailwind from the dependency manager or by typing <code>install react</code> in the console. npm packages that need a bundler will not work.</p>
             <div class="bento-code">
               <span class="code-prompt">&gt;</span> install react<br>
               <span style="color: var(--success);">⚡ React Ready.</span>
@@ -284,11 +300,11 @@
     <div class="feature-showcase reveal-7">
       <div class="showcase-text">
         <div class="badge"><i class="ph-bold ph-terminal"></i> Command & Control</div>
-        <h2>Integrated Terminal Experience.</h2>
-        <p>You don't have to give up your integrated terminal. Our developer console mirrors the desktop experience, capturing native object serialization, network errors, and CLI commands directly in the browser.</p>
+        <h2>A Console Beside Your Code.</h2>
+        <p>The console shows logs, warnings and errors from your page, and accepts a few commands such as install, export and format.</p>
         <ul class="feature-list">
-  <li><i class="ph-bold ph-check"></i> <span><strong>Native Object Serialization:</strong> Inspect deeply nested JSON arrays exactly like Chrome DevTools.</span></li>
-  <li><i class="ph-bold ph-check"></i> <span><strong>Syntax Highlighted Errors:</strong> Click any error to instantly jump to that exact line in the editor.</span></li>
+  <li><i class="ph-bold ph-check"></i> <span><strong>Native Object Serialization:</strong> Objects, arrays, errors, Maps and Sets print as readable values.</span></li>
+  <li><i class="ph-bold ph-check"></i> <span><strong>Clickable errors:</strong> Click an error to open the file and line it came from.</span></li>
   <li><i class="ph-bold ph-check"></i> <span><strong>Integrated CLI:</strong> Type <code>install gsap</code>, <code>export zip</code>, or <code>format</code> directly into the console to control the workspace.</span></li>
 </ul>
       </div>
@@ -305,7 +321,7 @@
           <div class="mockup-panel" id="terminalMockupBody">
             <div class="terminal-comment">// Interactive CLI Session</div>
             <div class="terminal-line"><span class="terminal-prompt">&gt;</span> <span id="termCmd1">install tailwind</span></div>
-            <div class="terminal-success">⚡ Success: Fetched tailwind from unpkg.</div>
+            <div class="terminal-success">⚡ Success: Injected tailwind.</div>
             <div class="terminal-line"><span class="terminal-prompt">&gt;</span> <span>export zip</span></div>
             <div class="terminal-success">📦 Bundling ZIP...</div>
             <div class="terminal-line"><span class="terminal-prompt">&gt;</span> <span class="cursor-blink">|</span></div>
@@ -317,12 +333,12 @@
     <div class="feature-showcase reveal-8 reverse">
       <div class="showcase-text">
         <div class="badge"><i class="ph-bold ph-drop"></i> Aesthetic Engineering</div>
-        <h2>The Desktop Experience, Unshackled.</h2>
-        <p>We retained the premium, edge-to-edge dark mode aesthetic you love from desktop editors, but rebuilt the file system to be entirely virtual and draggable.</p>
+        <h2>A Familiar Editor Layout.</h2>
+        <p>HTML, CSS and JavaScript sit side by side above the preview, in dark or light mode. Panels resize and collapse.</p>
         <ul class="feature-list">
   <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Powered by the exact same text-editing core as VS Code with Emmet support.</span></li>
   <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Instantly toggle your live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
-  <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Manage multiple `.js` and `.css` modules in a clean, draggable slide-out sidebar.</span></li>
+  <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files in the sidebar. They are joined into one page when the preview runs.</span></li>
 </ul>
       </div>
       <div class="showcase-visual">
@@ -379,7 +395,7 @@
       </div>
       <div class="faq-block">
         <div class="faq-item"><h3>Does NitroIDE really work without Wi-Fi?</h3><p>Yes. Once the page has loaded, the editor, preview, and your saved projects keep working offline as an installable PWA.</p></div>
-        <div class="faq-item"><h3>Where is my code saved offline?</h3><p>In your browser’s IndexedDB on your own device — close the tab, lose Wi-Fi, or reboot, and your code is still there.</p></div>
+        <div class="faq-item"><h3>Where is my code saved offline?</h3><p>In your browser’s localStorage on your own device. It survives closing the tab, losing Wi-Fi and rebooting. It does not survive clearing your browser’s site data, so back up anything important from the Menu.</p></div>
         <div class="faq-item"><h3>Can I install NitroIDE as an app?</h3><p>Yes. It is a PWA: install it from Chrome, Edge, or Safari and it opens in its own window, offline.</p></div>
         <div class="faq-item"><h3>How do I move an offline project to another computer?</h3><p>Export it as a ZIP, or push it to GitHub — the output is plain HTML, CSS, and JS files.</p></div>
       </div>
@@ -387,21 +403,21 @@
 <div class="pricing-section reveal-8" id="statsRow">
       <div class="section-header">
         <h2>Full Workspace. $0.</h2>
-        <p>Other cloud web IDEs charge you monthly just to keep your frontend projects private. We built a free, local code editor for the community.</p>
+        <p>NitroIDE is free and open source. Projects stay in your browser unless you choose to share or deploy them.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-num" data-target="0" data-suffix="" data-start="0">--</div>
-          <div class="stat-label">Server Round-Trips</div>
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Price</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="100" data-suffix="%" data-start="0">--</div>
-          <div class="stat-label">Client-Side Privacy</div>
+          <div class="stat-num">0</div>
+          <div class="stat-label">Accounts Needed</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="999" data-suffix="+" data-start="600">--</div>
-          <div class="stat-label">Local Workspaces</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Starter Templates</div>
         </div>
       </div>
 
@@ -413,9 +429,9 @@
         </div>
         <div class="pricing-features">
           <div><i class="ph-bold ph-check-circle"></i> Local Projects, Limited Only by Browser Storage</div>
-          <div><i class="ph-bold ph-check-circle"></i> Complete Privacy (Client-Side Only)</div>
+          <div><i class="ph-bold ph-check-circle"></i> Projects Stay in Your Browser</div>
           <div><i class="ph-bold ph-check-circle"></i> Developer Command Line</div>
-          <div><i class="ph-bold ph-check-circle"></i> 100% Free & Open Source Codebase</div>
+          <div><i class="ph-bold ph-check-circle"></i> Free and Open Source (MIT)</div>
         </div>
         <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn full-width">Launch Workspace</a>
       </div>
@@ -450,7 +466,27 @@
 
 <!-- INJECTED DYNAMIC FOOTER & SCRIPTS -->
 <footer>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
 <script defer src="../script.js"></script>

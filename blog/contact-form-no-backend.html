@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service","item":"https://nitroide.com/blog/contact-form-no-backend.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #f97316; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-12-24">December 24, 2026</time></div>
 
@@ -61,7 +64,7 @@
 <h2>One endpoint, two forms</h2>
 <p>The Worker is routed at <code>nitroide.com/api/*</code>, and there is exactly one public endpoint:</p>
 <pre><code>POST /api/contact   { form: &quot;contact&quot; | &quot;feedback&quot;, name, email, message, source, attachments, website }</code></pre>
-<p>The <code>form</code> field switches between the contact page (name, email, message) and the feedback modal inside the IDE (message only — no name, no email, deliberately anonymous). One endpoint means one validation path, one spam defence, one place to fix things. CORS is an allowlist of exactly two origins: <code><a href="https://nitroide.com</code>" style="color: #f97316; text-decoration: none;">https://nitroide.com</code></a> and <code><a href="https://www.nitroide.com</code>." style="color: #f97316; text-decoration: none;">https://www.nitroide.com</code>.</a> Everything else gets the first allowed origin echoed back, which the browser then rejects — a quiet no instead of an informative one.</p>
+<p>The <code>form</code> field switches between the contact page (name, email, message) and the feedback modal inside the IDE (message only — no name, no email, deliberately anonymous). One endpoint means one validation path, one spam defence, one place to fix things. CORS is an allowlist of exactly two origins: <code>https://nitroide.com</code> and <code>https://www.nitroide.com</code> Everything else gets the first allowed origin echoed back, which the browser then rejects — a quiet no instead of an informative one.</p>
 <p>What the Worker does with a valid submission, in order: archive it in Workers KV, then email it to me via Resend&#x27;s HTTP API from <code>forms@nitroide.com</code> on a DKIM/SPF-verified domain. The Resend API key lives as an encrypted Worker secret. It has never been in the repo, and the form service that used to see and store every submission is simply gone from the path.</p>
 <h2>Spam defence, kept boring</h2>
 <p>There is no CAPTCHA. There are four cheap layers instead:</p>
@@ -120,7 +123,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

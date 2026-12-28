@@ -27,10 +27,10 @@
   <meta name="twitter:description" content="A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button — and why that's the right call.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-08-one-file-three-panes.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-08-one-file-three-panes.webp","headline":"One File, Three Panes: How the Workspace State Model Stays Boring on Purpose","description":"A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button — and why that's the right call.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/one-file-three-panes.html","mainEntityOfPage":"https://nitroide.com/blog/one-file-three-panes.html","datePublished":"2026-12-08","dateModified":"2026-12-08"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-08-one-file-three-panes.webp","headline":"One File, Three Panes: How the Workspace State Model Stays Boring on Purpose","description":"A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button — and why that's the right call.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/one-file-three-panes.html","mainEntityOfPage":"https://nitroide.com/blog/one-file-three-panes.html","datePublished":"2026-12-08","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are there no folders in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "By design. The workspace model is a flat map — filename as the key, file contents as a string — so there is no tree to render and no nesting to maintain. If a project needs a directory tree, this model says no: three panes, one flat list."}}, {"@type": "Question", "name": "How does saving work without a Save button?", "acceptedAnswer": {"@type": "Answer", "text": "Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says \"Saved\"."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "The save routine deletes your other projects one at a time until the write fits — current work deleted last, never first — and shows a toast saying so. If even the current project alone doesn't fit, it gives up with a toast: \"Storage is full — changes could not be saved.\""}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are there no folders in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "By design. The workspace model is a flat map — filename as the key, file contents as a string — so there is no tree to render and no nesting to maintain. If a project needs a directory tree, this model says no: three panes, one flat list."}}, {"@type": "Question", "name": "How does saving work without a Save button?", "acceptedAnswer": {"@type": "Answer", "text": "Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says \"Saved\"."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "Since v31, no project is ever deleted to make room. NitroIDE trims old history if that helps. If it does not, the status says Not saved and you are asked to back up before anything unsaved is lost."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"One File, Three Panes: How the Workspace State Model Stays Boring on Purpose","item":"https://nitroide.com/blog/one-file-three-panes.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #10b981; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ARCHITECTURE • <time datetime="2026-12-08">December 8, 2026</time></div>
 
@@ -74,9 +77,9 @@
 <p>Switching projects is the most honest function in the codebase. It sets <code>nitro_current_project_id</code> to the new project's id — and then reloads the entire page.</p>
 <p>There is no in-memory project switching. No unloading the old models and loading the new ones, no state to reset, no stale references to chase. The app reboots and rebuilds itself from storage, exactly like a fresh visit. It's the slowest possible way to switch projects and the most reliable one: the restore path is the only path, so it gets exercised on every switch instead of rotting in a corner.</p>
 <p>Creating a project is the same shape: prompt for a name, deep-copy the default three files, give it an id of <code>proj_</code> plus a timestamp. Deleting one is a confirm dialog, a filter on the array, and a switch to the first project left. File operations are object operations — deleting a file is literally <code>delete vfs[name]</code>, and if you deleted the file the JavaScript pane was showing, it falls back to <code>script.js</code>. Renaming is a prompt, and you can't change the file extension, because the extension is what decides which pane owns the file.</p>
-<h2>When storage runs out, it eats its own</h2>
-<p>localStorage has a quota, and a browser IDE that stores every project as JSON will hit it eventually. The save function handles that with the bluntest possible fallback: if the write throws, it deletes your other projects one at a time until the write fits, and shows a toast saying so — "Storage full — oldest projects removed to save your work." Your current project is deleted last, never first. If even the current project alone doesn't fit, it gives up with a different toast: "Storage is full — changes could not be saved."</p>
-<p>No compression layer, no eviction policy, no settings page for storage. The failure mode is a sentence in plain English and a deletion you can see. It's ugly, and it's the correct amount of engineering for a quota you hit by storing megabytes of code in a browser.</p>
+<h2>When storage runs out, it says so</h2>
+<p>localStorage has a quota, and a browser IDE that stores every project as JSON will hit it eventually. Until v31, the save function deleted your other projects until the write fit. That was a bad trade, and it is gone. Since December 28, 2026 it never deletes a project. It trims old Time Machine history if that is enough to make the save fit. If not, the status says Not saved, your work stays open, and you are asked to back up before anything unsaved is lost.</p>
+<p>There is still no compression layer and no settings page for storage. The failure mode is a sentence in plain English and a backup button, which is the right amount of engineering for a quota you hit by storing megabytes of code in a browser.</p>
 <h2>The share link is the same object</h2>
 <p>Here's where the boring model pays off twice. The <code>?code=</code> share link is the <code>vfs</code> object, LZString-compressed into a URL. Opening a shared link decompresses it and hands it to the exact same code path as loading a project. Gist imports, raw-URL imports, and template imports all return the same shape — <code>{vfs, activeFiles}</code> — because the import boundary speaks the same shape as storage. There is one shape everywhere: in memory, in localStorage, in the URL, in the template file. Every feature is a small function over that shape, and none of them needs to know about the others.</p>
 <h2>The one exception</h2>
@@ -98,7 +101,7 @@
 <h3>How does saving work without a Save button?</h3>
 <p>Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says "Saved".</p>
 <h3>What happens when localStorage fills up?</h3>
-<p>The save routine deletes your other projects one at a time until the write fits — current work deleted last, never first — and shows a toast saying so. If even the current project alone doesn't fit, it gives up with a toast: "Storage is full — changes could not be saved."</p>
+<p>Since v31, no project is ever deleted to make room. NitroIDE trims old history if that helps. If it does not, the status says Not saved and you are asked to back up before anything unsaved is lost.</p>
 
     <!-- Newsletter signup -->
     <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
@@ -122,7 +125,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

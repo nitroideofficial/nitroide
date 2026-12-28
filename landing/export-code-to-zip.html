@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Export HTML, CSS &amp; JS to ZIP | Free Code Bundler</title>
   <meta name="title" content="Export HTML, CSS &amp; JS to ZIP | Free Code Bundler">
-  <meta name="description" content="Write your frontend project online and instantly bundle it into a production-ready ZIP file or single HTML document. 100% free and client-side.">
+  <meta name="description" content="Write your frontend project online and instantly bundle it into a production-ready ZIP file or single HTML document. Free, and it runs in your browser.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -132,6 +132,9 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Code to ZIP Exporter - NitroIDE","item":"https://nitroide.com/landing/export-code-to-zip.html"}]}
+  </script>
 </head>
 <body>
 
@@ -152,7 +155,7 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v30.5 Live</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
         <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
       </div>
       
@@ -175,7 +178,7 @@
              <div class="code-keyword">function <span class="code-func">compile</span>() {</div>
              <div class="ml-1 code-text">engine.<span class="code-func">run</span>({</div>
              <div class="ml-2 code-string typewriter-line">target: "local_memory",</div>
-             <div class="ml-2 code-string">speed: "near-instant"</div>
+             <div class="ml-2 code-string">output: "live_preview"</div>
              <div class="ml-1 code-text">});</div>
              <div class="code-keyword">}</div>
            </div>
@@ -194,14 +197,14 @@
           <span class="tech-logos"><i class="ph-fill ph-file-archive"></i> ZIP Archive</span>
           <span class="tech-logos"><i class="ph-fill ph-file-code"></i> 1-File Bundle</span>
           <span class="tech-logos"><i class="ph-fill ph-cloud-slash"></i> Zero Servers</span>
-          <span class="tech-logos"><i class="ph-fill ph-lock-key"></i> Absolute Privacy</span>
+          <span class="tech-logos"><i class="ph-fill ph-lock-key"></i> Runs in Your Browser</span>
           <span class="tech-logos"><i class="ph-fill ph-download-simple"></i> Instant Download</span>
         </div>
         <div class="marquee-content" aria-hidden="true">
           <span class="tech-logos"><i class="ph-fill ph-file-archive"></i> ZIP Archive</span>
           <span class="tech-logos"><i class="ph-fill ph-file-code"></i> 1-File Bundle</span>
           <span class="tech-logos"><i class="ph-fill ph-cloud-slash"></i> Zero Servers</span>
-          <span class="tech-logos"><i class="ph-fill ph-lock-key"></i> Absolute Privacy</span>
+          <span class="tech-logos"><i class="ph-fill ph-lock-key"></i> Runs in Your Browser</span>
           <span class="tech-logos"><i class="ph-fill ph-download-simple"></i> Instant Download</span>
         </div>
       </div>
@@ -218,7 +221,7 @@
           <i class="ph-duotone ph-file-zip bento-icon"></i>
           <h2>Client-Side Bundling</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">We utilize JSZip to process your files entirely within your device's memory. This guarantees zero network latency and ensures your proprietary code never touches an external database.</p>
+            <p class="bento-text">We utilize JSZip to process your files entirely within your device's memory. This means your code is not sent anywhere to be zipped.</p>
             <div class="bento-code">
               <span class="code-comment">// Local archive generation</span><br>
               <span class="code-keyword">const</span> zip = <span class="code-keyword">new</span> JSZip();<br>
@@ -258,21 +261,21 @@
     <div class="pricing-section reveal-8" id="statsRow">
       <div class="section-header">
         <h2>Full Workspace. $0.</h2>
-        <p>Other cloud web IDEs charge you monthly just to keep your frontend projects private. We built a free, local code editor for the community.</p>
+        <p>NitroIDE is free and open source. Projects stay in your browser unless you choose to share or deploy them.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-num" data-target="0" data-suffix="" data-start="0">--</div>
-          <div class="stat-label">Server Round-Trips</div>
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Price</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="100" data-suffix="%" data-start="0">--</div>
-          <div class="stat-label">Client-Side Privacy</div>
+          <div class="stat-num">0</div>
+          <div class="stat-label">Accounts Needed</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="999" data-suffix="+" data-start="600">--</div>
-          <div class="stat-label">Local Workspaces</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Starter Templates</div>
         </div>
       </div>
 
@@ -284,9 +287,9 @@
         </div>
         <div class="pricing-features">
           <div><i class="ph-bold ph-check-circle"></i> Local Projects, Limited Only by Browser Storage</div>
-          <div><i class="ph-bold ph-check-circle"></i> Complete Privacy (Client-Side Only)</div>
+          <div><i class="ph-bold ph-check-circle"></i> Projects Stay in Your Browser</div>
           <div><i class="ph-bold ph-check-circle"></i> Developer Command Line</div>
-          <div><i class="ph-bold ph-check-circle"></i> 100% Free & Open Source Codebase</div>
+          <div><i class="ph-bold ph-check-circle"></i> Free and Open Source (MIT)</div>
         </div>
         <a href="../tools/codebox.html" class="btn-launch primary-btn full-width">Launch Workspace</a>
       </div>
@@ -346,7 +349,27 @@
 
 <!-- INJECTED DYNAMIC FOOTER & SCRIPTS -->
 <footer>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
 <script defer src="../script.js"></script>

@@ -19,6 +19,15 @@ Thumbs.db
 
 # Local-only audit artifacts (kept out of git by policy)
 AUDIT-2026-09-24.md
+NITROIDE-V31-MASTER-AUDIT*.md
+NITROIDE-V31-PRE-IMPLEMENTATION-ANALYTICS-INVESTIGATION*.md
+NITROIDE-V31-CHANGELOG-FOR-MUSE*.md
+
+# Local patch files and test kits
+*.patch
+*.diff
+nitroide-v31-tests/
+nitroide-*-tests.zip
 lighthouse/
 
 # Build / temp artifacts

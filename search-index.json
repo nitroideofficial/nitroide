@@ -8,31 +8,31 @@
   {
     "t": "JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication",
     "u": "/blog/json-ld-recipes-no-plugin.html",
-    "d": "Three copy-paste JSON-LD recipes for a static site — SoftwareApplication for the product, BlogPosting for every article, FAQPage only where the page really",
+    "d": "Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.",
     "c": "Blog"
   },
   {
     "t": "SEO Checklist: Sitemap, Schema, and llms.txt | NitroIDE",
     "u": "/blog/seo-checklist-for-indie-hackers.html",
-    "d": "Sitemap, schema, and llms.txt — the three machine-readable files an indie site actually needs, the mistakes that silently void each one, and how to verify them",
+    "d": "Sitemap, schema and llms.txt: the three machine-readable files an indie site needs, the mistakes that quietly break them, and how to check each one.",
     "c": "Blog"
   },
   {
     "t": "Offline-First on GitHub Pages: What Works, Where It Ends",
     "u": "/blog/offline-first-github-pages.html",
-    "d": "NitroIDE runs on GitHub Pages with no server, yet works offline after the first visit. The recipe: precache only the app shell, network-first for your own",
+    "d": "How a GitHub Pages site works offline after the first visit: precache the app shell, go network-first for your own files, and cache vendor files.",
     "c": "Blog"
   },
   {
     "t": "NitroIDE",
     "u": "/",
-    "d": "Code at the speed of thought. NitroIDE is a free, entirely client-side web IDE featuring the Monaco editor, live preview, and secure offline support.",
+    "d": "NitroIDE is a free browser IDE for HTML, CSS and JavaScript: Monaco editors, live preview, console, templates and ZIP export. No account needed.",
     "c": "Page"
   },
   {
-    "t": "About NitroIDE",
+    "t": "About NitroIDE: Who Builds It and How It Works",
     "u": "/about.html",
-    "d": "Meet the creator behind NitroIDE. Learn why we built a near-instant, 100% client-side code editor for the modern web.",
+    "d": "NitroIDE is a free, open-source browser code editor built by Yash Panchal. Why it exists, how it runs without accounts, and what it does not do.",
     "c": "Page"
   },
   {
@@ -84,9 +84,9 @@
     "c": "Blog"
   },
   {
-    "t": "Free Online IDEs in 2026: An Honest Comparison",
+    "t": "6 Best Free Online IDEs in 2026, and When to Use Each",
     "u": "/blog/best-online-ide-free-2026-comparison.html",
-    "d": "Free online IDEs of 2026, compared honestly: Replit, CodeSandbox, StackBlitz, Codespaces, CodePen, and NitroIDE — bias disclosed, losses admitted.",
+    "d": "Replit, CodeSandbox, StackBlitz, Codespaces, CodePen and NitroIDE compared: who needs an account, what runs offline, and which one fits your project.",
     "c": "Blog"
   },
   {
@@ -128,7 +128,7 @@
   {
     "t": "Hardened Static Site: The Cloudflare Headers Recipe",
     "u": "/blog/cloudflare-security-headers-recipe.html",
-    "d": "GitHub Pages can't set HTTP headers, so Cloudflare does: six headers, one Transform Rule — HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP + COEP —",
+    "d": "GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.",
     "c": "Blog"
   },
   {
@@ -146,7 +146,7 @@
   {
     "t": "HMR Without a Bundler: How Instant Preview Updates Work",
     "u": "/blog/hmr-without-a-bundler.html",
-    "d": "No dev server, no WebSocket, no bundler. NitroIDE's preview loop: 200ms debounce, string-concatenated build, srcdoc swap, true CSS hot-patch. The full loop and",
+    "d": "How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.",
     "c": "Blog"
   },
   {
@@ -164,7 +164,7 @@
   {
     "t": "I Replaced My Share Backend With a URL | NitroIDE",
     "u": "/blog/instant-code-sharing-zero-backend.html",
-    "d": "NitroIDE's share links are compressed code stuffed into a ?code= URL — no database, no auth, no server. How the engine works, the honest limits, and the",
+    "d": "NitroIDE share links hold your compressed project in a ?code= URL, with no database or login. How it works, and why links stop at about 8,000 characters.",
     "c": "Blog"
   },
   {
@@ -236,7 +236,7 @@
   {
     "t": "12 Starters, Zero Blank Pages: Template Gallery Tour",
     "u": "/blog/templates-gallery-tour.html",
-    "d": "Twelve starters, zero blank pages: a tour of every NitroIDE template — portfolios, landing pages, todo app, gradient generator, React and Tailwind without a",
+    "d": "A tour of all twelve NitroIDE templates: portfolio, landing page, todo app, gradient generator, React and Tailwind, and when to use each one.",
     "c": "Blog"
   },
   {
@@ -266,7 +266,7 @@
   {
     "t": "localStorage Is My Database: Patterns, Limits, Graduation",
     "u": "/blog/localstorage-as-database.html",
-    "d": "NitroIDE runs with no server and no database — its projects, preferences, and history live in localStorage. One key per JSON document, namespaced keys, capped",
+    "d": "NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.",
     "c": "Blog"
   },
   {
@@ -278,7 +278,7 @@
   {
     "t": "Changelog",
     "u": "/changelog.html",
-    "d": "Stay up to date with the latest features, performance improvements, and bug fixes for NitroIDE. Track our journey toward the ultimate near-instant browser IDE.",
+    "d": "Stay up to date with the latest features, performance improvements, and bug fixes for NitroIDE. Every release of the free browser editor, newest first.",
     "c": "Docs"
   },
   {
@@ -294,9 +294,9 @@
     "c": "Page"
   },
   {
-    "t": "NitroIDE Documentation: Master the Near-Instant Browser IDE",
+    "t": "NitroIDE Docs: Editor, Share Links, Embeds & Export",
     "u": "/docs.html",
-    "d": "Master NitroIDE: The complete guide to using our free, near-instant browser IDE. Learn about the Virtual File System, Monaco Editor, and CDN injection.",
+    "d": "How to use NitroIDE: files, console commands, CDN libraries, share links, embeds, gist import, ZIP export, offline use and troubleshooting.",
     "c": "Docs"
   },
   {
@@ -314,7 +314,7 @@
   {
     "t": "CodePen Alternative: No Login, Free IDE (2026)",
     "u": "/landing/codepen-alternative-no-login.html",
-    "d": "Tired of CodePen's paywalls and slow iframe reloads? NitroIDE is a free, near-instant frontend workspace with multi-file support and no login required.",
+    "d": "A free CodePen alternative with no login: HTML, CSS and JS editors, live preview and a console. Projects save in your browser and export as a ZIP.",
     "c": "Guide"
   },
   {
@@ -326,7 +326,7 @@
   {
     "t": "Lightweight CodeSandbox Alternative",
     "u": "/landing/codesandbox-lightweight-alternative.html",
-    "d": "Tired of CodeSandbox's heavy cloud containers loading slowly? NitroIDE runs 100% locally in your browser for instant React and HTML execution.",
+    "d": "A lightweight CodeSandbox alternative for front-end work: no containers, no account, React and Tailwind starters. See when to use each one.",
     "c": "Guide"
   },
   {
@@ -338,43 +338,43 @@
   {
     "t": "Export HTML, CSS & JS to ZIP",
     "u": "/landing/export-code-to-zip.html",
-    "d": "Write your frontend project online and instantly bundle it into a production-ready ZIP file or single HTML document. 100% free and client-side.",
+    "d": "Write your frontend project online and instantly bundle it into a production-ready ZIP file or single HTML document. Free, and it runs in your browser.",
     "c": "Guide"
   },
   {
     "t": "HTML, CSS & JS Editor",
     "u": "/landing/html-css-js-editor.html",
-    "d": "Write frontend code in a blazing-fast, Monaco-powered browser editor. See changes instantly with our near-instant live preview. Free and client-side.",
+    "d": "Free HTML sandbox and online editor for HTML, CSS and JavaScript: live preview, console and Emmet. No sign-up. Export a ZIP or share a link.",
     "c": "Guide"
   },
   {
     "t": "JSFiddle Alternative with Monaco Editor",
     "u": "/landing/jsfiddle-alternative.html",
-    "d": "A modern JSFiddle alternative: the Monaco editor, live preview, offline mode and multi-file workspaces — free, with no signup required.",
+    "d": "A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.",
     "c": "Guide"
   },
   {
     "t": "Best Low RAM Code Editor",
     "u": "/landing/low-ram-code-editor.html",
-    "d": "NitroIDE is a lightweight code editor that runs entirely in your browser's memory — perfect for 4GB RAM laptops. Near-instant, zero install.",
+    "d": "A free code editor for 4 GB laptops. NitroIDE runs in one browser tab with no desktop app to install. See measured memory use and tips.",
     "c": "Guide"
   },
   {
     "t": "Monaco Editor Online: Free Browser VS Code Sandbox",
     "u": "/landing/monaco-editor-online.html",
-    "d": "Write, format, and debug code instantly in your browser using the Monaco Editor engine. Supports Emmet, syntax highlighting, and near-instant preview.",
+    "d": "Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install.",
     "c": "Guide"
   },
   {
     "t": "Free Offline HTML Editor",
     "u": "/landing/offline-html-editor.html",
-    "d": "Code anywhere. NitroIDE is a Progressive Web App that lets you write, preview, and save HTML, CSS, and JS projects entirely offline.",
+    "d": "A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed.",
     "c": "Guide"
   },
   {
     "t": "Secure Private Code Editor",
     "u": "/landing/private-code-editor-no-tracking.html",
-    "d": "Keep your proprietary code safe. NitroIDE executes exclusively in your browser's memory. Your code runs only in your browser. No code telemetry — analytics is",
+    "d": "A private code editor in your browser: no account, no code uploads and no code telemetry. See exactly what the site does and does not load.",
     "c": "Guide"
   },
   {
@@ -398,7 +398,7 @@
   {
     "t": "Run React in Browser",
     "u": "/landing/run-react-in-browser-no-install.html",
-    "d": "Prototype React apps instantly. Write pure JSX directly in your browser with our near-instant Monaco editor — no toolchain to install.",
+    "d": "Run React in the browser with no npm or install. Write JSX with React 18 and Babel already loaded, see it render, then export a working page.",
     "c": "Guide"
   },
   {
@@ -416,7 +416,7 @@
   {
     "t": "Test Tailwind CSS Online",
     "u": "/landing/test-tailwind-css-online.html",
-    "d": "A fast way to test Tailwind utility classes online. No configuration files required. See your responsive designs update in real-time.",
+    "d": "Test Tailwind CSS online with no config. Type utility classes, see the result, and check phone, tablet and desktop widths. Free, no account.",
     "c": "Guide"
   },
   {
@@ -440,7 +440,7 @@
   {
     "t": "NitroIDE Roadmap",
     "u": "/roadmap.html",
-    "d": "NitroIDE roadmap: v26 creator backend, v27 mobile editor, v28 sharing & templates, v29 performance, v30 BYOK AI, v30.5 growth & reliability — plus NitroIDE 2.0 with live sessions, plugins.",
+    "d": "NitroIDE roadmap: what shipped from v26 to v31, including AI, sharing, templates and the v31 trust fixes, and what is planned for NitroIDE 2.0.",
     "c": "Docs"
   },
   {
@@ -528,9 +528,9 @@
     "c": "Template"
   },
   {
-    "t": "NitroIDE - Premium Workspace",
+    "t": "NitroIDE Editor: Write HTML, CSS & JS in Your Browser",
     "u": "/tools/codebox.html",
-    "d": "A zero-latency, client-side code editor. Write, compile, and execute HTML, CSS, and JS instantly in your browser.",
+    "d": "Open the NitroIDE workspace: three Monaco editors, live preview, console, templates, ZIP export and share links. Free, with no account.",
     "c": "Tool"
   },
   {
@@ -560,7 +560,7 @@
   {
     "t": "How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects",
     "u": "/blog/preview-sandbox-shared-links.html",
-    "d": "NitroIDE share links run arbitrary code on click — so the preview iframe runs on an opaque origin with no allow-same-origin. How srcdoc + postMessage keep editor, preview and console in sync.",
+    "d": "NitroIDE share links run arbitrary code on click — so the preview iframe runs on an opaque origin with no allow-same-origin. How srcdoc + postMessage keep editor, preview and console in sync without ever sharing origin privileges.",
     "c": "Blog"
   },
   {
@@ -572,31 +572,31 @@
   {
     "t": "Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End.",
     "u": "/blog/measuring-feedback-loop.html",
-    "d": "NitroIDE's live preview, timed with real keystrokes: CSS edits apply in 150ms, HTML edits paint in 550ms, a manual Run in 61ms. The loop is debounce-bound, not render-bound.",
+    "d": "NitroIDE's live preview, timed with real keystrokes: CSS edits apply in 150ms, HTML edits paint in 550ms, a manual Run in 61ms. The loop is debounce-bound, not render-bound — the 500ms pause is a design choice.",
     "c": "Blog"
   },
   {
     "t": "Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes.",
     "u": "/blog/error-messages-that-teach.html",
-    "d": "NitroIDE's preview catches runtime errors, maps the line back to your script.js, and jumps your cursor to the exact line with a 2.5s highlight.",
+    "d": "NitroIDE's preview catches runtime errors, maps the line number back to your script.js, and jumps your cursor to the exact line with a 2.5s highlight. Plus the honest boundary: HTML and CSS typos stay silent.",
     "c": "Blog"
   },
   {
     "t": "From Playground to Portfolio: Shipping a Small Site Straight From the Browser.",
     "u": "/blog/playground-to-portfolio.html",
-    "d": "NitroIDE's deploy ladder: share link, single-file export, ZIP, then one-click publish to GitHub Pages or Netlify — straight from the browser.",
+    "d": "NitroIDE's deploy ladder: share link, single-file export, ZIP, then one-click publish to GitHub Pages or Netlify — straight from the browser, token going browser-to-host with no server in between.",
     "c": "Blog"
   },
   {
     "t": "The PWA Recipe: Manifest, Service Worker, and Install Prompt for a Static Site",
     "u": "/blog/pwa-recipe.html",
-    "d": "The three-piece PWA recipe for a static site: a 15-line manifest, a two-cache service worker (network-first pages, cache-first vendor), and an install prompt with an iOS fallback.",
+    "d": "The three-piece PWA recipe for a static site: a 15-line manifest, a two-cache service worker (network-first pages, cache-first vendor), and an install prompt with an iOS fallback — as shipped on NitroIDE.",
     "c": "Blog"
   },
   {
     "t": "The ?code= URL, Part Two: What URL-Encoded Code Can't Do",
     "u": "/blog/code-url-part-two.html",
-    "d": "Measured limits of NitroIDE's URL-encoded share links: small payloads expand, big projects hit 17,587-character URLs, and a truncated link fails silently into an empty editor.",
+    "d": "Measured limits of NitroIDE's URL-encoded share links: small payloads expand, big projects hit 17,587-character URLs, and a truncated link fails silently into an empty editor — plus the escape hatches.",
     "c": "Blog"
   },
   {
@@ -608,7 +608,7 @@
   {
     "t": "How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE",
     "u": "/blog/fast-on-a-4-gb-machine.html",
-    "d": "Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages — the memory budget, line by line.",
+    "d": "Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.",
     "c": "Blog"
   },
   {
@@ -632,7 +632,7 @@
   {
     "t": "The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You",
     "u": "/blog/share-link-threat-model.html",
-    "d": "A NitroIDE share link runs someone else's JS on click. The payload is unencrypted LZString JSON with no expiry; the opaque-origin preview can't read saved projects — but it can fake UI, phone home, and replace your current workspace.",
+    "d": "A NitroIDE share link runs someone else's JS on click. The payload is unencrypted LZString JSON with no expiry; the opaque-origin preview can't read saved projects — but it can fake UI and phone home.",
     "c": "Blog"
   },
   {
@@ -648,9 +648,9 @@
     "c": "Blog"
   },
   {
-      "t": "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
-      "u": "/blog/contact-form-no-backend.html",
-      "d": "NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.",
-      "c": "Blog"
+    "t": "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
+    "u": "/blog/contact-form-no-backend.html",
+    "d": "NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.",
+    "c": "Blog"
   }
 ]

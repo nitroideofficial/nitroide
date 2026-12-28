@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Offline-First on GitHub Pages: What Works, Where It Ends</title>
   <meta name="title" content="Offline-First on GitHub Pages: What Works, Where It Ends">
-  <meta name="description" content="NitroIDE runs on GitHub Pages with no server, yet works offline after the first visit. The recipe: precache only the app shell, network-first for your own">
+  <meta name="description" content="How a GitHub Pages site works offline after the first visit: precache the app shell, go network-first for your own files, and cache vendor files.">
   <meta name="keywords" content="offline-first GitHub Pages, service worker cache strategies, network-first cache-first, PWA offline static site, service worker versioned cache, NitroIDE offline">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#38bdf8">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/offline-first-github-pages.html">
   <meta property="og:title" content="Offline-First on GitHub Pages: What Works, Where It Ends">
-  <meta property="og:description" content="NitroIDE runs on GitHub Pages with no server, yet works offline after the first visit. The recipe: precache only the app shell, network-first for your own">
+  <meta property="og:description" content="How a GitHub Pages site works offline after the first visit: precache the app shell, go network-first for your own files, and cache vendor files.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-10-24-offline-first-github-pages.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,10 +24,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/offline-first-github-pages.html">
   <meta name="twitter:title" content="Offline-First on GitHub Pages: What Works, Where It Ends">
-  <meta name="twitter:description" content="NitroIDE runs on GitHub Pages with no server, yet works offline after the first visit. The recipe: precache only the app shell, network-first for your own">
+  <meta name="twitter:description" content="How a GitHub Pages site works offline after the first visit: precache the app shell, go network-first for your own files, and cache vendor files.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-24-offline-first-github-pages.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-24-offline-first-github-pages.webp","headline":"Offline-First on GitHub Pages: What Works, Where It Ends","description":"NitroIDE runs on GitHub Pages with no server, yet works offline after the first visit. The recipe: precache only the app shell, network-first for your own","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/offline-first-github-pages.html","mainEntityOfPage":"https://nitroide.com/blog/offline-first-github-pages.html","datePublished":"2026-10-24","dateModified":"2026-10-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-24-offline-first-github-pages.webp","headline":"Offline-First on GitHub Pages: What Works, Where It Ends","description":"How a GitHub Pages site works offline after the first visit: precache the app shell, go network-first for your own files, and cache vendor files.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/offline-first-github-pages.html","mainEntityOfPage":"https://nitroide.com/blog/offline-first-github-pages.html","datePublished":"2026-10-24","dateModified":"2026-10-24"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a static site on GitHub Pages really work offline?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, after the first visit: a service worker caches the app shell and serves it when the network is gone. The first visit always needs the network — a worker cannot cache what the browser has never downloaded."}}, {"@type": "Question", "name": "Should HTML pages be cache-first or network-first?", "acceptedAnswer": {"@type": "Answer", "text": "Network-first for your own pages and scripts, so users never get silently trapped on an old version. Cache-first suits heavy vendor assets like Monaco, fonts, and icons, which change rarely and are harmless if briefly stale."}}, {"@type": "Question", "name": "What should a service worker never cache?", "acceptedAnswer": {"@type": "Answer", "text": "Anything with side effects or fresh state — API calls, form submissions, auth. A cached POST response is a bug waiting to happen, and a stale GET of current state is worse than a slow one."}}, {"@type": "Question", "name": "How do you test offline mode properly?", "acceptedAnswer": {"@type": "Answer", "text": "Use DevTools offline mode and do a normal reload, not a hard reload — a hard reload bypasses the service worker and tests nothing. Then check the app boots, the editor works, and a previously opened project loads."}}]}
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Offline-First on GitHub Pages: What Works, Where It Ends","item":"https://nitroide.com/blog/offline-first-github-pages.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #38bdf8; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-24">October 24, 2026</time></div>
 
@@ -137,7 +140,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

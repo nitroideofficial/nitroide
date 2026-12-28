@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>localStorage Is My Database: Patterns, Limits, Graduation</title>
   <meta name="title" content="localStorage Is My Database: Patterns, Limits, Graduation">
-  <meta name="description" content="NitroIDE runs with no server and no database — its projects, preferences, and history live in localStorage. One key per JSON document, namespaced keys, capped">
+  <meta name="description" content="NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.">
   <meta name="keywords" content="localStorage database patterns, localStorage limits 5MB, IndexedDB vs localStorage, browser storage patterns, NitroIDE localStorage, localStorage QuotaExceededError">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#fbbf24">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/localstorage-as-database.html">
   <meta property="og:title" content="localStorage Is My Database: Patterns, Limits, Graduation">
-  <meta property="og:description" content="NitroIDE runs with no server and no database — its projects, preferences, and history live in localStorage. One key per JSON document, namespaced keys, capped">
+  <meta property="og:description" content="NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,10 +24,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/localstorage-as-database.html">
   <meta name="twitter:title" content="localStorage Is My Database: Patterns, Limits, Graduation">
-  <meta name="twitter:description" content="NitroIDE runs with no server and no database — its projects, preferences, and history live in localStorage. One key per JSON document, namespaced keys, capped">
+  <meta name="twitter:description" content="NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp","headline":"localStorage Is My Database: Patterns, Limits, Graduation","description":"NitroIDE runs with no server and no database — its projects, preferences, and history live in localStorage. One key per JSON document, namespaced keys, capped","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/localstorage-as-database.html","mainEntityOfPage":"https://nitroide.com/blog/localstorage-as-database.html","datePublished":"2026-10-22","dateModified":"2026-10-22"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp","headline":"localStorage Is My Database: Patterns, Limits, Graduation","description":"NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/localstorage-as-database.html","mainEntityOfPage":"https://nitroide.com/blog/localstorage-as-database.html","datePublished":"2026-10-22","dateModified":"2026-10-22"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can localStorage actually hold?", "acceptedAnswer": {"@type": "Answer", "text": "About 5 MB per origin, counted roughly in UTF-16 code units. When the store is full, writes throw QuotaExceededError."}}, {"@type": "Question", "name": "Why does NitroIDE save whole documents instead of individual files?", "acceptedAnswer": {"@type": "Answer", "text": "One key per JSON document keeps reads to two parses and writes to one stringify; the cost is that every save rewrites the whole document, which is why saves are batched."}}, {"@type": "Question", "name": "What should never go in localStorage?", "acceptedAnswer": {"@type": "Answer", "text": "Tokens and secrets: any script on your origin can read the whole store."}}, {"@type": "Question", "name": "When should I switch from localStorage to IndexedDB?", "acceptedAnswer": {"@type": "Answer", "text": "When you need queries or indexes, more than a few megabytes, binary data, or safe multi-tab writes."}}]}
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"localStorage Is My Database: Patterns, Limits, Graduation","item":"https://nitroide.com/blog/localstorage-as-database.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #fbbf24; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-22">October 22, 2026</time></div>
 
@@ -128,7 +131,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

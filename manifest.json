@@ -1,8 +1,9 @@
 {
   "name": "NitroIDE",
   "short_name": "NitroIDE",
-  "description": "Zero-latency, client-side browser IDE for HTML, CSS, and JS.",
-  "start_url": "/index.html",
+  "description": "Free browser editor for HTML, CSS and JavaScript with live preview.",
+  "id": "/index.html",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#0a0a0a",
   "theme_color": "#0a0a0a",

@@ -5,9 +5,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NitroIDE - Premium Workspace</title>
-  <meta name="title" content="NitroIDE - Premium Workspace">
-  <meta name="description" content="A zero-latency, client-side code editor. Write, compile, and execute HTML, CSS, and JS instantly in your browser.">
+  <title>NitroIDE Editor: Write HTML, CSS &amp; JS in Your Browser</title>
+  <meta name="title" content="NitroIDE Editor: Write HTML, CSS &amp; JS in Your Browser">
+  <meta name="description" content="Open the NitroIDE workspace: three Monaco editors, live preview, console, templates, ZIP export and share links. Free, with no account.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -15,15 +15,15 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/tools/codebox.html">
-  <meta property="og:title" content="NitroIDE - Premium Workspace">
-  <meta property="og:description" content="Experience zero-latency coding with the Monaco Editor engine. 100% client-side and secure.">
+  <meta property="og:title" content="NitroIDE Editor: Write HTML, CSS &amp; JS in Your Browser">
+  <meta property="og:description" content="Three Monaco editors, live preview, console, templates, ZIP export and share links. Free, with no account.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/tools/codebox.html">
-  <meta property="twitter:title" content="NitroIDE - Premium Workspace">
-  <meta property="twitter:description" content="Experience zero-latency coding with the Monaco Editor engine. 100% client-side and secure.">
+  <meta property="twitter:title" content="NitroIDE Editor: Write HTML, CSS &amp; JS in Your Browser">
+  <meta property="twitter:description" content="Three Monaco editors, live preview, console, templates, ZIP export and share links. Free, with no account.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -34,11 +34,11 @@
   <script>if(localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light-mode');</script>
   
   <link rel="manifest" href="../manifest.json">
-  <link rel="stylesheet" href="../styles.css?v=285">
+  <link rel="stylesheet" href="../styles.css?v=310">
   
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
-<script src="/vendor/jszip/jszip.min.js?v=284" defer></script>
+<script src="/vendor/emmet/emmet-monaco.min.js" defer></script>
 <script src="/vendor/monaco/vs/loader.js" defer></script>
 <script src="/vendor/lz-string/lz-string.min.js" defer></script>
 
@@ -51,7 +51,7 @@
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a zero-latency, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -91,7 +91,7 @@
 <div class="ambient-glow"></div>
 
 <div class="container-ide">
-  <div id="codebox" class="view active" style="display: flex; flex-direction: row; height: 100vh;">
+  <div id="codebox" class="view active" style="display: flex; flex-direction: row; height: 100vh; height: 100dvh;">
     
     <div class="card ide-card" style="flex: 1;">
       
@@ -101,26 +101,34 @@
           <button class="ws-btn ws-icon-btn" onclick="toggleSidebar('toggle')" title="Toggle Explorer" aria-label="Toggle Explorer">
             <i class="ph-bold ph-sidebar-simple"></i>
           </button>
-          <a href="../index.html" class="ws-logo" title="Back to Home">
+          <a href="/" class="ws-logo" title="Back to Home">
             <img src="../logo/logo_white.png" alt="NitroIDE" class="logo-dark">
             <img src="../logo/logo_black.png" alt="NitroIDE" class="logo-light">
           </a>
         </div>
         
         <div class="ws-right">
-          <button class="ws-btn ws-icon-text-btn" onclick="openDashboard()" title="Project Manager">
+          <button class="ws-btn ws-icon-text-btn" onclick="openDashboard()" title="Project Manager" aria-label="Projects">
             <i class="ph-bold ph-kanban"></i>
             <span class="ws-hide-mobile">Projects</span>
           </button>
-          <button class="ws-btn ws-icon-text-btn" onclick="aiToggleSidebar()" id="aiSidebarBtn" title="AI Chat">
+          <button class="ws-btn ws-icon-text-btn" onclick="aiToggleSidebar()" id="aiSidebarBtn" title="AI Chat" aria-label="AI Chat">
             <i class="ph-bold ph-chat-teardrop-text"></i>
             <span class="ws-hide-mobile">AI</span>
           </button>
-          <button class="ws-btn ws-icon-text-btn" onclick="toggleOptions()" id="optionsBtn" title="Preferences">
-            <i class="ph-bold ph-faders"></i>
-            <span class="ws-hide-mobile">Prefs</span>
+          <button class="ws-btn ws-icon-text-btn" onclick="openShareModal()" title="Share a link" aria-label="Share a link">
+            <i class="ph-bold ph-share-network"></i>
+            <span class="ws-hide-mobile">Share</span>
           </button>
-          <button class="ws-btn ws-compile-btn" onclick="smartRun(true)">
+          <button class="ws-btn ws-icon-text-btn" onclick="downloadZip()" title="Download the website as a ZIP" aria-label="Download the website as a ZIP">
+            <i class="ph-bold ph-download-simple"></i>
+            <span class="ws-hide-mobile">Export</span>
+          </button>
+          <button class="ws-btn ws-icon-text-btn" onclick="toggleOptions()" id="optionsBtn" title="Menu" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="optionsMenu">
+            <i class="ph-bold ph-faders"></i>
+            <span class="ws-hide-mobile">Menu</span>
+          </button>
+          <button class="ws-btn ws-compile-btn" onclick="smartRun(true)" title="Run now and save a restore point. With Auto-Run on, the preview also updates as you type.">
             <i class="ph-fill ph-play"></i> Compile
           </button>
           <div id="workspaceStatus" class="workspace-status" role="status" aria-live="polite">
@@ -166,7 +174,8 @@
           <button class="dropdown-item" onclick="openDeployModal('github')"><i class="ph-bold ph-rocket-launch"></i> Deploy — Publish Site</button>
           <button class="dropdown-item" onclick="installAppHint()"><i class="ph-bold ph-download-simple"></i> Install App</button>
           <button class="dropdown-item" onclick="exportSingleFile()"><i class="ph-bold ph-file-code"></i> Export as 1-File</button>
-          <button class="dropdown-item" onclick="downloadZip()"><i class="ph-bold ph-file-archive"></i> Download ZIP</button>
+          <button class="dropdown-item" onclick="downloadZip()"><i class="ph-bold ph-file-archive"></i> Download Website ZIP</button>
+          <button class="dropdown-item" onclick="backupProject()" title="Keeps every file separate, for importing back into NitroIDE"><i class="ph-bold ph-folder-open"></i> Back Up Project</button>
           <div class="dropdown-divider"></div>
           <div class="dropdown-category">Appearance</div>
           <button class="dropdown-item" onclick="toggleTheme()" id="themeBtn"><i class="ph-bold ph-sun"></i> Light Mode</button>
@@ -330,7 +339,7 @@
       <h2 id="aiSetupHeading"><i class="ph-bold ph-faders"></i> AI Key & Model</h2>
       <button onclick="closeAiSetupModal()" aria-label="Close"><i class="ph-bold ph-x"></i></button>
     </div>
-    <p class="feedback-desc">Bring your own key — free tiers work. Your key stays in this browser; the AI talks directly to the provider you choose (SambaNova goes through a non-storing proxy). Code goes only to the AI provider you choose, never to NitroIDE.</p>
+    <p class="feedback-desc">Bring your own key — free tiers work. Your key stays in this browser; the AI talks directly to the provider you choose (SambaNova goes through a non-storing proxy). Code goes to the AI provider you choose, never to NitroIDE. If that provider is rate-limited, your next saved key is used.</p>
     <ol class="ai-setup-steps">
       <li><b>Get a free key</b> — <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (no card needed).</li>
       <li><b>Paste it below</b> — the provider is detected automatically.</li>
@@ -349,7 +358,7 @@
       <label for="aiSetupModel" style="font-size:.78rem;font-weight:600;">Model</label>
       <select id="aiSetupModel"><option value="">Paste a key first...</option></select>
       <p class="ai-chat-help">Free keys, no card: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> &middot; <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a></p>
-      <div style="display:flex;gap:8px;margin-top:14px;">
+      <div class="ai-setup-actions">
         <button class="btn btn-compact primary-btn" onclick="aiSetupSave()"><i class="ph-bold ph-check"></i> Save</button>
         <button class="btn btn-compact btn-outline" onclick="aiSetupClearKey()" style="color:var(--error);">Remove key</button>
       </div>
@@ -365,7 +374,7 @@
     </div>
     <div class="cmd-list" id="cmdList" role="listbox" aria-label="Workspace commands">
       <a href="../docs.html" class="cmd-item" role="option"><div class="cmd-item-left"><i class="ph-bold ph-book"></i> View Documentation</div></a>
-      <a href="../index.html" class="cmd-item" role="option"><div class="cmd-item-left"><i class="ph-bold ph-arrow-left"></i> Back to Home</div></a>
+      <a href="/" class="cmd-item" role="option"><div class="cmd-item-left"><i class="ph-bold ph-arrow-left"></i> Back to Home</div></a>
     </div>
   </div>
 </div>
@@ -412,8 +421,9 @@
       <button onclick="closeDashboard()" aria-label="Close dashboard"><i class="ph-bold ph-x"></i></button>
     </div>
     <div class="feedback-body">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
-          <p class="feedback-desc" style="margin:0;">Manage your local workspaces.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <p class="feedback-desc" style="margin:0; flex:1 1 230px;">Projects are saved in this browser only. To keep a copy or move to another computer, back them up, then import that ZIP there.</p>
+          <button class="btn btn-compact btn-outline" onclick="backupProject(true)">Back Up All</button>
           <button class="btn btn-compact primary-btn" onclick="createNewProject()"><i class="ph-bold ph-plus"></i> New Project</button>
       </div>
       <div id="projectGrid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap:15px; max-height:60vh; overflow-y:auto; padding-right:5px;">
@@ -422,18 +432,18 @@
   </div>
 </div>
 <div id="onboardOverlay" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.72);align-items:center;justify-content:center;padding:20px;box-sizing:border-box;">
-  <div role="dialog" aria-modal="true" aria-labelledby="onboardTitle" style="background:#111114;border:1px solid #2b2b30;border-radius:14px;padding:26px 26px 22px;max-width:400px;width:100%;color:#e4e4e7;font-family:system-ui,-apple-system,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6);">
+  <div role="dialog" aria-modal="true" aria-labelledby="onboardTitle" style="background:var(--card);border:1px solid var(--border);border-radius:14px;padding:26px 26px 22px;max-width:400px;width:100%;color:var(--text);font-family:system-ui,-apple-system,sans-serif;box-shadow:0 20px 60px rgba(0,0,0,.6);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
       <h2 id="onboardTitle" style="margin:0;font-size:18px;font-weight:700;">Welcome to NitroIDE</h2>
-      <button id="onboardClose" aria-label="Dismiss onboarding" style="background:none;border:none;color:#a1a1aa;font-size:22px;cursor:pointer;line-height:1;padding:4px;">&times;</button>
+      <button id="onboardClose" aria-label="Dismiss onboarding" style="background:none;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;line-height:1;padding:4px;">&times;</button>
     </div>
-    <p style="margin:0 0 16px;font-size:14px;color:#a1a1aa;">Your first project in 30 seconds:</p>
+    <p style="margin:0 0 16px;font-size:14px;color:var(--text-muted);">Type in any pane and the preview updates. Your work saves in this browser.</p>
     <ol style="margin:0 0 20px;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;font-size:14px;">
-      <li><a id="onboardTemplateLink" href="?template=todo-app" style="color:#22d3ee;text-decoration:none;font-weight:600;">1. Open a template</a><span style="color:#71717a;font-size:13px;"> &mdash; start from a working app</span></li>
-      <li><span style="color:#22d3ee;font-weight:600;">2. Press <kbd style="background:#1c1c1f;border:1px solid #2b2b30;border-radius:6px;padding:2px 8px;font-family:inherit;">Ctrl+K</kbd></span><span style="color:#71717a;font-size:13px;"> &mdash; command palette</span></li>
-      <li><span style="color:#22d3ee;font-weight:600;">3. Share or export</span><span style="color:#71717a;font-size:13px;"> &mdash; send your project anywhere</span></li>
+      <li><a id="onboardTemplateLink" href="?template=todo-app" style="color:var(--brand);font-weight:600;">1. Open a template</a><span style="color:var(--text-muted);font-size:13px;"> &mdash; start from a working app</span></li>
+      <li><button type="button" id="onboardShare" style="background:none;border:none;padding:0;font:inherit;color:var(--brand);font-weight:600;text-decoration:underline;cursor:pointer;">2. Get a share link</button><span style="color:var(--text-muted);font-size:13px;"> &mdash; or download the website, both in the top bar</span></li>
+      <li class="onboard-kbd"><span style="font-weight:600;">3. Press <kbd style="background:var(--input-bg);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-family:inherit;">Ctrl+K</kbd></span><span style="color:var(--text-muted);font-size:13px;"> &mdash; every command in one place</span></li>
     </ol>
-    <button id="onboardDone" style="width:100%;background:#22d3ee;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;color:#09090b;cursor:pointer;">Got it</button>
+    <button id="onboardDone" style="width:100%;background:#22d3ee;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:700;color:#09090b;cursor:pointer;">Start coding</button>
   </div>
 </div>
 <div class="feedback-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareHeading" tabindex="-1">
@@ -448,10 +458,14 @@
         <input id="shareLinkInput" readonly onclick="this.select()" aria-label="Share link">
         <button class="share-copy-btn" onclick="copyShareLink()">Copy</button>
       </div>
+      <div id="shareTooLong" role="alert" style="display:none;">
+        <p class="feedback-desc" id="shareTooLongText" style="color:var(--text);"></p>
+        <button class="btn btn-compact primary-btn" onclick="toggleShareModal(false);downloadZip()"><i class="ph-bold ph-file-archive"></i> Download ZIP</button>
+      </div>
       <div class="share-social-row">
-        <a id="shareX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>X</span></a>
-        <a id="shareWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
-        <a id="shareTg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+        <a id="shareX" onclick="nitroTrack('share_opened',{method:'x'})" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>X</span></a>
+        <a id="shareWa" onclick="nitroTrack('share_opened',{method:'whatsapp'})" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+        <a id="shareTg" onclick="nitroTrack('share_opened',{method:'telegram'})" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
       </div>
       <button id="shareNative" class="share-native-btn" onclick="nativeShare()" style="display:none;"><i class="ph-bold ph-share-network"></i> Share via&hellip;</button>
     </div>
@@ -491,7 +505,7 @@
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="../script.js?v=303" defer></script>
+<script src="../script.js?v=311" defer></script>
 <script>
 // v27: mobile editor pass -----------------------------------------------
 // PWA install: header button when installable (no floating overlap on mobile),
@@ -548,21 +562,29 @@ function installAppHint() {
   var seen=false;
   try{ seen=!!localStorage.getItem('nitroide_onboarded'); }catch(e){ seen=true; }
   function dismiss(){ try{ localStorage.setItem('nitroide_onboarded','1'); }catch(e){} ov.style.display='none'; }
-  var c=document.getElementById('onboardClose'), d=document.getElementById('onboardDone'), t=document.getElementById('onboardTemplateLink');
+  var c=document.getElementById('onboardClose'), d=document.getElementById('onboardDone'), t=document.getElementById('onboardTemplateLink'), sh=document.getElementById('onboardShare');
   if(!seen){ ov.style.display='flex'; setTimeout(function(){ if(c) c.focus(); }, 50); }
   if(c) c.addEventListener('click', dismiss);
   if(d) d.addEventListener('click', dismiss);
+  if(sh) sh.addEventListener('click', function(){ dismiss(); openShareModal(); });
   if(t) t.addEventListener('click', function(){ try{ localStorage.setItem('nitroide_onboarded','1'); }catch(e){} });
   // Tab trap while the overlay is open (DOM order: close, template link, done).
   document.addEventListener('keydown', function(e){
     if(e.key!=='Tab'||ov.style.display==='none') return;
-    var items=[c,t,d].filter(function(n){ return !!n; });
+    var items=[c,t,sh,d].filter(function(n){ return !!n; });
     if(!items.length) return;
     var first=items[0], last=items[items.length-1];
     if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
     else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
     else if(!ov.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
   });
+})();
+
+// Keep aria-expanded in step with the menu, whichever code path opens or closes it.
+(function(){
+  var m=document.getElementById('optionsMenu'), b=document.getElementById('optionsBtn');
+  if(!m||!b) return;
+  new MutationObserver(function(){ b.setAttribute('aria-expanded', m.classList.contains('active')?'true':'false'); }).observe(m,{attributes:true,attributeFilter:['class']});
 })();
 
 // Embed button moved to Prefs menu (copyEmbedCode in script.js)

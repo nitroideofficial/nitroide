@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Changelog | NitroIDE - New Updates & Features</title>
   <meta name="title" content="Changelog | NitroIDE - New Updates & Features">
-  <meta name="description" content="Stay up to date with the latest features, performance improvements, and bug fixes for NitroIDE. Track our journey toward the ultimate near-instant browser IDE.">
+  <meta name="description" content="Stay up to date with the latest features, performance improvements, and bug fixes for NitroIDE. Every release of the free browser editor, newest first.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -67,7 +67,7 @@
 <div class="ambient-glow"></div>
 
 <div class="header-row fixed-nav">
-  <a href="index.html" class="logo">
+  <a href="/" class="logo">
     <img src="logo/logo_white.png" alt="NitroIDE" class="logo-dark">
     <img src="logo/logo_black.png" alt="NitroIDE" class="logo-light">
   </a>
@@ -91,11 +91,34 @@
 
   <div class="timeline">
 
-    <!-- THE NEW V30.5 UPDATE -->
+    <!-- V31.0 -->
     <div class="log-entry">
       <div class="log-dot"></div>
+      <span class="log-date">December 2026</span>
+      <h2 class="log-version" id="v31.0">v31.0 <span class="log-badge">The Trust Update</span></h2>
+      <div class="log-content">
+        <p class="changelog-desc">Fixes for lost work, broken exports and unsafe share links, plus clearer pages that say what NitroIDE does and does not do.</p>
+        <ul>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Share links are safer:</strong> File names inside a shared project are now escaped everywhere they appear. A crafted name could previously run code in the editor page.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>No more lost code:</strong> Reloading with an added file open no longer overwrites it. Edits save with Auto-Run off and when you close the tab quickly. Tabs follow each other's changes, and if two tabs edit the same project both versions are kept. A full browser never deletes a project, and "Saved" appears only when the save worked.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Exports and deploys that run:</strong> ZIP, single-file, GitHub Pages and Netlify builds now include your styles, scripts and libraries. React and Tailwind projects work outside NitroIDE, and importing an export gives back your files.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Project backups:</strong> Back Up Project downloads every file separately and restores it exactly, as a new project. Back Up All does the same for all your projects. The website ZIP is still there for publishing.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Emmet works:</strong> Type an abbreviation in the HTML or CSS pane and press Tab. Earlier versions said this worked when it did not. Thank you to the user who reported it.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Share and Export in the top bar:</strong> Both are one click away. The Share dialog tells you when a project is too big for a link and offers a ZIP.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Offline after the first visit:</strong> The editor is stored the first time you open it. It used to need a second visit.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>AI assistant:</strong> A clear start when no key is saved, model changes without pasting the key again, edits in files you added yourself, and Restore that always restores the right file. Files you exclude are really left out of the message.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Console:</strong> Errors, Maps and Sets print properly, console.info and console.table are shown, errors name the file and line, and thousands of log lines no longer freeze the editor.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Import:</strong> Asks before replacing files and saves a restore point first. If it cannot, it offers a backup and stops unless you continue. Gists bring in their CSS and JavaScript as well as HTML.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Straighter claims:</strong> Invented counters and "zero latency" wording are gone from the main pages. Comparison pages now say when another tool is the better choice, and the privacy page covers the new usage events and what a share link sends to our host.</div></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- V30.5 UPDATE -->
+    <div class="log-entry">
+      <div class="log-dot dim"></div>
       <span class="log-date">October 2026</span>
-      <h2 class="log-version" id="v30.5">v30.5 <span class="log-badge">The Reach &amp; Reliability Update</span></h2>
+      <h2 class="log-version dim-text" id="v30.5">v30.5 <span class="log-badge dim-badge">The Reach &amp; Reliability Update</span></h2>
       <div class="log-content">
         <p class="changelog-desc">September and October in one release: new places to find NitroIDE, daily publishing, trust signals, and a full-site readability and reliability pass.</p>
         <ul>
@@ -357,7 +380,27 @@
   }
   if (localStorage.getItem('theme') === 'light') document.getElementById('themeBtn').innerHTML = `<i class="ph-bold ph-moon"></i>`;
 </script>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script defer src="script.js"></script>
 </body>

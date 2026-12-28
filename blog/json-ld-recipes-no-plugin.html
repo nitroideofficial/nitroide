@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication</title>
   <meta name="title" content="JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication">
-  <meta name="description" content="Three copy-paste JSON-LD recipes for a static site — SoftwareApplication for the product, BlogPosting for every article, FAQPage only where the page really">
+  <meta name="description" content="Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.">
   <meta name="keywords" content="JSON-LD recipes, BlogPosting schema, FAQPage schema, SoftwareApplication schema, structured data static site, SEO without plugin">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#38bdf8">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/json-ld-recipes-no-plugin.html">
   <meta property="og:title" content="JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication">
-  <meta property="og:description" content="Three copy-paste JSON-LD recipes for a static site — SoftwareApplication for the product, BlogPosting for every article, FAQPage only where the page really">
+  <meta property="og:description" content="Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,10 +24,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/json-ld-recipes-no-plugin.html">
   <meta name="twitter:title" content="JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication">
-  <meta name="twitter:description" content="Three copy-paste JSON-LD recipes for a static site — SoftwareApplication for the product, BlogPosting for every article, FAQPage only where the page really">
+  <meta name="twitter:description" content="Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp","headline":"JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication","description":"Three copy-paste JSON-LD recipes for a static site — SoftwareApplication for the product, BlogPosting for every article, FAQPage only where the page really","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","mainEntityOfPage":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","datePublished":"2026-10-29","dateModified":"2026-10-29"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp","headline":"JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication","description":"Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","mainEntityOfPage":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","datePublished":"2026-10-29","dateModified":"2026-10-29"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a plugin to add JSON-LD schema?", "acceptedAnswer": {"@type": "Answer", "text": "No. JSON-LD is just JSON inside a script tag on the page, so on a static site you write the block by hand in the same file as the page it describes — no plugin, build step, or server required."}}, {"@type": "Question", "name": "Which JSON-LD types does a static indie site need?", "acceptedAnswer": {"@type": "Answer", "text": "Three cover almost everything: SoftwareApplication for the product page, BlogPosting for every article, and FAQPage only where the page visibly answers questions."}}, {"@type": "Question", "name": "What voids a BlogPosting block?", "acceptedAnswer": {"@type": "Answer", "text": "Copy-paste without editing. It is the easiest block to clone across articles, which makes it the easiest to ship with the previous article's headline, description, or URL still in it. Check that mainEntityOfPage equals the URL of the page you are looking at."}}, {"@type": "Question", "name": "When should FAQPage schema be used?", "acceptedAnswer": {"@type": "Answer", "text": "Only where the page visibly contains those questions and answers, mirroring them exactly. If the visible FAQ changes and the schema does not, the page and its schema disagree in a format designed to be machine-checked."}}]}
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication","item":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #38bdf8; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-29">October 29, 2026</time></div>
 
@@ -173,7 +176,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

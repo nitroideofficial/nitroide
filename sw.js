@@ -1,5 +1,5 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
-const CACHE = 'nitroide-v500';
+const CACHE = 'nitroide-v510';
 // Vendor runtime cache: stable across app deploys. Monaco (~15.2MB on disk,
 // lazy chunks included) and other
 // /vendor/* files are fetched once and kept here. The app-shell CACHE above is
@@ -8,7 +8,8 @@ const CACHE = 'nitroide-v500';
 // another chance for a transient failure to kill the editor (Sentry
 // JAVASCRIPT-5/-7/-8, Nov 2026). Bump VENDOR_CACHE only when a file under
 // /vendor/ actually changes.
-const VENDOR_CACHE = 'nitroide-vendor-v4'; // v4 (2026-12-28): refreshed once with script v303.
+// v4 (2026-12-28): refreshed once.
+const VENDOR_CACHE = 'nitroide-vendor-v4';
 
 const APP_SHELL = [
   '/',
@@ -25,6 +26,8 @@ const APP_SHELL = [
   '/vendor/lz-string/lz-string.min.js',
   // Self-hosted JSZip (ZIP export/import, MIT) — was jsdelivr CDN, self-hosted 2026-11-01 so export works without a third-party host
   '/vendor/jszip/jszip.min.js',
+  // Self-hosted Emmet for Monaco (emmet-monaco-es 5.7.0, MIT)
+  '/vendor/emmet/emmet-monaco.min.js',
   // NOTE (2026-10-13): Monaco is NOT precached — a homepage
   // visitor who never opens the IDE used to download all of it during SW install.
   // Monaco is runtime-cached on first IDE use instead (see the cache-first

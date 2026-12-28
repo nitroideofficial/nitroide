@@ -12,7 +12,7 @@ From the repo root:
 python3 landing/_src/build.py
 ```
 
-Pure stdlib, no dependencies. It rewrites all 19 `landing/*.html` files.
+Pure stdlib, no dependencies. It rewrites all 21 `landing/*.html` files.
 After a clean regeneration with no data edits, `git diff landing/` is empty
 (the build is byte-identical to the committed pages).
 

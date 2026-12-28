@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Monaco Editor Online: Free Browser VS Code Sandbox</title>
   <meta name="title" content="Monaco Editor Online: Free Browser VS Code Sandbox">
-  <meta name="description" content="Write, format, and debug code instantly in your browser using the Monaco Editor engine. Supports Emmet, syntax highlighting, and near-instant preview.">
+  <meta name="description" content="Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/monaco-editor-online.html">
   <meta property="og:title" content="Free Monaco Editor Online Sandbox | NitroIDE">
-  <meta property="og:description" content="Experience the power of VS Code in your browser. NitroIDE uses the Monaco Editor engine for advanced syntax highlighting, Emmet, and code formatting.">
+  <meta property="og:description" content="Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/monaco-editor-online.html">
   <meta property="twitter:title" content="Free Monaco Editor Online Sandbox | NitroIDE">
-  <meta property="twitter:description" content="Experience the power of VS Code in your browser. NitroIDE uses the Monaco Editor engine for advanced syntax highlighting, Emmet, and code formatting.">
+  <meta property="twitter:description" content="Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -80,7 +80,7 @@
       "price": "0.00",
       "priceCurrency": "USD"
     },
-    "description": "Experience the power of the Monaco Editor online. Write HTML, CSS, and JavaScript in a near-instant, client-side browser sandbox."
+    "description": "Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install."
   }
   </script>
 
@@ -132,6 +132,9 @@
   ]
 }
   </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Monaco Editor Online - NitroIDE","item":"https://nitroide.com/landing/monaco-editor-online.html"}]}
+  </script>
 </head>
 <body>
 
@@ -152,7 +155,7 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v30.5 Live</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
         <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
       </div>
       
@@ -166,7 +169,7 @@
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        The ultimate Monaco Editor online sandbox. Write, format, and debug frontend code with the exact same engine that powers VS Code. No installation required.
+        Monaco is the editor component inside VS Code. This page gives you three of them, for HTML, CSS and JavaScript, wired to a live preview and a console.
       </p>
 
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -175,7 +178,7 @@
              <div class="code-keyword">function <span class="code-func">compile</span>() {</div>
              <div class="ml-1 code-text">engine.<span class="code-func">run</span>({</div>
              <div class="ml-2 code-string typewriter-line">target: "local_memory",</div>
-             <div class="ml-2 code-string">speed: "near-instant"</div>
+             <div class="ml-2 code-string">output: "live_preview"</div>
              <div class="ml-1 code-text">});</div>
              <div class="code-keyword">}</div>
            </div>
@@ -206,11 +209,24 @@
         </div>
       </div>
     </div>
+    <section class="content-section landing-intent">
+      <div class="section-header">
+        <h2>Monaco, VS Code and NitroIDE</h2>
+        <p>Monaco is an open-source text editor library from Microsoft. VS Code is a desktop application built around it. NitroIDE is a small web workspace, also built around it (Monaco 0.58), for front-end code.</p>
+      </div>
+      <div class="intent-grid">
+        <div class="faq-item"><h3>A good fit when</h3><ul class="feature-list"><li><i class="ph-bold ph-check"></i> <span>You want VS Code's editing feel on a machine where you cannot install it.</span></li><li><i class="ph-bold ph-check"></i> <span>You are evaluating Monaco before embedding it in your own project.</span></li><li><i class="ph-bold ph-check"></i> <span>You want IntelliSense for HTML, CSS and JavaScript with a preview beside it.</span></li></ul></div>
+        <div class="faq-item"><h3>Use something else when</h3><ul class="feature-list"><li><i class="ph-bold ph-x"></i> <span>You need VS Code extensions, settings sync, Git or a terminal. Use <a href="https://vscode.dev" target="_blank" rel="noopener">vscode.dev</a> or the desktop app.</span></li><li><i class="ph-bold ph-x"></i> <span>You need Python, Java or another language.</span></li><li><i class="ph-bold ph-x"></i> <span>You are on Safari older than 16.4. The editor cannot start there.</span></li></ul></div>
+        <div class="faq-item"><h3>Try it now</h3><ol class="intent-steps"><li><a href="../tools/codebox.html">Open the editor</a> and press F1 inside a pane for Monaco's own command list.</li><li>Type <code>ul&gt;li*3</code> in the HTML pane and press Tab.</li><li>Alt+click to place several cursors.</li><li>Menu &rarr; Format Code tidies all three panes.</li></ol></div>
+      </div>
+      <p class="intent-links">Related: <a href="html-css-js-editor.html">HTML, CSS and JS editor</a> &middot; <a href="../blog/monaco-hidden-plumbing.html">how we run Monaco in a static site</a> &middot; <a href="../cheatsheet.html">keyboard shortcuts</a></p>
+    </section>
+
     
     <div class="reveal-7 content-section">
       <div class="section-header">
         <h2>The Power of VS Code. Zero Installation.</h2>
-        <p>We integrated Microsoft's core Monaco Editor directly into the browser. Experience syntax highlighting, intelligent code completion, and advanced formatting without downloading a single megabyte.</p>
+        <p>We integrated Microsoft's core Monaco Editor directly into the browser. Experience syntax highlighting, intelligent code completion, and advanced formatting without installing anything.</p>
       </div>
 
       <div class="bento-grid">
@@ -218,7 +234,7 @@
           <i class="ph-duotone ph-keyboard bento-icon"></i>
           <h2>Native Emmet Support</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Stop typing out HTML tags. We have pre-configured Emmet abbreviations so you can scaffold complex DOM structures with just a few keystrokes, exactly like your desktop setup.</p>
+            <p class="bento-text">Stop typing out HTML tags. We have pre-configured Emmet abbreviations so you can scaffold complex DOM structures with just a few keystrokes, as you would on the desktop.</p>
             <div class="bento-code">
               <span class="code-comment">&lt;!-- Type: div.container>ul>li*3 --&gt;</span><br>
               <span class="code-prompt">&gt;</span> <span class="code-keyword">Press Tab</span><br>
@@ -256,21 +272,21 @@
     <div class="pricing-section reveal-8" id="statsRow">
       <div class="section-header">
         <h2>Full Workspace. $0.</h2>
-        <p>Other cloud web IDEs charge you monthly just to keep your frontend projects private. We built a free, local code editor for the community.</p>
+        <p>NitroIDE is free and open source. Projects stay in your browser unless you choose to share or deploy them.</p>
       </div>
 
       <div class="stats-grid">
         <div class="stat-card">
-          <div class="stat-num" data-target="0" data-suffix="" data-start="0">--</div>
-          <div class="stat-label">Server Round-Trips</div>
+          <div class="stat-num">$0</div>
+          <div class="stat-label">Price</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="100" data-suffix="%" data-start="0">--</div>
-          <div class="stat-label">Client-Side Privacy</div>
+          <div class="stat-num">0</div>
+          <div class="stat-label">Accounts Needed</div>
         </div>
         <div class="stat-card">
-          <div class="stat-num" data-target="999" data-suffix="+" data-start="600">--</div>
-          <div class="stat-label">Local Workspaces</div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Starter Templates</div>
         </div>
       </div>
 
@@ -282,9 +298,9 @@
         </div>
         <div class="pricing-features">
           <div><i class="ph-bold ph-check-circle"></i> Local Projects, Limited Only by Browser Storage</div>
-          <div><i class="ph-bold ph-check-circle"></i> Complete Privacy (Client-Side Only)</div>
+          <div><i class="ph-bold ph-check-circle"></i> Projects Stay in Your Browser</div>
           <div><i class="ph-bold ph-check-circle"></i> Developer Command Line</div>
-          <div><i class="ph-bold ph-check-circle"></i> 100% Free & Open Source Codebase</div>
+          <div><i class="ph-bold ph-check-circle"></i> Free and Open Source (MIT)</div>
         </div>
         <a href="../tools/codebox.html" class="btn-launch primary-btn full-width">Launch Workspace</a>
       </div>
@@ -344,7 +360,27 @@
 
 <!-- INJECTED DYNAMIC FOOTER & SCRIPTS -->
 <footer>
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
 <script defer src="../script.js"></script>

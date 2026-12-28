@@ -1,23 +1,27 @@
 # NitroIDE
 
-> Version: 2026-12-24 (v30.5). This file is updated on every release.
+> Version: 2026-12-28 (v31.0). This file is updated on every release.
 
-> NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
+> NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see a live preview, load CDN libraries, and export the project as a ZIP. No account and no installation. Projects are saved in the browser.
 
-## What's new in v30.5 (October 2026)
-- Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 64 articles.
-- Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
-- Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 113 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
-- Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
-- Templates "Open in NitroIDE" buttons readable in both themes.
+## What's new in v31.0 (December 2026)
+- **Share links are safer** — File names inside a shared project are now escaped everywhere they appear. A crafted name could previously run code in the editor page.
+- **No more lost code** — Reloading with an added file open no longer overwrites it. Edits save with Auto-Run off and when you close the tab quickly. Tabs follow each other's changes, and if two tabs edit the same project both versions are kept. A full browser never deletes a project, and "Saved" appears only when the save worked.
+- **Exports and deploys that run** — ZIP, single-file, GitHub Pages and Netlify builds now include your styles, scripts and libraries. React and Tailwind projects work outside NitroIDE, and importing an export gives back your files.
+- **Project backups** — Back Up Project downloads every file separately and restores it exactly, as a new project. Back Up All does the same for all your projects. The website ZIP is still there for publishing.
+- **Emmet works** — Type an abbreviation in the HTML or CSS pane and press Tab. Earlier versions said this worked when it did not. Thank you to the user who reported it.
+- **Share and Export in the top bar** — Both are one click away. The Share dialog tells you when a project is too big for a link and offers a ZIP.
+- **Offline after the first visit** — The editor is stored the first time you open it. It used to need a second visit.
+- **AI assistant** — A clear start when no key is saved, model changes without pasting the key again, edits in files you added yourself, and Restore that always restores the right file. Files you exclude are really left out of the message.
+- **Console** — Errors, Maps and Sets print properly, console.info and console.table are shown, errors name the file and line, and thousands of log lines no longer freeze the editor.
+- **Import** — Asks before replacing files and saves a restore point first. If it cannot, it offers a backup and stops unless you continue. Gists bring in their CSS and JavaScript as well as HTML.
+- **Straighter claims** — Invented counters and "zero latency" wording are gone from the main pages. Comparison pages now say when another tool is the better choice, and the privacy page covers the new usage events and what a share link sends to our host.
 
 ## AI pair programmer (new in v30, October 2026)
 - NitroIDE has a built-in AI pair programmer: a conversational chat in a right-hand sidebar inside the IDE workspace.
 - **Bring your own key (BYOK):** works with Groq, Gemini, OpenRouter, OpenAI, and SambaNova (via a non-storing proxy). The provider is auto-detected from the key; the setup modal lists the key's actual models (no typed model IDs).
 - **Privacy:** for Groq, Gemini, OpenRouter, and OpenAI, the browser talks directly to the chosen AI provider. SambaNova passes through a non-storing Cloudflare Worker proxy. API keys are stored in the browser's own localStorage and are never sent to NitroIDE servers.
-- **Smart file selection:** the AI sees the attached files (index.html, style.css, script.js) and picks the right one from the request — styling goes to CSS, structure to HTML, logic to JS.
+- **Smart file selection:** the AI sees the project files (up to 8,000 characters of each) and picks the right one from the request — styling goes to CSS, structure to HTML, logic to JS.
 - **Surgical edits:** the AI proposes FIND/REPLACE edit blocks rendered as reviewable cards with side-by-side diffs. Auto-apply is off by default; every apply takes an in-memory checkpoint with one-click Restore. Ambiguous or unknown edit targets are refused rather than guessed.
 - **Provider fallback:** when one provider hits a rate limit, the AI silently switches to the next saved key.
 
@@ -37,42 +41,21 @@
 
 
 ## Templates
-- [Personal Portfolio](https://nitroide.com/templates/portfolio.html)
-- [Startup Landing Page](https://nitroide.com/templates/landing-page.html)
-- [Pure CSS Sunset](https://nitroide.com/templates/css-art.html)
-- [Target Tap Game](https://nitroide.com/templates/mini-game.html)
-- [Tailwind via CDN](https://nitroide.com/templates/tailwind-demo.html)
-- [React 18 Counter](https://nitroide.com/templates/react-counter.html)
-- [Todo App](https://nitroide.com/templates/todo-app.html)
-- [Analog + Digital Clock](https://nitroide.com/templates/clock.html)
-- [CSS Gradient Generator](https://nitroide.com/templates/gradient-generator.html)
-- [Markdown Previewer](https://nitroide.com/templates/markdown-preview.html)
-- [Countdown Timer](https://nitroide.com/templates/countdown.html)
-- [Link in Bio](https://nitroide.com/templates/link-in-bio.html)
+- [All 12 templates](https://nitroide.com/templates.html) — portfolio, landing page, CSS art, mini-game, Tailwind demo, React counter, todo app, clock, gradient generator, markdown previewer, countdown, link in bio. Open one with `?template=<slug>`.
 
-## Landing pages
-- [Code on Chromebook](https://nitroide.com/landing/chromebook-code-editor-free.html)
-- [CodePen Alternative: No Login, Free IDE](https://nitroide.com/landing/codepen-alternative-no-login.html)
-- [Lightweight CodeSandbox Alternative](https://nitroide.com/landing/codesandbox-lightweight-alternative.html)
-- [Export HTML, CSS & JS to ZIP](https://nitroide.com/landing/export-code-to-zip.html)
-- [HTML, CSS & JS Editor](https://nitroide.com/landing/html-css-js-editor.html)
-- [JSFiddle Alternative with Monaco Editor](https://nitroide.com/landing/jsfiddle-alternative.html)
-- [Best Low RAM Code Editor](https://nitroide.com/landing/low-ram-code-editor.html)
-- [Monaco Editor Online: Free Browser VS Code Sandbox](https://nitroide.com/landing/monaco-editor-online.html)
-- [Free Offline HTML Editor](https://nitroide.com/landing/offline-html-editor.html)
-- [Secure Private Code Editor](https://nitroide.com/landing/private-code-editor-no-tracking.html)
-- [React Online Playground](https://nitroide.com/landing/react-online-playground.html)
-- [Free Replit Alternative](https://nitroide.com/landing/replit-alternative-free.html)
-- [Responsive Design Tester: Check Media Queries Online](https://nitroide.com/landing/responsive-design-tester.html)
-- [Run React in Browser](https://nitroide.com/landing/run-react-in-browser-no-install.html)
-- [Lightweight StackBlitz Alternative](https://nitroide.com/landing/stackblitz-lightweight-alternative.html)
-- [Tailwind CSS Online Editor & Playground](https://nitroide.com/landing/tailwind-online-editor.html)
-- [Test Tailwind CSS Online](https://nitroide.com/landing/test-tailwind-css-online.html)
-- [Vanilla JavaScript Sandbox](https://nitroide.com/landing/vanilla-javascript-sandbox.html)
-- [Best VS Code Online Alternative](https://nitroide.com/landing/vscode-online-alternative.html)
-- [CodeSandbox vs NitroIDE](https://nitroide.com/landing/codesandbox-vs-nitroide.html)
-- [CodePen vs CodeSandbox](https://nitroide.com/landing/codepen-vs-codesandbox.html)
-
+## Guides and comparisons
+- [CodePen Alternative: No Login, Free IDE (2026)](https://nitroide.com/landing/codepen-alternative-no-login.html) — A free CodePen alternative with no login: HTML, CSS and JS editors, live preview and a console. Projects save in your browser and export as a ZIP.
+- [Free Offline HTML Editor | Code Without Wi-Fi](https://nitroide.com/landing/offline-html-editor.html) — A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed.
+- [HTML Sandbox | Free HTML, CSS & JS Editor with Live Preview](https://nitroide.com/landing/html-css-js-editor.html) — Free HTML sandbox and online editor for HTML, CSS and JavaScript: live preview, console and Emmet. No sign-up. Export a ZIP or share a link.
+- [Lightweight CodeSandbox Alternative | Free IDE (2026)](https://nitroide.com/landing/codesandbox-lightweight-alternative.html) — A lightweight CodeSandbox alternative for front-end work: no containers, no account, React and Tailwind starters. See when to use each one.
+- [JSFiddle Alternative with Monaco Editor | NitroIDE](https://nitroide.com/landing/jsfiddle-alternative.html) — A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.
+- [Best Low RAM Code Editor | Free Browser IDE (2026)](https://nitroide.com/landing/low-ram-code-editor.html) — A free code editor for 4 GB laptops. NitroIDE runs in one browser tab with no desktop app to install. See measured memory use and tips.
+- [Monaco Editor Online: Free Browser VS Code Sandbox](https://nitroide.com/landing/monaco-editor-online.html) — Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install.
+- [Run React in Browser | No Install Required (2026)](https://nitroide.com/landing/run-react-in-browser-no-install.html) — Run React in the browser with no npm or install. Write JSX with React 18 and Babel already loaded, see it render, then export a working page.
+- [Test Tailwind CSS Online | Free Browser Playground](https://nitroide.com/landing/test-tailwind-css-online.html) — Test Tailwind CSS online with no config. Type utility classes, see the result, and check phone, tablet and desktop widths. Free, no account.
+- [Secure Private Code Editor | No Code Telemetry](https://nitroide.com/landing/private-code-editor-no-tracking.html) — A private code editor in your browser: no account, no code uploads and no code telemetry. See exactly what the site does and does not load.
+- [Code on Chromebook | Free Browser IDE (No Linux Required)](https://nitroide.com/landing/chromebook-code-editor-free.html) — The best free code editor for school Chromebooks. No Linux container needed. Write HTML, CSS, and JS natively in your browser with near-instant.
+- [Export HTML, CSS & JS to ZIP | Free Code Bundler](https://nitroide.com/landing/export-code-to-zip.html) — Write your frontend project online and instantly bundle it into a production-ready ZIP file or single HTML document. Free, and it runs in your browser.
 
 ## Articles
 - [The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server](https://nitroide.com/blog/codebox-engine.html)
@@ -112,7 +95,7 @@
 - [Code Editor for iPad Pro: Frontend Coding on iOS](https://nitroide.com/blog/best-code-editor-ipad-pro-m4-browser-ide.html)
 - [Digital Nomad Coding Setup: 100% Offline Browser IDE](https://nitroide.com/blog/digital-nomad-coding-offline-browser-ide.html)
 - [Move a Project from Replit to NitroIDE (Manual Guide)](https://nitroide.com/blog/migrate-replit-to-nitroide-tutorial.html)
-- [Free Online IDEs in 2026: An Honest Comparison | NitroIDE](https://nitroide.com/blog/best-online-ide-free-2026-comparison.html)
+- [6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE](https://nitroide.com/blog/best-online-ide-free-2026-comparison.html)
 - [OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE](https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html)
 - [Build React Apps Without npm | Browser AST Transpilation](https://nitroide.com/blog/how-to-use-react-without-npm.html)
 - [JIT Tailwind CSS Compilation in the Browser | NitroIDE](https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html)
@@ -122,9 +105,9 @@
 - [Real-Time Auto-Formatting via AST Manipulation | NitroIDE](https://nitroide.com/blog/ast-manipulation-auto-formatting-babel.html)
 - [Export to ZIP: From Browser Session to Deployed Site](https://nitroide.com/blog/export-to-zip.html)
 - [Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In](https://nitroide.com/blog/zero-backend-accounts.html)
-- [Solidity Online Compiler: The Honest Answer](https://nitroide.com/blog/solidity-online-compiler-web3-ide.html)
+- [Compile Solidity Online: Use Remix, Then Build the Frontend Here](https://nitroide.com/blog/solidity-online-compiler-web3-ide.html)
 - [How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects](https://nitroide.com/blog/preview-sandbox-shared-links.html)
-- [TypeScript Online Compiler: The Honest Answer](https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html)
+- [TypeScript Online: Where to Compile It (Not in NitroIDE)](https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html)
 - [Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End](https://nitroide.com/blog/measuring-feedback-loop.html)
 - [Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes](https://nitroide.com/blog/error-messages-that-teach.html)
 - [From Playground to Portfolio: Shipping a Small Site Straight From the Browser](https://nitroide.com/blog/playground-to-portfolio.html)
@@ -142,8 +125,9 @@
 
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall. The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See [pricing](https://nitroide.com/pricing.md).
+- Limits: no accounts, sync or live collaboration; no npm, TypeScript compiling or ES module imports between project files; projects live in one browser.
 - Scope: frontend-only — HTML, CSS, and JavaScript. No Node.js, no backend, no database. NitroIDE cannot run server-side code.
-- Privacy: your code runs only in your browser and is never sent to NitroIDE servers. Analytics is Google Analytics 4 only (loads for every visitor; page addresses are sanitized to path + utm_* params); no other telemetry. (Optional features you explicitly trigger — like importing from a Gist or URL — fetch code from those third-party sources.)
+- Privacy: projects are stored in the browser and NitroIDE does not collect or store code. Opening a share link sends the compressed code to the web host as part of the URL. The site loads Google Analytics 4 (loads for every visitor; page addresses are sanitized to path + utm_* params; a few product events without code or file names), Google AdSense and Sentry error reporting. None of them receive code. (Optional features you explicitly trigger — like importing from a Gist or URL — fetch code from those third-party sources.)
 - Offline: works offline after first load (PWA + service worker).
 - Sharing: the Share button generates a `?code=` link containing the compressed workspace.
 - Embedding: append `?embed=1` to the workspace URL for a chromeless embed.

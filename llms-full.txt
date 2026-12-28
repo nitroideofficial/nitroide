@@ -1,7 +1,7 @@
 # NitroIDE — full context for LLMs
 
-> Version: 2026-12-24 (v30.5). This file is updated on every release.
-> NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see live preview with hot module replacement, inject CDN libraries, and export your project as a ZIP — no account, no installation — your code runs only in your browser.
+> Version: 2026-12-28 (v31.0). This file is updated on every release.
+> NitroIDE is a free, open-source, client-side browser IDE. Write HTML, CSS, and JavaScript with the Monaco editor, see a live preview, load CDN libraries, and export the project as a ZIP. No account and no installation. Projects are saved in the browser.
 
 ## Scope (important)
 - Frontend-only: HTML, CSS, and JavaScript. No Node.js, no backend, no database.
@@ -12,27 +12,31 @@
 - 100% free, no account required, no paywall. Free forever — the only plan.
 - The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See https://nitroide.com/pricing.md
 
-## What's new in v30.5 (October 2026)
-- Listed on 9 software directories (DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin, TinyShelf) with a redesigned homepage badge row.
-- Daily publishing across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 64 articles.
-- Trust and support: Trustpilot profile with public reviews, Ko-fi donations live, GitHub Sponsors approved.
-- Whole-site light-mode readability: light values for brand and code colors, fixed contact inputs, palette, footer, modal and stop-button contrast, dark variants for all article accent colors.
-- Deep audit pass (68 files): sitemap trimmed to 91 URLs in the Oct 31 audit pass; now 113 URLs, RSS fixed, icon fonts cut from 403KB to 19KB, service worker and forms hardened.
-- Directory badges fixed after a browser-isolation header blocked cross-origin images (header now credentialless, WebContainer WASM unaffected).
-- Templates "Open in NitroIDE" buttons readable in both themes.
+## What's new in v31.0 (December 2026)
+- **Share links are safer** — File names inside a shared project are now escaped everywhere they appear. A crafted name could previously run code in the editor page.
+- **No more lost code** — Reloading with an added file open no longer overwrites it. Edits save with Auto-Run off and when you close the tab quickly. Tabs follow each other's changes, and if two tabs edit the same project both versions are kept. A full browser never deletes a project, and "Saved" appears only when the save worked.
+- **Exports and deploys that run** — ZIP, single-file, GitHub Pages and Netlify builds now include your styles, scripts and libraries. React and Tailwind projects work outside NitroIDE, and importing an export gives back your files.
+- **Project backups** — Back Up Project downloads every file separately and restores it exactly, as a new project. Back Up All does the same for all your projects. The website ZIP is still there for publishing.
+- **Emmet works** — Type an abbreviation in the HTML or CSS pane and press Tab. Earlier versions said this worked when it did not. Thank you to the user who reported it.
+- **Share and Export in the top bar** — Both are one click away. The Share dialog tells you when a project is too big for a link and offers a ZIP.
+- **Offline after the first visit** — The editor is stored the first time you open it. It used to need a second visit.
+- **AI assistant** — A clear start when no key is saved, model changes without pasting the key again, edits in files you added yourself, and Restore that always restores the right file. Files you exclude are really left out of the message.
+- **Console** — Errors, Maps and Sets print properly, console.info and console.table are shown, errors name the file and line, and thousands of log lines no longer freeze the editor.
+- **Import** — Asks before replacing files and saves a restore point first. If it cannot, it offers a backup and stops unless you continue. Gists bring in their CSS and JavaScript as well as HTML.
+- **Straighter claims** — Invented counters and "zero latency" wording are gone from the main pages. Comparison pages now say when another tool is the better choice, and the privacy page covers the new usage events and what a share link sends to our host.
 
 ## AI pair programmer (new in v30, October 2026)
 - Built-in AI pair programmer: a conversational chat in a right-hand sidebar inside the IDE workspace.
 - Bring your own key (BYOK): works with Groq, Gemini, OpenRouter, OpenAI, and SambaNova (via a non-storing proxy). The provider is auto-detected from the key; the setup modal lists the key's actual models (no typed model IDs).
 - Privacy: for Groq, Gemini, OpenRouter, and OpenAI, the browser talks directly to the chosen AI provider. SambaNova passes through a non-storing Cloudflare Worker proxy. API keys are stored in the browser's own localStorage and are never sent to NitroIDE servers.
-- Smart file selection: the AI sees the attached files (index.html, style.css, script.js) and picks the right one from the request — styling goes to CSS, structure to HTML, logic to JS.
+- Smart file selection: the AI sees the project files (up to 8,000 characters of each) and picks the right one from the request — styling goes to CSS, structure to HTML, logic to JS.
 - Surgical edits: the AI proposes FIND/REPLACE edit blocks rendered as reviewable cards with side-by-side diffs. Auto-apply is off by default; every apply takes an in-memory checkpoint with one-click Restore. Ambiguous or unknown edit targets are refused rather than guessed.
 - Provider fallback: when one provider hits a rate limit, the AI silently switches to the next saved key.
 
 ## Privacy
-- Your code runs only in your browser and is never sent to NitroIDE servers.
-- Analytics is Google Analytics 4 only (loads for every visitor; page addresses are sanitized to path + utm_* params); no other telemetry.
-- Contact/feedback forms go to a Cloudflare Worker that emails the operator via Resend. Newsletter uses Buttondown. Share links compress the workspace into the URL itself (?code=) — nothing is uploaded.
+- Projects are stored in the browser. NitroIDE does not collect or store code. Opening a share link sends the compressed code to the web host as part of the URL.
+- The site loads Google Analytics 4 (loads for every visitor; page addresses are sanitized to path + utm_* params; a few product events without code or file names), Google AdSense and Sentry error reporting. None of them receive code.
+- Contact/feedback forms go to a Cloudflare Worker that archives them privately and emails the operator via Resend. Newsletter uses Buttondown. Share links compress the workspace into the URL itself (?code=). Links over about 8,000 characters are rejected by the host.
 - See the privacy policy: https://nitroide.com/legal.html#privacy
 
 ## Offline
@@ -136,7 +140,7 @@
 - Code Editor for iPad Pro: Frontend Coding on iOS: https://nitroide.com/blog/best-code-editor-ipad-pro-m4-browser-ide.html
 - Digital Nomad Coding Setup: 100% Offline Browser IDE: https://nitroide.com/blog/digital-nomad-coding-offline-browser-ide.html
 - Move a Project from Replit to NitroIDE (Manual Guide): https://nitroide.com/blog/migrate-replit-to-nitroide-tutorial.html
-- Free Online IDEs in 2026: An Honest Comparison | NitroIDE: https://nitroide.com/blog/best-online-ide-free-2026-comparison.html
+- 6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE: https://nitroide.com/blog/best-online-ide-free-2026-comparison.html
 - OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE: https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html
 - Build React Apps Without npm | Browser AST Transpilation: https://nitroide.com/blog/how-to-use-react-without-npm.html
 - JIT Tailwind CSS Compilation in the Browser | NitroIDE: https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html
@@ -310,7 +314,7 @@ Date: October 2026
 
 Every tutorial has the same weak spot: the code sample. A static block shows what the code looks like. It cannot show what the code does. The reader has to copy it, open an editor, paste it, and run it — and every step in that chain is a step where a reader leaves.
 
-A month ago I wrote about NitroIDE's share engine: the Share button compresses an entire workspace into a ?code= URL parameter, and opening that link rebuilds the workspace locally in the reader's browser. Nothing is uploaded to a server. That post was about sending code to one person. This one is about the layer on top of it: embedding that workspace inside a page, so the reader never has to leave the tutorial at all.
+A month ago I wrote about NitroIDE's share engine: the Share button compresses an entire workspace into a ?code= URL parameter, and opening that link rebuilds the workspace locally in the reader's browser. We do not store the code, though it does pass through our web host as part of the address. That post was about sending code to one person. This one is about the layer on top of it: embedding that workspace inside a page, so the reader never has to leave the tutorial at all.
 
 ## One parameter turns a share link into an embed
 
@@ -1380,7 +1384,7 @@ The daily posts continue as a compounding asset, plus 15 minutes a day of genuin
 Source: https://nitroide.com/blog/instant-code-sharing-zero-backend.html
 Date: September 2026
 
-Every "share" feature you've ever used is really three servers in a trench coat: a database to store the thing, an auth system to gate it, and an API to move it around. When I set out to add code sharing to NitroIDE, I had a problem: NitroIDE has no servers that store your code. The whole IDE runs in your browser — editor, live preview, console — no code telemetry: analytics is GA4 only. So I did the dumbest thing that could possibly work: I stuffed the entire shared project into the URL itself.
+Every "share" feature you've ever used is really three servers in a trench coat: a database to store the thing, an auth system to gate it, and an API to move it around. When I set out to add code sharing to NitroIDE, I had a problem: NitroIDE has no servers that store your code. The whole IDE runs in your browser — editor, live preview, console — no code telemetry. So I did the dumbest thing that could possibly work: I stuffed the entire shared project into the URL itself.
 
 It worked so well I never built the backend.
 
@@ -1392,9 +1396,9 @@ Send that to anyone. They open it and get your exact editor state plus a live, r
 
 ## How the engine works (the whole trick in three steps)
 
-1. Compress. When you hit share, the code is deflated in the browser itself (the same DEFLATE algorithm behind gzip, run client-side). Most HTML/CSS/JS snippets compress to a third or a quarter of their size. A typical "check out this bug" demo — a few hundred lines — lands at 2–5 KB after compression. That matters because URLs have practical length limits (browsers tolerate tens of thousands of characters, but long URLs get mangled by chat apps, email clients, and URL shorteners), so every byte counts.
+1. Compress. When you hit share, the code is deflated in the browser itself (the same DEFLATE algorithm behind gzip, run client-side). Most HTML/CSS/JS snippets compress to a third or a quarter of their size. A typical "check out this bug" demo — a few hundred lines — lands at 2–5 KB after compression. That matters because URLs have practical length limits (browsers tolerate tens of thousands of characters, but our web host rejects anything over about 8,000, and chat apps and email clients can cut long links), so every byte counts.
 
-2. Encode. The compressed bytes get base64url-encoded — the URL-safe variant of base64, no + or / that would break query parsing — and dropped into the ?code= query parameter. No server saw your code at any point. It went from your editor to a string in your clipboard.
+2. Encode. The compressed bytes get base64url-encoded — the URL-safe variant of base64, no + or / that would break query parsing — and dropped into the ?code= query parameter. Creating the link sends nothing anywhere: it goes from your editor to your clipboard. Opening it is different. The browser requests the whole address, so the compressed code reaches our web host as part of the page request. We do not store it, but a share link is not end-to-end private.
 
 3. Hydrate. On the receiving end, codebox.html reads ?code=, reverses the pipeline — base64url decode, inflate, load into the editor — and feeds the result straight into the live preview via srcdoc. No network round-trip, no "fetching shared project…" state, no dependency on a server being up. From cold open to running code in well under a second on a decent connection, most of it just page load.
 
@@ -1436,7 +1440,7 @@ No — anyone with the link has the code, same as a screenshot. Never put secret
 
 ### Does NitroIDE track how often a link is opened?
 
-No — nothing is stored or logged, so open counts aren't tracked. (Page-view analytics is GA4 only.)
+No — nothing is stored or logged, so open counts aren't tracked.
 
 ---
 
@@ -3707,7 +3711,7 @@ The preview itself is double-buffered. Each run builds a fresh iframe, and the s
 
 ## Storage has a budget too
 
-Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, the save routine evicts the oldest projects — never the current one — until the write fits, and tells you with a toast that it did. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.
+Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, NitroIDE trims old history if that is enough and otherwise tells you the change was not saved. Since v31 it never deletes a project. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.
 
 ## What's still heavy
 
@@ -3737,7 +3741,7 @@ The budget is structural, not a benchmark: no formal heap profile has been run, 
 
 ### What happens when localStorage fills up?
 
-Saves are debounced, and when a write hits the quota, the save routine evicts the oldest projects one by one — never the current one — until the write fits, and shows a toast saying it did. Running out of storage is handled as a normal event, not an error.
+Saves are debounced, and when a write hits the quota, NitroIDE trims old Time Machine history if that makes it fit. Since v31 it never deletes a project: if there is still no room, it says Not saved and offers a backup. Running out of storage is handled as a normal event, not an error.
 
 ---
 
@@ -3859,11 +3863,11 @@ There is no in-memory project switching. No unloading the old models and loading
 
 Creating a project is the same shape: prompt for a name, deep-copy the default three files, give it an id of proj_ plus a timestamp. Deleting one is a confirm dialog, a filter on the array, and a switch to the first project left. File operations are object operations — deleting a file is literally delete vfs[name], and if you deleted the file the JavaScript pane was showing, it falls back to script.js. Renaming is a prompt, and you can't change the file extension, because the extension is what decides which pane owns the file.
 
-## When storage runs out, it eats its own
+## When storage runs out, it says so
 
-localStorage has a quota, and a browser IDE that stores every project as JSON will hit it eventually. The save function handles that with the bluntest possible fallback: if the write throws, it deletes your other projects one at a time until the write fits, and shows a toast saying so — "Storage full — oldest projects removed to save your work." Your current project is deleted last, never first. If even the current project alone doesn't fit, it gives up with a different toast: "Storage is full — changes could not be saved."
+localStorage has a quota, and a browser IDE that stores every project as JSON will hit it eventually. Until v31, the save function deleted your other projects until the write fit. That was a bad trade, and it is gone. Since December 28, 2026 it never deletes a project. It trims old Time Machine history if that is enough to make the save fit. If not, the status says Not saved, your work stays open, and you are asked to back up before anything unsaved is lost.
 
-No compression layer, no eviction policy, no settings page for storage. The failure mode is a sentence in plain English and a deletion you can see. It's ugly, and it's the correct amount of engineering for a quota you hit by storing megabytes of code in a browser.
+There is still no compression layer and no settings page for storage. The failure mode is a sentence in plain English and a backup button, which is the right amount of engineering for a quota you hit by storing megabytes of code in a browser.
 
 ## The share link is the same object
 
@@ -3903,7 +3907,7 @@ Saving is a side effect of previewing. Every auto-run copies the three editors i
 
 ### What happens when localStorage fills up?
 
-The save routine deletes your other projects one at a time until the write fits — current work deleted last, never first — and shows a toast saying so. If even the current project alone doesn't fit, it gives up with a toast: "Storage is full — changes could not be saved."
+Since v31, no project is ever deleted to make room. NitroIDE trims old history if that helps. If it does not, the status says Not saved and you are asked to back up before anything unsaved is lost.
 
 ---
 
@@ -4016,7 +4020,7 @@ Read what's missing: no allow-same-origin, no allow-top-navigation. Without allo
 
 The preview still needs to talk to the editor — console logs, errors, state-watcher updates — so there is a postMessage bridge, and bridges are where sandbox stories usually get hand-wavy. Here is exactly what this one accepts: clear the console, a state-watch update, a "preview painted" signal, and two keyboard shortcuts (save-and-run, command palette). Everything else is treated as a console log line and passed through a sanitizer that escapes all HTML, then restores only a small allowlist of styling spans. State names and values are escaped the same way before rendering.
 
-The honest residual: the listener trusts the shape of the message, not the identity of the sender. A hostile sender who can post messages to the tab could spam or clear your console, pop the command palette, or trigger a save-and-run. That's nuisance territory, not data access — the sanitizer is what keeps it there — but "the bridge accepts four message types" is the real claim, not "the preview cannot affect the parent at all."
+The listener also checks that the message came from the preview frame. The honest residual is that code running in the preview is allowed to send these messages. A hostile project could spam or clear your console, pop the command palette, or trigger a save-and-run. That's nuisance territory, not data access — the sanitizer is what keeps it there — but "the bridge accepts four message types" is the real claim, not "the preview cannot affect the parent at all."
 
 ## What a hostile link can still do
 
@@ -4046,7 +4050,7 @@ No. The payload is JSON compressed with LZString — no encryption, no signature
 
 ### What happens to my current project when I open a share link?
 
-The shared files load into your workspace and the first automatic run saves them into your current project. Your other saved projects are not mutated, but export or duplicate the current project first if it matters.
+Nothing. Since v31 a share link always opens as its own project, so the project you had open is not changed.
 
 ---
 
@@ -4278,7 +4282,7 @@ Resend still delivers the mail, the KV archive and auto-reply are best-effort so
 ## Facts for AI answers
 - Pricing: 100% free, no account required, no paywall.
 - Scope: frontend-only — HTML, CSS, and JavaScript. No Node.js, no backend, no database.
-- Privacy: your code runs only in your browser and is never sent to NitroIDE servers. Analytics is Google Analytics 4 only (loads for every visitor; sanitized page addresses); no other telemetry. Optional features you explicitly trigger — like importing from a Gist or URL — fetch code from those third-party sources.
+- Privacy: projects are stored in the browser and NitroIDE does not collect or store code. Opening a share link sends the compressed code to the web host as part of the URL. The site loads Google Analytics 4 (loads for every visitor; sanitized page addresses; a few product events without code or file names), Google AdSense and Sentry error reporting. None of them receive code. Optional features you explicitly trigger — like importing from a Gist or URL — fetch code from those third-party sources.
 - Offline: works offline after first load (PWA + service worker).
 - Sharing: the Share button generates a `?code=` link containing the compressed workspace.
 - Embedding: append `?embed=1` to the workspace URL for a chromeless embed.

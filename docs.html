@@ -6,9 +6,9 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NitroIDE Documentation: Master the Near-Instant Browser IDE</title>
+  <title>NitroIDE Docs: Editor, Share Links, Embeds &amp; Export</title>
   <meta name="title" content="NitroIDE Documentation: Master the Near-Instant Browser IDE">
-  <meta name="description" content="Master NitroIDE: The complete guide to using our free, near-instant browser IDE. Learn about the Virtual File System, Monaco Editor, and CDN injection.">
+  <meta name="description" content="How to use NitroIDE: files, console commands, CDN libraries, share links, embeds, gist import, ZIP export, offline use and troubleshooting.">
   <meta name="keywords" content="NitroIDE docs, browser IDE guide, local code editor tutorial, Monaco editor online documentation, frontend workspace setup">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
@@ -17,15 +17,15 @@
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/docs.html">
-  <meta property="og:title" content="NitroIDE Documentation: Master the Near-Instant Browser IDE">
-  <meta property="og:description" content="The complete guide to using our free, near-instant browser IDE. Learn about the Virtual File System, Monaco Editor, and CDN injection.">
+  <meta property="og:title" content="NitroIDE Docs: Editor, Share Links, Embeds &amp; Export">
+  <meta property="og:description" content="How to use NitroIDE: files, console commands, CDN libraries, share links, embeds, gist import, ZIP export, offline use and troubleshooting.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/docs.html">
   <meta property="twitter:title" content="NitroIDE Documentation: Master the Near-Instant Browser IDE">
-  <meta property="twitter:description" content="The complete guide to using our free, near-instant browser IDE. Learn about the Virtual File System, Monaco Editor, and CDN injection.">
+  <meta property="twitter:description" content="How to use NitroIDE: files, console commands, CDN libraries, share links, embeds, gist import, ZIP export, offline use and troubleshooting.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -79,7 +79,7 @@
       "mainEntity": [{
         "@type": "Question",
         "name": "Is NitroIDE completely free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, NitroIDE is 100% free and open-source. Because it runs entirely in your browser's local memory, there are no server costs passed down to users." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes, NitroIDE is free and open source. Because it runs entirely in your browser's local memory, there are no server costs passed down to users." }
       }, {
         "@type": "Question",
         "name": "Does NitroIDE require an internet connection?",
@@ -87,15 +87,15 @@
       }, {
         "@type": "Question",
         "name": "How do I save my code in NitroIDE?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Code is auto-saved to your browser's local storage. To save files permanently to your machine, use the 'Export as 1-File' or 'Download ZIP' commands." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Code is auto-saved to your browser's local storage. To keep an editable copy, use Back Up Project in the Menu. To get a website you can publish, use Download Website ZIP or Export as 1-File." }
       }, {
         "@type": "Question",
         "name": "Can I use frameworks like React, Vue, or Tailwind CSS?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. While NitroIDE does not use a package.json file, you can instantly inject any NPM package using our CDN dependency manager via unpkg or cdnjs." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. While NitroIDE does not use a package.json file, you can load any library that publishes a browser build from a CDN such as unpkg or cdnjs." }
       }, {
         "@type": "Question",
         "name": "How do I share my code with other developers?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Share button generates a link (nitroide.com/tools/codebox.html?code=...) with your project compressed into the URL itself — nothing is uploaded to any server. Anyone opening the link gets your workspace reconstructed locally in their browser. For very large projects the URL can get long; use ZIP export instead." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Share button generates a link (nitroide.com/tools/codebox.html?code=...) with your project compressed into the URL. Creating it uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient's browser. Links over about 8,000 characters are rejected, so use ZIP export for larger projects." }
       }, {
         "@type": "Question",
         "name": "Can I use NitroIDE on my phone or tablet?",
@@ -113,7 +113,7 @@
 <header>
 <nav>
 <div class="header-row fixed-nav">
-  <a href="index.html" class="logo">
+  <a href="/" class="logo">
     <img src="logo/logo_white.png" width="278" height="70" alt="NitroIDE logo" class="logo-dark">
     <img src="logo/logo_black.png" width="278" height="70" alt="NitroIDE wordmark" class="logo-light">
   </a>
@@ -189,7 +189,7 @@
       <ul>
         <li><strong>Create:</strong> Click the <span class="key">+</span> icon to generate new <code>.html</code>, <code>.css</code>, or <code>.js</code> modules.</li>
         <li><strong>Rename/Delete:</strong> Hover over any non-core file in the explorer to reveal the Edit and Trash actions.</li>
-        <li><strong>Compile:</strong> The execution engine automatically concatenates all files into the live preview DOM in real-time.</li>
+        <li><strong>Compile:</strong> All files are joined into one page for the preview. JavaScript files share one global scope; ES module import/export between your own files is not supported.</li>
       </ul>
       <div class="pro-tip">
         <i class="ph-fill ph-lightbulb"></i>
@@ -201,7 +201,7 @@
 
     <section id="cli">
       <h2>The Developer Console</h2>
-      <p>We built an integrated console directly into the IDE that supports native object serialization. This means if you log a complex JSON object, array, or HTML Node, it will render interactively exactly like Chrome DevTools.</p>
+      <p>We built an integrated console directly into the IDE that supports native object serialization. This means if you log a complex JSON object, array, or HTML Node, it is printed as readable, indented text.</p>
       <div class="docs-code">
 <span style="color: #8b949e;">// Instead of seeing [object Object], see the real data:</span>
 console.log({ status: 200, user: { role: "Admin", id: 99 } });
@@ -249,14 +249,14 @@ setInterval(() => {
       <h2>Dependency Injection (CDN)</h2>
       <p>NitroIDE manages dependencies natively without cluttering your HTML.</p>
       <ul>
-        <li><strong>UI Method:</strong> Open the Preferences menu and click <strong>Manage Dependencies</strong> to paste any <code>unpkg</code> or <code>cdnjs</code> URL, or click the quick-add buttons.</li>
-        <li><strong>CLI Method:</strong> Type <code>install react</code> directly into the console to magically pull the latest minified build.</li>
+        <li><strong>UI Method:</strong> Open the Menu and click <strong>Manage Dependencies</strong> to paste any <code>unpkg</code> or <code>cdnjs</code> URL, or click the quick-add buttons.</li>
+        <li><strong>CLI Method:</strong> Type <code>install react</code> directly into the console to load React 18, ReactDOM and Babel, so JSX works.</li>
       </ul>
     </section>
 
     <section id="layout">
       <h2>Device Emulation</h2>
-      <p>In the Preferences menu, you can instantly toggle the live iframe dimensions between Desktop, Tablet, and Mobile views. This allows you to test your CSS media queries and responsive breakpoints seamlessly without leaving the workspace.</p>
+      <p>In the Menu, you can instantly toggle the live iframe dimensions between Desktop, Tablet, and Mobile views. This allows you to test your CSS media queries and responsive breakpoints seamlessly without leaving the workspace.</p>
     </section>
 
     <section id="shortcuts">
@@ -273,14 +273,15 @@ setInterval(() => {
       <h2>Export HTML, CSS, & JS Projects</h2>
       <p>Because your code lives in your local machine's memory, exporting requires zero server communication or backend processing.</p>
       <ul>
-        <li><code>Download ZIP</code> : Utilizes client-side JSZip to download your full frontend project as a cleanly separated, production-ready folder.</li>
+        <li><code>Back Up Project</code> : Keeps every file separate and unchanged, with file names, open files and libraries. Import the ZIP again (Menu &rarr; Import) to get the project back as a new project. Use this to move to another computer. <em>Back Up All</em> in the Project Manager saves every project. Time Machine history is not included.</li>
+        <li><code>Download Website ZIP</code> : A finished site: <code>index.html</code>, <code>style.css</code> and <code>script.js</code>, ready to publish. Extra files are merged into those three, so it is not an editable backup of a larger project.</li>
         <li><code>Export as 1-File</code> : Bundles all of your CSS modules, JS modules, and CDN links into a single portable HTML file.</li>
       </ul>
     </section>
 
     <section id="embed">
       <h2>Embed NitroIDE</h2>
-      <p>You can embed any shared NitroIDE workspace directly into your own blog, documentation, or tutorial page with a single <code>iframe</code>. Append <code>?embed=1</code> to a codebox share URL to load a stripped-down, <strong>read-only</strong> viewer: the full IDE chrome (file explorer, console, and settings menus) is hidden, leaving only the editor and the live preview so readers can focus on the code and its output.</p>
+      <p>You can embed any shared NitroIDE workspace directly into your own blog, documentation, or tutorial page with a single <code>iframe</code>. Append <code>?embed=1</code> to a codebox share URL to load a stripped-down, <strong>read-only</strong> viewer: everything else (editors, file explorer, console and menus) is hidden, leaving only the live preview.</p>
       <p>Take any share URL (the <code>code</code> parameter from a shared workspace link) and drop this snippet into your page, replacing <code>YOUR_SHARE_CODE</code>:</p>
       <pre class="docs-code"><code>&lt;iframe src="https://nitroide.com/tools/codebox.html?embed=1&amp;code=YOUR_SHARE_CODE" width="100%" height="500" frameborder="0"&gt;&lt;/iframe&gt;</code></pre>
       <div class="pro-tip">
@@ -315,16 +316,16 @@ setInterval(() => {
       <p>NitroIDE is designed to function as an offline code editor for vanilla HTML, CSS, and JavaScript. The only time an active internet connection is required is if you use the Developer Console to fetch external libraries (like React or Tailwind) via the CDN injector.</p>
 
       <h3>How do I save my code in NitroIDE?</h3>
-      <p>Code is auto-saved to your browser's local storage — press <span class="key">Ctrl</span> + <span class="key">S</span> any time to save and recompile. To save files permanently to your machine, use the 'Export as 1-File' or 'Download ZIP' commands.</p>
+      <p>Code is auto-saved to your browser's local storage — press <span class="key">Ctrl</span> + <span class="key">S</span> any time to save and recompile. To keep an editable copy, use <strong>Back Up Project</strong> in the Menu. To get a website you can publish, use <strong>Download Website ZIP</strong> or <strong>Export as 1-File</strong>.</p>
 
       <h3>Where is my code stored?</h3>
-      <p>Your code runs only in your browser. All keystrokes, modules, and virtual files are stored strictly within your browser's local <code>localStorage</code> API. There is no code telemetry — analytics is GA4 only.</p>
+      <p>Your code runs only in your browser. All keystrokes, modules, and virtual files are stored strictly within your browser's local <code>localStorage</code> API. There is no code telemetry. The site loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code.</p>
 
       <h3>Can I use frameworks like React, Vue, or Tailwind CSS?</h3>
-      <p>Absolutely. While NitroIDE does not use a <code>package.json</code> or a traditional node server, you can instantly inject any NPM package using our integrated CDN manager. Just type <code>install react</code> or <code>install tailwind</code> in the Developer Console to pull the minified builds directly into your workspace.</p>
+      <p>Absolutely. While NitroIDE does not use a <code>package.json</code> or a traditional node server, you can load any library that publishes a browser build with the dependency manager. Just type <code>install react</code> or <code>install tailwind</code> in the Developer Console to pull the minified builds directly into your workspace.</p>
 
       <h3>How do I share my code with other developers?</h3>
-      <p>Yes — hit the <strong>Share</strong> button in the editor and you get a link like <code>nitroide.com/tools/codebox.html?code=...</code> with your entire project compressed into the URL itself. Nothing is uploaded to any server: opening the link reconstructs your workspace locally in the recipient's browser. For very large projects the URL can get long — then use <strong>Export Code to ZIP</strong> and send the standalone files, or push them to your own GitHub repository.</p>
+      <p>Yes — hit the <strong>Share</strong> button in the editor and you get a link like <code>nitroide.com/tools/codebox.html?code=...</code> with your entire project compressed into the URL itself. Creating the link uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient&apos;s browser. We do not store it. For very large projects the URL can get long — then use <strong>Export Code to ZIP</strong> and send the standalone files, or push them to your own GitHub repository.</p>
 
       <h3>Can I use NitroIDE on my phone or tablet?</h3>
       <p>Yes! The NitroIDE interface is fully responsive. While typing complex logic on a mobile keyboard isn't always ideal, the workspace is perfect for quickly reviewing code, testing CSS media queries with our built-in device emulator, or debugging JavaScript on the go.</p>
@@ -337,7 +338,7 @@ setInterval(() => {
         <li><strong>Open the workspace</strong> — hit <a href="tools/codebox.html">Launch Workspace</a>. No signup, no download; the editor loads straight into a sample project.</li>
         <li><strong>Pick a template</strong> — skip the blank page with one of twelve <a href="templates.html">starter templates</a> (portfolio, todo app, games, tools). Each opens directly in the editor via <code>?template=slug</code>.</li>
         <li><strong>Learn the palette</strong> — press <span class="key">Ctrl</span> + <span class="key">K</span> to open the command palette. Every IDE action (format, export, layouts, themes) lives there, fuzzy-searchable.</li>
-        <li><strong>Share or export</strong> — hit the Share button for a link, or <code>export zip</code> in the console to download your project. Done.</li>
+        <li><strong>Share or export</strong> — hit the Share button for a link, or <code>export zip</code> in the console to download the website. Done.</li>
       </ol>
       <div class="pro-tip">
         <i class="ph-fill ph-lightbulb"></i>
@@ -364,9 +365,9 @@ setInterval(() => {
       <h3>The editor (Monaco) fails to load</h3>
       <p>The editor bundle is large, so a flaky connection can interrupt it. Hard-refresh (<span class="key">Ctrl</span> + <span class="key">Shift</span> + <span class="key">R</span>), disable aggressive ad/script blockers for nitroide.com, and try again. Your files are safe — they're stored separately in localStorage.</p>
       <h3>localStorage is full / quota errors</h3>
-      <p>Browsers cap localStorage around 5–10 MB per site. If saves start failing, export finished projects (<code>export zip</code> in the console) and delete old ones from the Project Manager dashboard to free space.</p>
+      <p>Browsers cap localStorage around 5–10 MB per site. When storage is full, the status shows <strong>Not saved</strong> and NitroIDE asks before anything unsaved is lost. Use <strong>Back Up All</strong> in the Project Manager, then delete projects you no longer need.</p>
       <h3>Share link is too long</h3>
-      <p>Share links encode your code in the URL, and browsers cap URL length around 2,000 characters. For big projects, use <code>export zip</code> or <em>Export as 1-File</em> and share the file instead.</p>
+      <p>Share links carry your code in the URL, and our web host rejects addresses over about 8,000 characters. The Share dialog tells you when a project is too big. For big projects, use <code>export zip</code> or <em>Export as 1-File</em> and share the file instead.</p>
       <h3>Offline mode isn't working</h3>
       <p>Offline support kicks in after your first online visit — the service worker needs one successful load to cache the app. If it still fails, check that you're opening the installed app (or the same browser profile), not a private/incognito window, which blocks service workers.</p>
       <h3>localStorage doesn't work inside the preview</h3>
@@ -387,14 +388,14 @@ setInterval(() => {
       <h3>Share and import URL parameters</h3>
       <p>All parameters go on the workspace URL, <code>tools/codebox.html</code>. Share links are generated by the Share button; import links load outside code into the editor.</p>
       <ul>
-        <li><code>?code=</code> &mdash; a share link. The Share button compresses your whole workspace (files plus active files) into this one parameter. Opening the link reconstructs the workspace locally in the recipient&apos;s browser; nothing is uploaded to any server by the Share button. For very large projects the URL can get long &mdash; use ZIP export instead.</li>
+        <li><code>?code=</code> &mdash; a share link. The Share button compresses your whole workspace (files plus active files) into this one parameter. Opening the link sends that parameter to our web host with the page request, and the workspace is rebuilt in the recipient&apos;s browser. The Share button itself uploads nothing. For very large projects the URL can get long &mdash; use ZIP export instead.</li>
         <li><code>?gist=</code> &mdash; loads a GitHub Gist by its ID, no raw URL required.</li>
         <li><code>?url=</code> &mdash; loads any publicly accessible raw file URL (for example a <code>raw.githubusercontent.com</code> link) directly into the editor.</li>
         <li><code>?template=</code> &mdash; loads a built-in starter template by its slug, for example <code>?template=portfolio</code>.</li>
       </ul>
       <h3>Embed parameters</h3>
       <ul>
-        <li><code>?embed=1</code> &mdash; appended to a codebox share URL, loads a stripped-down, read-only viewer: the full IDE chrome (file explorer, console, and settings menus) is hidden, leaving only the editor and the live preview. Every embed carries a footer link reading &ldquo;Built with NitroIDE &mdash; open &amp; edit&rdquo;, which opens the exact workspace in the full editor.</li>
+        <li><code>?embed=1</code> &mdash; appended to a codebox share URL, loads a stripped-down, read-only viewer: everything else (editors, file explorer, console and menus) is hidden, leaving only the live preview. Every embed carries a footer link reading &ldquo;Built with NitroIDE &mdash; open &amp; edit&rdquo;, which opens the exact workspace in the full editor.</li>
       </ul>
       <p>Example embed URL: <code>tools/codebox.html?embed=1&amp;code=YOUR_SHARE_CODE</code></p>
     </section>
@@ -421,15 +422,15 @@ setInterval(() => {
             
             <div class="footer-upper">
               <div class="footer-brand">
-                <a href="./index.html">
+                <a href="/">
                   <img src="./logo/logo_white.png" alt="NitroIDE" class="logo-dark" width="278" height="70">
                   <img src="./logo/logo_black.png" alt="NitroIDE" class="logo-light" width="278" height="70">
                 </a>
                 <div class="footer-hero">
-                  Zero latency.<br><span>Infinite focus.</span>
+                  Open a tab.<br><span>Start coding.</span>
                 </div>
                 <p>
-                  The ultimate client-side code editor. A free, open-source browser IDE built for modern frontend developers.
+                  A free, open-source HTML, CSS and JavaScript editor that runs in your browser. No account needed.
                 </p>
               </div>
               

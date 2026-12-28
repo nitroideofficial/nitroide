@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Hardened Static Site: The Cloudflare Headers Recipe</title>
   <meta name="title" content="Hardened Static Site: The Cloudflare Headers Recipe">
-  <meta name="description" content="GitHub Pages can't set HTTP headers, so Cloudflare does: six headers, one Transform Rule — HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP + COEP —">
+  <meta name="description" content="GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.">
   <meta name="keywords" content="cloudflare security headers, HSTS, nosniff, COEP, COOP, referrer policy, permissions policy, static site security, NitroIDE">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#f59e0b">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/cloudflare-security-headers-recipe.html">
   <meta property="og:title" content="Hardened Static Site: The Cloudflare Headers Recipe">
-  <meta property="og:description" content="GitHub Pages can't set HTTP headers, so Cloudflare does: six headers, one Transform Rule — HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP + COEP —">
+  <meta property="og:description" content="GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,10 +24,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/cloudflare-security-headers-recipe.html">
   <meta name="twitter:title" content="Hardened Static Site: The Cloudflare Headers Recipe">
-  <meta name="twitter:description" content="GitHub Pages can't set HTTP headers, so Cloudflare does: six headers, one Transform Rule — HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP + COEP —">
+  <meta name="twitter:description" content="GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp","headline":"Hardened Static Site: The Cloudflare Headers Recipe","description":"GitHub Pages can't set HTTP headers, so Cloudflare does: six headers, one Transform Rule — HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP + COEP —","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","mainEntityOfPage":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","datePublished":"2026-10-15","dateModified":"2026-10-15"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp","headline":"Hardened Static Site: The Cloudflare Headers Recipe","description":"GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","mainEntityOfPage":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","datePublished":"2026-10-15","dateModified":"2026-10-15"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does NitroIDE have no Content-Security-Policy?", "acceptedAnswer": {"@type": "Answer", "text": "CSP is the most powerful header and the easiest to get wrong. A bad CSP breaks the product: blocked scripts, dead embeds, templates that silently stop working. A missing CSP breaks nothing. NitroIDE loads user code, templates, CDN libraries, and embeds — the policy will ship once it is tested against all of them, not to silence a scanner."}}, {"@type": "Question", "name": "Why no X-Frame-Options header?", "acceptedAnswer": {"@type": "Answer", "text": "X-Frame-Options is legacy. The modern replacement is CSP's frame-ancestors directive, which lands with the CSP work. Shipping the old header now would be theater — one more line that looks like security without the policy behind it."}}, {"@type": "Question", "name": "What does COEP require-corp break?", "acceptedAnswer": {"@type": "Answer", "text": "Any cross-origin subresource that doesn't opt in: a font, a CDN script, an analytics pixel, an embed. The fix is discipline, not a weaker header: serve everything you can same-origin, and for anything genuinely cross-origin, make sure it sends Cross-Origin-Resource-Policy or is fetched in CORS mode."}}, {"@type": "Question", "name": "Why does the HSTS header leave out preload?", "acceptedAnswer": {"@type": "Answer", "text": "Preload is a one-way door — once you're on the browser preload list, every subdomain must serve valid HTTPS forever, and removal takes months. One year + includeSubDomains is the strong posture without the irreversible commitment."}}]}
@@ -38,6 +38,9 @@
   <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Hardened Static Site: The Cloudflare Headers Recipe","item":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html"}]}
+  </script>
 </head>
 <body>
 
@@ -49,7 +52,7 @@
 <main id="main" tabindex="-1" class="docs-container relative-z">
   <div class="docs-content" style="margin: 0 auto; max-width: 800px; padding-top: 60px;">
 
-    <a href="index.html" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
+    <a href="/blog/" style="color: var(--text-muted); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 30px; font-size: 0.9rem; font-weight: 500; transition: color 0.2s;"><i class="ph-bold ph-arrow-left"></i> Back to Hub</a>
 
     <div style="font-size: 0.85rem; color: #f59e0b; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-15">October 15, 2026</time></div>
 
@@ -148,7 +151,27 @@
   </div>
 </main>
 
-<nitro-footer></nitro-footer>
+<nitro-footer>
+<nav class="static-links" aria-label="Site links">
+<a href="/">NitroIDE home</a>
+<a href="/tools/codebox.html">Open the editor</a>
+<a href="/templates.html">Templates</a>
+<a href="/docs.html">Docs</a>
+<a href="/blog/">Blog</a>
+<a href="/landing/html-css-js-editor.html">HTML, CSS and JS editor</a>
+<a href="/landing/offline-html-editor.html">Offline HTML editor</a>
+<a href="/landing/run-react-in-browser-no-install.html">Run React in the browser</a>
+<a href="/landing/test-tailwind-css-online.html">Test Tailwind CSS</a>
+<a href="/landing/monaco-editor-online.html">Monaco editor online</a>
+<a href="/landing/low-ram-code-editor.html">Low-RAM code editor</a>
+<a href="/landing/codepen-alternative-no-login.html">CodePen alternative</a>
+<a href="/landing/jsfiddle-alternative.html">JSFiddle alternative</a>
+<a href="/landing/codesandbox-lightweight-alternative.html">CodeSandbox alternative</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+<a href="/legal.html">Privacy and terms</a>
+</nav>
+</nitro-footer>
 <nitro-modals></nitro-modals>
 <script src="../script.js" defer></script>
 

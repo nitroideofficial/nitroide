@@ -53,7 +53,25 @@ No installs. No backend. No delays.
 
 ---
 
-## 🆕 What's New — v30.5 "The Reach & Reliability Update" (October 2026)
+## 🆕 What's New — v31.0 "The Trust Update" (December 2026)
+
+* **Share links are safer** — File names inside a shared project are now escaped everywhere they appear. A crafted name could previously run code in the editor page.
+* **No more lost code** — Reloading with an added file open no longer overwrites it. Edits save with Auto-Run off and when you close the tab quickly. Tabs follow each other's changes, and if two tabs edit the same project both versions are kept. A full browser never deletes a project, and "Saved" appears only when the save worked.
+* **Exports and deploys that run** — ZIP, single-file, GitHub Pages and Netlify builds now include your styles, scripts and libraries. React and Tailwind projects work outside NitroIDE, and importing an export gives back your files.
+* **Project backups** — Back Up Project downloads every file separately and restores it exactly, as a new project. Back Up All does the same for all your projects. The website ZIP is still there for publishing.
+* **Emmet works** — Type an abbreviation in the HTML or CSS pane and press Tab. Earlier versions said this worked when it did not. Thank you to the user who reported it.
+* **Share and Export in the top bar** — Both are one click away. The Share dialog tells you when a project is too big for a link and offers a ZIP.
+* **Offline after the first visit** — The editor is stored the first time you open it. It used to need a second visit.
+* **AI assistant** — A clear start when no key is saved, model changes without pasting the key again, edits in files you added yourself, and Restore that always restores the right file. Files you exclude are really left out of the message.
+* **Console** — Errors, Maps and Sets print properly, console.info and console.table are shown, errors name the file and line, and thousands of log lines no longer freeze the editor.
+* **Import** — Asks before replacing files and saves a restore point first. If it cannot, it offers a backup and stops unless you continue. Gists bring in their CSS and JavaScript as well as HTML.
+* **Straighter claims** — Invented counters and "zero latency" wording are gone from the main pages. Comparison pages now say when another tool is the better choice, and the privacy page covers the new usage events and what a share link sends to our host.
+
+Full details: https://nitroide.com/changelog.html
+
+---
+
+## v30.5 "The Reach & Reliability Update" (October 2026)
 
 * 📁 **Listed on 9 directories** — DevHunt, AlternativeTo, SaaSHub, SourceForge, directree, IndieTools, Fazier, NoLogin and TinyShelf, with a redesigned homepage badge row
 * 📣 **Daily publishing** — new articles and updates every day across X, LinkedIn, Peerlist, Hashnode and Coder Legion, mirrored on the Ecosystem Pulse page; blog library now 42 articles
@@ -92,8 +110,8 @@ NitroIDE uses:
 * local browser memory instead of servers
 
 Result:
-👉 ⚡ zero latency
-👉 🔒 full privacy
+👉 ⚡ no server round-trip to run your code
+👉 🔒 projects stay in your browser until you share or deploy them
 
 ---
 

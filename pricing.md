@@ -7,7 +7,7 @@
 | Price | $0 |
 | Account | Not required — there are no accounts |
 | Paywall | None — every built-in feature is unlocked |
-| Code editor | Full Monaco workspace, live preview, HMR |
+| Code editor | Full Monaco workspace, live preview, console, Emmet |
 | Templates | All 12 starter templates included |
 | Export | ZIP export, share links, deploy to GitHub Pages / Netlify |
 
@@ -28,4 +28,4 @@ Your API key stays in your browser. NitroIDE never sees it.
 - Nothing on nitroide.com. Optional donations via [Ko-fi](https://ko-fi.com/nitroide) are voluntary.
 - If you deploy to Netlify or use a paid AI provider tier, those services bill you directly under their own terms.
 
-Last updated: 13 October 2026.
+Last updated: 28 December 2026.
