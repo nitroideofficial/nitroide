@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JIT Tailwind CSS Compilation in the Browser | NitroIDE</title>
-  <meta name="title" content="JIT Tailwind CSS Compilation in the Browser | NitroIDE">
-  <meta name="description" content="Discover how to inject Tailwind CSS utility classes directly into the browser's CSSOM without PostCSS or configuration files.">
-  <meta name="keywords" content="tailwind without postcss, JIT tailwind compilation browser, CSSOM injection, zero latency tailwind editor, tailwind config bypass">
+  <title>Tailwind CSS Without Node or PostCSS: Browser Build Guide</title>
+  <meta name="title" content="Tailwind CSS Without Node or PostCSS: Browser Build Guide">
+  <meta name="description" content="Use Tailwind CSS in a browser with no Node.js or PostCSS. Tested examples for Tailwind 3 and 4, custom colours, offline use and moving to production.">
+  <meta name="keywords" content="tailwind css without node, tailwind without postcss, tailwind play cdn, tailwind v3 vs v4 cdn, tailwind offline, tailwind browser build">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html">
-  <meta property="og:title" content="JIT Tailwind CSS Compilation in the Browser | NitroIDE">
-  <meta property="og:description" content="Discover how to inject Tailwind CSS utility classes directly into the browser's CSSOM without PostCSS or configuration files.">
+  <meta property="og:title" content="Tailwind CSS Without Node or PostCSS: Browser Build Guide">
+  <meta property="og:description" content="Use Tailwind CSS in a browser with no Node.js or PostCSS. Tested examples for Tailwind 3 and 4, custom colours, offline use and moving to production.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html">
-  <meta name="twitter:title" content="JIT Tailwind CSS Compilation in the Browser | NitroIDE">
-  <meta name="twitter:description" content="Discover how to inject Tailwind CSS utility classes directly into the browser's CSSOM without PostCSS or configuration files.">
+  <meta name="twitter:title" content="Tailwind CSS Without Node or PostCSS: Browser Build Guide">
+  <meta name="twitter:description" content="Use Tailwind CSS in a browser with no Node.js or PostCSS. Tested examples for Tailwind 3 and 4, custom colours, offline use and moving to production.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"JIT Tailwind CSS Compilation in the Browser | NitroIDE","description":"Discover how to inject Tailwind CSS utility classes directly into the browser's CSSOM without PostCSS or configuration files.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html","mainEntityOfPage":"https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Tailwind CSS Without Node or PostCSS: Browser Build Guide","description":"Use Tailwind CSS in a browser with no Node.js or PostCSS. Tested examples for Tailwind 3 and 4, custom colours, offline use and moving to production.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html","mainEntityOfPage":"https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"JIT Tailwind CSS Compilation in the Browser | NitroIDE","item":"https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Tailwind CSS Without Node or PostCSS: Browser Build Guide","item":"https://nitroide.com/blog/tailwind-css-in-browser-no-postcss.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Tailwind without Node.js?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the browser script for experiments, or the standalone command-line tool to build a CSS file."}}, {"@type": "Question", "name": "Which Tailwind version does NitroIDE include?", "acceptedAnswer": {"@type": "Answer", "text": "Version 3.4.17. You can load version 4 yourself from a CDN in a plain workspace."}}, {"@type": "Question", "name": "Does Tailwind work offline in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, the included version 3.4 works offline after you have opened the editor once online."}}]}
   </script>
 </head>
 <body>
@@ -56,114 +59,60 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">CSS ENGINEERING • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">JIT Compilation & CSSOM Injection for Tailwind.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Tailwind CSS Without Node or PostCSS: Using the Browser Build.</h1>
     
-    <p>Tailwind CSS revolutionized styling by pushing developers toward utility-first classes. However, extracting and purging those classes traditionally requires a heavy PostCSS pipeline and a localized <code>tailwind.config.js</code> execution environment.</p>
-
-    <p>If you want to rapidly prototype a complex grid layout, running an npm install sequence is friction. NitroIDE solves this by leveraging a Just-In-Time (JIT) script that binds directly to the browser's CSS Object Model (CSSOM).</p>
-
-    <h2>Bypassing the Build Step</h2>
-    <p>Instead of statically analyzing your HTML files on a Node server to generate a bloated CSS file, we utilize Tailwind's client-side JIT compiler. When NitroIDE renders your iframe, it observes DOM mutations. The instant a new class (e.g., <code>backdrop-blur-xl</code>) is typed into the Monaco editor, the JIT engine generates the exact CSS rule and injects it into a runtime style tag.</p>
-    
-    <div class="docs-code">
-<span class="code-comment">&lt;!-- Real-time layout scaffolding via dynamic injection --&gt;</span>
-<span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"absolute inset-0 bg-zinc-950 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/20 via-zinc-950 to-zinc-950"</span><span class="code-tag">&gt;</span>
-  <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"flex min-h-screen items-center justify-center p-4"</span><span class="code-tag">&gt;</span>
-    <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-3xl shadow-2xl"</span><span class="code-tag">&gt;</span>
-      <span class="code-tag">&lt;h1</span> <span class="code-attr">class</span>=<span class="code-string">"bg-gradient-to-r from-white to-white/50 bg-clip-text text-transparent font-extrabold text-5xl tracking-tighter"</span><span class="code-tag">&gt;</span>
-        Quantum UI
-      <span class="code-tag">&lt;/h1&gt;</span>
-    <span class="code-tag">&lt;/div&gt;</span>
-  <span class="code-tag">&lt;/div&gt;</span>
-<span class="code-tag">&lt;/div&gt;</span>
-    </div>
-
-    <h2>Micro-Optimization for the Sandbox</h2>
-    <p>By keeping the payload purely client-side, we circumvent the traditional browser reflow bottleneck. The DOM doesn't need to request a new stylesheet from a server; the styles are instantiated in memory microseconds after the keystroke.</p>
-
-    <div class="pro-tip" style="border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.05);">
-      <i class="ph-fill ph-wind" style="color: #38bdf8;"></i>
-      <div>
-        <p><strong>Arbitrary Values:</strong> The client-side JIT engine fully supports Tailwind's arbitrary values. Typing <code>w-[34.5rem]</code> or <code>bg-[#09090b]</code> will instantly compile without breaking the iframe's layout engine.</p>
-      </div>
-    </div>
-
-    <h2>How the JIT Engine Watches Your Markup</h2>
-    <p>Under the hood, the client-side compiler attaches itself to the preview iframe's document the moment it loads. A <code>MutationObserver</code> watches for two things: new elements being inserted into the DOM, and <code>class</code> attributes changing on elements that already exist. Every time you type in the Monaco editor and the preview patches the DOM, the observer collects the candidate class names and checks them against an in-memory cache.</p>
-    <p>If a candidate has been seen before, the lookup costs nothing — the rule already lives in the runtime stylesheet. If it is new, the engine runs Tailwind's candidate parser against it, generates the exact CSS declarations, and inserts the finished rule into a dedicated <code>&lt;style&gt;</code> tag at the end of the document head. The whole cycle, from keystroke to painted style, completes without a single network request.</p>
-    <p>This lazy generation is what makes the approach so efficient. A page that uses forty utility classes ends up with exactly forty rules in its stylesheet. There is no multi-megabyte development build to purge, no <code>content</code> glob to misconfigure, and no build step silently dropping a class because a template path wasn't covered. The stylesheet is always a perfect mirror of what the DOM actually uses.</p>
-    <p>Class removal is equally free. Delete a utility from your markup and the orphaned rule simply sits unused in the runtime stylesheet — it costs nothing at render time and vanishes entirely the next time the preview reloads. You never think about stylesheet hygiene; the compiler handles it as a side effect of doing its job.</p>
-
-    <h2>Variants, Breakpoints, and Dark Mode</h2>
-    <p>The same pipeline handles everything Tailwind can express, because variant prefixes are just part of the candidate string. When the observer sees <code>md:grid-cols-2</code>, the generated rule is wrapped in the appropriate <code>@media (min-width: 768px)</code> query. When it sees <code>dark:bg-zinc-900</code>, the rule is scoped to the dark-mode selector. State variants like <code>hover:</code>, <code>focus-visible:</code>, and <code>disabled:</code> become pseudo-class selectors. The mechanism never changes — only the cache key gets longer.</p>
-    <p>This is where rapid prototyping gets genuinely enjoyable. You can build a responsive card that adapts across breakpoints and color schemes in a single markup pass, watching each variant take effect the moment you type it:</p>
-
-    <div class="docs-code">
-<span class="code-comment">&lt;!-- Variants compile through the same lazy pipeline --&gt;</span>
-<span class="code-tag">&lt;article</span> <span class="code-attr">class</span>=<span class="code-string">"mx-auto max-w-sm rounded-2xl bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl dark:bg-zinc-900 md:max-w-2xl md:p-8"</span><span class="code-tag">&gt;</span>
-  <span class="code-tag">&lt;h2</span> <span class="code-attr">class</span>=<span class="code-string">"text-xl font-bold text-zinc-900 dark:text-white md:text-2xl"</span><span class="code-tag">&gt;</span>
-    Zero-config responsive card
-  <span class="code-tag">&lt;/h2&gt;</span>
-  <span class="code-tag">&lt;p</span> <span class="code-attr">class</span>=<span class="code-string">"mt-2 text-sm text-zinc-600 dark:text-zinc-400 md:text-base"</span><span class="code-tag">&gt;</span>
-    Every variant above generated its CSS rule on first keystroke.
-  <span class="code-tag">&lt;/p&gt;</span>
-  <span class="code-tag">&lt;button</span> <span class="code-attr">class</span>=<span class="code-string">"mt-4 rounded-lg bg-cyan-500 px-4 py-2 font-semibold text-white hover:bg-cyan-400 focus-visible:outline focus-visible:outline-2 disabled:opacity-50"</span><span class="code-tag">&gt;</span>
-    Get started
-  <span class="code-tag">&lt;/button&gt;</span>
-<span class="code-tag">&lt;/article&gt;</span>
-    </div>
-
-    <p>Notice how little ceremony is involved. No config file declaring breakpoints, no PostCSS plugin enabling dark mode, no dev-server restart when you reach for a variant you have never used before. The compiler meets you exactly where your cursor is. If you want the full picture of the editing environment around this, our <a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none;">HTML, CSS &amp; JS playground guide</a> walks through the workspace itself, and the <a href="modern-css-app-ui-houdini-container-queries-guide.html" style="color: #00e5ff; text-decoration: none;">modern CSS guide</a> shows what the platform can do alongside utility classes.</p>
-
-    <h2>Customizing the Theme Without a Config File</h2>
-    <p>The most common follow-up question is: "what about <code>tailwind.config.js</code>?" The client-side runtime supports the same escape hatch as the official Play CDN — an inline configuration script evaluated before compilation begins. You can extend the theme with brand colors, custom fonts, or extra spacing scales directly in your HTML:</p>
-
-    <div class="docs-code">
-<span class="code-tag">&lt;script&gt;</span>
+    <!-- THE ARTICLE CONTENT -->
+<p><strong>Short answer:</strong> Tailwind publishes a build that runs in the browser. Add one script tag, write utility classes and the styles appear. It is meant for trying things out. For a live site, generate a CSS file with Tailwind's own tools.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article described a custom NitroIDE engine. There is not one. NitroIDE includes Tailwind's own 3.4.17 browser script. The article has been rewritten.</p>
+<h2>The quickest way to try it</h2>
+<p>Open <a href="../tools/codebox.html?env=tailwind">the Tailwind workspace</a> in NitroIDE. Tailwind 3.4 is already loaded, and because the file is part of NitroIDE, it also works offline after your first visit. Paste this into the HTML pane:</p>
+<pre><code>&lt;script&gt;
   tailwind.config = {
-    <span class="code-attr">theme</span>: {
-      <span class="code-attr">extend</span>: {
-        <span class="code-attr">colors</span>: {
-          <span class="code-attr">brand</span>: {
-            <span class="code-num">500</span>: <span class="code-string">'#00e5ff'</span>,
-            <span class="code-num">600</span>: <span class="code-string">'#00b8d4'</span>,
-          },
-        },
-        <span class="code-attr">fontFamily</span>: {
-          <span class="code-attr">display</span>: [<span class="code-string">'Inter'</span>, <span class="code-string">'system-ui'</span>, <span class="code-string">'sans-serif'</span>],
-        },
-      },
-    },
+    theme: { extend: { colors: { brand: '#0f766e' } } }
   };
-<span class="code-tag">&lt;/script&gt;</span>
-<span class="code-comment">&lt;!-- Now bg-brand-500 and font-display compile like built-ins --&gt;</span>
-    </div>
+&lt;/script&gt;
+&lt;button class="bg-brand text-white w-[34.5rem] max-w-full px-4 py-2 rounded-lg hover:opacity-90"&gt;
+  Save
+&lt;/button&gt;</code></pre>
+<p>We checked the result: the custom <code>brand</code> colour, the arbitrary width and the rounded corners all apply. Classes that JavaScript adds later are picked up as well.</p>
+<h2>Using it in your own HTML file</h2>
+<p><strong>Tailwind 3:</strong></p>
+<pre><code>&lt;script src="https://cdn.tailwindcss.com/3.4.17"&gt;&lt;/script&gt;</code></pre>
+<p><strong>Tailwind 4</strong> has a different script and is configured with CSS instead of JavaScript:</p>
+<pre><code>&lt;script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"&gt;&lt;/script&gt;
+&lt;style type="text/tailwindcss"&gt;
+  @theme { --color-brand: #0f766e; }
+&lt;/style&gt;
+&lt;button class="bg-brand text-white px-4 py-2 rounded-lg"&gt;Save&lt;/button&gt;</code></pre>
+<p>The version 4 example also runs in the NitroIDE preview if you paste it into a plain workspace. It needs a connection, because NitroIDE includes only version 3. Do not load both versions in one page.</p>
+<h2>How it works</h2>
+<p>The script reads the class names in your page, generates the CSS rules they need and adds them in a style tag. It watches the page, so new classes get rules too. The normal build does the same job once, on your computer, and gives you a finished CSS file.</p>
+<h2>Why not use it on a live site</h2>
+<p>Tailwind's <a href="https://v3.tailwindcss.com/docs/installation/play-cdn">own documentation</a> says the Play CDN is for development only.</p>
+<ul>
+<li>Visitors download the whole generator. Version 3.4.17 is about 407 KB, or about 123 KB compressed.</li>
+<li>Styles appear only after the script has run, so the page can flash unstyled.</li>
+<li>It does the same work again on every visit.</li>
+</ul>
+<h2>Moving to production</h2>
+<ol>
+<li>Export your page from NitroIDE.</li>
+<li>Remove the Tailwind script tag.</li>
+<li>Move your settings from <code>tailwind.config</code> into the project's configuration.</li>
+<li>Run the Tailwind command-line tool to create a small CSS file with only the classes you used. A <a href="https://tailwindcss.com/blog/standalone-cli">standalone version</a> needs no Node.js.</li>
+</ol>
+<p>Use the same major version in both places. Some class names and defaults changed between versions 3 and 4.</p>
+<p>For a page built around this, see <a href="../landing/test-tailwind-css-online.html">Test Tailwind CSS online</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I use Tailwind without Node.js?</h3>
+<p>Yes. Use the browser script for experiments, or the standalone command-line tool to build a CSS file.</p>
+<h3>Which Tailwind version does NitroIDE include?</h3>
+<p>Version 3.4.17. You can load version 4 yourself from a CDN in a plain workspace.</p>
+<h3>Does Tailwind work offline in NitroIDE?</h3>
+<p>Yes, the included version 3.4 works offline after you have opened the editor once online.</p>
 
-    <p>Because the config is plain JavaScript running in the page, you can even compute values programmatically — generate a color scale from a single hex value, or derive spacing from a base unit. For one-off prototypes this is dramatically faster than maintaining a config file, and when the prototype graduates to a real project, the same object drops straight into a standard <code>tailwind.config.js</code> unchanged.</p>
-
-    <h2>A Realistic Workflow: Prototype to Production</h2>
-    <p>Here is how developers actually use this in practice. You open a workspace, scaffold the layout with utility classes, and iterate visually — nudging spacing, swapping color stops, trying breakpoints — with the preview updating as you type. Emmet abbreviations expand your markup skeleton, the JIT engine styles it, and you stay in a tight feedback loop that a local build pipeline simply cannot match for speed of experimentation.</p>
-    <p>When the design is right, the handoff is trivial. Your markup is standard Tailwind — every class is a real utility that a production build understands. Copy the HTML into your project, or use the one-click export to take the whole workspace with you, and your existing PostCSS pipeline generates the final stylesheet from the same classes. Nothing needs translating, because nothing was ever proprietary.</p>
-    <p>Staring at a blank file is the hardest part of any prototype, so start from something concrete instead: the <a href="../templates.html" style="color: #00e5ff; text-decoration: none;">templates gallery</a> has ready-made layouts — landing pages, dashboards, cards — that load straight into the editor with the JIT compiler already wired up. Tweak the utilities, watch the design respond, and you will have a working prototype before a local <code>npm install</code> would have finished.</p>
-
-    <h2>What It Replaces — and What It Honestly Doesn't</h2>
-    <p>Let's be clear about the boundaries. The client-side JIT replaces the <em>setup cost</em> of Tailwind: the installs, the config files, the dev server, and the waiting. It is ideal for prototypes, design experiments, documentation examples, interview exercises, and teaching — anywhere the goal is to move fast and see results instantly. Your code never leaves the browser while you work, and there is no account standing between you and the editor.</p>
-    <p>What it doesn't replace is a production build pipeline. If you are shipping a large application, you still want PostCSS generating a static stylesheet at build time: smaller payloads, no runtime compiler in the bundle, and full access to custom plugins. Think of the browser JIT as the sketchbook and the build pipeline as the print shop. Both have their place, and the classes you write transfer between them without modification.</p>
-    <p>That transferability is the real point. Utility-first CSS only works as a workflow if the classes mean the same thing everywhere. Because the browser compiler implements the same utility semantics as the build-time one, what you prototype is what you ship — the only difference is how fast you got there.</p>
-
-    <div class="playground-embed" style="margin: 40px 0 0;">
-      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px;"><strong style="color: var(--text);">Try it live:</strong> edit and run this example right here, no signup needed.</p>
-      <iframe src="/tools/codebox.html?embed=1&amp;template=tailwind-demo" title="Live NitroIDE playground: Tailwind via CDN" loading="lazy" style="width: 100%; height: 520px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: #0a0a0a;"></iframe>
-    </div>
-
-    <!-- PERFECTLY CENTERED CTA BOX -->
-    <div style="background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Prototype Instantly.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Load the pre-configured Tailwind workspace and watch utility classes render with zero configuration.</p>
-      <a href="../tools/codebox.html?env=tailwind" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none;">Launch Tailwind Editor <i class="ph-bold ph-wind"></i></a>
-    </div>
     <!-- Newsletter signup -->
     <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
       <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
@@ -178,8 +127,8 @@
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
       <li><a href="modern-css-app-ui-houdini-container-queries-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Modern CSS for App UIs: Houdini, Container Queries</a></li>
-      <li><a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">The Most Advanced HTML, CSS, &amp; JS Online Editor in 2026</a></li>
-      <li><a href="canvas-webaudio-creative-coding-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Canvas &amp; Web Audio: Creative Coding Guide | NitroIDE</a></li>
+      <li><a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Choose an Online HTML, CSS and JS Editor</a></li>
+      <li><a href="templates-gallery-tour.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">12 Starters, Zero Blank Pages: Template Gallery Tour</a></li>
       </ul>
     </div>
 

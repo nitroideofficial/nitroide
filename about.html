@@ -68,7 +68,7 @@
   <section class="about-hero-header" aria-labelledby="about-title">
     <div class="badge badge-primary"><i class="ph-bold ph-code"></i> The Origin Story</div>
     <h1 id="about-title" class="about-hero-title reveal-2">Built for Speed.<br><span>Designed for Flow.</span></h1>
-    <p class="about-hero-subtitle reveal-3">NitroIDE is a local-first browser workspace built to keep coding fast, private, and focused.</p>
+    <p class="about-hero-subtitle reveal-3">NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript. Projects are stored in your browser, and it works offline after the first visit.</p>
     <p class="about-hero-subtitle reveal-3">NitroIDE is free, with no account and no paywall — supported by donations.</p>
   </section>
 
@@ -81,8 +81,8 @@
       <p class="about-founder-title">Founder & Lead Engineer</p>
       
       <div class="about-founder-bio">
-        <p class="about-bio-p">Traditional web IDEs are fundamentally broken. They pipe your keystrokes to a remote server, compile it, and send it back. I hated that latency, so I engineered a way around it.</p>
-        <p class="about-bio-p">NitroIDE is the result of pushing client-side architecture to the absolute limit. It executes everything locally in your browser's memory, giving you a private, near-instant development environment. It is a high-performance engine for real frontend work.</p>
+        <p class="about-bio-p">Many web IDEs run your project on a remote machine. That makes sense for large projects, but it is a lot of machinery for a small web page. I wanted an editor that does the work in the browser instead.</p>
+        <p class="about-bio-p">NitroIDE runs your HTML, CSS and JavaScript on your own device. There is no account, no build step and nothing to install. It does not run npm projects, back ends or other languages.</p>
         <p class="about-bio-p-last">I'm Yash Panchal, a developer from Delhi. I build NitroIDE in the open — every release, every decision, every mistake is public on the changelog and roadmap. When I'm not working on the editor, I'm writing daily engineering notes about what I learn building it.</p>
       </div>
 
@@ -98,10 +98,10 @@
       <i class="ph-duotone ph-rocket-launch bento-icon about-story-icon"></i>
       <h2 class="about-story-heading">Why NitroIDE Exists</h2>
       <p class="about-story-text">
-        Traditional cloud IDEs rely on heavy server-side containers. You write a line of code, wait for a server to process it, and wait for the response. It breaks the developer's state of flow.
+        Cloud IDEs give each project a remote machine. They can run almost anything, but they need an account, a connection and time to start.
       </p>
       <p class="about-story-text-last">
-        NitroIDE was built to solve this. By executing your code 100% on the client side using your browser's optimized V8 engine, we eliminated the server round-trip entirely. The result is a workspace that responds at the exact speed of your thoughts, while keeping your code completely private.
+        NitroIDE is for the smaller jobs: learning, prototypes, demos and single pages. The editor and the preview run in your browser, so there is no server in the editing loop. Your code leaves your device only when you share a link, deploy, or use the AI assistant.
       </p>
     </article>
 
@@ -116,12 +116,12 @@
       <article class="bento-card about-story-card">
         <i class="ph-duotone ph-code bento-icon about-story-icon"></i>
         <h3 class="about-story-heading">The itch</h3>
-        <p class="about-story-text-last">I was building something else entirely when I hit the wall: every browser editor I tried sent my keystrokes to a remote server, compiled them there, and sent the result back. Typing felt like talking through a translator. I started NitroIDE to scratch that itch — an editor that runs where you type.</p>
+        <p class="about-story-text-last">I was building something else entirely when I hit the wall: the browser editors I tried sent my code to a remote server, ran it there, and sent the result back. Typing felt like talking through a translator. I started NitroIDE to scratch that itch — an editor that runs where you type.</p>
       </article>
       <article class="bento-card about-story-card">
         <i class="ph-duotone ph-lightning bento-icon about-story-icon"></i>
         <h3 class="about-story-heading">Local-first, for real</h3>
-        <p class="about-story-text-last">The whole workspace runs in your browser's memory. Your code runs only in your browser for compiling and preview. For AI, code goes only to the AI provider you choose, never to NitroIDE. For Groq, Gemini, OpenRouter, and OpenAI, your key goes direct to the provider; SambaNova passes through a non-storing Cloudflare Worker proxy.</p>
+        <p class="about-story-text-last">The whole workspace runs in your browser's memory. Your code runs only in your browser for compiling and preview. If you use the AI assistant, your message and the attached files go to the AI provider you choose. For Groq, Gemini, OpenRouter, and OpenAI, your key goes direct to the provider; SambaNova passes through a non-storing Cloudflare Worker proxy.</p>
       </article>
       <article class="bento-card about-story-card">
         <i class="ph-duotone ph-rocket-launch bento-icon about-story-icon"></i>
@@ -140,7 +140,7 @@
       <article class="bento-card about-story-card">
         <i class="ph-duotone ph-terminal bento-icon about-story-icon"></i>
         <h3 class="about-story-heading">A real editor</h3>
-        <p class="about-story-text-last">Monaco — the engine behind VS Code — with multi-file projects, instant preview, hot reload, and CDN injection. Open it and start typing; there is no signup, no container to spin up, no waiting room.</p>
+        <p class="about-story-text-last">Monaco — the engine behind VS Code — with multi-file projects, a live preview and libraries from a CDN. Open it and start typing; there is no signup, no container to spin up, no waiting room.</p>
       </article>
       <article class="bento-card about-story-card">
         <i class="ph-duotone ph-cpu bento-icon about-story-icon"></i>
@@ -150,7 +150,7 @@
       <article class="bento-card about-story-card">
         <i class="ph-duotone ph-heart bento-icon about-story-icon"></i>
         <h3 class="about-story-heading">Yours to keep</h3>
-        <p class="about-story-text-last">Export any project to a zip with one click. Your work lives in your browser's local storage, under your control. No lock-in, no ransom notes — if you leave, everything comes with you.</p>
+        <p class="about-story-text-last">Export any project to a zip with one click. Your work lives in your browser's local storage, under your control. No lock-in, no ransom notes — if you leave, take a backup and your files come with you.</p>
       </article>
     </div>
   </section>

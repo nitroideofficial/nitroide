@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vim &amp; Emacs in the Browser: The Power User's Editor</title>
-  <meta name="title" content="Vim &amp; Emacs in the Browser: The Power User's Editor">
-  <meta name="description" content="Web IDEs usually break keyboard shortcuts. See how NitroIDE provides true Vim and Emacs emulation, giving power users desktop-grade keyboard control.">
-  <meta name="keywords" content="Vim online editor, Emacs browser IDE, neovim web alternative, VS Code keybindings online, hardware keyboard web IDE, online code editor vim mode, power user browser IDE">
+  <title>Vim and Emacs Keys in a Browser Editor: What Works</title>
+  <meta name="title" content="Vim and Emacs Keys in a Browser Editor: What Works">
+  <meta name="description" content="NitroIDE has no Vim or Emacs mode. Here is why modal keys are hard in a browser tab, which editors offer them, and the Monaco shortcuts that come closest.">
+  <meta name="keywords" content="vim mode browser editor, emacs keybindings browser, monaco editor shortcuts, online code editor vim, monaco-vim, codemirror vim">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html">
-  <meta property="og:title" content="Vim &amp; Emacs in the Browser: The Power User's Editor">
-  <meta property="og:description" content="Web IDEs usually break keyboard shortcuts. See how NitroIDE provides true Vim and Emacs emulation, giving power users desktop-grade keyboard control.">
+  <meta property="og:title" content="Vim and Emacs Keys in a Browser Editor: What Works">
+  <meta property="og:description" content="NitroIDE has no Vim or Emacs mode. Here is why modal keys are hard in a browser tab, which editors offer them, and the Monaco shortcuts that come closest.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html">
-  <meta name="twitter:title" content="Vim &amp; Emacs in the Browser: The Power User's Editor">
-  <meta name="twitter:description" content="Web IDEs usually break keyboard shortcuts. See how NitroIDE provides true Vim and Emacs emulation, giving power users desktop-grade keyboard control.">
+  <meta name="twitter:title" content="Vim and Emacs Keys in a Browser Editor: What Works">
+  <meta name="twitter:description" content="NitroIDE has no Vim or Emacs mode. Here is why modal keys are hard in a browser tab, which editors offer them, and the Monaco shortcuts that come closest.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Vim & Emacs in the Browser: The Power User's Editor","description":"Web IDEs usually break keyboard shortcuts. See how NitroIDE provides true Vim and Emacs emulation, giving power users desktop-grade keyboard control.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html","mainEntityOfPage":"https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Vim and Emacs Keys in a Browser Editor: What Works","description":"NitroIDE has no Vim or Emacs mode. Here is why modal keys are hard in a browser tab, which editors offer them, and the Monaco shortcuts that come closest.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html","mainEntityOfPage":"https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Vim & Emacs in the Browser: The Power User's Editor","item":"https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Vim and Emacs Keys in a Browser Editor: What Works","item":"https://nitroide.com/blog/vim-emacs-online-editor-keybindings.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE have a Vim mode?", "acceptedAnswer": {"@type": "Answer", "text": "No. NitroIDE has no Vim or Emacs mode. It uses the standard Monaco editor shortcuts."}}, {"@type": "Question", "name": "Can I add Vim mode to NitroIDE myself?", "acceptedAnswer": {"@type": "Answer", "text": "Not from the settings. NitroIDE is open source, so you could add a library such as monaco-vim to your own copy, but we have not tested that."}}, {"@type": "Question", "name": "Why does Ctrl+W close my tab?", "acceptedAnswer": {"@type": "Answer", "text": "Browsers reserve some shortcuts, and closing a tab is one of them. Installing a web editor as an app reduces these conflicts."}}]}
   </script>
 </head>
 <body>
@@ -56,35 +59,66 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">PROTOTYPING &amp; WORKFLOW • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Bringing Vim & Emacs Keybindings to the Web.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Vim and Emacs Keys in a Browser Editor: What Works, and What NitroIDE Has Instead.</h1>
     
     <!-- THE ARTICLE CONTENT -->
-    <p>The number one reason senior engineers refuse to use online code editors is the loss of muscle memory. Standard web apps hijack your keyboard shortcuts—pressing <code>Cmd+W</code> closes the tab instead of closing the editor pane, and complex Vim chords (like <code>ciw</code> or <code>dG</code>) frequently misfire due to browser event bubbling. To a power user, a web IDE feels like typing with mittens on.</p><p>NitroIDE was built by power users, for power users. We implemented a low-level keybinding dispatcher that intercepts keystrokes before the browser can act on them, delivering the most accurate <strong>Vim and Emacs online editor</strong> experience on the market.</p><h2>True Vim Emulation</h2><p>We don't just map basic shortcuts; we integrate a full Vim state machine directly into the Monaco Editor core. This means registers, macros, visual block mode, and custom ex commands (<code>:%s/foo/bar/g</code>) work exactly as they do in native Neovim.</p><div class="docs-code"><span class="code-comment">// nitro.config.json: Customizing your Vim muscle memory</span><br>{<br>&nbsp;&nbsp;<span class="code-attr">"editor.keybindings"</span>: <span class="code-string">"vim"</span>,<br>&nbsp;&nbsp;<span class="code-attr">"vim.insertModeKeyBindings"</span>: [<br>&nbsp;&nbsp;&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-attr">"before"</span>: [<span class="code-string">"j"</span>, <span class="code-string">"k"</span>],<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-attr">"after"</span>: [<span class="code-string">"&lt;Esc&gt;"</span>] <span class="code-comment">// The classic 'jk' to escape</span><br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;],<br>&nbsp;&nbsp;<span class="code-attr">"vim.useSystemClipboard"</span>: <span class="code-keyword">true</span><br>}</div><div class="pro-tip" style="border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.05);"><i class="ph-fill ph-keyboard" style="color: #10b981;"></i><div><p><strong>Bypassing the OS:</strong> For extreme precision, NitroIDE can utilize the WebHID API to read raw USB scancodes directly from your mechanical keyboard. This bypasses OS-level interference, allowing you to execute lightning-fast N-Key rollover chords without a single dropped input.</p></div></div><h2>The Emacs Holy Grail</h2><p>For the Emacs faithful, NitroIDE supports full chorded prefixes (<code>Ctrl+X</code>, <code>Ctrl+S</code>). Because we run inside a Progressive Web App (PWA) shell, we strip away the browser UI entirely. Your browser won't intercept your chords, allowing you to navigate split panes and buffers with pure, uninterrupted keyboard control.</p>
-
-    <h2>Why Web Keybindings Usually Break</h2>
-<p>To understand why NitroIDE needed a low-level keybinding dispatcher, it helps to know where keystrokes die in a normal browser. When you press a key in a web app, the event passes through three layers: the operating system, the browser chrome, and finally the page itself. The browser chrome gets first pick. Combinations like <code>Cmd+W</code>, <code>Cmd+T</code>, <code>Ctrl+T</code>, and <code>Ctrl+N</code> are reserved, so any editor that maps "close pane" or "new buffer" to those fights the browser and loses. Then there is event bubbling: a Vim chord like <code>ci"</code> is really a sequence of separate key events, and if any layer along the way swallows, reorders, or remaps one of them, the whole motion misfires.</p>
-<p>That is why most "Vim modes" in web editors feel like toys. They listen for keys too late in the pipeline and surrender on anything the browser considers sacred. Our dispatcher hooks the capture phase before default browser handling, claims the keystrokes your editor profile owns, and politely yields the rest. Your <code>.vimrc</code>-trained fingers never have to learn a second dialect for the web. If you are auditing your own setup, our full <a href="../cheatsheet.html">keyboard shortcut cheatsheet</a> lists every default binding so you can spot-check your muscle memory in seconds.</p>
-<h2>Vim Mode: Beyond hjkl</h2>
-<p>The first week of Vim is all about <code>hjkl</code>, but real Vim fluency lives in operators and text objects. Delete inside parentheses with <code>di(</code>, change an entire word with <code>ciw</code>, yank to the end of the file with <code>yG</code>, jump to the matching brace with <code>%</code>. Because NitroIDE runs a genuine Vim state machine inside Monaco rather than a shortcut remapper, these compound motions compose exactly as they do in Neovim. Registers (<code>"a</code> through <code>"z</code>), the system clipboard register (<code>"+</code>), and visual block mode (<code>Ctrl+V</code>) all behave as veterans expect, so your carefully built editing vocabulary transfers wholesale.</p>
-<p>Macros are where this pays off at work. Record a repetitive edit with <code>qq</code>, stop with <code>q</code>, replay with <code>@q</code> — or replay across an entire file with <code>:%norm @q</code>. Refactoring a JSON API response, renaming a prop across a multi-file project, or re-indenting a pasted snippet becomes a thirty-second operation instead of a thirty-minute one. Command-line mode rounds it out: <code>:%s/foo/bar/gc</code> works with confirmation flags intact, so search-and-replace workflows you memorized a decade ago need no translation.</p>
-<div class="pro-tip" style="border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.05);"><i class="ph-fill ph-keyboard" style="color: #10b981;"></i><div><p><strong>Retrain in one sitting:</strong> Open any existing project, enable Vim mode, and force yourself through one real task — a rename, a re-indent, a block edit. Compound motions stick fastest when your hands actually need them, not when you are reading a tutorial.</p></div></div>
-<h2>Ex Commands and a Scriptable Keymap</h2>
-<p>Desktop Vim users do not just press keys; they script their editor. NitroIDE exposes the same surface through a JSON config where every binding is data, not hardcoded behavior. Remap the escape key to <code>jk</code>, rebind the leader key, or attach custom chords to editor commands, and the whole profile travels with your workspace. There is no settings UI to hunt through and no drift between your laptop and your tablet.</p>
-<p>This scriptability matters most for teams. A shared keymap config checked into the repo means every contributor gets the same <code>gd</code> for go-to-definition and the same leader-key chords, regardless of whose machine they are on. New hires inherit the team's editing conventions the moment they open the workspace link, instead of spending their first week discovering that everyone else's fingers do something different.</p>
-<div class="docs-code"><span class="code-comment">// nitro.config.json: the same file drives Vim and Emacs profiles</span><br>{<br>&nbsp;&nbsp;<span class="code-attr">"editor.keybindings"</span>: <span class="code-string">"emacs"</span>,<br>&nbsp;&nbsp;<span class="code-attr">"emacs.killRingSize"</span>: <span class="code-num">60</span>,<br>&nbsp;&nbsp;<span class="code-attr">"emacs.enableMetaKey"</span>: <span class="code-keyword">true</span>,  <span class="code-comment">// map Option to Meta on macOS</span><br>&nbsp;&nbsp;<span class="code-attr">"emacs.markRingSize"</span>: <span class="code-num">16</span><br>}</div>
-<h2>The Emacs Kill Ring, in the Browser</h2>
-<p>Emacs users live in a different universe of text manipulation, and the kill ring is its crown jewel. <code>Ctrl+K</code> kills to end of line, <code>Ctrl+Y</code> yanks it back, and <code>Alt+Y</code> cycles through everything you have killed recently. Most web editors reduce this to a single clipboard slot. NitroIDE keeps the full ring, so the "kill three things, then yank them back in a different order" workflow survives the move to the browser intact.</p>
-<p>The command layer survives too. <code>M-x</code> opens the command palette by name, which means any editor action is reachable without touching the mouse or memorizing its chord. Power users chain this with keyboard-driven formatting: trigger the <a href="ast-manipulation-auto-formatting-babel.html">AST-based auto-formatting engine</a> straight from the command line, and your code gets parsed, restructured, and reprinted without your hands ever leaving home row. It is the Emacs promise — everything is a command, everything is reachable — running inside a tab.</p>
-<h2>Vim Mode Meets Real Multi-File Projects</h2>
-<p>Keybindings are only half the power-user story; the other half is navigating a real project without the mouse. <code>Ctrl+P</code> fuzzy-opens any file, <code>Ctrl+Shift+F</code> greps the workspace, and split panes let you keep the component and its styles side by side. In Vim mode these all have modal equivalents, so you can open files, jump between splits, and close buffers with the same grammar you use for editing text.</p>
-<p>The fastest way to feel this is to try it on something real. Open the <a href="html-css-js-online-editor-playground.html">HTML, CSS, and JavaScript playground</a>, split index.html against style.css, and refactor a layout using only the keyboard — rename classes with <code>ciw</code>, move blocks with visual line mode, and watch the live preview update as you type. Once your fingers trust the environment, going back to the mouse feels like the slowdown it is.</p>
+<p><strong>Short answer:</strong> NitroIDE does not have a Vim mode or an Emacs mode. It uses the standard Monaco keyboard shortcuts, the same family you know from VS Code. If modal editing is essential to you, use one of the editors listed below.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article said NitroIDE had full Vim and Emacs emulation, a <code>nitro.config.json</code> keymap file and raw keyboard access. None of that existed. The article has been rewritten.</p>
+<h2>Why modal keys are awkward in a browser tab</h2>
+<p>A key press passes through the operating system and the browser before a web page sees it. Browsers keep some combinations for themselves. In a normal tab, a page usually cannot take over <code>Ctrl+W</code>, <code>Ctrl+T</code> or <code>Ctrl+N</code>. That hurts Vim users, because <code>Ctrl+W</code> is the window prefix, and Emacs users, because <code>Ctrl+N</code> moves down a line and <code>Ctrl+W</code> cuts.</p>
+<p>There are two partial ways round it:</p>
+<ul>
+<li><strong>Install the editor as an app.</strong> An installed web app runs in its own window without tabs, so there are fewer conflicts.</li>
+<li><strong>Use full screen with the Keyboard Lock API.</strong> Chromium browsers let a full-screen page ask for reserved keys. Other browsers do not support it.</li>
+</ul>
+<p>Neither turns an ordinary editor into Vim. You also need a library that understands modes, motions, registers and commands.</p>
+<h2>Browser editors that offer Vim or Emacs keys</h2>
+<ul>
+<li><strong>CodePen</strong> is built on CodeMirror and has described <a href="https://blog.codepen.io/?p=1958">a Vim key binding option</a> in its editor settings.</li>
+<li><strong>CodeMirror</strong> itself publishes Vim and Emacs keymaps, so many sites built on it can offer them.</li>
+<li><strong>monaco-vim</strong> is a community library that adds a Vim mode to Monaco. NitroIDE does not include it.</li>
+<li><strong>A real Vim</strong> is always an option: edit locally in Vim or Neovim, then paste or <a href="../docs.html">import the files</a> when you want a live preview or a share link.</li>
+</ul>
+<p>Check each project's own page before you rely on it. Settings and support change.</p>
+<h2>What NitroIDE has instead</h2>
+<p>These are Monaco's default shortcuts. We tested each one in the NitroIDE JavaScript pane on 28 December 2026 with Chromium on Linux. On a Mac, <code>Ctrl</code> is usually <code>Cmd</code> and <code>Alt</code> is <code>Option</code>.</p>
+<div style="overflow-x: auto; margin: 20px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">If you want</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">In Vim you press</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">In NitroIDE you press</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Delete a line</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>dd</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Ctrl+Shift+K</code></td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Move a line up or down</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>ddkP</code> or <code>ddp</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Alt+Up</code> or <code>Alt+Down</code></td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Duplicate a line</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>yyp</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Shift+Alt+Down</code></td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Comment a line</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">a plugin</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Ctrl+/</code></td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Change every match, one by one</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>cgn</code> then <code>.</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Ctrl+D</code> repeatedly, then type</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Jump to a line</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>:42</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Ctrl+G</code></td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Run a command by name</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>:</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>F1</code> for editor commands</td></tr>
+</tbody>
+</table>
+</div>
+<p><code>Ctrl+K</code> opens NitroIDE's own command palette, so VS Code chords that begin with <code>Ctrl+K</code> do not work here. The <a href="../cheatsheet.html">shortcut cheatsheet</a> has the full list.</p>
+<h2>A two-minute exercise</h2>
+<ol>
+<li><a href="../tools/codebox.html">Open the editor</a> and click into the JavaScript pane.</li>
+<li>Put the cursor on a variable name and press <code>Ctrl+D</code> until every copy you want is selected.</li>
+<li>Type the new name. All of them change together.</li>
+<li>Press <code>Alt+Up</code> to move a line, then <code>Ctrl+/</code> to comment it out.</li>
+</ol>
+<p>Multiple cursors cover a lot of what people use Vim macros for: the same small edit in several places. They do not replace registers, text objects or <code>:%s</code> with confirmation. If those are how you think, a Vim mode is the right tool.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does NitroIDE have a Vim mode?</h3>
+<p>No. NitroIDE has no Vim or Emacs mode. It uses the standard Monaco editor shortcuts.</p>
+<h3>Can I add Vim mode to NitroIDE myself?</h3>
+<p>Not from the settings. NitroIDE is open source, so you could add a library such as monaco-vim to your own copy, but we have not tested that.</p>
+<h3>Why does Ctrl+W close my tab?</h3>
+<p>Browsers reserve some shortcuts, and closing a tab is one of them. Installing a web editor as an app reduces these conflicts.</p>
 
     <!-- THE DYNAMIC, PERFECTLY ALIGNED CTA BOX -->
     <div style="background: #10b9811A; border: 1px solid #10b9814D; border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Keep Your Muscle Memory.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Enable Vim or Emacs mode in the settings and code at the speed of thought.</p>
+      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Try the Monaco shortcuts.</h3>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Open the editor and test the table above. No account needed.</p>
       <a href="../tools/codebox.html" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none; color: #000; background: #10b981;">
         Launch Workspace <i class="ph-bold ph-keyboard"></i>
       </a>
@@ -102,9 +136,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Zero-Latency Browser IDE Architecture | NitroIDE</a></li>
-      <li><a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">The Most Advanced HTML, CSS, &amp; JS Online Editor in 2026</a></li>
-      <li><a href="best-free-online-ide-students-bootcamps.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Free Online IDE for Students and Bootcamps (2026) | NitroIDE</a></li>
+      <li><a href="monaco-hidden-plumbing.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Monaco Editor Without a Bundler: What You Get and What It Costs</a></li>
+      <li><a href="codebox-engine.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
+      <li><a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Choose an Online HTML, CSS and JS Editor</a></li>
       </ul>
     </div>
 

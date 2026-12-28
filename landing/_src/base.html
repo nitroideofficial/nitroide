@@ -37,12 +37,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     %%OFFERS_SA%%,
     "sameAs": [
       "https://github.com/nitroideofficial/nitroide",
@@ -54,13 +55,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebPage",
     "name": "%%WEBAPP_NAME%%",
     "url": "https://nitroide.com/landing/%%SLUG%%.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "%%WEBAPP_OS%%",
-    %%OFFERS_WA%%,
-    "description": "%%WEBAPP_DESCRIPTION%%"
+    "description": "%%DESCRIPTION%%",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 %%FAQ_JSONLD%%%%ITEMLIST_JSONLD%%  <script type="application/ld+json">

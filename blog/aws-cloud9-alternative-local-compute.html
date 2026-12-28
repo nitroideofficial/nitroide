@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="An honest Cloud9 alternative for frontend work: where a browser IDE replaces EC2-backed dev (Chromebooks, offline) and where it can't (backends, terminals).">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"An Honest Cloud9 Alternative for Offline Coding | NitroIDE","description":"An honest Cloud9 alternative for frontend work: where a browser IDE replaces EC2-backed dev (Chromebooks, offline) and where it can't (backends, terminals).","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/aws-cloud9-alternative-local-compute.html","mainEntityOfPage":"https://nitroide.com/blog/aws-cloud9-alternative-local-compute.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"An Honest Cloud9 Alternative for Offline Coding | NitroIDE","description":"An honest Cloud9 alternative for frontend work: where a browser IDE replaces EC2-backed dev (Chromebooks, offline) and where it can't (backends, terminals).","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/aws-cloud9-alternative-local-compute.html","mainEntityOfPage":"https://nitroide.com/blog/aws-cloud9-alternative-local-compute.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
@@ -53,19 +53,19 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">CLOUD VS LOCAL • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Coding Offline on a Chromebook: An Honest Cloud9 Alternative.</h1>
 
     <p>AWS Cloud9 pioneered browser-based development: open a tab, get a full IDE wired to a remote EC2 instance. It was genuinely great — and it's worth being straight about what made it great, because that tells you exactly when a local-first tool like NitroIDE is a real alternative and when it isn't.</p>
 
     <h2>What Cloud9 actually gave you</h2>
-    <p>Cloud9 wasn't just an editor in a tab. It was a <strong>real Linux machine</strong> — a terminal, any language runtime, package managers, and direct AWS integration. You could <code>pip install</code>, run a Django server, and deploy a Lambda from the same tab. That EC2 instance is also why it cost money by the minute and why every keystroke depended on your latency to the datacenter.</p>
+    <p>Cloud9 wasn't just an editor in a tab. It was a <strong>real Linux machine</strong> — a terminal, any language runtime, package managers, and direct AWS integration. You could <code>pip install</code>, run a Django server, and deploy a Lambda from the same tab. AWS <a href="https://aws.amazon.com/blogs/devops/how-to-migrate-from-aws-cloud9-to-aws-ide-toolkits-or-aws-cloudshell/">closed Cloud9 to new customers in July 2024</a>; existing customers can still use it. That EC2 instance is also why it cost money by the minute and why every keystroke depended on your latency to the datacenter.</p>
 
     <h2>The honest comparison</h2>
     <p>Here's where each approach actually wins:</p>
 
-    <div class="docs-code"><span class="code-comment">AWS Cloud9 (EC2-backed)</span><br><span class="code-comment">  + real terminal, any language, backend development, AWS deploys</span><br><span class="code-comment">  − metered cost, needs constant internet, latency on every keystroke</span><br><span class="code-comment">NitroIDE (client-side)</span><br><span class="code-comment">  + free, zero latency, works fully offline — great on Chromebooks</span><br><span class="code-comment">  − frontend only: HTML/CSS/JS. No terminal, no Python, no EC2</span></div>
+    <div class="docs-code"><span class="code-comment">AWS Cloud9 (EC2-backed)</span><br><span class="code-comment">  + real terminal, any language, backend development, AWS deploys</span><br><span class="code-comment">  − metered cost, needs constant internet, latency on every keystroke</span><br><span class="code-comment">NitroIDE (client-side)</span><br><span class="code-comment">  + free, no server in the editing loop, works offline after one visit — great on Chromebooks</span><br><span class="code-comment">  − frontend only: HTML/CSS/JS. No terminal, no Python, no EC2</span></div>
 
     <p>Let's be explicit about the limits: <strong>NitroIDE cannot replace an EC2 instance.</strong> There's no terminal, no AWS CLI, no Boto3, no Lambda deploys, no backend runtime of any kind. If your work needs a server, you need a server — Cloud9, Replit, or GitHub Codespaces are the honest answers there.</p>
 
@@ -127,9 +127,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Zero-Latency Browser IDE Architecture | NitroIDE</a></li>
-      <li><a href="digital-nomad-coding-offline-browser-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Digital Nomad Coding Setup: 100% Offline Browser IDE</a></li>
-      <li><a href="migrate-local-monorepo-browser-based-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Migrate Your Monorepo to a Browser Workspace | NitroIDE</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
+      <li><a href="digital-nomad-coding-offline-browser-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Coding While Travelling: A Light, Offline-Friendly Setup</a></li>
+      <li><a href="migrate-local-monorepo-browser-based-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Monorepos in a Browser Editor: What Works and What Does Not</a></li>
       </ul>
     </div>
 

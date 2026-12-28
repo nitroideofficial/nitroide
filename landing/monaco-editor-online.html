@@ -44,16 +44,28 @@
     .faq-item p { margin: 0; color: var(--text-muted, #9b9bab); font-size: .94rem; }
     .faq-item a { color: #22d3ee; }
   </style>
+  <style>
+    .cmp-wrap { overflow-x: auto; margin: 8px 0 0; border: 1px solid rgba(255,255,255,.09); border-radius: 18px; }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .95rem; }
+    table.cmp th, table.cmp td { text-align: left; padding: 14px 18px; border-bottom: 1px solid rgba(255,255,255,.07); }
+    table.cmp thead th { background: rgba(34,211,238,.07); font-weight: 700; }
+    table.cmp thead th:last-child { color: #22d3ee; }
+    table.cmp tbody tr:last-child td { border-bottom: 0; }
+    table.cmp td:first-child { color: var(--text-muted, #9b9bab); }
+    .cmp-yes { color: #28c840; font-weight: 600; }
+    .cmp-no { color: #ff5f57; font-weight: 600; }
+  </style>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -70,17 +82,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Monaco Editor Online - NitroIDE",
+    "@type": "WebPage",
+    "name": "Monaco Editor Online",
     "url": "https://nitroide.com/landing/monaco-editor-online.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install."
+    "description": "Use the Monaco editor online: the VS Code editor component with IntelliSense, Emmet, formatting and a live HTML, CSS and JS preview. Free, no install.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -94,7 +101,7 @@
       "name": "Is this the real Monaco editor?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — the exact editor engine that powers VS Code, running in your browser tab. Same syntax highlighting, same editing model, same command palette."
+        "text": "Yes — the exact editor engine that powers VS Code, running in your browser tab. It has the same highlighting and editing model. It is not all of VS Code: there are no extensions, no Git and no terminal."
       }
     },
     {
@@ -110,7 +117,7 @@
       "name": "Does Emmet actually work here?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes, Emmet comes pre-configured. Type an abbreviation like div.container>ul>li*3, hit Tab, and it expands instantly — no plugin to install."
+        "text": "Yes, Emmet comes pre-configured. Type an abbreviation like div.container>ul>li*3, hit Tab, and it expands. There is no plugin to install."
       }
     },
     {
@@ -128,12 +135,20 @@
         "@type": "Answer",
         "text": "For speed and convenience: quick edits on a Chromebook or shared machine, trying a snippet without launching a heavy app, or coding somewhere you can't install software. It complements a desktop setup rather than replacing it."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Which Monaco shortcuts can I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We tested these on 28 December 2026: Ctrl+D selects the next match, Ctrl+Shift+K deletes a line, Alt+Up and Alt+Down move a line, Ctrl+/ toggles a comment, Ctrl+G jumps to a line and F1 lists every command. Ctrl+K opens NitroIDE’s own palette, so chords that start with it do not work. See the cheatsheet."
+      }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Monaco Editor Online - NitroIDE","item":"https://nitroide.com/landing/monaco-editor-online.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Monaco Editor Online","item":"https://nitroide.com/landing/monaco-editor-online.html"}]}
   </script>
 </head>
 <body>
@@ -155,8 +170,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -222,6 +237,25 @@
       <p class="intent-links">Related: <a href="html-css-js-editor.html">HTML, CSS and JS editor</a> &middot; <a href="../blog/monaco-hidden-plumbing.html">how we run Monaco in a static site</a> &middot; <a href="../cheatsheet.html">keyboard shortcuts</a></p>
     </section>
 
+    <section class="content-section reveal-6">
+      <div class="section-header">
+        <h2>Which Monaco Page Do You Need?</h2>
+        <p>People search for "Monaco editor online" for three different reasons.</p>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp">
+          <thead><tr><th>You want to</th><th>Go to</th></tr></thead>
+          <tbody>
+            <tr><td>Write HTML, CSS and JavaScript in Monaco now</td><td><a href="../tools/codebox.html">The NitroIDE editor</a></td></tr>
+            <tr><td>Try Monaco's programming API and options</td><td><a href="https://microsoft.github.io/monaco-editor/playground.html" target="_blank" rel="noopener">Microsoft's Monaco playground</a></td></tr>
+            <tr><td>Add Monaco to your own site without a bundler</td><td><a href="../blog/monaco-hidden-plumbing.html">Our notes on workers, layout and loading</a></td></tr>
+            <tr><td>Open a folder or a GitHub repository</td><td><a href="https://vscode.dev" target="_blank" rel="noopener">vscode.dev</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+
     
     <div class="reveal-7 content-section">
       <div class="section-header">
@@ -238,7 +272,7 @@
             <div class="bento-code">
               <span class="code-comment">&lt;!-- Type: div.container>ul>li*3 --&gt;</span><br>
               <span class="code-prompt">&gt;</span> <span class="code-keyword">Press Tab</span><br>
-              <span style="color: var(--success);">⚡ Auto-expands instantly.</span>
+              <span style="color: var(--success);">⚡ Expanded.</span>
             </div>
           </div>
         </div>
@@ -346,11 +380,12 @@
         <p>Straight answers about the editor.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>Is this the real Monaco editor?</h3><p>Yes &mdash; the exact editor engine that powers VS Code, running in your browser tab. Same syntax highlighting, same editing model, same command palette.</p></div>
+        <div class="faq-item"><h3>Is this the real Monaco editor?</h3><p>Yes &mdash; the exact editor engine that powers VS Code, running in your browser tab. It has the same highlighting and editing model. It is not all of VS Code: there are no extensions, no Git and no terminal.</p></div>
         <div class="faq-item"><h3>Which languages does it support?</h3><p>The workspace is tuned for frontend work: HTML, CSS, JavaScript, and JSX, each with syntax highlighting, smart indentation, and language-aware autocomplete.</p></div>
-        <div class="faq-item"><h3>Does Emmet actually work here?</h3><p>Yes, Emmet comes pre-configured. Type an abbreviation like <code>div.container&gt;ul&gt;li*3</code>, hit Tab, and it expands instantly &mdash; no plugin to install.</p></div>
+        <div class="faq-item"><h3>Does Emmet actually work here?</h3><p>Yes, Emmet comes pre-configured. Type an abbreviation like <code>div.container&gt;ul&gt;li*3</code>, hit Tab, and it expands. There is no plugin to install.</p></div>
         <div class="faq-item"><h3>Can I use VS Code keyboard shortcuts?</h3><p>The core ones work: multi-cursor with Alt+click, F1 for the command palette, Ctrl+F for find, and the familiar editing chords. If your fingers know VS Code, they'll feel at home.</p></div>
         <div class="faq-item"><h3>Why use this instead of installing VS Code?</h3><p>For speed and convenience: quick edits on a Chromebook or shared machine, trying a snippet without launching a heavy app, or coding somewhere you can't install software. It complements a desktop setup rather than replacing it.</p></div>
+        <div class="faq-item"><h3>Which Monaco shortcuts can I use?</h3><p>We tested these on 28 December 2026: Ctrl+D selects the next match, Ctrl+Shift+K deletes a line, Alt+Up and Alt+Down move a line, Ctrl+/ toggles a comment, Ctrl+G jumps to a line and F1 lists every command. Ctrl+K opens NitroIDE’s own palette, so chords that start with it do not work. See the <a href="../cheatsheet.html">cheatsheet</a>.</p></div>
       </div>
     </div>
 

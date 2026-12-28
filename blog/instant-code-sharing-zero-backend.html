@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #22d3ee; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">NO-SERVER ARCHITECTURE • <time datetime="2026-09-29">September 29, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-29">September 29, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">I deleted my share backend and replaced it with a URL.</h1>
 
@@ -79,7 +79,7 @@ nitroide.com/tools/codebox.html?code=eJx…(a few thousand characters)…
     <p>That's the entire share backend: <code>btoa</code> plus a compressor plus a URL.</p>
 
     <h2>Why this fits the no-server philosophy (and what it forced)</h2>
-    <p>Building this way wasn't just cheapness — it changed the design. A server-backed share feature would need link expiry, permission levels, storage quotas, abuse reporting, a privacy policy section about stored user content. The URL-share needs none of it, because there's nothing stored anywhere. Your code never sat on my disk. There's no "NitroIDE servers were breached and shared links leaked" scenario, because there are no NitroIDE servers holding your links.</p>
+    <p>Building this way wasn't just cheapness — it changed the design. A server-backed share feature would need link expiry, permission levels, storage quotas, abuse reporting, a privacy policy section about stored user content. The URL-share needs none of it, because we store nothing. Your code never sat on my disk. There's no "NitroIDE servers were breached and shared links leaked" scenario, because there are no NitroIDE servers holding your links.</p>
     <p>But it also forced honest constraints into the product:</p>
     <ul>
       <li><strong>Size limits are real.</strong> URLs can't be infinite, so this is for snippets, demos, and prototypes — not your 10,000-line project. Big work still goes through Export-to-ZIP. Rather than hide this, the share dialog shows the compressed size before you copy the link, so you know when you're pushing it.</li>
@@ -95,7 +95,7 @@ nitroide.com/tools/codebox.html?code=eJx…(a few thousand characters)…
     <p>The <code>?code=</code> pattern is really "put the state in the address bar" taken to its logical end, and it works anywhere the state is small and compressible: playgrounds, form builders, chart configurators, regex testers. The industry default — reach for a database — is often a habit, not a requirement. Ask what breaks if the data lives in the link instead: sometimes the answer is "nothing, and now you have no storage costs, no GDPR surface for that data, and instant load times."</p>
 
     <h2>Try it</h2>
-    <p>NitroIDE is free, no signup, and the share engine described above is the actual product: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-09-29">nitroide.com</a>. Your code is never sent to a NitroIDE server — not even to share it. Questions about the architecture — there's a newsletter signup in the footer if you want these writeups in your inbox.</p>
+    <p>NitroIDE is free, no signup, and the share engine described above is the actual product: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-09-29">nitroide.com</a>. Creating a link uploads nothing. Opening one sends the address, including the compressed code, to our web host, and we do not store it. Questions about the architecture — there's a newsletter signup in the footer if you want these writeups in your inbox.</p>
 
     <!-- PERFECTLY CENTERED CTA BOX -->
     <div style="background: rgba(34, 211, 238, 0.05); border: 1px solid rgba(34, 211, 238, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
@@ -126,9 +126,9 @@ nitroide.com/tools/codebox.html?code=eJx…(a few thousand characters)…
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">The 0ms Preview: srcdoc + postMessage, No Bundler</a></li>
-      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns</a></li>
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Zero-Latency Browser IDE Architecture</a></li>
+      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Live Preview Without a Server: srcdoc + postMessage</a></li>
+      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #22d3ee; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
       </ul>
     </div>
 

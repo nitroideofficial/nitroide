@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Build React Apps Without npm | Browser AST Transpilation</title>
-  <meta name="title" content="Build React Apps Without npm | Browser AST Transpilation">
-  <meta name="description" content="Bypass the Node.js event loop. Learn how to leverage client-side AST transpilation to execute raw React JSX directly in the V8 engine using NitroIDE.">
-  <meta name="keywords" content="react without npm, client-side JSX transpilation, babel standalone AST parsing, zero latency react editor, bypass webpack node_modules">
+  <title>How to Use React Without npm: React 18 and React 19 Examples</title>
+  <meta name="title" content="How to Use React Without npm: React 18 and React 19 Examples">
+  <meta name="description" content="Run React in a browser with no npm, Node.js or build step. Tested examples for React 18 with JSX and React 19 with an import map, plus common errors.">
+  <meta name="keywords" content="react without npm, react without build step, react cdn, react babel standalone, react 19 cdn, react without node, react import map">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/how-to-use-react-without-npm.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/how-to-use-react-without-npm.html">
-  <meta property="og:title" content="Build React Apps Without npm | Browser AST Transpilation">
-  <meta property="og:description" content="Bypass the Node.js event loop. Learn how to leverage client-side AST transpilation to execute raw React JSX directly in the V8 engine using NitroIDE.">
+  <meta property="og:title" content="How to Use React Without npm: React 18 and React 19 Examples">
+  <meta property="og:description" content="Run React in a browser with no npm, Node.js or build step. Tested examples for React 18 with JSX and React 19 with an import map, plus common errors.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/how-to-use-react-without-npm.html">
-  <meta name="twitter:title" content="Build React Apps Without npm | Browser AST Transpilation">
-  <meta name="twitter:description" content="Bypass the Node.js event loop. Learn how to leverage client-side AST transpilation to execute raw React JSX directly in the V8 engine using NitroIDE.">
+  <meta name="twitter:title" content="How to Use React Without npm: React 18 and React 19 Examples">
+  <meta name="twitter:description" content="Run React in a browser with no npm, Node.js or build step. Tested examples for React 18 with JSX and React 19 with an import map, plus common errors.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Build React Apps Without npm | Browser AST Transpilation","description":"Bypass the Node.js event loop. Learn how to leverage client-side AST transpilation to execute raw React JSX directly in the V8 engine using NitroIDE.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/how-to-use-react-without-npm.html","mainEntityOfPage":"https://nitroide.com/blog/how-to-use-react-without-npm.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"How to Use React Without npm: React 18 and React 19 Examples","description":"Run React in a browser with no npm, Node.js or build step. Tested examples for React 18 with JSX and React 19 with an import map, plus common errors.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/how-to-use-react-without-npm.html","mainEntityOfPage":"https://nitroide.com/blog/how-to-use-react-without-npm.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Build React Apps Without npm | Browser AST Transpilation","item":"https://nitroide.com/blog/how-to-use-react-without-npm.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"How to Use React Without npm: React 18 and React 19 Examples","item":"https://nitroide.com/blog/how-to-use-react-without-npm.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use React without Node.js?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. React runs in the browser. You need Node.js only for build tools and npm packages."}}, {"@type": "Question", "name": "Does React 19 work with a script tag?", "acceptedAnswer": {"@type": "Answer", "text": "Not with the old UMD files, which were removed. Load it as a module from an ESM CDN instead."}}, {"@type": "Question", "name": "Does this work offline?", "acceptedAnswer": {"@type": "Answer", "text": "React comes from a CDN, so the first load needs a connection. Do not rely on it offline."}}]}
   </script>
 </head>
 <body>
@@ -56,95 +59,89 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">REACT ENGINEERING • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Executing JSX via Client-Side AST Transpilation.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">How to Use React Without npm: Tested React 18 and React 19 Examples.</h1>
     
-    <p>The modern frontend ecosystem is drowning in dependency bloat. Booting up a simple React component requires downloading a 400MB <code>node_modules</code> black hole, initializing a Webpack dev server, and waiting for the Node.js event loop to process file I/O operations.</p>
+    <!-- THE ARTICLE CONTENT -->
+<p><strong>Short answer:</strong> for React 18, load React, ReactDOM and Babel with script tags and write JSX. For React 19, load React as a module from an ESM CDN, because React 19 no longer ships the script-tag build. Both are good for learning and demos. Neither is how you should ship a real app.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article said edits kept your component's state and that everything ran offline. Editing JavaScript restarts the preview, so state resets, and React loads from a CDN, so it needs a connection. The article has been rewritten.</p>
+<h2>React 18 with JSX</h2>
+<p>In NitroIDE, open <a href="../tools/codebox.html?env=react">the React workspace</a>. It loads React 18, ReactDOM and Babel for you. The HTML pane only needs a root element:</p>
+<pre><code>&lt;div id="root"&gt;&lt;/div&gt;</code></pre>
+<p>Put this in the JavaScript pane:</p>
+<pre><code>const { useState } = React;
 
-    <p>We engineered a way to bypass this entirely. By pushing the compilation matrix to the client, you can execute raw JSX in an ephemeral memory sandbox—achieving near-instant rendering.</p>
+function Counter() {
+  const [n, setN] = useState(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;Clicked {n} times&lt;/button&gt;;
+}
 
-    <h2>The Fallacy of the Build Step</h2>
-    <p>Browsers natively execute ES6 JavaScript. The only reason we require bundlers is to parse Abstract Syntax Trees (AST) and transform HTML-like JSX into <code>React.createElement()</code> calls. If we hijack this transpilation pipeline and move it to the client via a Babel standalone instance, we eliminate the need for a backend server entirely.</p>
-    
-    <div class="docs-code">
-<span class="code-comment">&lt;!-- Injecting the runtime directly into the DOM headers --&gt;</span>
-<span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"https://unpkg.com/react@18/umd/react.production.min.js"</span><span class="code-tag">&gt;&lt;/script&gt;</span>
-<span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"</span><span class="code-tag">&gt;&lt;/script&gt;</span>
-<span class="code-tag">&lt;script</span> <span class="code-attr">src</span>=<span class="code-string">"https://unpkg.com/@babel/standalone/babel.min.js"</span><span class="code-tag">&gt;&lt;/script&gt;</span>
-    </div>
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;Counter /&gt;);</code></pre>
+<p>Outside NitroIDE, the same thing is one HTML file:</p>
+<pre><code>&lt;div id="root"&gt;&lt;/div&gt;
+&lt;script src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;
+&lt;script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"&gt;&lt;/script&gt;
+&lt;script type="text/babel"&gt;
+  // the JavaScript from above goes here
+&lt;/script&gt;</code></pre>
+<p>Babel turns JSX into ordinary function calls inside the browser. That is convenient, but it takes time on every page load.</p>
+<h2>React 19 without a build step</h2>
+<p>React 19 <a href="https://react.dev/blog/2024/04/25/react-19-upgrade-guide">removed the UMD builds</a> that script tags relied on. React's upgrade guide suggests an ESM CDN such as esm.sh. An import map lets you keep normal import names. Paste this into the HTML pane of a plain workspace:</p>
+<pre><code>&lt;div id="root"&gt;&lt;/div&gt;
+&lt;script type="importmap"&gt;
+{ "imports": {
+  "react": "https://esm.sh/react@19",
+  "react-dom/client": "https://esm.sh/react-dom@19/client"
+} }
+&lt;/script&gt;
+&lt;script type="module"&gt;
+  import { createElement as h, useState } from "react";
+  import { createRoot } from "react-dom/client";
 
-    <h2>Memory-Allocated Execution</h2>
-    <p>Traditional cloud IDEs (like CodeSandbox) spin up costly Docker containers to run your React app, transmitting state changes over WebSockets. NitroIDE allocates a local memory partition inside your browser's V8 engine isolate. When you type, the Monaco Editor engine intercepts the keystrokes and immediately feeds them into our local evaluation hook.</p>
+  function Counter() {
+    const [n, setN] = useState(0);
+    return h("button", { onClick: () =&gt; setN(n + 1) }, `Clicked ${n} times`);
+  }
+  createRoot(document.getElementById("root")).render(h(Counter));
+&lt;/script&gt;</code></pre>
+<p>This example uses <code>createElement</code> instead of JSX, so it needs no Babel. We ran it in the NitroIDE preview with React 19.3.</p>
+<h2>Pasting a component from a tutorial or an AI tool</h2>
+<p>Most examples assume a build step. In the React workspace, this fails with <code>exports is not defined</code>:</p>
+<pre><code>import { useState } from 'react';
 
-    <div class="docs-code">
-<span class="code-comment">// Raw JSX parsed locally without file system latency</span>
-<span class="code-keyword">const</span> <span class="code-func">QuantumComponent</span> = () =&gt; {
-  <span class="code-keyword">const</span> [cycles, setCycles] = React.useState(<span class="code-num">0</span>);
-  
-  <span class="code-keyword">return</span> (
-    <span class="code-tag">&lt;button</span> <span class="code-attr">onClick</span>={<span class="code-func">() =&gt; setCycles(prev =&gt; prev + 1)</span>}<span class="code-tag">&gt;</span>
-      Render Cycles: {cycles}
-    <span class="code-tag">&lt;/button&gt;</span>
-  );
-};
+export default function Counter() { /* ... */ }</code></pre>
+<p>Three changes fix it:</p>
+<ol>
+<li>Replace the import with <code>const { useState } = React;</code></li>
+<li>Delete the words <code>export default</code>.</li>
+<li>Add the <code>ReactDOM.createRoot(...).render(...)</code> line at the end.</li>
+</ol>
+<p>Components that import other packages, such as icon sets or UI kits, will not work this way unless the package has a browser build.</p>
+<h2>Common errors</h2>
+<div style="overflow-x: auto; margin: 20px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Error</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Cause</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Fix</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>exports is not defined</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>import</code> or <code>export</code> in a Babel script</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Use the three changes above</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>Unexpected token '&lt;'</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">JSX without Babel</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Use the React workspace, or add Babel</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><code>React is not defined</code></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">The library did not load</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Check the connection and the script address</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Blank page, no error</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">No root element, or no <code>render</code> call</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Add <code>&lt;div id="root"&gt;</code> and <code>createRoot</code></td></tr>
+</tbody>
+</table>
+</div>
+<h2>When to use a real build</h2>
+<p>Switch to a tool such as Vite when you need npm packages, TypeScript, routing, tests or a production site. Your components move over with small changes: put the imports and exports back.</p>
+<p>If you want a ready-made page to start from, see <a href="../landing/run-react-in-browser-no-install.html">Run React in the browser</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I use React without Node.js?</h3>
+<p>Yes. React runs in the browser. You need Node.js only for build tools and npm packages.</p>
+<h3>Does React 19 work with a script tag?</h3>
+<p>Not with the old UMD files, which were removed. Load it as a module from an ESM CDN instead.</p>
+<h3>Does this work offline?</h3>
+<p>React comes from a CDN, so the first load needs a connection. Do not rely on it offline.</p>
 
-<span class="code-keyword">const</span> root = ReactDOM.<span class="code-func">createRoot</span>(document.<span class="code-func">getElementById</span>(<span class="code-string">'root'</span>));
-root.<span class="code-func">render</span>(<span class="code-tag">&lt;QuantumComponent /&gt;</span>);
-    </div>
-
-    <div class="pro-tip">
-      <i class="ph-fill ph-cpu"></i>
-      <div>
-        <p><strong>Hardware Acceleration:</strong> Because NitroIDE bypasses network requests, component re-renders are bottlenecked only by your device's refresh rate (typically 60-120hz), resulting in a flawlessly synchronized Hot Module Replacement (HMR) experience.</p>
-      </div>
-    </div>
-
-    <h2>The Paradigm Shift</h2>
-    <p>By migrating the build step to the client, we grant developers an untethered, offline-capable environment to test complex state hooks, prop drilling, and layout shifting without the administrative overhead of package management.</p>
-
-    <h2>What Babel Standalone Actually Does</h2>
-    <p><code>@babel/standalone</code> is the complete Babel compiler — parser, transformer, and code generator — pre-bundled for browsers. When a page includes it, any script tagged <code>type="text/babel"</code> is picked up automatically: Babel parses the JSX into an abstract syntax tree, applies the React preset transform to rewrite every JSX element into <code>React.createElement()</code> calls, and injects the resulting executable script back into the page. The browser never knows JSX was involved.</p>
-    <p>The same pipeline also smooths over modern JavaScript syntax. Optional chaining, nullish coalescing, and other recent additions are transformed down as needed, so your prototype code runs consistently even in slightly older browsers. It is the exact same transform step a build tool would run — it just happens at page load instead of at deploy time.</p>
-    <p>If you want to understand the machinery underneath, our <a href="ast-manipulation-auto-formatting-babel.html" style="color: #00e5ff; text-decoration: none;">AST formatting guide</a> walks through how Babel parses code into trees and manipulates them — the transpilation here and the auto-formatting there are two applications of the same engine.</p>
-
-    <h2>Pulling In More Than React</h2>
-    <p>React alone rarely builds a demo. The good news is that anything shipping a UMD or global build follows the same pattern: add a script tag, reference the global. Utility libraries, charting libraries, animation libraries — if it exposes a <code>window</code> global, it composes with your JSX with zero configuration.</p>
-    <p>For libraries that only ship as ES modules, import maps close the gap. Declare your bare specifiers once, and the browser resolves them to CDN-hosted ESM builds:</p>
-
-    <div class="docs-code"><span class="code-comment">&lt;!-- Bare specifiers resolved by the browser, no bundler --&gt;</span><br>&lt;<span class="code-keyword">script</span> <span class="code-attr">type</span>=<span class="code-string">"importmap"</span>&gt;<br>&nbsp;&nbsp;{<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"imports"</span>: {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"react"</span>: <span class="code-string">"https://esm.sh/react@18"</span>,<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-string">"react-dom/client"</span>: <span class="code-string">"https://esm.sh/react-dom@18/client"</span><br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;}<br>&lt;/<span class="code-keyword">script</span>&gt;<br><span class="code-tag">&lt;script</span> <span class="code-attr">type</span>=<span class="code-string">"module"</span><span class="code-tag">&gt;</span><br>&nbsp;&nbsp;<span class="code-keyword">import</span> React <span class="code-keyword">from</span> <span class="code-string">'react'</span>;<br>&nbsp;&nbsp;<span class="code-keyword">import</span> { createRoot } <span class="code-keyword">from</span> <span class="code-string">'react-dom/client'</span>;<br>&nbsp;&nbsp;<span class="code-comment">// Real ES modules, still zero build step</span><br><span class="code-tag">&lt;/script&gt;</span></div>
-
-    <p>Between UMD script tags and import maps, there is very little a prototype needs that you can't pull in. The pattern generalizes, too — the <a href="prototype-react-vue-typescript-browser-cdn-guide.html" style="color: #00e5ff; text-decoration: none;">no-build guide for Vue and TypeScript</a> shows the same CDN-first approach applied to other frameworks.</p>
-
-    <h2>Hooks, Effects, and Data Fetching Work Normally</h2>
-    <p>Because the runtime is the genuine browser environment — not a simulation — everything React does locally works identically here. State hooks, effects with cleanup, context, refs, and data fetching all behave exactly as documented. The component below fetches a user profile with <code>useEffect</code>, the same code you would write in any React project:</p>
-
-    <div class="docs-code"><span class="code-comment">// Hooks and effects run exactly as they would locally</span><br><span class="code-keyword">const</span> { useState, useEffect } = React;<br><br><span class="code-keyword">const</span> <span class="code-func">UserCard</span> = ({ userId }) =&gt; {<br>&nbsp;&nbsp;<span class="code-keyword">const</span> [user, setUser] = <span class="code-func">useState</span>(<span class="code-keyword">null</span>);<br>&nbsp;&nbsp;<span class="code-keyword">const</span> [loading, setLoading] = <span class="code-func">useState</span>(<span class="code-keyword">true</span>);<br><br>&nbsp;&nbsp;<span class="code-func">useEffect</span>(() =&gt; {<br>&nbsp;&nbsp;&nbsp;&nbsp;fetch(<span class="code-string">`https://jsonplaceholder.typicode.com/users/${userId}`</span>)<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.then(<span class="code-func">r</span> =&gt; r.<span class="code-func">json</span>())<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;.then(<span class="code-func">data</span> =&gt; { <span class="code-func">setUser</span>(data); <span class="code-func">setLoading</span>(<span class="code-keyword">false</span>); });<br>&nbsp;&nbsp;}, [userId]);<br><br>&nbsp;&nbsp;<span class="code-keyword">if</span> (loading) <span class="code-keyword">return</span> <span class="code-tag">&lt;p&gt;</span>Loading...<span class="code-tag">&lt;/p&gt;</span>;<br>&nbsp;&nbsp;<span class="code-keyword">return</span> <span class="code-tag">&lt;h2&gt;</span>{user.name}<span class="code-tag">&lt;/h2&gt;</span>;<br>};</div>
-
-    <p>Errors surface in the real console, the React DevTools extension connects normally, and StrictMode double-invocation behaves as expected. Debugging a browser-run React app feels like debugging localhost, because that is effectively what it is.</p>
-
-    <h2>The Trade-offs, Stated Plainly</h2>
-    <p>No technique is free, so here are the honest costs. The Babel transform runs on every page load, which adds startup time compared to serving pre-bundled code — fine for a prototype you open dozens of times while iterating, less fine for production traffic. There is no tree-shaking, so you download all of React rather than just the parts you use. And large multi-file applications get awkward without a module graph: you can split files with ES modules, but you lose the ergonomic imports a bundler provides.</p>
-    <p>For the use cases this targets — prototypes, interactive demos, teaching, technical interviews, and bug reproductions — none of that matters. The bottleneck in those scenarios is never bundle size; it is the minutes lost to setup before you write a single line. When a prototype outgrows the browser sandbox, export the workspace and move it into a Vite project: the components transfer verbatim, because they were always just React.</p>
-    <p>The <a href="../docs.html" style="color: #00e5ff; text-decoration: none;">documentation</a> covers the React workspace setup in detail, including the available templates and preview options. Start there, skip the <code>node_modules</code> black hole, and get back to building.</p>
-
-    <h2>Your First Five Minutes</h2>
-    <p>The fastest way to believe all of this is to try it. Scroll to the live playground below — it's a working React 18 counter running in an embed with no signup. Change the button label, add a second piece of state, or swap the increment for a decrement. The preview updates through hot module replacement as you type, preserving your component state across edits where possible.</p>
-    <p>Then break something on purpose: delete a closing tag and watch the Babel error surface inline with a line number, or add a <code>useEffect</code> that logs on every render and confirm the behavior matches what you'd see locally. Five minutes of this teaches more than any amount of reading about the architecture — and when you're done experimenting, the launch button opens the same environment as a full workspace.</p>
-    <p>If the counter feels too small, the <a href="../templates.html" style="color: #00e5ff; text-decoration: none;">templates gallery</a> has larger starting points — todo apps, fetch-driven lists, and component playgrounds — each loading into the same zero-setup React environment. Pick one, make it yours, and only reach for a build tool when the project genuinely outgrows the browser.</p>
-
-    
-    <div class="playground-embed" style="margin: 40px 0 0;">
-      <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 12px;"><strong style="color: var(--text);">Try it live:</strong> edit and run this example right here, no signup needed.</p>
-      <iframe src="/tools/codebox.html?embed=1&amp;template=react-counter" title="Live NitroIDE playground: React 18 Counter" loading="lazy" style="width: 100%; height: 520px; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; background: #0a0a0a;"></iframe>
-    </div>
-
-    <!-- NEW PERFECTLY CENTERED CTA BOX -->
-    <div style="background: rgba(0, 229, 255, 0.05); border: 1px solid rgba(0, 229, 255, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Initialize the Engine.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Bypass the Node.js runtime. Execute pure JSX directly in your browser's local memory partition.</p>
-      <a href="../tools/codebox.html?env=react" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none;">Launch React Sandbox <i class="ph-bold ph-rocket-launch"></i></a>
-    </div>
     <!-- Newsletter signup -->
     <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
       <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
@@ -159,8 +156,8 @@ root.<span class="code-func">render</span>(<span class="code-tag">&lt;QuantumCom
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
       <li><a href="prototype-react-vue-typescript-browser-cdn-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Prototype React, Vue &amp; TypeScript — No Build Step | NitroIDE</a></li>
-      <li><a href="rxjs-redux-state-visualization-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Visualizing RxJS and Redux State in Real-Time | NitroIDE</a></li>
-      <li><a href="ast-manipulation-auto-formatting-babel.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Real-Time Auto-Formatting via AST Manipulation | NitroIDE</a></li>
+      <li><a href="rxjs-redux-state-visualization-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Watch Redux and RxJS State in the Browser With Nitro.watch</a></li>
+      <li><a href="ast-manipulation-auto-formatting-babel.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Format Code in the Browser: Monaco, Prettier and ASTs</a></li>
       </ul>
     </div>
 

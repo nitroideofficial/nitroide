@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp","headline":"Hardened Static Site: The Cloudflare Headers Recipe","description":"GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","mainEntityOfPage":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","datePublished":"2026-10-15","dateModified":"2026-10-15"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-15-cloudflare-security-headers-recipe.webp","headline":"Hardened Static Site: The Cloudflare Headers Recipe","description":"GitHub Pages can't set HTTP headers, so Cloudflare does. One Transform Rule adds HSTS, nosniff, Referrer-Policy, Permissions-Policy, COOP and COEP.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","mainEntityOfPage":"https://nitroide.com/blog/cloudflare-security-headers-recipe.html","datePublished":"2026-10-15","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does NitroIDE have no Content-Security-Policy?", "acceptedAnswer": {"@type": "Answer", "text": "CSP is the most powerful header and the easiest to get wrong. A bad CSP breaks the product: blocked scripts, dead embeds, templates that silently stop working. A missing CSP breaks nothing. NitroIDE loads user code, templates, CDN libraries, and embeds — the policy will ship once it is tested against all of them, not to silence a scanner."}}, {"@type": "Question", "name": "Why no X-Frame-Options header?", "acceptedAnswer": {"@type": "Answer", "text": "X-Frame-Options is legacy. The modern replacement is CSP's frame-ancestors directive, which lands with the CSP work. Shipping the old header now would be theater — one more line that looks like security without the policy behind it."}}, {"@type": "Question", "name": "What does COEP require-corp break?", "acceptedAnswer": {"@type": "Answer", "text": "Any cross-origin subresource that doesn't opt in: a font, a CDN script, an analytics pixel, an embed. The fix is discipline, not a weaker header: serve everything you can same-origin, and for anything genuinely cross-origin, make sure it sends Cross-Origin-Resource-Policy or is fetched in CORS mode."}}, {"@type": "Question", "name": "Why does the HSTS header leave out preload?", "acceptedAnswer": {"@type": "Answer", "text": "Preload is a one-way door — once you're on the browser preload list, every subdomain must serve valid HTTPS forever, and removal takes months. One year + includeSubDomains is the strong posture without the irreversible commitment."}}]}
@@ -56,13 +56,13 @@
 
     <div style="font-size: 0.85rem; color: #f59e0b; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-15">October 15, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-10-15">October 15, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Hardened Static Site: The Cloudflare Headers Recipe</h1>
 
     <p>GitHub Pages is a wonderful host with one sharp edge: it cannot set HTTP response headers. Not one. Your site ships with zero security headers unless you add a layer in front of it that can.</p>
 
-    <p>I build NitroIDE — a browser-based IDE where your code never leaves your machine. When I audited my own site for the v25 release, the header situation was blunt: none. No HSTS, no nosniff, no referrer policy, nothing. This post is the full recipe I run today, header by header, with the exact values, what each one stops, the price I paid for the strict ones, and the two headers I deliberately left out.</p>
+    <p>I build NitroIDE — a browser IDE that runs your code in your own browser. When I audited my own site for the v25 release, the header situation was blunt: none. No HSTS, no nosniff, no referrer policy, nothing. This post is the full recipe I run today, header by header, with the exact values, what each one stops, the price I paid for the strict ones, and the two headers I deliberately left out.</p>
 
     <h2>Where the headers live</h2>
     <p>Cloudflare sits in front of nitroide.com, and Cloudflare's Transform Rules → Modify Response Header is where every header below is set. One rule, applied to all responses, no code changes, no redeploy to change a value.</p>
@@ -115,7 +115,8 @@
     <p>Further reading: MDN's guides on <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security">HSTS</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy">Permissions-Policy</a>, and <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/crossOriginIsolated">cross-origin isolation with COOP/COEP</a>, plus the <a href="https://owasp.org/www-project-secure-headers/">OWASP Secure Headers Project</a>.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-15" style="color: #f59e0b; text-decoration: none;">nitroide.com</a></p>
+    <p>The same Cloudflare account can also handle <a href="contact-form-no-backend.html">a contact form with one Worker</a>.</p>
+<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-15" style="color: #f59e0b; text-decoration: none;">nitroide.com</a></p>
 
     <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f59e0b; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
@@ -142,9 +143,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">Encrypt, Isolate, Verify: Browser Security That Holds Up</a></li>
+      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
       <li><a href="no-server-architecture.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">No-Server IDE: Your Code Runs Only in Your Browser</a></li>
-      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">How NitroIDE Renders Code Instantly: srcdoc + postMessage</a></li>
+      <li><a href="0ms-preview-srcdoc-postmessage-no-bundler.html" style="color: #f59e0b; text-decoration: none; font-weight: 500;">Live Preview Without a Server: srcdoc + postMessage</a></li>
       </ul>
     </div>
 

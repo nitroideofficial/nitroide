@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Embeds: Putting a Live NitroIDE Playground Inside Your Docs</title>
   <meta name="title" content="Embeds: Putting a Live NitroIDE Playground Inside Your Docs">
-  <meta name="description" content="Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only playground inside your docs — editor and preview only, one-click escape hatch.">
+  <meta name="description" content="Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only preview inside your docs, with a link that opens the code.">
   <meta name="keywords" content="NitroIDE embeds, iframe code playground, embed code editor in docs, live code demo tutorial, share link embed, read-only code viewer">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#a78bfa">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/embeds-live-playground-in-docs.html">
   <meta property="og:title" content="Embeds: Putting a Live NitroIDE Playground Inside Your Docs">
-  <meta property="og:description" content="Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only playground inside your docs — editor and preview only, one-click escape hatch.">
+  <meta property="og:description" content="Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only preview inside your docs, with a link that opens the code.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-10-31-embeds-live-playground-in-docs.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,13 +24,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/embeds-live-playground-in-docs.html">
   <meta name="twitter:title" content="Embeds: Putting a Live NitroIDE Playground Inside Your Docs">
-  <meta name="twitter:description" content="Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only playground inside your docs — editor and preview only, one-click escape hatch.">
+  <meta name="twitter:description" content="Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only preview inside your docs, with a link that opens the code.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-31-embeds-live-playground-in-docs.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-31-embeds-live-playground-in-docs.webp","headline":"Embeds: Putting a Live NitroIDE Playground Inside Your Docs","description":"Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only playground inside your docs — editor and preview only, one-click escape hatch.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/embeds-live-playground-in-docs.html","mainEntityOfPage":"https://nitroide.com/blog/embeds-live-playground-in-docs.html","datePublished":"2026-10-31","dateModified":"2026-10-31"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-31-embeds-live-playground-in-docs.webp","headline":"Embeds: Putting a Live NitroIDE Playground Inside Your Docs","description":"Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only preview inside your docs, with a link that opens the code.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/embeds-live-playground-in-docs.html","mainEntityOfPage":"https://nitroide.com/blog/embeds-live-playground-in-docs.html","datePublished":"2026-10-31","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you embed a NitroIDE playground in a page?", "acceptedAnswer": {"@type": "Answer", "text": "Take any NitroIDE share URL, add ?embed=1 to it, and drop it in an iframe. It loads a stripped-down, read-only viewer with just the editor and the live preview — no file explorer, console panel, or settings menus."}}, {"@type": "Question", "name": "Why is the embed read-only?", "acceptedAnswer": {"@type": "Answer", "text": "A tutorial embed is a demonstration, not a workspace. If readers could edit in place, the next reader would see someone else's experiment instead of the tutorial. The footer link 'Built with NitroIDE — open & edit' opens the exact workspace in the full editor for anyone who wants to change it."}}, {"@type": "Question", "name": "Where should you not use a NitroIDE embed?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub READMEs strip iframes from rendered Markdown, so an embed there renders as nothing — link out with the 'Open in NitroIDE' badge instead. And demos whose point is console output lose their punchline, because the embed hides the console; those belong in the full editor."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you embed a NitroIDE playground in a page?", "acceptedAnswer": {"@type": "Answer", "text": "Take any NitroIDE share URL, add ?embed=1 to it, and drop it in an iframe. It shows the live preview only, with no editor, file explorer, console or menus. A footer link opens the project in the full editor."}}, {"@type": "Question", "name": "Why is the embed read-only?", "acceptedAnswer": {"@type": "Answer", "text": "A tutorial embed is a demonstration, not a workspace. If readers could edit in place, the next reader would see someone else's experiment instead of the tutorial. The footer link 'Built with NitroIDE — open & edit' opens the exact workspace in the full editor for anyone who wants to change it."}}, {"@type": "Question", "name": "Where should you not use a NitroIDE embed?", "acceptedAnswer": {"@type": "Answer", "text": "GitHub READMEs strip iframes from rendered Markdown, so an embed there renders as nothing — link out with the 'Open in NitroIDE' badge instead. And demos whose point is console output lose their punchline, because the embed hides the console; those belong in the full editor."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #a78bfa; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-31">October 31, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-10-31">October 31, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Embeds: Putting a Live NitroIDE Playground Inside Your Docs</h1>
 
@@ -67,7 +67,7 @@
     <h2>One parameter turns a share link into an embed</h2>
     <p>Take any NitroIDE share URL and add <code>?embed=1</code> to it. That is the whole API:</p>
     <pre style="overflow-x: auto; padding: 16px; border-radius: 12px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);"><code>&lt;iframe src="https://nitroide.com/tools/codebox.html?embed=1&amp;code=YOUR_SHARE_CODE" width="100%" height="500" frameborder="0"&gt;&lt;/iframe&gt;</code></pre>
-    <p>The embed loads a stripped-down, read-only viewer. The full IDE chrome is gone — no file explorer, no console panel, no settings menus. What remains is the two things a reader actually needs: the editor and the live preview, side by side. The reader sees the code and its output in the same frame, on the same page, with nothing to install and no account to create.</p>
+    <p>The embed loads a stripped-down, read-only viewer. The full IDE chrome is gone — no file explorer, no console panel, no settings menus. What remains is the live preview, with a small footer link below it. The reader sees the running result on the same page, with nothing to install and no account to create. If they want the code, the footer link opens it in the full editor. (An earlier version of this article said the embed also shows the editor. It does not.)</p>
     <p>Read-only is a deliberate choice, not a missing feature. A tutorial embed is not a workspace; it is a demonstration. If the reader could edit the code in place, every edit would be a fork of the author's example with no way back — and the next reader would see someone else's experiment, not the tutorial. So the embed shows, and the escape hatch handles editing: every embed carries a footer link reading "Built with NitroIDE — open &amp; edit". One click opens the exact workspace in the full editor, where the reader can change anything. Show first, edit second, and never confuse the two.</p>
 
     <h2>Where this actually belongs</h2>
@@ -87,7 +87,7 @@
 
     <h2>The limits, stated plainly</h2>
     <p>An embed inherits every limit of the share link it is built on. The workspace travels inside the URL itself, compressed into the <code>?code=</code> parameter, so a very large project makes a very long URL. For a tutorial demo — a handful of files, a single concept — that is never a problem. For a full application, it is: use ZIP export for the project and embed a small, focused demo of the idea instead. The embed is for the example, not the app.</p>
-    <p>The second limit comes from the preview's sandbox. NitroIDE's preview runs in a sandboxed iframe with an opaque origin, which is what keeps code in a shared link from touching the reader's saved projects. The tradeoff is that <code>localStorage</code>, <code>sessionStorage</code>, and cookies are unavailable inside the preview — and in Safari, touching them throws a <code>SecurityError</code>. Demo code that reads <code>localStorage</code> unguarded will crash inside the embed while working fine in a normal tab. Wrap storage access in <code>try/catch</code> in any code you plan to embed, and the same demo runs everywhere.</p>
+    <p>The second limit comes from the preview's sandbox. NitroIDE's preview runs in a sandboxed iframe with an opaque origin, which is what keeps code in a shared link from touching the reader's saved projects. The tradeoff is that <code>localStorage</code>, <code>sessionStorage</code>, and cookies are unavailable inside the preview, and touching them throws a <code>SecurityError</code>. Demo code that reads <code>localStorage</code> unguarded will crash inside the embed while working fine in a normal tab. Wrap storage access in <code>try/catch</code> in any code you plan to embed, and the same demo runs everywhere.</p>
     <p>The third limit is the read-only viewer itself. It hides the console, so a demo whose point is console output — logging, errors, debugging — loses its punchline inside an embed. That is a real constraint, and the honest response is to pick the right surface: embed the demos whose output is visual, and link out to the full editor for the ones whose output lives in the console.</p>
 
     <h2>Why this matters more than a nicer code block</h2>
@@ -96,13 +96,13 @@
     <p>One parameter, one iframe, one running demo where a dead code block used to be. Try it with the docs example above — paste a share code into the snippet, drop it into a page, and the tutorial stops describing the code and starts running it.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-31" style="color: #a78bfa; text-decoration: none;">nitroide.com</a></p>
+    <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-31" style="color: #a78bfa; text-decoration: none;">nitroide.com</a></p>
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #a78bfa; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
     <h2>Frequently asked questions</h2>
     <h3>How do you embed a NitroIDE playground in a page?</h3>
-    <p>Take any NitroIDE share URL, add ?embed=1 to it, and drop it in an iframe. It loads a stripped-down, read-only viewer with just the editor and the live preview — no file explorer, console panel, or settings menus.</p>
+    <p>Take any NitroIDE share URL, add ?embed=1 to it, and drop it in an iframe. It shows the live preview only, with no editor, file explorer, console or menus. A footer link opens the project in the full editor.</p>
     <h3>Why is the embed read-only?</h3>
     <p>A tutorial embed is a demonstration, not a workspace. If readers could edit in place, the next reader would see someone else's experiment instead of the tutorial. The footer link "Built with NitroIDE — open &amp; edit" opens the exact workspace in the full editor for anyone who wants to change it.</p>
     <h3>Where should you not use a NitroIDE embed?</h3>
@@ -122,8 +122,8 @@
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
       <li><a href="json-ld-recipes-no-plugin.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication</a></li>
-      <li><a href="instant-code-sharing-zero-backend.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">I Replaced My Share Backend With a URL</a></li>
-      <li><a href="seo-checklist-for-indie-hackers.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">SEO Checklist for Indie Hackers: Sitemap, Schema, and llms.txt — the Three Files That Do the Talking</a></li>
+      <li><a href="instant-code-sharing-zero-backend.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">I Replaced My Share Backend With a URL | NitroIDE</a></li>
+      <li><a href="seo-checklist-for-indie-hackers.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">SEO Checklist: Sitemap, Schema, and llms.txt | NitroIDE</a></li>
       </ul>
     </div>
 

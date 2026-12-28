@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE</title>
   <meta name="title" content="How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE">
-  <meta name="description" content="Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.">
+  <meta name="description" content="The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.">
   <meta name="keywords" content="NitroIDE performance, browser IDE memory budget, Monaco editor size, low RAM IDE, 4GB machine coding, service worker vendor cache, localStorage quota, adaptive debounce">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#f59e0b">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/fast-on-a-4-gb-machine.html">
   <meta property="og:title" content="How NitroIDE Versions in Public: The Honest Changelog Habit">
-  <meta property="og:description" content="Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.">
+  <meta property="og:description" content="The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.">
   <meta property="og:image" content="https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -24,13 +24,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/fast-on-a-4-gb-machine.html">
   <meta name="twitter:title" content="How NitroIDE Versions in Public: The Honest Changelog Habit">
-  <meta name="twitter:description" content="Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.">
+  <meta name="twitter:description" content="The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp","headline":"How NitroIDE Versions in Public: The Honest Changelog Habit","description":"Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","mainEntityOfPage":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","datePublished":"2026-12-01","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp","headline":"How NitroIDE Versions in Public: The Honest Changelog Habit","description":"The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","mainEntityOfPage":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","datePublished":"2026-12-01","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't the homepage load the Monaco editor?", "acceptedAnswer": {"@type": "Answer", "text": "Because most visitors never open the IDE, and Monaco weighs 9.7 MB. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it."}}, {"@type": "Question", "name": "Does NitroIDE really run well on 4 GB of RAM?", "acceptedAnswer": {"@type": "Answer", "text": "The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "Saves are debounced, and when a write hits the quota, NitroIDE trims old Time Machine history if that makes it fit. Since v31 it never deletes a project: if there is still no room, it says Not saved and offers a backup. Running out of storage is handled as a normal event, not an error."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't the homepage load the Monaco editor?", "acceptedAnswer": {"@type": "Answer", "text": "Because most visitors never open the IDE, and Monaco is by far the largest part of the site. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it."}}, {"@type": "Question", "name": "Does NitroIDE really run well on 4 GB of RAM?", "acceptedAnswer": {"@type": "Answer", "text": "The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "Saves are debounced, and when a write hits the quota, NitroIDE trims old Time Machine history if that makes it fit. Since v31 it never deletes a project: if there is still no room, it says Not saved and offers a backup. Running out of storage is handled as a normal event, not an error."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #f59e0b; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">PERFORMANCE • <time datetime="2026-12-01">December 1, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-01">December 1, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE.</h1>
 
@@ -65,13 +65,13 @@
 <p>NitroIDE runs on machines like that. The answer isn't one trick. It's a budget: a list of things that never load, things that load once, things that get disposed, and work that waits its turn. Here is the budget, line by line, with the numbers from the actual code.</p>
 
 <h2>The biggest line item never loads</h2>
-<p>The editor is Monaco — the same core VS Code uses — and it weighs 9.7 MB. That's nearly the entire 11 MB vendor folder. Everything else combined is under 1.5 MB: Tailwind's local copy, the fonts, JSZip, the icons, the share-link compressor.</p>
+<p>The editor is Monaco — the same core VS Code uses — and it takes about 15 MB on disk. Compressed, a first visit downloads about 3.4 MB of it (measured on 28 December 2026). Everything else in the vendor folder combined is under 1 MB: Tailwind's local copy, the fonts, JSZip, the icons, the share-link compressor.</p>
 <p>So the first budget decision is the simplest one: the homepage never loads Monaco at all. The homepage has no Monaco script tag. The editor lives on its own page, and only that page loads the Monaco loader. A visitor who reads the homepage and leaves downloads zero bytes of editor.</p>
-<p>That wasn't always true. The service worker used to precache Monaco during install, which meant every homepage visitor downloaded all ~10 MB of it in the background, whether they ever opened the IDE or not. That stopped in October 2026. Now Monaco is runtime-cached on first IDE use instead: the first time you open the editor it comes down from the network, and then the cache keeps it.</p>
+<p>That wasn't always true. The service worker used to precache Monaco during install, which meant every homepage visitor downloaded all of it in the background, whether they ever opened the IDE or not. That stopped in October 2026. Now Monaco is runtime-cached on first IDE use instead: the first time you open the editor it comes down from the network, and then the cache keeps it.</p>
 
 <h2>Load once, keep forever (almost)</h2>
 <p>Keeping it is its own decision. The service worker runs two caches with different lifetimes. The app-shell cache holds the pages, the stylesheet, the main script — and it gets wiped on every deploy. The vendor cache holds Monaco and the other vendor files, and it only gets bumped when a file under <code>/vendor/</code> actually changes.</p>
-<p>That split exists because of a real failure. When both lived in one cache, every deploy wiped Monaco along with everything else, and the next editor visit re-downloaded all 10 MB. Every re-download was another chance for a transient network failure to kill the editor — and Sentry spent November 2026 logging exactly those failures. Now the vendor cache survives deploys, and vendor fetches get one retry after ~400 ms if the first attempt fails. Download once, keep it until the code actually changes.</p>
+<p>That split exists because of a real failure. When both lived in one cache, every deploy wiped Monaco along with everything else, and the next editor visit downloaded all of it again. Every re-download was another chance for a transient network failure to kill the editor — and Sentry spent November 2026 logging exactly those failures. Now the vendor cache survives deploys, and vendor fetches get one retry after ~400 ms if the first attempt fails. Download once, keep it until the code actually changes.</p>
 
 <h2>Three languages, because the editor edits three</h2>
 <p>The v29 release cut 3.5 MB in one pass: nine unused Monaco language packs (1.7 MB), 77 unneeded editor languages, the JSON language service, and two icon font weights nobody used. Zero features touched.</p>
@@ -90,20 +90,20 @@
 <p>Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, NitroIDE trims old history if that is enough and otherwise tells you the change was not saved. Since v31 it never deletes a project. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.</p>
 
 <h2>What's still heavy</h2>
-<p>Honesty requires the other side. The first time you open the IDE, ~10 MB of Monaco still comes down. There is no way around that — it's the cost of a real editor, paid once and then cached. And I haven't run a formal heap profile, so this budget is structural, not a benchmark: it's enforced by what never loads, what gets disposed, and what gets debounced. No RAM number in this article is a measurement, because none was taken.</p>
+<p>Honesty requires the other side. The first time you open the IDE, about 3.4 MB of compressed Monaco files still come down. There is no way around that — it's the cost of a real editor, paid once and then cached. And I haven't run a formal heap profile, so this budget is structural, not a benchmark: it's enforced by what never loads, what gets disposed, and what gets debounced. No RAM figure was measured for this article. A later test on 28 December 2026 found about 300 MB for the editor tab with the starter project in Chromium; the <a href="../landing/low-ram-code-editor.html">low-RAM editor page</a> has the details.</p>
 <p>One more boundary: the AI features send code to the provider you choose, when you use them. The editor is local; the AI call isn't. That's a BYOK design, and the tradeoff is stated wherever the feature is, not hidden.</p>
 
 <h2>Why bother</h2>
 <p>On a 4 GB machine, the budget is the feature. Nothing here is exotic — no exotic API, no clever compression. It's a list of refusals: don't load the editor on the homepage, don't re-download it on every deploy, don't ship languages nobody edits, don't create models you already have, don't rebuild what a message can patch, don't write to disk on every keystroke. Each refusal is small. Together they're the reason the IDE stays usable on the machine it was built for.</p>
 
 <h2>Try it</h2>
-<p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-01" style="color: #f59e0b; text-decoration: none;">nitroide.com</a></p>
+<p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-01" style="color: #f59e0b; text-decoration: none;">nitroide.com</a></p>
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #f59e0b; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
 <h2>Frequently asked questions</h2>
 <h3>Why doesn't the homepage load the Monaco editor?</h3>
-<p>Because most visitors never open the IDE, and Monaco weighs 9.7 MB. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it.</p>
+<p>Because most visitors never open the IDE, and Monaco is by far the largest part of the site. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it.</p>
 <h3>Does NitroIDE really run well on 4 GB of RAM?</h3>
 <p>The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause.</p>
 <h3>What happens when localStorage fills up?</h3>

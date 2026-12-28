@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zero-Latency Browser IDE Architecture | NitroIDE</title>
-  <meta name="title" content="Zero-Latency Browser IDE Architecture | NitroIDE">
-  <meta name="description" content="Discover how NitroIDE utilizes HTML5 srcdoc, IndexedDB blobs, and Monaco Web Workers to build an offline-capable, zero-latency IDE.">
-  <meta name="keywords" content="browser IDE architecture, HTML5 srcdoc execution, indexedDB virtual file system, monaco editor web workers, bypass cloud ide">
+  <title>Browser IDE Architecture: How NitroIDE Runs Without a Server</title>
+  <meta name="title" content="Browser IDE Architecture: How NitroIDE Runs Without a Server">
+  <meta name="description" content="How a browser IDE edits, previews and saves code with no server in the loop: Monaco, a sandboxed iframe, postMessage, localStorage and a service worker.">
+  <meta name="keywords" content="browser ide architecture, client-side ide, iframe srcdoc preview, monaco editor architecture, sandboxed iframe, service worker editor">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html">
-  <meta property="og:title" content="Zero-Latency Browser IDE Architecture | NitroIDE">
-  <meta property="og:description" content="Discover how NitroIDE utilizes HTML5 srcdoc, IndexedDB blobs, and Monaco Web Workers to build an offline-capable, zero-latency IDE.">
+  <meta property="og:title" content="Browser IDE Architecture: How NitroIDE Runs Without a Server">
+  <meta property="og:description" content="How a browser IDE edits, previews and saves code with no server in the loop: Monaco, a sandboxed iframe, postMessage, localStorage and a service worker.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html">
-  <meta name="twitter:title" content="Zero-Latency Browser IDE Architecture | NitroIDE">
-  <meta name="twitter:description" content="Discover how NitroIDE utilizes HTML5 srcdoc, IndexedDB blobs, and Monaco Web Workers to build an offline-capable, zero-latency IDE.">
+  <meta name="twitter:title" content="Browser IDE Architecture: How NitroIDE Runs Without a Server">
+  <meta name="twitter:description" content="How a browser IDE edits, previews and saves code with no server in the loop: Monaco, a sandboxed iframe, postMessage, localStorage and a service worker.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Zero-Latency Browser IDE Architecture | NitroIDE","description":"Discover how NitroIDE utilizes HTML5 srcdoc, IndexedDB blobs, and Monaco Web Workers to build an offline-capable, zero-latency IDE.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html","mainEntityOfPage":"https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Browser IDE Architecture: How NitroIDE Runs Without a Server","description":"How a browser IDE edits, previews and saves code with no server in the loop: Monaco, a sandboxed iframe, postMessage, localStorage and a service worker.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html","mainEntityOfPage":"https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Zero-Latency Browser IDE Architecture | NitroIDE","item":"https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Browser IDE Architecture: How NitroIDE Runs Without a Server","item":"https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE send my code to a server to run it?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your code runs in a sandboxed frame in your own browser."}}, {"@type": "Question", "name": "Is the preview instant?", "acceptedAnswer": {"@type": "Answer", "text": "Close to it. NitroIDE waits 150 ms after a CSS edit and 500 ms after an HTML or JavaScript edit, then updates."}}]}
   </script>
 </head>
 <body>
@@ -56,103 +59,64 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">SYSTEM ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Bypassing the Cloud Environment Entirely.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Browser IDE Architecture: How NitroIDE Runs Your Code Without a Server.</h1>
     
-    <p>The standard methodology for building a cloud editor relies heavily on remote Virtual Machines (VMs). Services like GitHub Codespaces bind a local UI to a remote Docker container via WebSockets. Every keystroke, terminal command, and hot-reload sequence is subject to network latency and server availability.</p>
+    <!-- THE ARTICLE CONTENT -->
+<p><strong>Short answer:</strong> NitroIDE is a static website. The editor, the preview and the storage all run in your browser. Nothing you type has to travel to a server to be edited, run or saved.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article called this "zero latency" and said projects were stored in IndexedDB. There is a short, deliberate delay before each preview, and projects are stored in localStorage. The article has been rewritten.</p>
+<h2>The five parts</h2>
+<div style="overflow-x: auto; margin: 20px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Part</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">What it does</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Where it runs</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Monaco</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Editing, autocomplete, error checking</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">The page, plus background workers</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Builder</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Joins your files into one HTML document</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">The page</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Preview</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Runs that document</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A sandboxed iframe</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Storage</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Saves projects, history and settings</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">localStorage</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Service worker</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Opens the editor offline</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A background worker</td></tr>
+</tbody>
+</table>
+</div>
+<p>A separate small server exists for the contact form, and one optional AI provider is reached through a proxy. Neither is involved in editing or preview.</p>
+<h2>From a key press to the preview</h2>
+<ol>
+<li>You type. Monaco updates the text and starts a timer.</li>
+<li>After you stop, NitroIDE waits 150 ms for CSS or 500 ms for HTML and JavaScript.</li>
+<li><strong>For CSS,</strong> it sends the new styles to the running preview. The page keeps its state.</li>
+<li><strong>For HTML and JavaScript,</strong> it builds a new document and loads it into a hidden iframe with the <code>srcdoc</code> attribute.</li>
+<li>When the new page has painted, it replaces the old one. That avoids a white flash.</li>
+</ol>
+<p>We measured the result on a small project: about 150 ms for a CSS edit and 550 ms for an HTML edit, most of it the deliberate wait. <a href="measuring-feedback-loop.html">The method and numbers are here</a>.</p>
+<h2>Why the preview is sandboxed</h2>
+<p>The preview runs your code, and sometimes a stranger's code from a share link. It uses this iframe:</p>
+<pre><code>&lt;iframe sandbox="allow-scripts allow-modals allow-popups allow-forms"&gt;&lt;/iframe&gt;</code></pre>
+<p>Because <code>allow-same-origin</code> is missing, the browser gives the preview its own anonymous origin. Code inside it cannot read your saved projects or AI keys. The price is that localStorage, cookies, IndexedDB and similar features do not work inside the preview. The editor and the preview talk only through <code>postMessage</code>, and the editor treats every message as untrusted.</p>
+<h2>Where your project is saved</h2>
+<p>Projects are stored as JSON in localStorage, which browsers usually limit to around five million characters per site. That is plenty for text files and too small for images or video. When it fills up, NitroIDE trims old history first and then tells you the change was not saved. It does not delete projects.</p>
+<h2>What a server would add</h2>
+<p>Leaving out the server has real costs:</p>
+<ul>
+<li>no accounts, sync or live collaboration;</li>
+<li>no Node.js, npm, databases or other languages;</li>
+<li>no backup unless you make one;</li>
+<li>share links that carry the whole project, limited to about 8,000 characters.</li>
+</ul>
+<p>If you need any of those, a cloud IDE is the better choice. Our <a href="best-online-ide-free-2026-comparison.html">comparison of free online IDEs</a> covers several.</p>
+<h2>When code does leave your browser</h2>
+<ul>
+<li>You open or send a <strong>share link</strong>: the web host receives the address, which contains the code.</li>
+<li>You use the <strong>AI assistant</strong>: your message and the attached files go to the provider you chose.</li>
+<li>You <strong>deploy</strong>: your files go to GitHub or Netlify.</li>
+<li>Your own code <strong>calls a website or loads a library</strong>.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Does NitroIDE send my code to a server to run it?</h3>
+<p>No. Your code runs in a sandboxed frame in your own browser.</p>
+<h3>Is the preview instant?</h3>
+<p>Close to it. NitroIDE waits 150 ms after a CSS edit and 500 ms after an HTML or JavaScript edit, then updates.</p>
 
-    <p>NitroIDE rejects this paradigm. We engineered a robust, offline-capable architecture that isolates the compilation layer exclusively to your machine's hardware.</p>
-
-    <h2>The Execution Layer: HTML5 <code>srcdoc</code> Isolation</h2>
-    <p>Instead of posting your code to an API that returns a rendered HTML page, NitroIDE dynamically constructs the DOM string locally. We utilize the HTML5 <code>srcdoc</code> attribute to sandbox the generated code within an iframe, preventing security conflicts and CORS issues while maintaining instant execution speeds.</p>
-    
-    <div class="docs-code" style="border-color: #bb9af7; color: #e4e4e7;">
-<span class="code-comment">// The core execution loop (Simplified)</span>
-<span class="code-keyword">const</span> <span class="code-func">forceRun</span> = (html, css, js, iframe) =&gt; {
-  <span class="code-keyword">let</span> headBlock = <span class="code-string">`&lt;style id="live-css"&gt;${css}&lt;/style&gt;`</span>;
-  <span class="code-keyword">let</span> scriptBlock = <span class="code-string">`&lt;script&gt;${js}&lt;/script&gt;`</span>;
-  
-  <span class="code-comment">// Injects directly into the hardware memory</span>
-  iframe.<span class="code-attr">srcdoc</span> = <span class="code-string">`&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;${headBlock}&lt;/head&gt;&lt;body&gt;${html}${scriptBlock}&lt;/body&gt;&lt;/html&gt;`</span>;
-};
-    </div>
-
-    <h2>Monaco Editor & Web Workers</h2>
-    <p>Loading an enterprise-grade text editor like Monaco (the core of VS Code) on the main browser thread causes devastating UI blocking. To achieve absolute fluidity, NitroIDE proxies Monaco's syntax parsing and IntelliSense dictionaries through dedicated background Web Workers. Your UI stays at 60FPS, even while parsing thousands of lines of React definitions.</p>
-
-    <div class="pro-tip" style="border-color: rgba(187, 154, 247, 0.3); background: rgba(187, 154, 247, 0.05);">
-      <i class="ph-fill ph-hard-drives" style="color: #bb9af7;"></i>
-      <div>
-        <p><strong>Persistent Local State:</strong> To avoid data loss without a database, NitroIDE implements a Virtual File System (VFS) bound to <code>localStorage</code> and IndexedDB. Your multi-file architecture is stringified, compressed via LZ-String, and stored safely offline.</p>
-      </div>
-    </div>
-
-        <h2>Where latency in cloud IDEs actually comes from</h2>
-    <p>To appreciate what "zero latency" means here, it helps to trace what happens when you press a key in a cloud IDE. The keystroke is captured in your browser, serialized, and sent over a WebSocket to a datacenter — possibly on another continent. A containerized process applies the edit, re-runs the language server, and sends a diff back. Your browser applies it and repaints. Even on a good connection that round trip takes tens of milliseconds, and on a bad one it takes hundreds.</p>
-    <p>That delay changes how an editor feels. Typing stops feeling like typing and starts feeling like dictation: you press keys, then wait for the screen to catch up. Autocomplete suggestions arrive for a word you finished typing a second ago. And that is the <em>good</em> case. The bad case is an idle container that has gone to sleep, and now your first keystroke of the morning waits on a cold boot that takes seconds.</p>
-    <p>There is also the failure surface. Your keystrokes depend on your Wi-Fi, your ISP, the provider's network, the provider's scheduler, and the health of a container you cannot see. Any one of those can turn a productive afternoon into a loading spinner. NitroIDE's architecture deletes that entire dependency chain: the only computer involved in editing and rendering your code is the one in front of you. If it has power and a browser, the IDE works at the speed of the hardware.</p>
-
-    <h2>The render path: debounced srcdoc swaps</h2>
-    <p>The naive version of the execution loop from the previous section rebuilds the entire preview document on every keystroke. That works, but for a large document it means re-parsing a big HTML string dozens of times per second — exactly the kind of main-thread churn that makes editors feel sluggish.</p>
-    <p>The fix is boring and effective: debounce the render. Wait until the user pauses typing, check whether anything actually changed since the last render, and only then rebuild the document. The result is a preview that feels instant while doing a fraction of the work:</p>
-
-    <div class="docs-code" style="border-color: #bb9af7; color: #e4e4e7;">
-<span class="code-comment">// Debounce the render so typing never triggers a rebuild storm</span>
-<span class="code-keyword">const</span> <span class="code-func">debounce</span> = (fn, wait) =&gt; {
-  <span class="code-keyword">let</span> t;
-  <span class="code-keyword">return</span> (...args) =&gt; {
-    <span class="code-func">clearTimeout</span>(t);
-    t = <span class="code-func">setTimeout</span>(() =&gt; <span class="code-func">fn</span>(...args), wait);
-  };
-};
-
-<span class="code-keyword">const</span> <span class="code-func">renderPreview</span> = <span class="code-func">debounce</span>((html, css, js, iframe) =&gt; {
-  <span class="code-keyword">const</span> doc = <span class="code-func">buildDocument</span>(html, css, js);
-  <span class="code-keyword">if</span> (doc !== iframe._lastDoc) {
-    iframe._lastDoc = doc;
-    iframe.<span class="code-attr">srcdoc</span> = doc;
-  }
-}, <span class="code-string">200</span>);
-    </div>
-
-    <p>Two details matter here. First, assigning <code>srcdoc</code> replaces the iframe's entire document, which means the preview is always a faithful render of the current code — there is no stale state to debug, and no hot-reload edge case where the preview disagrees with the editor. Second, because the iframe is sandboxed, a runaway <code>while</code> loop or a misbehaving script in your code can freeze the preview without taking down the editor. You reload the preview pane, not your whole session.</p>
-
-    <h2>The virtual file system: localStorage, IndexedDB, and compression</h2>
-    <p>A single text box is a playground; a file tree is an IDE. NitroIDE keeps a virtual file system — the familiar <code>index.html</code> / <code>style.css</code> / <code>script.js</code> workspace — entirely in browser storage. <code>localStorage</code> handles small, synchronous reads like UI preferences, while IndexedDB holds the heavy payload: your actual files.</p>
-    <p>Because browser storage has limits, the workspace snapshot is stringified and compressed with LZ-String before it is written. That keeps even large multi-file projects cheap to persist, so autosave can run on every meaningful edit without a hiccup. Reload the tab and the workspace is restored exactly as you left it — no login, no "restore session" dialog, no fetching your project from a server that might be down. Our <a href="offline-first-browser-ide-pwa.html">offline-first PWA guide</a> goes deeper on how the storage layer survives airplane mode.</p>
-
-    <div class="docs-code" style="border-color: #bb9af7; color: #e4e4e7;">
-<span class="code-comment">// Simplified: persist a compressed workspace snapshot</span>
-<span class="code-keyword">async function</span> <span class="code-func">autosave</span>(workspace) {
-  <span class="code-keyword">const</span> snapshot = <span class="code-func">LZString</span>.<span class="code-func">compressToUTF16</span>(
-    <span class="code-func">JSON</span>.<span class="code-func">stringify</span>(workspace.<span class="code-attr">files</span>)
-  );
-  <span class="code-keyword">await</span> <span class="code-func">idbPut</span>(<span class="code-string">'snapshots'</span>, {
-    <span class="code-attr">id</span>: <span class="code-string">'autosave'</span>,
-    <span class="code-attr">data</span>: snapshot,
-    <span class="code-attr">savedAt</span>: <span class="code-func">Date</span>.<span class="code-func">now</span>()
-  });
-}
-    </div>
-
-    <h2>Workers beyond Monaco: keeping the main thread free</h2>
-    <p>Monaco's own workers handle tokenization and IntelliSense, but the principle extends to everything else the IDE does. Any task that can block the main thread — validating a large file, computing a diff, serializing a workspace for export — is a candidate for a worker, or for being chunked into small slices of work. The main thread has exactly one job that matters to the user: responding to input and painting the screen. Everything else is a guest.</p>
-    <p>This is also why NitroIDE leans on cheap browser APIs for observation instead of polling. Watching the DOM for changes with a <code>MutationObserver</code>, deferring offscreen work with an <code>IntersectionObserver</code>, and scheduling non-urgent tasks with <code>requestIdleCallback</code> all keep the editor responsive under load. Our <a href="browser-performance-scheduler-observers-memory-guide.html">browser performance guide</a> breaks down these patterns — schedulers, observers, and memory hygiene — with working examples you can adapt to your own projects.</p>
-
-    <h2>What "zero latency" doesn't mean</h2>
-    <p>Honesty matters here, because the phrase invites overreading. Zero network latency does not mean infinite performance: your machine's CPU and RAM are the ceiling, and a project with thousands of files will still take time to parse. It does not mean NitroIDE replaces a backend — there is no server, so there is no Node.js runtime, no database, and no terminal. Frontend code runs locally and instantly; anything that needs a server still needs a server.</p>
-    <p>What it does mean is narrower and, we think, more valuable: for the work a browser can do, nothing stands between your keystroke and the result except your own hardware. No queue, no container scheduler, no billing meter. If you want the full inventory of what the IDE can and cannot do, the <a href="../docs.html">NitroIDE docs</a> keep an up-to-date list.</p>
-
-    <h2>A 30-second experiment you can run yourself</h2>
-    <p>You don't have to take any of this on faith. Open the editor, type something, and watch the preview update. Then open your browser's devtools, switch the network tab to "Offline," and keep working: edit files, switch between them, reload the page. Everything keeps working, because nothing in the loop ever needed the network in the first place. That is the whole architecture, demonstrated in half a minute.</p>
-
-    <!-- PERFECTLY CENTERED CTA BOX -->
-    <div style="background: rgba(187, 154, 247, 0.05); border: 1px solid rgba(187, 154, 247, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Experience Local Execution.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Load the workspace offline. Write code without network latency or paywalled containers.</p>
-      <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none;">Launch the IDE <i class="ph-bold ph-terminal-window"></i></a>
-    </div>
     <!-- Newsletter signup -->
     <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
       <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
@@ -166,9 +130,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="aws-cloud9-alternative-local-compute.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">An Honest Cloud9 Alternative for Offline Coding | NitroIDE</a></li>
-      <li><a href="offline-first-browser-ide-pwa.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Offline-First IDE: Code on an Airplane | NitroIDE</a></li>
-      <li><a href="webassembly-browser-honest-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">WebAssembly in the Browser: What It Can (and Can't) Do</a></li>
+      <li><a href="codebox-engine.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</a></li>
+      <li><a href="measuring-feedback-loop.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End</a></li>
+      <li><a href="preview-sandbox-shared-links.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects</a></li>
       </ul>
     </div>
 

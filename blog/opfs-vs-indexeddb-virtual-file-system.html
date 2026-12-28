@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE</title>
-  <meta name="title" content="OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE">
-  <meta name="description" content="IndexedDB is unencrypted. See how NitroIDE implements a Zero-Trust architecture by encrypting all OPFS file chunks using the Web Crypto API.">
-  <meta name="keywords" content="OPFS encryption, IndexedDB AES-GCM, zero trust local storage web, encrypted file system browser, secure origin private file system, browser IDE security, local storage vulnerability">
+  <title>OPFS vs IndexedDB: Which to Use, With Measured Results</title>
+  <meta name="title" content="OPFS vs IndexedDB: Which to Use, With Measured Results">
+  <meta name="description" content="OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.">
+  <meta name="keywords" content="opfs vs indexeddb, opfs performance, indexeddb performance, origin private file system, localstorage vs indexeddb, browser storage comparison">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html">
-  <meta property="og:title" content="OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE">
-  <meta property="og:description" content="IndexedDB is unencrypted. See how NitroIDE implements a Zero-Trust architecture by encrypting all OPFS file chunks using the Web Crypto API.">
+  <meta property="og:title" content="OPFS vs IndexedDB: Which to Use, With Measured Results">
+  <meta property="og:description" content="OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html">
-  <meta name="twitter:title" content="OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE">
-  <meta name="twitter:description" content="IndexedDB is unencrypted. See how NitroIDE implements a Zero-Trust architecture by encrypting all OPFS file chunks using the Web Crypto API.">
+  <meta name="twitter:title" content="OPFS vs IndexedDB: Which to Use, With Measured Results">
+  <meta name="twitter:description" content="OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE","description":"IndexedDB is unencrypted. See how NitroIDE implements a Zero-Trust architecture by encrypting all OPFS file chunks using the Web Crypto API.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","mainEntityOfPage":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"OPFS vs IndexedDB: Which to Use, With Measured Results","description":"OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","mainEntityOfPage":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"OPFS vs IndexedDB: Zero-Trust AES-GCM Storage | NitroIDE","item":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"OPFS vs IndexedDB: Which to Use, With Measured Results","item":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is OPFS faster than IndexedDB?", "acceptedAnswer": {"@type": "Answer", "text": "Not always. In our test OPFS read a 20 MB file faster, but IndexedDB was faster for many small records and for writing the 20 MB file."}}, {"@type": "Question", "name": "Does OPFS encrypt files?", "acceptedAnswer": {"@type": "Answer", "text": "No. OPFS hides files from other sites, but it does not encrypt them. Encrypt data yourself with Web Crypto if you need that."}}, {"@type": "Question", "name": "Does OPFS work in a sandboxed iframe?", "acceptedAnswer": {"@type": "Answer", "text": "Not if the frame has an opaque origin. navigator.storage.getDirectory() raises a SecurityError there."}}]}
   </script>
 </head>
 <body>
@@ -56,37 +59,95 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">STORAGE ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">OPFS vs IndexedDB: Zero-Trust AES-GCM Storage</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">OPFS vs IndexedDB: Which to Use, With Measured Results.</h1>
     
     <!-- THE ARTICLE CONTENT -->
-    <p>A critical vulnerability of building "Offline-First" web applications is physical access. If you store proprietary source code or environment variables in IndexedDB or the Origin Private File System (OPFS), any user with physical access to the laptop (or a rogue browser extension) can extract those plaintext files directly from the Chrome user profile directory.</p><p>NitroIDE implements a strict <strong>Zero-Trust Storage Architecture</strong>. Before a single byte of your codebase is written to the physical hard drive, it is aggressively encrypted via the Web Crypto API.</p><h2>The Streaming Encryption Pipeline</h2><p>We don't encrypt the entire database at once—that would cause massive memory spikes. Instead, we use the <code>TransformStream</code> API to pipe the file chunks through a rolling AES-GCM cipher before writing them to the OPFS <code>FileSystemSyncAccessHandle</code>.</p><div class="docs-code"><span class="code-comment">// Encrypting file chunks on the fly before saving to OPFS</span><br><span class="code-keyword">const</span> <span class="code-func">saveEncryptedFile</span> = <span class="code-keyword">async</span> (fileHandle, rawBuffer, userKey) =&gt; {<br>&nbsp;&nbsp;<span class="code-comment">// Generate a unique Initialization Vector (IV) for this file</span><br>&nbsp;&nbsp;<span class="code-keyword">const</span> iv = crypto.<span class="code-func">getRandomValues</span>(<span class="code-keyword">new</span> Uint8Array(<span class="code-num">12</span>));<br>&nbsp;&nbsp;<br>&nbsp;&nbsp;<span class="code-comment">// Encrypt the raw AST/Source Code</span><br>&nbsp;&nbsp;<span class="code-keyword">const</span> encryptedBuffer = <span class="code-keyword">await</span> crypto.subtle.<span class="code-func">encrypt</span>(<br>&nbsp;&nbsp;&nbsp;&nbsp;{ <span class="code-attr">name</span>: <span class="code-string">'AES-GCM'</span>, <span class="code-attr">iv</span>: iv },<br>&nbsp;&nbsp;&nbsp;&nbsp;userKey,<br>&nbsp;&nbsp;&nbsp;&nbsp;rawBuffer<br>&nbsp;&nbsp;);<br><br>&nbsp;&nbsp;<span class="code-comment">// Write the IV and the CipherText to the native OPFS handle</span><br>&nbsp;&nbsp;<span class="code-keyword">const</span> accessHandle = <span class="code-keyword">await</span> fileHandle.<span class="code-func">createSyncAccessHandle</span>();<br>&nbsp;&nbsp;accessHandle.<span class="code-func">write</span>(iv);<br>&nbsp;&nbsp;accessHandle.<span class="code-func">write</span>(<span class="code-keyword">new</span> Uint8Array(encryptedBuffer));<br>&nbsp;&nbsp;accessHandle.<span class="code-func">close</span>();<br>};</div><div class="pro-tip" style="border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.05);"><i class="ph-fill ph-hard-drive" style="color: #f59e0b;"></i><div><p><strong>PBKDF2 Key Derivation:</strong> The <code>userKey</code> is never stored in the browser. When you boot NitroIDE, you enter a master password. We run that password through 100,000 iterations of PBKDF2 hashing to derive the AES encryption key. This ensures that even if someone steals your laptop and extracts the raw OPFS binaries, they cannot decrypt the data without your brain.</p></div></div><h2>Enterprise Compliance on the Web</h2><p>This architecture allows NitroIDE to meet strict enterprise compliance standards (like SOC2 or HIPAA) right in the browser. Because the host machine's hard drive only contains cryptographically secure blobs, developers can work on highly sensitive proprietary code on public Wi-Fi or shared machines with total confidence.</p>
+<p><strong>Short answer:</strong> use IndexedDB for records you look up by key, such as notes, drafts and settings. Use the Origin Private File System (OPFS) for large files, or when a worker needs to read and change parts of a file. Use localStorage only for a small amount of text.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article said NitroIDE stores projects in an AES-encrypted OPFS file system behind a master password. That was never true. NitroIDE stores projects as plain text in localStorage. The article has been rewritten around a real measurement.</p>
+<h2>What each one is</h2>
+<div style="overflow-x: auto; margin: 20px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"></th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">localStorage</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">IndexedDB</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">OPFS</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Shape</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Text keys and text values</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Records, with indexes and transactions</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Files and folders</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Works on the main thread</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Yes, and blocks it</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Yes, asynchronously</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Yes, asynchronously. The fastest access is only in workers</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Typical limit</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">About 5 million characters</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A share of free disk space</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A share of free disk space</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Good for</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Theme, small settings</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Documents, queues, cached data</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Media, databases, large binary files</td></tr>
+</tbody>
+</table>
+</div>
+<p>All three belong to one site in one browser. Clearing site data deletes them. None of them encrypts anything for you.</p>
+<h2>What we measured</h2>
+<p>We ran each test five times in Chromium 159 on a four-core Linux machine on 28 December 2026, with a fresh browser profile each time. The figures are medians. Small values were 2 KB of text. OPFS used synchronous access handles inside a worker, with a flush after writing.</p>
+<div style="overflow-x: auto; margin: 20px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Test</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">localStorage</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">IndexedDB</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">OPFS</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Write 200 small values, one at a time</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">2.5 ms</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">61 ms</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">276 ms as 200 files</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Write 200 small values together</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Not applicable</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">13 ms in one transaction</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">85 ms into one file</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Read 200 small values, one at a time</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">0.2 ms</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">50 ms</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">170 ms from 200 files</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Write one 20 MB file</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Too large</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">47 ms</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">80 ms</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Read one 20 MB file</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Too large</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">44 ms</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">25 ms</td></tr>
+</tbody>
+</table>
+</div>
+<p>Three things stand out:</p>
+<ul>
+<li><strong>Batching matters more than the API.</strong> Putting 200 IndexedDB writes in one transaction was nearly five times faster than 200 separate ones.</li>
+<li><strong>OPFS is not automatically faster.</strong> Creating many small files was the slowest result in the table. Reading one large file was the fastest.</li>
+<li><strong>localStorage looks quickest, but it stops the page while it works</strong>, and it ran out at about 5.2 million characters in this test.</li>
+</ul>
+<p>One machine and one browser cannot tell you how your app will behave. Test on the slowest device you care about.</p>
+<h2>A rule for choosing</h2>
+<ol>
+<li>A few settings or one small document: <strong>localStorage</strong>.</li>
+<li>Many records, or anything you search: <strong>IndexedDB</strong>, and group your writes.</li>
+<li>Files over a few megabytes that you edit in place, or SQLite in the browser: <strong>OPFS in a worker</strong>.</li>
+<li>Anything the user cannot afford to lose: also give them a download button.</li>
+</ol>
+<p><a href="https://web.dev/articles/storage-for-the-web">web.dev gives similar advice</a>: OPFS for file-based content, IndexedDB for other data.</p>
+<h2>Code: write and read a file with OPFS</h2>
+<p>This version works on the main thread in current browsers that support <code>createWritable</code>. Safari added it later than Chrome and Firefox, so check support if you need older versions.</p>
+<pre><code>async function saveFile(name, data) {
+  const root = await navigator.storage.getDirectory();
+  const handle = await root.getFileHandle(name, { create: true });
+  const writer = await handle.createWritable();
+  await writer.write(data);
+  await writer.close();
+}
 
-    <h2>OPFS vs IndexedDB: A Quick Primer</h2>
-<p>The storage landscape has two main characters, so a quick comparison is in order. IndexedDB is the browser's general-purpose NoSQL store: great for structured records, queryable, and available everywhere. But it is a database, not a file system — storing a 10,000-file workspace means shredding every file into database records and reassembling them on read, which is slow and awkward. The Origin Private File System (OPFS), by contrast, is a real hierarchical file system private to your site's origin, with directories, file handles, and — crucially — synchronous read/write access from Web Workers.</p>
-<p>That last point is why NitroIDE builds on OPFS. A language server indexing a monorepo needs to hammer thousands of files without round-tripping through async database transactions. OPFS gives it near-native file I/O inside the browser sandbox. IndexedDB still has a role — metadata, settings, and small structured state live there quite happily — but bulk file data belongs on the file system. Our full <a href="browser-storage-offline-apps-opfs-indexeddb-guide.html">browser storage guide for offline apps</a> maps out which data goes where and why.</p>
-<h2>Key Management: Where Your Password Lives</h2>
-<p>Encryption is only as good as key management, and browsers are hostile territory for secrets: anything in localStorage or IndexedDB can be read by any script on the page, and the profile directory on disk is just files. NitroIDE's answer is to never persist the key at all. You enter a master password at boot; it runs through PBKDF2 with 100,000 iterations to derive the AES-GCM key; that key lives only in memory for the session. Close the tab and it is gone — there is simply nothing on disk for an attacker to steal.</p>
-<p>This design has one honest consequence: forget your master password and your data is unrecoverable. There is no "reset password" flow because there is no server holding a copy of your key — that is the entire point of zero-trust. Write the password down somewhere safe, ideally in a password manager, before you encrypt anything you care about.</p>
-<div class="pro-tip" style="border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.05);"><i class="ph-fill ph-hard-drive" style="color: #f59e0b;"></i><div><p><strong>Locking your session:</strong> Because the key exists only in memory, locking your OS or closing the NitroIDE tab effectively re-locks the vault. On a shared machine, closing the tab is the secure logout — no separate "sign out" step to forget.</p></div></div>
-<h2>What Zero-Trust Does Not Protect Against</h2>
-<p>No honest security article skips the limitations, so here they are. Encryption at rest protects files on disk; it does not protect data while you are actively using it. A malicious browser extension with broad permissions, or malware running on the OS itself, can see what you see while the workspace is open. Zero-trust storage raises the bar enormously for the stolen-laptop and shared-machine scenarios, but it is not a substitute for a clean browser profile and basic endpoint hygiene.</p>
-<p>It also does not protect you from yourself. If you paste an API key into a shared workspace or export a project with secrets baked into the config, encryption cannot un-share it. Treat the encrypted vault as a safe, not a shredder: it keeps honest storage honest, but your sharing discipline still matters. For the full offline picture — what keeps working with no network at all — see our <a href="offline-first-browser-ide-pwa.html">offline-first IDE guide</a>.</p>
-<h2>Performance: The Cost of Encrypting Everything</h2>
-<p>The obvious question: does encrypting every file chunk slow the editor down? The honest answer has two parts. First, modern devices handle AES-GCM in hardware, so the cipher itself is rarely the bottleneck — the cost is dominated by I/O and key scheduling, not the math. Second, the streaming design matters more than the algorithm: by piping chunks through <code>TransformStream</code> instead of buffering whole files, NitroIDE keeps memory flat regardless of file size, which is what actually keeps the UI smooth during large saves.</p>
-<p>There is still a real trade-off, and it is key derivation. PBKDF2 with 100,000 iterations is deliberately slow — that slowness is what makes brute-forcing the master password expensive — so expect boot to take a beat longer with encryption enabled. It is a one-time cost per session, paid at unlock, in exchange for every subsequent read and write staying cheap. For most developers the delay is barely noticeable; for the security posture it buys, it is the cheapest part of the system.</p>
-<h2>Encrypted Storage at Team Scale</h2>
-<p>Zero-trust storage composes well with team workflows because the encryption boundary is per-workspace, not per-user. A team migrating a large codebase — the scenario in our <a href="migrate-local-monorepo-browser-based-ide.html">monorepo migration guide</a> — gets the same sparse-checkout and background-indexing behavior, with the added guarantee that the cached files on each developer's machine are ciphertext. A lost laptop becomes an incident report, not a breach notification.</p>
-<p>The practical rollout is simple: enable encrypted storage in settings, choose a strong master password, and let the team know that closing the tab locks the vault. Nothing about the daily workflow changes — editing, building, and sharing work exactly as before. The encryption is infrastructure, invisible until the day it matters, which is precisely when you will be glad it was there from the start.</p>
-
-    <h2>A 60-Second Smoke Test</h2>
-<p>You can verify the whole architecture in under a minute. Open any workspace, enable encrypted storage in settings, and save a file with a distinctive string in it. Then open your browser's profile directory on disk and search for that string — you will find nothing readable, only ciphertext blobs and random-looking IVs. Disable the feature and the files return to plaintext. It is the rare security control you can audit yourself, with no trust required.</p>
+async function readFile(name) {
+  const root = await navigator.storage.getDirectory();
+  const handle = await root.getFileHandle(name);
+  return (await handle.getFile()).text();
+}</code></pre>
+<h2>Code: many writes in one IndexedDB transaction</h2>
+<pre><code>function saveAll(db, items) {
+  return new Promise((resolve, reject) =&gt; {
+    const tx = db.transaction("notes", "readwrite");
+    const store = tx.objectStore("notes");
+    for (const item of items) store.put(item);
+    tx.oncomplete = () =&gt; resolve();
+    tx.onerror = () =&gt; reject(tx.error);
+  });
+}</code></pre>
+<p><strong>These examples will not run in the NitroIDE preview.</strong> The preview is a sandboxed frame with no storage of its own, so localStorage, IndexedDB and OPFS all raise a <code>SecurityError</code> there. Write the code in NitroIDE, then use Export as 1-File and open it from a local web server.</p>
+<h2>What NitroIDE itself uses</h2>
+<p>NitroIDE uses localStorage, unencrypted. Projects are small text files, so the simple option fits. The cost is a hard limit of a few megabytes and no protection from someone who can use your computer. We explain that choice in <a href="localstorage-as-database.html">localStorage is my database</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is OPFS faster than IndexedDB?</h3>
+<p>Not always. In our test OPFS read a 20 MB file faster, but IndexedDB was faster for many small records and for writing the 20 MB file.</p>
+<h3>Does OPFS encrypt files?</h3>
+<p>No. OPFS hides files from other sites, but it does not encrypt them. Encrypt data yourself with Web Crypto if you need that.</p>
+<h3>Does OPFS work in a sandboxed iframe?</h3>
+<p>Not if the frame has an opaque origin. navigator.storage.getDirectory() raises a SecurityError there.</p>
 
     <!-- THE DYNAMIC, PERFECTLY ALIGNED CTA BOX -->
     <div style="background: #f59e0b1A; border: 1px solid #f59e0b4D; border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Lock Down Your Code.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Enable Zero-Trust Storage in the settings and secure your local workspace.</p>
+      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Write your storage code here.</h3>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Draft it in the editor, export one file, and test it on a local server.</p>
       <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none; color: #000; background: #f59e0b;">
         Launch Secure IDE <i class="ph-bold ph-lock-key"></i>
       </a>
@@ -104,9 +165,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
+      <li><a href="localstorage-as-database.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">localStorage Is My Database: Patterns, Limits, Graduation</a></li>
       <li><a href="browser-storage-offline-apps-opfs-indexeddb-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser Storage: OPFS &amp; IndexedDB | NitroIDE</a></li>
-      <li><a href="offline-first-browser-ide-pwa.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Offline-First IDE: Code on an Airplane | NitroIDE</a></li>
-      <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
+      <li><a href="preview-sandbox-shared-links.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects</a></li>
       </ul>
     </div>
 

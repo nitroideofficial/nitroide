@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Visualizing RxJS and Redux State in Real-Time | NitroIDE</title>
-  <meta name="title" content="Visualizing RxJS and Redux State in Real-Time | NitroIDE">
-  <meta name="description" content="Stop console.logging your application state. Learn how NitroIDE integrates deeply with native browser dev tools to visualize complex state streams.">
-  <meta name="keywords" content="RxJS visualizer online, Redux state debugging web, browser IDE dev tools, frontend state management online, debug react state">
+  <title>Watch Redux and RxJS State in the Browser With Nitro.watch</title>
+  <meta name="title" content="Watch Redux and RxJS State in the Browser With Nitro.watch">
+  <meta name="description" content="Two tested examples that show store updates and stream values as live JSON while you type: a Redux-style store and an RxJS stream, plus the real limits.">
+  <meta name="keywords" content="watch redux state, debug rxjs stream, visualize javascript state, nitro.watch, state debugging browser, console.log alternative">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html">
-  <meta property="og:title" content="Visualizing RxJS and Redux State in Real-Time | NitroIDE">
-  <meta property="og:description" content="Stop console.logging your application state. Learn how NitroIDE integrates deeply with native browser dev tools to visualize complex state streams.">
+  <meta property="og:title" content="Watch Redux and RxJS State in the Browser With Nitro.watch">
+  <meta property="og:description" content="Two tested examples that show store updates and stream values as live JSON while you type: a Redux-style store and an RxJS stream, plus the real limits.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html">
-  <meta name="twitter:title" content="Visualizing RxJS and Redux State in Real-Time | NitroIDE">
-  <meta name="twitter:description" content="Stop console.logging your application state. Learn how NitroIDE integrates deeply with native browser dev tools to visualize complex state streams.">
+  <meta name="twitter:title" content="Watch Redux and RxJS State in the Browser With Nitro.watch">
+  <meta name="twitter:description" content="Two tested examples that show store updates and stream values as live JSON while you type: a Redux-style store and an RxJS stream, plus the real limits.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Visualizing RxJS and Redux State in Real-Time | NitroIDE","description":"Stop console.logging your application state. Learn how NitroIDE integrates deeply with native browser dev tools to visualize complex state streams.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html","mainEntityOfPage":"https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Watch Redux and RxJS State in the Browser With Nitro.watch","description":"Two tested examples that show store updates and stream values as live JSON while you type: a Redux-style store and an RxJS stream, plus the real limits.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html","mainEntityOfPage":"https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Visualizing RxJS and Redux State in Real-Time | NitroIDE","item":"https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Watch Redux and RxJS State in the Browser With Nitro.watch","item":"https://nitroide.com/blog/rxjs-redux-state-visualization-ide.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE support Redux DevTools?", "acceptedAnswer": {"@type": "Answer", "text": "No. Use Nitro.watch for small examples, and Redux DevTools in your own app for anything larger."}}, {"@type": "Question", "name": "Can I use RxJS in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Load its browser build from a CDN with a script tag. It needs a connection."}}]}
   </script>
 </head>
 <body>
@@ -56,61 +59,75 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">UI PERFORMANCE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Visualizing Complex State in Real-Time.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Watch Redux and RxJS State While You Type.</h1>
     
     <!-- THE ARTICLE CONTENT -->
-    <p>Managing state in a modern frontend application is incredibly complex. Whether you are dispatching actions in Redux or piping data through an RxJS observable stream, relying on <code>console.log()</code> to track your application's state changes is a recipe for a headache.</p>
-    
-    <h2>Bypassing Sandboxed Iframes</h2>
-    <p>The problem with traditional online code editors like CodePen or JSFiddle is that they execute your code inside heavily sandboxed, cross-origin iframes. This completely breaks your browser's native developer tools. You cannot connect the Redux DevTools extension to an isolated iframe.</p>
-    <p>NitroIDE fixes this by executing your preview inside a transparent, same-origin context when authorized. This allows your local Chrome/Edge extensions to hook directly into the IDE's execution window.</p>
+<p><strong>Short answer:</strong> NitroIDE has one built-in tool for this, <code>Nitro.watch(name, value)</code>. It shows a value as live JSON in the State tab. It is useful for small stores and streams. It is not Redux DevTools, and it has no time travel.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article said NitroIDE connected to the Redux DevTools extension, drew RxJS diagrams and offered time-travel debugging. It does none of these. The article has been rewritten with examples we ran.</p>
+<h2>Example 1: a Redux-style store</h2>
+<p>This is the core of Redux in a few lines, with no library to load. Put a button in the HTML pane:</p>
+<pre><code>&lt;button id="add"&gt;Add item&lt;/button&gt;</code></pre>
+<p>Put this in the JavaScript pane:</p>
+<pre><code>function createStore(reducer, state) {
+  const listeners = [];
+  return {
+    getState: () =&gt; state,
+    dispatch(action) {
+      state = reducer(state, action);
+      listeners.forEach((fn) =&gt; fn(action));
+    },
+    subscribe: (fn) =&gt; listeners.push(fn),
+  };
+}
 
-    <div class="docs-code"><span class="code-comment">// Connecting Redux to browser extensions natively in NitroIDE</span><br><span class="code-keyword">import</span> { configureStore } <span class="code-keyword">from</span> <span class="code-string">'@reduxjs/toolkit'</span>;<br><span class="code-keyword">import</span> rootReducer <span class="code-keyword">from</span> <span class="code-string">'./reducers'</span>;<br><br><span class="code-keyword">const</span> store = <span class="code-func">configureStore</span>({<br>&nbsp;&nbsp;<span class="code-attr">reducer</span>: rootReducer,<br>&nbsp;&nbsp;<span class="code-comment">// Redux DevTools will automatically detect the store</span><br>&nbsp;&nbsp;<span class="code-comment">// exactly as it does on your local localhost setup.</span><br>&nbsp;&nbsp;<span class="code-attr">devTools</span>: process.env.NODE_ENV !== <span class="code-string">'production'</span>,<br>});<br><br><span class="code-keyword">export</span> <span class="code-keyword">default</span> store;</div>
+const store = createStore((state, action) =&gt; {
+  if (action.type === 'cart/add') return { ...state, items: state.items + 1 };
+  return state;
+}, { items: 0 });
 
-    <div class="pro-tip" style="border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.05);"><i class="ph-fill ph-bug" style="color: #8b5cf6;"></i><div><p><strong>Integrated State Visualizer:</strong> Even if you don't have browser extensions installed, NitroIDE features a built-in "State" tab in the bottom terminal panel. You can pass any object to <code>window.Nitro.watch('MyState', object)</code>, and we will render a real-time, collapsible JSON tree visualization directly in your workspace.</p></div></div>
+const history = [];
+store.subscribe((action) =&gt; {
+  history.push({ action: action.type, state: store.getState() });
+  Nitro.watch('store', store.getState());
+  Nitro.watch('last 5 actions', history.slice(-5));
+});
 
-    <h2>Time-Travel Debugging</h2>
-    <p>Because the React/Redux environment runs natively on your machine via WebAssembly, there is zero network latency between a state dispatch and the UI update. You can drag the Redux time-travel slider and watch your DOM perfectly re-render previous states instantly.</p>
+document.getElementById('add')
+  .addEventListener('click', () =&gt; store.dispatch({ type: 'cart/add' }));
+store.dispatch({ type: 'init' });</code></pre>
+<p>Open the <strong>State</strong> tab and click the button twice. <code>store</code> shows <code>items: 2</code>, and <code>last 5 actions</code> lists <code>init</code> followed by two <code>cart/add</code> entries, each with the state it produced. That short list answers the usual question: which action changed this?</p>
+<p>The same subscriber works with the real Redux library, because <code>subscribe</code> and <code>getState</code> behave the same way. Redux does not pass the action to subscribers, so log actions from a small middleware instead.</p>
+<h2>Example 2: an RxJS stream</h2>
+<p>RxJS publishes a browser build, so it loads from a CDN. Put this in the HTML pane:</p>
+<pre><code>&lt;input id="q" placeholder="Type here"&gt;
+&lt;script src="https://unpkg.com/rxjs@7/dist/bundles/rxjs.umd.min.js"&gt;&lt;/script&gt;</code></pre>
+<p>And this in the JavaScript pane:</p>
+<pre><code>const { fromEvent, map, debounceTime, tap } = rxjs;
 
-    <h2>Taming RxJS Streams Without console.log</h2>
-    <p>Observables are invisible by design. Values flow through pipes, subscriptions come and go, and the only evidence anything happened is a side effect somewhere downstream. The usual debugging response — a <code>tap(console.log)</code> in the middle of the pipe — produces a scrolling wall of text with no sense of timing, no stream identity, and no way to see what you <em>didn't</em> get: the completion that never fired, the error that was swallowed two operators up.</p>
-    <p>Piping the stream into the State visualizer changes the shape of the problem. Instead of reading a log, you watch a live, collapsible tree of the latest emission, with each new value appended to a short history. Completions and errors surface as distinct, timestamped events rather than silence:</p>
+fromEvent(document.getElementById('q'), 'input').pipe(
+  map((event) =&gt; event.target.value),
+  tap((value) =&gt; Nitro.watch('typed', value)),
+  debounceTime(300),
+  tap((value) =&gt; Nitro.watch('after debounce', value)),
+).subscribe();</code></pre>
+<p>Type quickly in the box. <code>typed</code> changes with every key, and <code>after debounce</code> waits until you pause. Putting one <code>tap</code> before an operator and one after it shows you what that operator does.</p>
+<h2>Limits</h2>
+<ul>
+<li><strong>Values are copied as JSON.</strong> Functions, DOM elements and circular objects do not survive.</li>
+<li><strong>You see the latest value only</strong>, unless you keep your own history as above.</li>
+<li><strong>The preview restarts when you edit HTML or JavaScript</strong>, so state resets. CSS edits keep it.</li>
+<li><strong>No Redux DevTools.</strong> The preview is an isolated frame, and NitroIDE does not connect to the extension.</li>
+<li><strong><code>Nitro</code> exists only in the preview.</strong> Remove these calls, or guard them with <code>window.Nitro?.watch(...)</code>, before you publish.</li>
+</ul>
+<p>For a large store or a long session, use Redux DevTools in your real app. The <a href="state-watcher.html">Nitro.watch article</a> explains how the State tab works.</p>
+<h2>Frequently asked questions</h2>
+<h3>Does NitroIDE support Redux DevTools?</h3>
+<p>No. Use Nitro.watch for small examples, and Redux DevTools in your own app for anything larger.</p>
+<h3>Can I use RxJS in NitroIDE?</h3>
+<p>Yes. Load its browser build from a CDN with a script tag. It needs a connection.</p>
 
-    <div class="docs-code"><span class="code-comment">// Pipe any stream into the built-in State visualizer</span><br><span class="code-keyword">const</span> { BehaviorSubject } = rxjs;<br><span class="code-keyword">const</span> { debounceTime, switchMap } = rxjs.operators;<br><br><span class="code-keyword">const</span> search$ = <span class="code-keyword">new</span> <span class="code-func">BehaviorSubject</span>(<span class="code-string">''</span>);<br><span class="code-keyword">const</span> results$ = search$.<span class="code-func">pipe</span>(<br>&nbsp;&nbsp;<span class="code-func">debounceTime</span>(<span class="code-num">300</span>),<br>&nbsp;&nbsp;<span class="code-func">switchMap</span>(<span class="code-func">q</span> =&gt; <span class="code-func">fetchResults</span>(q)) <span class="code-comment">// your async lookup</span><br>);<br><br>window.Nitro.<span class="code-func">watch</span>(<span class="code-string">'searchResults'</span>, results$);<br><span class="code-comment">// The State tab now shows every emission, completion, and error — live.</span></div>
-
-    <p>This is particularly revealing for cancellation semantics. A <code>switchMap</code> that drops an in-flight request when a new keystroke arrives looks identical to a <code>mergeMap</code> in a console log — both eventually print results. In the visualizer, the cancelled inner stream's completion event is visible, so you can confirm at a glance that the old request was actually torn down and not just ignored. Race conditions stop being a theory and become something you can see.</p>
-
-    <h2>Redux: Following an Action From Dispatch to Render</h2>
-    <p>Redux's data flow is a straight line — dispatch an action, run it through reducers, produce new state, notify subscribers, re-render — but in practice the line gets hard to follow once thunks, selectors, and middleware enter the picture. The DevTools extension lays the line out flat: every dispatched action appears in a list, each with the exact state diff it produced, and clicking any entry re-renders the UI at that point in history.</p>
-    <p>A slice written with Redux Toolkit needs no special instrumentation to participate. Standard actions, standard reducers — the tooling hooks in through the store enhancer:</p>
-
-    <div class="docs-code"><span class="code-comment">// Every action below becomes a time-travel checkpoint</span><br><span class="code-keyword">const</span> cartSlice = <span class="code-func">createSlice</span>({<br>&nbsp;&nbsp;<span class="code-attr">name</span>: <span class="code-string">'cart'</span>,<br>&nbsp;&nbsp;<span class="code-attr">initialState</span>: { <span class="code-attr">items</span>: [], <span class="code-attr">status</span>: <span class="code-string">'idle'</span> },<br>&nbsp;&nbsp;<span class="code-attr">reducers</span>: {<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-func">addItem</span>(state, action) { state.items.<span class="code-func">push</span>(action.payload); },<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-func">removeItem</span>(state, action) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;state.items = state.items.<span class="code-func">filter</span>(<span class="code-func">i</span> =&gt; i.id !== action.payload);<br>&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;}<br>});</div>
-
-    <p>Dispatch <code>addItem</code> twice and remove one, and the action list tells the whole story: payloads, resulting diffs, and the final state, each independently inspectable. When a selector returns stale data or a component doesn't re-render, the answer is usually visible in the diff — the state updated but the reference didn't change, or the action never fired at all. If you're setting up the React side of this from scratch, our <a href="how-to-use-react-without-npm.html" style="color: #00e5ff; text-decoration: none;">guide to running React without npm</a> gets the workspace going with no build step, and the <a href="prototype-react-vue-typescript-browser-cdn-guide.html" style="color: #00e5ff; text-decoration: none;">no-build prototyping guide</a> covers the same pattern for Vue and TypeScript.</p>
-
-    <h2>Debugging Async State: Thunks, Effects, and Race Conditions</h2>
-    <p>Synchronous state is easy; async state is where applications actually break. A thunk dispatches <code>pending</code>, awaits a network call, then dispatches <code>fulfilled</code> or <code>rejected</code> — three actions for one logical operation, interleaved with everything else the app is doing. When two requests overlap, the responses can land out of order, and the UI ends up showing data from the request the user already abandoned.</p>
-    <p>Time-travel is the antidote. Replay the action sequence and watch the exact moment the stale response overwrote the fresh one; the fix — ignoring outdated responses via request IDs, or cancelling with an AbortController — becomes obvious once you've seen the failure frame by frame. The same replay technique works for RxJS effects: step through the emissions and confirm that each cancellation actually cancelled.</p>
-    <p>A practical habit: keep your async state shape explicit. A <code>status</code> field (<code>idle</code> / <code>loading</code> / <code>succeeded</code> / <code>failed</code>) plus a <code>lastRequestId</code> turns "the UI shows wrong data" from a mystery into a checklist — the visualizer shows you the status transitions directly, and a <code>succeeded</code> with a stale request ID names the bug.</p>
-
-    <h2>A Debugging Workflow That Scales</h2>
-    <p>Visualization is a tool, not a lifestyle — a few habits keep it useful as the app grows. Name your watches after the domain concept (<code>cart</code>, <code>searchResults</code>), not the variable. Watch sparingly: a handful of meaningful streams beats a dashboard of everything, because signal drowns in noise past a certain point. Combine watches with real breakpoints for the hard cases — the visualizer shows you <em>what</em> happened, the debugger shows you <em>why</em>.</p>
-    <p>And when you've isolated a bug, capture it. A share link to the workspace reproduces the exact state for whoever picks it up next — no "works on my machine," no stale screenshots. Open a fresh <a href="../tools/codebox.html" style="color: #00e5ff; text-decoration: none;">codebox workspace</a>, wire up the failing stream or slice, and hand your teammate a running reproduction instead of a description of one.</p>
-
-    <h2>When Visualization Isn't Enough</h2>
-    <p>Watches and time-travel cover the <em>what</em>, but some bugs need the <em>why</em> — and for that, the fundamentals still apply. A breakpoint inside a reducer or an operator shows you the exact values at the decision point; the network tab settles arguments about what the server actually returned versus what the thunk claimed. The visualizer tells you which action corrupted the state; the debugger tells you which line did it.</p>
-    <p>The two approaches compose rather than compete. Reproduce with the visualizer, isolate with a breakpoint, then verify the fix by replaying the same action sequence and watching the state land where it should. State bugs feel mysterious right up until you can see them — and then they're just bugs, with fixes.</p>
-
-    <!-- THE DYNAMIC CTA BOX -->
-    <div style="background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Debug with Clarity.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Launch a React workspace and connect your DevTools instantly.</p>
-      <a href="../tools/codebox.html?env=react" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none; color: #fff; background: #8b5cf6;">
-        Launch React IDE <i class="ph-bold ph-bug"></i>
-      </a>
-    </div>
     <!-- Newsletter signup -->
     <div class="newsletter-block" style="max-width: 640px; margin: 40px auto 0; padding: 24px; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.02); text-align: center;">
       <p style="margin: 0 0 4px; font-weight: 600; font-size: 16px;">Get new articles in your inbox</p>
@@ -124,9 +141,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="how-to-use-react-without-npm.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Build React Apps Without npm | Browser AST Transpilation</a></li>
-      <li><a href="prototype-react-vue-typescript-browser-cdn-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Prototype React, Vue &amp; TypeScript — No Build Step | NitroIDE</a></li>
-      <li><a href="web-workers-multithreading-browser-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Web Workers &amp; Multithreading: A Practical Guide | NitroIDE</a></li>
+      <li><a href="state-watcher.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Nitro.watch(): A Live State Panel for My Browser IDE</a></li>
+      <li><a href="console-panel-sandboxed-iframe.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Building a Console Panel That Talks to a Sandboxed Iframe</a></li>
+      <li><a href="how-to-use-react-without-npm.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Use React Without npm: React 18 and React 19 Examples</a></li>
       </ul>
     </div>
 

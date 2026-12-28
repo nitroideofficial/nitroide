@@ -2,7 +2,7 @@
   {
     "t": "Embeds: Putting a Live NitroIDE Playground Inside Your Docs",
     "u": "/blog/embeds-live-playground-in-docs.html",
-    "d": "Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only playground inside your docs — editor and preview only, one-click escape hatch.",
+    "d": "Embeds: one iframe parameter turns a NitroIDE share link into a live, read-only preview inside your docs, with a link that opens the code.",
     "c": "Blog"
   },
   {
@@ -42,9 +42,9 @@
     "c": "Blog"
   },
   {
-    "t": "How NitroIDE Renders Code Instantly: srcdoc + postMessage",
+    "t": "Live Preview Without a Server: srcdoc + postMessage",
     "u": "/blog/0ms-preview-srcdoc-postmessage-no-bundler.html",
-    "d": "NitroIDE's preview renders with near-zero latency: one sandboxed iframe, srcdoc rendering, an anti-flicker swap, and postMessage updates. Honest tradeoffs.",
+    "d": "How NitroIDE updates a live preview inside one browser tab with srcdoc and postMessage: the sandbox, the double buffer, the timing and the trade-offs.",
     "c": "Blog"
   },
   {
@@ -54,19 +54,19 @@
     "c": "Blog"
   },
   {
-    "t": "NitroIDE AI Pair Programmer: Bring Your Own Key",
+    "t": "AI Code Editor With Your Own API Key: Setup and Privacy",
     "u": "/blog/ai-pair-programmer-byok.html",
-    "d": "NitroIDE's AI pair programmer: bring-your-own-key privacy, surgical find/replace edits with diff previews, and trust controls that refuse ambiguous changes.",
+    "d": "Use AI in a browser code editor with your own Groq, Gemini, OpenRouter, OpenAI or SambaNova key. Setup steps, what is sent, and how edits are reviewed.",
     "c": "Blog"
   },
   {
-    "t": "Real-Time Auto-Formatting via AST Manipulation",
+    "t": "How to Format Code in the Browser: Monaco, Prettier and ASTs",
     "u": "/blog/ast-manipulation-auto-formatting-babel.html",
-    "d": "Stop using regex formatters. Discover how NitroIDE uses Babel to parse, manipulate, and reconstruct Abstract Syntax Trees for flawless code formatting.",
+    "d": "What the Format Code command in NitroIDE really does, how formatters use a syntax tree, and a tested way to run Prettier in the browser with no build step.",
     "c": "Blog"
   },
   {
-    "t": "An Honest Cloud9 Alternative for Offline Coding",
+    "t": "An Honest Cloud9 Alternative for Offline Coding | NitroIDE",
     "u": "/blog/aws-cloud9-alternative-local-compute.html",
     "d": "An honest Cloud9 alternative for frontend work: where a browser IDE replaces EC2-backed dev (Chromebooks, offline) and where it can't (backends, terminals).",
     "c": "Blog"
@@ -74,19 +74,19 @@
   {
     "t": "Code Editor for iPad Pro: Frontend Coding on iOS",
     "u": "/blog/best-code-editor-ipad-pro-m4-browser-ide.html",
-    "d": "Unlock your M-Series iPad. NitroIDE brings frontend coding — HTML, CSS, JavaScript, live preview — to Safari. No install, no server, no terminal needed.",
+    "d": "Writing HTML, CSS and JavaScript in Safari on an iPad: what NitroIDE can do there, which keyboard limits to expect, and when a native app is better.",
     "c": "Blog"
   },
   {
-    "t": "Free Online IDE for Students and Bootcamps (2026)",
+    "t": "Free Online IDE for Students and Bootcamps (2026) | NitroIDE",
     "u": "/blog/best-free-online-ide-students-bootcamps.html",
-    "d": "Don't get trapped in premium subscriptions. Learn why NitroIDE's decentralized architecture makes it the most powerful free online IDE for students.",
+    "d": "A free browser editor for HTML, CSS and JavaScript classes: no accounts, works offline after one visit. What it does, what it cannot do, and backup tips.",
     "c": "Blog"
   },
   {
-    "t": "6 Best Free Online IDEs in 2026, and When to Use Each",
+    "t": "6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE",
     "u": "/blog/best-online-ide-free-2026-comparison.html",
-    "d": "Replit, CodeSandbox, StackBlitz, Codespaces, CodePen and NitroIDE compared: who needs an account, what runs offline, and which one fits your project.",
+    "d": "Six free online IDEs compared: Replit, CodeSandbox, StackBlitz, Codespaces, CodePen and NitroIDE. What is free, what needs an account and what works offline.",
     "c": "Blog"
   },
   {
@@ -114,13 +114,13 @@
     "c": "Blog"
   },
   {
-    "t": "Browser Storage: OPFS & IndexedDB",
+    "t": "Browser Storage: OPFS & IndexedDB | NitroIDE",
     "u": "/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html",
     "d": "OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.",
     "c": "Blog"
   },
   {
-    "t": "Canvas & Web Audio: Creative Coding Guide",
+    "t": "Canvas & Web Audio: Creative Coding Guide | NitroIDE",
     "u": "/blog/canvas-webaudio-creative-coding-guide.html",
     "d": "Canvas 2D, Web Audio synthesis, AudioWorklet sample-accurate timing, and UI sonification — hands-on creative coding with runnable browser examples.",
     "c": "Blog"
@@ -138,9 +138,9 @@
     "c": "Blog"
   },
   {
-    "t": "Digital Nomad Coding Setup: 100% Offline Browser IDE",
+    "t": "Coding While Travelling: A Light, Offline-Friendly Setup",
     "u": "/blog/digital-nomad-coding-offline-browser-ide.html",
-    "d": "Don't let spotty Wi-Fi ruin your productivity. Learn how NitroIDE allows digital nomads to write, compile, and test full-stack apps completely offline.",
+    "d": "How to keep working on front-end projects while travelling: moving projects between computers, coping with poor Wi-Fi, and what to back up and when.",
     "c": "Blog"
   },
   {
@@ -150,15 +150,15 @@
     "c": "Blog"
   },
   {
-    "t": "Build React Apps Without npm",
+    "t": "How to Use React Without npm: React 18 and React 19 Examples",
     "u": "/blog/how-to-use-react-without-npm.html",
-    "d": "Bypass the Node.js event loop. Learn how to leverage client-side AST transpilation to execute raw React JSX directly in the V8 engine using NitroIDE.",
+    "d": "Run React in a browser with no npm, Node.js or build step. Tested examples for React 18 with JSX and React 19 with an import map, plus common errors.",
     "c": "Blog"
   },
   {
-    "t": "The Most Advanced HTML, CSS, & JS Online Editor in 2026",
+    "t": "How to Choose an Online HTML, CSS and JS Editor",
     "u": "/blog/html-css-js-online-editor-playground.html",
-    "d": "Move beyond basic playgrounds. NitroIDE is a professional frontend web IDE with real-time preview, Tailwind JIT, and instant auto-completion.",
+    "d": "Seven things to check before you pick an online HTML, CSS and JavaScript editor, with a two-minute test for each and an honest account of where NitroIDE fits.",
     "c": "Blog"
   },
   {
@@ -168,9 +168,9 @@
     "c": "Blog"
   },
   {
-    "t": "Migrate Your Monorepo to a Browser Workspace",
+    "t": "Monorepos in a Browser Editor: What Works and What Does Not",
     "u": "/blog/migrate-local-monorepo-browser-based-ide.html",
-    "d": "Most web IDEs crash when loading massive codebases. Learn how NitroIDE handles 50-package Turborepos with background indexing and zero UI lag.",
+    "d": "NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.",
     "c": "Blog"
   },
   {
@@ -192,15 +192,15 @@
     "c": "Blog"
   },
   {
-    "t": "Offline-First IDE: Code on an Airplane",
+    "t": "Coding on a Plane: Offline HTML, CSS and JavaScript Checklist",
     "u": "/blog/offline-first-browser-ide-pwa.html",
-    "d": "Cloud IDEs freeze without Wi-Fi. Learn how NitroIDE's PWA architecture and OPFS storage provide a flawless, 100% offline coding experience.",
+    "d": "A short checklist for coding offline in a browser: what to open before you leave, what still works without Wi-Fi, what stops working, and how to test it.",
     "c": "Blog"
   },
   {
-    "t": "OPFS vs IndexedDB: Zero-Trust AES-GCM Storage",
+    "t": "OPFS vs IndexedDB: Which to Use, With Measured Results",
     "u": "/blog/opfs-vs-indexeddb-virtual-file-system.html",
-    "d": "IndexedDB is unencrypted. See how NitroIDE implements a Zero-Trust architecture by encrypting all OPFS file chunks using the Web Crypto API.",
+    "d": "OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.",
     "c": "Blog"
   },
   {
@@ -210,15 +210,15 @@
     "c": "Blog"
   },
   {
-    "t": "Prototype React, Vue & TypeScript",
+    "t": "Prototype React, Vue & TypeScript — No Build Step | NitroIDE",
     "u": "/blog/prototype-react-vue-typescript-browser-cdn-guide.html",
     "d": "Prototype React, Vue, and TypeScript in the browser with zero build step — import maps, esm.sh, in-browser transpile, and an honest comparison with cloud IDEs.",
     "c": "Blog"
   },
   {
-    "t": "Visualizing RxJS and Redux State in Real-Time",
+    "t": "Watch Redux and RxJS State in the Browser With Nitro.watch",
     "u": "/blog/rxjs-redux-state-visualization-ide.html",
-    "d": "Stop console.logging your application state. Learn how NitroIDE integrates deeply with native browser dev tools to visualize complex state streams.",
+    "d": "Two tested examples that show store updates and stream values as live JSON while you type: a Redux-style store and an RxJS stream, plus the real limits.",
     "c": "Blog"
   },
   {
@@ -228,9 +228,9 @@
     "c": "Blog"
   },
   {
-    "t": "JIT Tailwind CSS Compilation in the Browser",
+    "t": "Tailwind CSS Without Node or PostCSS: Browser Build Guide",
     "u": "/blog/tailwind-css-in-browser-no-postcss.html",
-    "d": "Discover how to inject Tailwind CSS utility classes directly into the browser's CSSOM without PostCSS or configuration files.",
+    "d": "Use Tailwind CSS in a browser with no Node.js or PostCSS. Tested examples for Tailwind 3 and 4, custom colours, offline use and moving to production.",
     "c": "Blog"
   },
   {
@@ -240,13 +240,13 @@
     "c": "Blog"
   },
   {
-    "t": "Vim & Emacs in the Browser: The Power User's Editor",
+    "t": "Vim and Emacs Keys in a Browser Editor: What Works",
     "u": "/blog/vim-emacs-online-editor-keybindings.html",
-    "d": "Web IDEs usually break keyboard shortcuts. See how NitroIDE provides true Vim and Emacs emulation, giving power users desktop-grade keyboard control.",
+    "d": "NitroIDE has no Vim or Emacs mode. Here is why modal keys are hard in a browser tab, which editors offer them, and the Monaco shortcuts that come closest.",
     "c": "Blog"
   },
   {
-    "t": "Web Workers & Multithreading: A Practical Guide",
+    "t": "Web Workers & Multithreading: A Practical Guide | NitroIDE",
     "u": "/blog/web-workers-multithreading-browser-guide.html",
     "d": "SharedArrayBuffer, transferables, OffscreenCanvas and Atomics — move heavy work off the main thread with real, runnable examples.",
     "c": "Blog"
@@ -258,9 +258,9 @@
     "c": "Blog"
   },
   {
-    "t": "Zero-Latency Browser IDE Architecture",
+    "t": "Browser IDE Architecture: How NitroIDE Runs Without a Server",
     "u": "/blog/zero-latency-local-browser-ide-architecture.html",
-    "d": "Discover how NitroIDE utilizes HTML5 srcdoc, IndexedDB blobs, and Monaco Web Workers to build an offline-capable, zero-latency IDE.",
+    "d": "How a browser IDE edits, previews and saves code with no server in the loop: Monaco, a sandboxed iframe, postMessage, localStorage and a service worker.",
     "c": "Blog"
   },
   {
@@ -306,9 +306,9 @@
     "c": "Page"
   },
   {
-    "t": "Code on Chromebook",
+    "t": "Code on Chromebook | Free Browser IDE (No Linux Required)",
     "u": "/landing/chromebook-code-editor-free.html",
-    "d": "The best free code editor for school Chromebooks. No Linux container needed. Write HTML, CSS, and JS natively in your browser with near-instant.",
+    "d": "Write HTML, CSS and JavaScript on a Chromebook, in Chrome, with no Linux setup and no account. Works offline after one visit. Test it on school devices.",
     "c": "Guide"
   },
   {
@@ -318,43 +318,43 @@
     "c": "Guide"
   },
   {
-    "t": "CodePen vs CodeSandbox (2026)",
+    "t": "CodePen vs CodeSandbox (2026) | Honest Comparison",
     "u": "/landing/codepen-vs-codesandbox.html",
     "d": "CodePen vs CodeSandbox compared for 2026: pricing, free-tier limits, playground vs cloud IDE — and where NitroIDE fits as a private, no-signup alternative.",
     "c": "Guide"
   },
   {
-    "t": "Lightweight CodeSandbox Alternative",
+    "t": "Lightweight CodeSandbox Alternative | Free IDE (2026)",
     "u": "/landing/codesandbox-lightweight-alternative.html",
     "d": "A lightweight CodeSandbox alternative for front-end work: no containers, no account, React and Tailwind starters. See when to use each one.",
     "c": "Guide"
   },
   {
-    "t": "CodeSandbox vs NitroIDE (2026)",
+    "t": "CodeSandbox vs NitroIDE (2026) | Free Alternative Compared",
     "u": "/landing/codesandbox-vs-nitroide.html",
-    "d": "CodeSandbox vs NitroIDE compared: free-tier limits, speed, privacy, offline support. A near-instant IDE with Monaco that opens straight into the workspace.",
+    "d": "CodeSandbox vs NitroIDE: npm projects and cloud machines against a free, no-account editor for plain HTML, CSS and JavaScript. See which fits your project.",
     "c": "Guide"
   },
   {
-    "t": "Export HTML, CSS & JS to ZIP",
+    "t": "Export HTML, CSS & JS to ZIP | Free Code Bundler",
     "u": "/landing/export-code-to-zip.html",
-    "d": "Write your frontend project online and instantly bundle it into a production-ready ZIP file or single HTML document. Free, and it runs in your browser.",
+    "d": "Combine HTML, CSS and JavaScript into one file, or download a website ZIP. Free, no account, and the files are built in your browser.",
     "c": "Guide"
   },
   {
-    "t": "HTML, CSS & JS Editor",
+    "t": "HTML Sandbox | Free HTML, CSS & JS Editor with Live Preview",
     "u": "/landing/html-css-js-editor.html",
     "d": "Free HTML sandbox and online editor for HTML, CSS and JavaScript: live preview, console and Emmet. No sign-up. Export a ZIP or share a link.",
     "c": "Guide"
   },
   {
-    "t": "JSFiddle Alternative with Monaco Editor",
+    "t": "JSFiddle Alternative with Monaco Editor | NitroIDE",
     "u": "/landing/jsfiddle-alternative.html",
     "d": "A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.",
     "c": "Guide"
   },
   {
-    "t": "Best Low RAM Code Editor",
+    "t": "Best Low RAM Code Editor | Free Browser IDE (2026)",
     "u": "/landing/low-ram-code-editor.html",
     "d": "A free code editor for 4 GB laptops. NitroIDE runs in one browser tab with no desktop app to install. See measured memory use and tips.",
     "c": "Guide"
@@ -366,69 +366,69 @@
     "c": "Guide"
   },
   {
-    "t": "Free Offline HTML Editor",
+    "t": "Free Offline HTML Editor | Code Without Wi-Fi",
     "u": "/landing/offline-html-editor.html",
     "d": "A free offline HTML editor. Open NitroIDE once, then write, preview and save HTML, CSS and JavaScript without a connection. No account needed.",
     "c": "Guide"
   },
   {
-    "t": "Secure Private Code Editor",
+    "t": "Secure Private Code Editor | No Code Telemetry",
     "u": "/landing/private-code-editor-no-tracking.html",
     "d": "A private code editor in your browser: no account, no code uploads and no code telemetry. See exactly what the site does and does not load.",
     "c": "Guide"
   },
   {
-    "t": "React Online Playground",
+    "t": "React Online Playground | Browser IDE (No npm required)",
     "u": "/landing/react-online-playground.html",
-    "d": "Prototype React applications instantly with our built-in CDN injector. Zero configuration, zero servers, full client-side JSX execution in your browser.",
+    "d": "Write React 18 and JSX in your browser with a live preview. No npm and no build step. React loads from a CDN. Suitable for learning and small prototypes.",
     "c": "Guide"
   },
   {
-    "t": "Free Replit Alternative (2026)",
+    "t": "Free Replit Alternative (2026) | NitroIDE",
     "u": "/landing/replit-alternative-free.html",
-    "d": "Looking for a free Replit alternative? NitroIDE is a near-instant browser IDE with the Monaco editor — open the tab and code, works offline.",
+    "d": "A free alternative to Replit for plain HTML, CSS and JavaScript only. No account, and it works offline. It does not run Python, Node.js or databases.",
     "c": "Guide"
   },
   {
     "t": "Responsive Design Tester: Check Media Queries Online",
     "u": "/landing/responsive-design-tester.html",
-    "d": "Instantly test mobile, tablet, and desktop CSS breakpoints with our near-instant responsive design simulator. No deployment required.",
+    "d": "Check HTML and CSS at desktop, tablet (768px) and mobile (375px) widths while you edit. A free live preview for your own code, not for live website addresses.",
     "c": "Guide"
   },
   {
-    "t": "Run React in Browser",
+    "t": "Run React in Browser | No Install Required (2026)",
     "u": "/landing/run-react-in-browser-no-install.html",
     "d": "Run React in the browser with no npm or install. Write JSX with React 18 and Babel already loaded, see it render, then export a working page.",
     "c": "Guide"
   },
   {
-    "t": "Lightweight StackBlitz Alternative",
+    "t": "Lightweight StackBlitz Alternative | NitroIDE",
     "u": "/landing/stackblitz-lightweight-alternative.html",
-    "d": "A lightweight StackBlitz alternative for frontend work: instant load, Monaco editor, offline support — no signup and no heavy containers.",
+    "d": "A small StackBlitz alternative for plain HTML, CSS and JavaScript. No account, no Node.js and offline use. If you need npm, stay with StackBlitz.",
     "c": "Guide"
   },
   {
-    "t": "Tailwind CSS Online Editor & Playground",
+    "t": "Tailwind CSS Online Editor & Playground | Free",
     "u": "/landing/tailwind-online-editor.html",
-    "d": "Prototype Tailwind CSS designs instantly in your browser. Our near-instant editor features a live preview and pre-injected CDN. No setup required.",
+    "d": "Try Tailwind CSS 3.4 classes in your browser with a live preview. No npm, no config file and no account. Works offline after your first visit.",
     "c": "Guide"
   },
   {
-    "t": "Test Tailwind CSS Online",
+    "t": "Test Tailwind CSS Online | Free Browser Playground",
     "u": "/landing/test-tailwind-css-online.html",
     "d": "Test Tailwind CSS online with no config. Type utility classes, see the result, and check phone, tablet and desktop widths. Free, no account.",
     "c": "Guide"
   },
   {
-    "t": "Vanilla JavaScript Sandbox",
+    "t": "Vanilla JavaScript Sandbox | Free Online Compiler",
     "u": "/landing/vanilla-javascript-sandbox.html",
-    "d": "A blazing-fast, client-side sandbox for Vanilla JS. Test ES6 functions, algorithms, and DOM manipulation without servers or setup.",
+    "d": "Test plain JavaScript in your browser with a live preview and a readable console. No account and no setup. Works offline after your first visit.",
     "c": "Guide"
   },
   {
-    "t": "Best VS Code Online Alternative",
+    "t": "Best VS Code Online Alternative | Free Browser IDE (2026)",
     "u": "/landing/vscode-online-alternative.html",
-    "d": "A fast, free alternative to VS Code Online: the same Monaco Editor engine, near-instant, and local execution without server limits.",
+    "d": "A free browser editor built on Monaco, the editor component inside VS Code, with a live preview for HTML, CSS and JavaScript. No account needed.",
     "c": "Guide"
   },
   {
@@ -534,7 +534,7 @@
     "c": "Tool"
   },
   {
-    "t": "Privacy as a Feature: Your Code Never Leaves Your Machine",
+    "t": "Privacy as a Feature: What Stays on Your Device",
     "u": "/blog/privacy-as-a-feature.html",
     "d": "Privacy as a feature: NitroIDE has no server and no database. Projects live in your browser's localStorage, and a sandboxed preview keeps shared code away.",
     "c": "Blog"
@@ -564,25 +564,25 @@
     "c": "Blog"
   },
   {
-    "t": "TypeScript Online Compiler: What Compiles It, Honestly.",
+    "t": "TypeScript Online: Where to Compile It (Not in NitroIDE)",
     "u": "/blog/typescript-online-compiler-multi-file-ide.html",
     "d": "NitroIDE doesn't compile TypeScript — no tsc, no emit, no .ts files. It type-checks your code. Compile in the TS Playground or StackBlitz. The honest setup.",
     "c": "Blog"
   },
   {
-    "t": "Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End.",
+    "t": "Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End",
     "u": "/blog/measuring-feedback-loop.html",
     "d": "NitroIDE's live preview, timed with real keystrokes: CSS edits apply in 150ms, HTML edits paint in 550ms, a manual Run in 61ms. The loop is debounce-bound, not render-bound — the 500ms pause is a design choice.",
     "c": "Blog"
   },
   {
-    "t": "Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes.",
+    "t": "Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes",
     "u": "/blog/error-messages-that-teach.html",
     "d": "NitroIDE's preview catches runtime errors, maps the line number back to your script.js, and jumps your cursor to the exact line with a 2.5s highlight. Plus the honest boundary: HTML and CSS typos stay silent.",
     "c": "Blog"
   },
   {
-    "t": "From Playground to Portfolio: Shipping a Small Site Straight From the Browser.",
+    "t": "From Playground to Portfolio: Shipping a Small Site Straight From the Browser",
     "u": "/blog/playground-to-portfolio.html",
     "d": "NitroIDE's deploy ladder: share link, single-file export, ZIP, then one-click publish to GitHub Pages or Netlify — straight from the browser, token going browser-to-host with no server in between.",
     "c": "Blog"
@@ -608,13 +608,13 @@
   {
     "t": "How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE",
     "u": "/blog/fast-on-a-4-gb-machine.html",
-    "d": "Monaco is 9.7 MB, the homepage never loads it, and the editor ships exactly three languages. The memory budget, line by line.",
+    "d": "The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.",
     "c": "Blog"
   },
   {
-    "t": "The Editor's Hidden Plumbing: What Monaco Gives You for Free and What It Costs",
+    "t": "Monaco Editor Without a Bundler: What You Get and What It Costs",
     "u": "/blog/monaco-hidden-plumbing.html",
-    "d": "Monaco is VS Code's editor core. NitroIDE adopts it — 9.7 MB, four workers, an AMD loader, and fifteen options. The plumbing, piece by piece.",
+    "d": "How to run the Monaco editor from an AMD loader with no bundler: four workers, manual layout, Emmet, load failures and the real download size.",
     "c": "Blog"
   },
   {
@@ -651,6 +651,18 @@
     "t": "The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service",
     "u": "/blog/contact-form-no-backend.html",
     "d": "NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.",
+    "c": "Blog"
+  },
+  {
+    "t": "How to Run HTML Code Generated by ChatGPT or Claude",
+    "u": "/blog/run-ai-generated-html.html",
+    "d": "Paste an HTML page from ChatGPT or Claude into a free browser editor, run it, fix the common storage error and save it. Tested steps and a real example.",
+    "c": "Blog"
+  },
+  {
+    "t": "Compile Solidity Online: Use Remix, Then Build the Frontend Here",
+    "u": "/blog/solidity-online-compiler-web3-ide.html",
+    "d": "NitroIDE doesn't compile Solidity — no .sol files, no EVM, no compiler. Compile in Remix, build the dApp frontend in NitroIDE. The honest setup, end to end.",
     "c": "Blog"
   }
 ]

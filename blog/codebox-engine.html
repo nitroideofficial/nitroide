@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="NitroIDE's codebox keeps three Monaco editors, a sandboxed srcdoc preview and a live console in sync entirely in the browser — no server in the loop.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-08-codebox-engine.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-08-codebox-engine.webp","headline":"The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server","description":"NitroIDE's codebox keeps three Monaco editors, a sandboxed srcdoc preview and a live console in sync entirely in the browser — no server in the loop.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/codebox-engine.html","mainEntityOfPage":"https://nitroide.com/blog/codebox-engine.html","datePublished":"2026-11-08","dateModified":"2026-11-08"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-08-codebox-engine.webp","headline":"The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server","description":"NitroIDE's codebox keeps three Monaco editors, a sandboxed srcdoc preview and a live console in sync entirely in the browser — no server in the loop.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/codebox-engine.html","mainEntityOfPage":"https://nitroide.com/blog/codebox-engine.html","datePublished":"2026-11-08","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the preview run in a sandboxed iframe?", "acceptedAnswer": {"@type": "Answer", "text": "The sandbox is what keeps preview code away from the rest of the tool. Preview code can run, show alerts and submit forms, but it cannot reach the parent page, touch saved projects, or read anything outside its own document — which is why opening a stranger's shared link is safe."}}, {"@type": "Question", "name": "How does NitroIDE's console capture output from the preview?", "acceptedAnswer": {"@type": "Answer", "text": "The parent page and the sandboxed iframe talk over postMessage in both directions. The preview forwards console.log calls and errors to the parent, which renders them in NitroIDE's console tab. The console input line works the other way: JavaScript typed there executes against the running preview."}}, {"@type": "Question", "name": "Why did the preview flicker on every rebuild?", "acceptedAnswer": {"@type": "Answer", "text": "The swap was happening on a timer, before the new frame had actually painted. The fix swaps only after the new preview has painted, with a 1.5-second fallback so a slow page never hangs the editor. When a UI glitch survives a timing fix, the timing was probably never the problem."}}]}
@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #38bdf8; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">NO-SERVER ARCHITECTURE • <time datetime="2026-11-08">November 8, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-11-08">November 8, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</h1>
 
@@ -66,7 +66,7 @@
     <p>NitroIDE's codebox is three Monaco editor instances, one sandboxed iframe, and a console panel, all coordinated by a small engine that lives entirely in your browser. Here is how it actually works.</p>
 
     <h2>Three editors, one workspace</h2>
-    <p>The workspace is three files — index.html, style.css and script.js — and each one gets its own Monaco instance. Monaco is the editor engine behind VS Code, so the typing experience is the real thing: syntax highlighting, bracket matching, Emmet, find and replace. But the interesting part is not the editing. It is that the three editors are treated as one source of truth: the engine reads their current contents whenever it needs to rebuild, and nothing about your code ever leaves the machine to do it.</p>
+    <p>A project starts as three files — index.html, style.css and script.js — and each language gets its own Monaco instance. You can add more files. Monaco is the editor engine behind VS Code, so the typing experience is the real thing: syntax highlighting, bracket matching, Emmet, find and replace. But the interesting part is not the editing. It is that the three editors are treated as one source of truth: the engine reads their current contents whenever it needs to rebuild, and it does that without sending your code anywhere.</p>
 
     <h2>The preview is a document, not a page</h2>
     <p>The live preview is an <code>&lt;iframe&gt;</code> whose <code>srcdoc</code> attribute is rebuilt from your three files every time you type. There is no server rendering anything, no dev server, no hot-module-replacement protocol. The parent page assembles a complete HTML document in memory — your HTML, your CSS injected, your JavaScript injected — and hands it to the iframe as a string. The browser renders it.</p>
@@ -84,12 +84,12 @@
 
     <h2>Why no server is a feature here, not a limitation</h2>
     <p>A server-backed IDE syncs editor, preview and console through a backend: your keystrokes travel up, a build runs somewhere, results travel down. That architecture buys collaboration and persistence, and it costs latency on every keystroke and a dependency on a connection.</p>
-    <p>The codebox engine buys the opposite. Everything happens in one browser process, so the loop is as fast as the machine you are sitting at — there is no network round-trip between typing and seeing. It works offline, because there is nothing to be online for. And it is private by construction: the code never leaves your machine, because there is nowhere for it to go.</p>
+    <p>The codebox engine buys the opposite. Everything happens in one browser process, so the loop is as fast as the machine you are sitting at — there is no network round-trip between typing and seeing. It works offline, because there is nothing to be online for. And it is private by default: your code stays in your browser unless you share a link, deploy, or send it to an AI provider.</p>
     <p>The trade-off is honest and worth naming. No server means no live collaboration and no cloud sync — your projects live in your browser's storage, and moving them means exporting them. That is the deal the whole tool makes, and the codebox is where you feel it most directly: the speed and the privacy are the same architectural choice.</p>
     <p>Three panes, one engine, zero servers. Type, see, read, poke, repeat — that loop is the whole IDE.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-11-08" style="color: #38bdf8; text-decoration: none;">nitroide.com</a></p>
+    <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-11-08" style="color: #38bdf8; text-decoration: none;">nitroide.com</a></p>
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #38bdf8; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
@@ -115,7 +115,7 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="privacy-as-a-feature.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">Privacy as a Feature: Your Code Never Leaves Your Machine</a></li>
+      <li><a href="privacy-as-a-feature.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">Privacy as a Feature: What Stays on Your Device</a></li>
       <li><a href="localstorage-as-database.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">localStorage Is My Database: Patterns, Limits, Graduation</a></li>
       <li><a href="export-to-zip.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">Export to ZIP: From Browser Session to Deployed Site</a></li>
       </ul>

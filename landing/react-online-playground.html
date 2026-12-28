@@ -7,8 +7,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>React Online Playground | Browser IDE (No npm required)</title>
-  <meta name="title" content="React Online Playground | Instant Browser IDE (Free 2026)">
-  <meta name="description" content="Prototype React applications instantly with our built-in CDN injector. Zero configuration, zero servers, full client-side JSX execution in your browser.">
+  <meta name="title" content="React Online Playground | Browser IDE (No npm required)">
+  <meta name="description" content="Write React 18 and JSX in your browser with a live preview. No npm and no build step. React loads from a CDN. Suitable for learning and small prototypes.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/react-online-playground.html">
   <meta property="og:title" content="React Online Playground (No Setup Required) | NitroIDE">
-  <meta property="og:description" content="Prototype React applications instantly using our integrated CDN injector. Zero configuration, zero servers, full client-side execution.">
+  <meta property="og:description" content="Write React 18 and JSX in your browser with a live preview. No npm and no build step. React loads from a CDN. Suitable for learning and small prototypes.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/react-online-playground.html">
   <meta property="twitter:title" content="React Online Playground (No Setup Required) | NitroIDE">
-  <meta property="twitter:description" content="Prototype React applications instantly using our integrated CDN injector. Zero configuration, zero servers, full client-side execution.">
+  <meta property="twitter:description" content="Write React 18 and JSX in your browser with a live preview. No npm and no build step. React loads from a CDN. Suitable for learning and small prototypes.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -48,12 +48,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -70,17 +71,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "React Online Playground - NitroIDE",
+    "@type": "WebPage",
+    "name": "React Online Playground",
     "url": "https://nitroide.com/landing/react-online-playground.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "All",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "Prototype React applications instantly with our built-in CDN injector. Zero configuration, zero servers, full client-side JSX execution in your browser."
+    "description": "Write React 18 and JSX in your browser with a live preview. No npm and no build step. React loads from a CDN. Suitable for learning and small prototypes.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -94,7 +90,7 @@
       "name": "How does JSX work with no build step?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your JSX is transpiled directly in the browser as you type, so components render instantly. You skip the entire toolchain — no Babel config, no bundler — which makes it ideal for rapid prototyping."
+        "text": "Babel runs in the browser and converts JSX before your code runs. That is convenient for prototypes and too slow for a public site."
       }
     },
     {
@@ -118,7 +114,7 @@
       "name": "Can I add third-party React libraries?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — inject any package from unpkg through the workspace console (for example, > install framer-motion) and use it in your components right away."
+        "text": "Yes — but only packages with a browser build that creates a global variable. Packages that ship only as ES modules or need a bundler will not work."
       }
     },
     {
@@ -133,7 +129,7 @@
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"React Online Playground - NitroIDE","item":"https://nitroide.com/landing/react-online-playground.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"React Online Playground","item":"https://nitroide.com/landing/react-online-playground.html"}]}
   </script>
 </head>
 <body>
@@ -155,12 +151,12 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
-        Instant React.<br>
+        Quick React.<br>
         <span class="hollow-text">
           Zero Configuration.
           <span class="glow-layer" aria-hidden="true">Zero Configuration.</span>
@@ -169,7 +165,7 @@
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        The ultimate React online playground. Inject CDNs instantly. No npm installs, no build steps, just instant client-side rendering.
+        A small React 18 playground. Add libraries from a CDN. No npm install and no build step.
       </p>
 
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -212,8 +208,8 @@
     
     <div class="reveal-7 content-section">
       <div class="section-header">
-        <h2>A Lightning-Fast React Workspace.</h2>
-        <p>Skip the terminal. No npm installs, no webpack configuration. Write pure JSX and see your UI render instantly. Engineered for rapid component prototyping directly in the browser.</p>
+        <h2>A Simple React 18 Workspace.</h2>
+        <p>Skip the terminal. No npm installs, no webpack configuration. Write JSX and see it render about half a second after you stop typing.</p>
       </div>
 
       <div class="bento-grid">
@@ -221,7 +217,7 @@
           <i class="ph-duotone ph-atom bento-icon"></i>
           <h2>Native JSX Compilation</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Our engine transpiles your JSX in real-time, directly within your browser's memory. Test state hooks, effects, and complex component trees with near-instant updates.</p>
+            <p class="bento-text">Babel converts your JSX in the browser. State resets when you edit, because the preview runs your code again from the start.</p>
             <div class="bento-code">
               <span class="code-keyword">function</span> <span class="code-func">App</span>() {<br>
               &nbsp;&nbsp;<span class="code-keyword">const</span> [count, setCount] = React.useState(<span class="code-num">0</span>);<br>
@@ -233,12 +229,12 @@
 
         <div class="bento-card">
           <i class="ph-duotone ph-plugs-connected bento-icon"></i>
-          <h2>Instant Dependency Injection</h2>
+          <h2>Add Libraries From a CDN</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Fetch any React library from unpkg. Want to prototype an animation with Framer Motion? Just inject it via the developer console.</p>
+            <p class="bento-text">You can add libraries that publish a browser build. Many React packages are published only as modules and will not load this way.</p>
             <div class="bento-code">
-              <span class="code-prompt">&gt;</span> install framer-motion<br>
-              <span style="color: var(--success);">⚡ Framer Motion Injected.</span>
+              <span class="code-prompt">&gt;</span> install jquery<br>
+              <span style="color: var(--success);">⚡ Injected jquery.</span>
             </div>
           </div>
         </div>
@@ -310,13 +306,13 @@
         <div class="bento-card">
           <h2>Step 2 &mdash; Write JSX</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Define components with hooks and JSX directly in the editor. Your code is transpiled in the browser in real time as you type.</p>
+            <p class="bento-text">Define components with hooks and JSX directly in the editor. Your code is converted by Babel in the browser after you stop typing.</p>
           </div>
         </div>
         <div class="bento-card">
           <h2>Step 3 &mdash; Add libraries</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Need Framer Motion, a charting library, or anything else? Inject it from unpkg with one console command and import it in your component.</p>
+            <p class="bento-text">Add a library with a browser build under Manage Dependencies. It becomes a global variable. import statements do not work in the JavaScript pane.</p>
           </div>
         </div>
         <div class="bento-card">
@@ -334,10 +330,10 @@
         <p>Straight answers about the React playground.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>How does JSX work with no build step?</h3><p>Your JSX is transpiled directly in the browser as you type, so components render instantly. You skip the entire toolchain &mdash; no Babel config, no bundler &mdash; which makes it ideal for rapid prototyping.</p></div>
+        <div class="faq-item"><h3>How does JSX work with no build step?</h3><p>Babel runs in the browser and converts JSX before your code runs. That is convenient for prototypes and too slow for a public site.</p></div>
         <div class="faq-item"><h3>Which React version is included?</h3><p>React 18, loaded from CDN. Hooks like useState and useEffect, fragments, and modern JSX conventions all work the way you'd expect.</p></div>
         <div class="faq-item"><h3>Can I use hooks and manage component state?</h3><p>Yes. useState, useEffect, useRef, and custom hooks all run normally, and the built-in state visualizer lets you watch values change as you interact with your UI.</p></div>
-        <div class="faq-item"><h3>Can I add third-party React libraries?</h3><p>Yes &mdash; inject any package from unpkg through the workspace console (for example, <code>&gt; install framer-motion</code>) and use it in your components right away.</p></div>
+        <div class="faq-item"><h3>Can I add third-party React libraries?</h3><p>Yes &mdash; but only packages with a browser build that creates a global variable. Packages that ship only as ES modules or need a bundler will not work.</p></div>
         <div class="faq-item"><h3>What happens when my prototype outgrows the playground?</h3><p>Export it as a ZIP and continue in a full toolchain. The playground is built for speed of iteration; nothing about it locks you in.</p></div>
       </div>
     </div>

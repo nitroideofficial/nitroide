@@ -57,12 +57,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "sameAs": [
       "https://github.com/nitroideofficial/nitroide",
@@ -74,13 +75,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "JSFiddle Alternative | NitroIDE",
+    "@type": "WebPage",
+    "name": "JSFiddle Alternative",
     "url": "https://nitroide.com/landing/jsfiddle-alternative.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" },
-    "description": "A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import."
+    "description": "A free JSFiddle alternative with no signup: Monaco editors, live preview, multiple files, offline mode, ZIP export and one-step gist import.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -94,7 +94,7 @@
       "name": "Is NitroIDE as fast to start as JSFiddle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Faster, arguably. There's no page of boilerplate — the workspace opens straight into an editable project with live preview already running, and no account wall in front of it."
+        "text": "Both open straight into an editor. NitroIDE's first visit downloads the editor (about 3.4 MB), so it can take a few seconds on a slow connection. Later visits load it from your browser's storage."
       }
     },
     {
@@ -110,14 +110,22 @@
       "name": "What does NitroIDE do that JSFiddle doesn't?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The big three: a real VS Code-grade editor (Monaco with Emmet), multi-file projects instead of one flat snippet, and full offline support as an installable PWA."
+        "text": "Three things: projects with more than three files, use without a connection after the first visit, and export as a ZIP or a single HTML file without an account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is NitroIDE a good JS Bin alternative?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For quick HTML, CSS and JavaScript tests with a console, yes. JS Bin had an outage of several days in January 2026, described by its author. NitroIDE saves your work in your browser and opens offline after one visit. It cannot open existing bins, so copy the code across, and it does not run JS Bin’s preprocessors."
       }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"JSFiddle Alternative | NitroIDE","item":"https://nitroide.com/landing/jsfiddle-alternative.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"JSFiddle Alternative","item":"https://nitroide.com/landing/jsfiddle-alternative.html"}]}
   </script>
 </head>
 <body>
@@ -140,7 +148,7 @@
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
         <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-arrows-left-right"></i> JSFiddle Alternative</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
 
       <h1 class="reveal-2 hero-title-main">
@@ -224,7 +232,7 @@
           <i class="ph-duotone ph-stack bento-icon"></i>
           <h2>Start From a Template</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Skip the blank page. Ten <a href="../templates.html" style="color:#22d3ee">starter templates</a> open instantly in the editor — portfolios, games, tools and more.</p>
+            <p class="bento-text">Skip the blank page. Twelve <a href="../templates.html" style="color:#22d3ee">starter templates</a> open in the editor — portfolios, games, tools and more.</p>
           </div>
         </div>
       </div>
@@ -240,7 +248,7 @@
           <i class="ph-duotone ph-lock-key bento-icon"></i>
           <h2>Private by Architecture</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">There's no server to leak from. Your code executes in your browser's memory and is stored in your browser's localStorage. NitroIDE never receives it unless you open a share link, which carries the code in its address.</p>
+            <p class="bento-text">NitroIDE keeps no database of projects. Your code executes in your browser's memory and is stored in your browser's localStorage. NitroIDE never receives it unless you open a share link, which carries the code in its address.</p>
           </div>
         </div>
         <div class="bento-card">
@@ -254,7 +262,7 @@
           <i class="ph-duotone ph-code bento-icon"></i>
           <h2>Real Monaco Editor</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">The same editing engine as VS Code — multi-cursor, bracket matching, find/replace and Emmet built in. Your muscle memory transfers instantly.</p>
+            <p class="bento-text">The same editing engine as VS Code — multi-cursor, bracket matching, find/replace and Emmet built in. Most VS Code editing shortcuts work the same way.</p>
           </div>
         </div>
         <div class="bento-card">
@@ -273,9 +281,10 @@
         <p>Straight answers before you switch.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>Is NitroIDE as fast to start as JSFiddle?</h3><p>Faster, arguably. There's no page of boilerplate — the workspace opens straight into an editable project with live preview already running, and no account wall in front of it.</p></div>
+        <div class="faq-item"><h3>Is NitroIDE as fast to start as JSFiddle?</h3><p>Both open straight into an editor. NitroIDE's first visit downloads the editor (about 3.4 MB), so it can take a few seconds on a slow connection. Later visits load it from your browser's storage.</p></div>
         <div class="faq-item"><h3>Can I share my code like a fiddle link?</h3><p>Yes — use the Share button to generate a link, or export a single portable HTML file. You can also embed a live, read-only playground in any blog post with <code>?embed=1</code>.</p></div>
-        <div class="faq-item"><h3>What does NitroIDE do that JSFiddle doesn't?</h3><p>The big three: a real VS Code-grade editor (Monaco with Emmet), multi-file projects instead of one flat snippet, and full offline support as an installable PWA.</p></div>
+        <div class="faq-item"><h3>What does NitroIDE do that JSFiddle doesn't?</h3><p>Three things: projects with more than three files, use without a connection after the first visit, and export as a ZIP or a single HTML file without an account.</p></div>
+        <div class="faq-item"><h3>Is NitroIDE a good JS Bin alternative?</h3><p>For quick HTML, CSS and JavaScript tests with a console, yes. JS Bin had <a href="https://remysharp.com/2026/02/02/js-bin-down-in-2026" target="_blank" rel="noopener">an outage of several days in January 2026</a>, described by its author. NitroIDE saves your work in your browser and opens offline after one visit. It cannot open existing bins, so copy the code across, and it does not run JS Bin’s preprocessors.</p></div>
       </div>
     </div>
 

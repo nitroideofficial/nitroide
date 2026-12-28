@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="SharedArrayBuffer, transferables, OffscreenCanvas and Atomics — move heavy work off the main thread with real, runnable examples.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Web Workers & Multithreading: A Practical Guide | NitroIDE","description":"SharedArrayBuffer, transferables, OffscreenCanvas and Atomics — move heavy work off the main thread with real, runnable examples.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/web-workers-multithreading-browser-guide.html","mainEntityOfPage":"https://nitroide.com/blog/web-workers-multithreading-browser-guide.html","datePublished":"2026-09-23","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Web Workers & Multithreading: A Practical Guide | NitroIDE","description":"SharedArrayBuffer, transferables, OffscreenCanvas and Atomics — move heavy work off the main thread with real, runnable examples.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/web-workers-multithreading-browser-guide.html","mainEntityOfPage":"https://nitroide.com/blog/web-workers-multithreading-browser-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-28"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
@@ -53,13 +53,13 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-09-23">September 23, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">True Multithreading in the Browser, Without the Pain.</h1>
 
     <p>JavaScript is single-threaded. That one fact explains half of all janky web apps: parse a big JSON file, crunch pixels, or run a search across ten thousand files on the main thread, and your UI freezes until it's done. The browser's answer is <strong>Web Workers</strong> — real OS-level threads you can spin up from JavaScript.</p>
 
-    <p>Here's the part most tutorials skip: workers aren't just "background threads." Combined with <code>SharedArrayBuffer</code>, transferable objects, and <code>OffscreenCanvas</code>, they form a complete multithreading toolkit. Every example below runs as-is — paste it into a NitroIDE preview (which is a real browser iframe) and watch it work.</p>
+    <p>Here's the part most tutorials skip: workers aren't just "background threads." Combined with <code>SharedArrayBuffer</code>, transferable objects, and <code>OffscreenCanvas</code>, they form a complete multithreading toolkit. The worker, transfer and OffscreenCanvas examples run in the NitroIDE preview. The <code>SharedArrayBuffer</code> examples do not, because the preview is not cross-origin isolated. For those you need your own page with the headers described below.</p>
 
     <h2>Your first worker in 30 seconds</h2>
     <p>You don't even need a separate file. Create a worker from a <code>Blob</code> URL inline:</p>
@@ -77,7 +77,7 @@
     <div class="pro-tip" style="border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.05);">
       <i class="ph-fill ph-cpu" style="color: #8b5cf6;"></i>
       <div>
-        <p><strong>Real-world proof:</strong> The Monaco editor inside NitroIDE runs its TypeScript language features in a web worker. Autocomplete, hover info, and error checking all happen off the main thread — which is why typing stays instant even in large files.</p>
+        <p><strong>Real-world proof:</strong> The Monaco editor inside NitroIDE runs its TypeScript language features in a web worker. Autocomplete, hover info, and error checking all happen off the main thread — which keeps typing responsive.</p>
       </div>
     </div>
 
@@ -91,7 +91,20 @@
     <h2>Shared memory with SharedArrayBuffer</h2>
     <p>Sometimes transfer isn't enough — you want two threads reading and writing the <em>same</em> memory, like a progress counter or a streaming log. That's <code>SharedArrayBuffer</code> plus <code>Atomics</code>:</p>
 
-    <div class="docs-code"><span class="code-keyword">const</span> shared = <span class="code-keyword">new</span> <span class="code-func">SharedArrayBuffer</span>(<span class="code-num">4</span>);<br><span class="code-keyword">const</span> counter = <span class="code-keyword">new</span> <span class="code-func">Int32Array</span>(shared);<br><span class="code-comment">// Main thread: wait efficiently until the worker signals</span><br>worker.<span class="code-func">postMessage</span>(shared);<br><span class="code-comment">// Inside the worker: Atomics.add(counter, 0, 1); Atomics.notify(counter, 0);</span><br><span class="code-func">Atomics</span>.<span class="code-func">wait</span>(counter, <span class="code-num">0</span>, <span class="code-num">0</span>); <span class="code-comment">// sleeps — burns zero CPU</span><br>console.<span class="code-func">log</span>(<span class="code-string">'worker finished, counter ='</span>, counter[<span class="code-num">0</span>]);</div>
+    <pre><code>// Main thread
+const shared = new SharedArrayBuffer(4);
+const counter = new Int32Array(shared);
+worker.onmessage = (e) =&gt; console.log(e.data); // "counter is now 1"
+worker.postMessage(shared);
+Atomics.add(counter, 0, 1);
+Atomics.notify(counter, 0);
+
+// Inside the worker: it sleeps here until the value changes
+onmessage = (e) =&gt; {
+  const counter = new Int32Array(e.data);
+  Atomics.wait(counter, 0, 0);
+  postMessage('counter is now ' + Atomics.load(counter, 0));
+};</code></pre>
 
     <p>Two honest caveats. First, <code>SharedArrayBuffer</code> requires <strong>cross-origin isolation</strong> — your page must serve the <code>Cross-Origin-Opener-Policy</code> and <code>Cross-Origin-Embedder-Policy</code> headers, or the constructor throws. Second, <code>Atomics.wait</code> is <strong>only allowed inside workers</strong>; calling it on the main thread throws. Design accordingly: the main thread posts messages, workers do the waiting.</p>
 
@@ -100,10 +113,10 @@
 
     <div class="docs-code"><span class="code-keyword">const</span> canvas = document.<span class="code-func">querySelector</span>(<span class="code-string">'canvas'</span>);<br><span class="code-keyword">const</span> offscreen = canvas.<span class="code-func">transferControlToOffscreen</span>();<br>worker.<span class="code-func">postMessage</span>({ <span class="code-attr">canvas</span>: offscreen }, [offscreen]);<br><span class="code-comment">// Inside the worker:</span><br><span class="code-comment">// const ctx = canvas.getContext('2d');</span><br><span class="code-comment">// (function frame() { ctx.fillRect(...); requestAnimationFrame(frame); })();</span></div>
 
-    <p>Note: inside a worker there's no <code>requestAnimationFrame</code> on <code>window</code> — but <code>OffscreenCanvas</code> contexts support their own animation loop patterns, and a simple <code>setInterval</code>-driven or message-driven render loop works fine.</p>
+    <p>Note: workers have no <code>window</code>, but current browsers give dedicated workers their own <code>requestAnimationFrame</code>, so the loop above works. A <code>setInterval</code> or message-driven loop is a safe fallback.</p>
 
     <h2>Pattern: a lock-free ring buffer for logs</h2>
-    <p>When a worker produces data faster than the main thread consumes it (think high-frequency logs or sensor streams), a <strong>ring buffer</strong> over shared memory is the classic answer — the writer never blocks, the reader never misses:</p>
+    <p>When a worker produces data faster than the main thread consumes it (think high-frequency logs or sensor streams), a <strong>ring buffer</strong> over shared memory is the classic answer — the writer never blocks. If the reader falls more than one full buffer behind, it loses the oldest values, so size the buffer for your worst pause:</p>
 
     <div class="docs-code"><span class="code-comment">// 1024-slot ring buffer of float64 values in shared memory</span><br><span class="code-keyword">const</span> SIZE = <span class="code-num">1024</span>;<br><span class="code-keyword">const</span> sab = <span class="code-keyword">new</span> <span class="code-func">SharedArrayBuffer</span>(<span class="code-num">8</span> * SIZE + <span class="code-num">8</span>);<br><span class="code-keyword">const</span> head = <span class="code-keyword">new</span> <span class="code-func">Int32Array</span>(sab, <span class="code-num">0</span>, <span class="code-num">1</span>);      <span class="code-comment">// write cursor</span><br><span class="code-keyword">const</span> data = <span class="code-keyword">new</span> <span class="code-func">Float64Array</span>(sab, <span class="code-num">8</span>);     <span class="code-comment">// the ring</span><br><span class="code-comment">// Writer (worker): data[head[0] % SIZE] = v; Atomics.add(head, 0, 1);</span><br><span class="code-comment">// Reader (main):  poll Atomics.load(head, 0), drain new slots.</span></div>
 
@@ -113,7 +126,7 @@
     <div class="pro-tip" style="border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.05);">
       <i class="ph-fill ph-flask" style="color: #8b5cf6;"></i>
       <div>
-        <p><strong>Try it now:</strong> NitroIDE's preview pane is a real browser iframe with full worker support. Paste the Blob-worker example above into a new HTML file, open the console, and confirm the page stays responsive while 50 million square roots get crunched in the background.</p>
+        <p><strong>Try it now:</strong> Paste the Blob-worker example above into the JavaScript pane, open the Console tab, and confirm the page stays responsive while 50 million square roots get crunched in the background.</p>
       </div>
     </div>
 

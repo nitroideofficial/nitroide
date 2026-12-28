@@ -30,7 +30,7 @@
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp","headline":"localStorage Is My Database: Patterns, Limits, Graduation","description":"NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/localstorage-as-database.html","mainEntityOfPage":"https://nitroide.com/blog/localstorage-as-database.html","datePublished":"2026-10-22","dateModified":"2026-10-22"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can localStorage actually hold?", "acceptedAnswer": {"@type": "Answer", "text": "About 5 MB per origin, counted roughly in UTF-16 code units. When the store is full, writes throw QuotaExceededError."}}, {"@type": "Question", "name": "Why does NitroIDE save whole documents instead of individual files?", "acceptedAnswer": {"@type": "Answer", "text": "One key per JSON document keeps reads to two parses and writes to one stringify; the cost is that every save rewrites the whole document, which is why saves are batched."}}, {"@type": "Question", "name": "What should never go in localStorage?", "acceptedAnswer": {"@type": "Answer", "text": "Tokens and secrets: any script on your origin can read the whole store."}}, {"@type": "Question", "name": "When should I switch from localStorage to IndexedDB?", "acceptedAnswer": {"@type": "Answer", "text": "When you need queries or indexes, more than a few megabytes, binary data, or safe multi-tab writes."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can localStorage actually hold?", "acceptedAnswer": {"@type": "Answer", "text": "About 5 MB per origin, counted roughly in UTF-16 code units, so non-ASCII text costs more than you think. There is no way to buy more — when the store is full, writes throw QuotaExceededError."}}, {"@type": "Question", "name": "Why does NitroIDE save whole documents instead of individual files?", "acceptedAnswer": {"@type": "Answer", "text": "One key per JSON document keeps reads to two parses and writes to one stringify. The cost is that every save rewrites the whole document, which is why saves are batched instead of fired per keystroke."}}, {"@type": "Question", "name": "What should never go in localStorage?", "acceptedAnswer": {"@type": "Answer", "text": "Tokens and secrets: any script on your origin can read the whole store, so an XSS anywhere reads everything. NitroIDE's preview iframe runs on an opaque origin precisely so user code cannot reach the parent's store."}}, {"@type": "Question", "name": "When should I switch from localStorage to IndexedDB?", "acceptedAnswer": {"@type": "Answer", "text": "When you need queries or indexes, more than a few megabytes, binary data, or safe multi-tab writes. If you catch yourself building an index, a migration, or a merge strategy on top of localStorage, you have already outgrown it."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -95,7 +95,7 @@
     <p>Until that day, though, one key per document, namespaced keys, try/catch on every read, a cap on every list, and batched saves will carry you further than most people expect. It carried a whole IDE.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE &mdash; a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-22" style="color: #fbbf24; text-decoration: none;">nitroide.com</a></p>
+    <p>I build NitroIDE &mdash; a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-22" style="color: #fbbf24; text-decoration: none;">nitroide.com</a></p>
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #fbbf24; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
@@ -123,8 +123,8 @@
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
       <li><a href="no-server-architecture.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">No-Server IDE: Your Code Runs Only in Your Browser</a></li>
-      <li><a href="browser-storage-offline-apps-opfs-indexeddb-guide.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Your Browser Is a Database. Use It Like One.</a></li>
-      <li><a href="templates-gallery-tour.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">12 Starters, Zero Blank Pages: A Tour of NitroIDE's Template Gallery</a></li>
+      <li><a href="browser-storage-offline-apps-opfs-indexeddb-guide.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">Browser Storage: OPFS &amp; IndexedDB | NitroIDE</a></li>
+      <li><a href="templates-gallery-tour.html" style="color: #fbbf24; text-decoration: none; font-weight: 500;">12 Starters, Zero Blank Pages: Template Gallery Tour</a></li>
       </ul>
     </div>
 

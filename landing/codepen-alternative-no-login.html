@@ -59,12 +59,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -81,17 +82,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "NitroIDE - CodePen Alternative",
+    "@type": "WebPage",
+    "name": "CodePen Alternative",
     "url": "https://nitroide.com/landing/codepen-alternative-no-login.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "A free CodePen alternative with no login: HTML, CSS and JS editors, live preview and a console. Projects save in your browser and export as a ZIP."
+    "description": "A free CodePen alternative with no login: HTML, CSS and JS editors, live preview and a console. Projects save in your browser and export as a ZIP.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -105,7 +101,7 @@
       "name": "Do I need an account to use NitroIDE?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You don’t need an account. Open the workspace and start coding — your projects auto-save to your browser’s local memory."
+        "text": "You don’t need an account. Open the workspace and start coding — your projects are saved automatically in your browser’s storage."
       }
     },
     {
@@ -121,7 +117,7 @@
       "name": "Can I export my CodePen-style experiments?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Export the whole workspace as a production-ready ZIP at any time, free."
+        "text": "Yes. Export the project as a website ZIP or a single HTML file at any time, free."
       }
     },
     {
@@ -131,12 +127,28 @@
         "@type": "Answer",
         "text": "Yes. It is an installable PWA: load it once and keep coding without a connection."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep CodePen Pens private for free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. CodePen lists private Pens as a PRO feature, and Pens on the free plan are public. In NitroIDE a project stays in your browser until you share or deploy it. A share link contains the code, so anyone with the link can read it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What other CodePen alternatives should I consider?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSFiddle suits quick snippets, CodeSandbox and StackBlitz suit npm projects, and MDN Playground suits MDN examples. Our comparison of free online IDEs and our CodePen vs CodeSandbox page go into more detail."
+      }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"NitroIDE - CodePen Alternative","item":"https://nitroide.com/landing/codepen-alternative-no-login.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"CodePen Alternative","item":"https://nitroide.com/landing/codepen-alternative-no-login.html"}]}
   </script>
 </head>
 <body>
@@ -158,8 +170,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -222,7 +234,7 @@
         <div class="faq-item"><h3>Use something else when</h3><ul class="feature-list"><li><i class="ph-bold ph-x"></i> <span>You want an audience. CodePen has a community, likes and a searchable gallery; NitroIDE has none.</span></li><li><i class="ph-bold ph-x"></i> <span>You rely on Sass, Pug or other CodePen preprocessors.</span></li><li><i class="ph-bold ph-x"></i> <span>You need the same project on several computers. NitroIDE saves to one browser only.</span></li></ul></div>
         <div class="faq-item"><h3>Try it now</h3><ol class="intent-steps"><li><a href="../tools/codebox.html">Open the editor</a>. The three panes and the preview are ready.</li><li>Paste the HTML, CSS and JS from your Pen into the matching panes.</li><li>Add any external scripts under Menu &rarr; Manage Dependencies.</li><li>Use Share for a link, or Export for a ZIP.</li></ol></div>
       </div>
-      <p class="intent-links">Related: <a href="jsfiddle-alternative.html">JSFiddle alternative</a> &middot; <a href="html-css-js-editor.html">HTML, CSS and JS editor</a> &middot; <a href="offline-html-editor.html">offline HTML editor</a> &middot; <a href="../templates.html">starter templates</a></p>
+      <p class="intent-links">Related: <a href="jsfiddle-alternative.html">JSFiddle alternative</a> &middot; <a href="html-css-js-editor.html">HTML, CSS and JS editor</a> &middot; <a href="offline-html-editor.html">offline HTML editor</a> &middot; <a href="codepen-vs-codesandbox.html">CodePen vs CodeSandbox</a> &middot; <a href="../templates.html">starter templates</a></p>
     </section>
 
     
@@ -359,8 +371,8 @@
         <h2>An Offline-Ready Monaco Editor Sandbox.</h2>
         <p>A clutter-free, edge-to-edge workspace that respects your screen real estate. Because a beautiful environment writes beautiful code.</p>
         <ul class="feature-list">
-          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Powered by the exact same text-editing core as VS Code with Emmet support.</span></li>
-          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Instantly toggle your live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
           <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files in the sidebar. They are joined into one page when the preview runs.</span></li>
         </ul>
       </div>
@@ -387,10 +399,12 @@
         <p>Straight answers before you switch.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>Do I need an account to use NitroIDE?</h3><p>You don’t need an account. Open the workspace and start coding — your projects auto-save to your browser’s local memory.</p></div>
+        <div class="faq-item"><h3>Do I need an account to use NitroIDE?</h3><p>You don’t need an account. Open the workspace and start coding — your projects are saved automatically in your browser’s storage.</p></div>
         <div class="faq-item"><h3>How is NitroIDE different from CodePen?</h3><p>NitroIDE gives you multi-file projects, the Monaco editor, a developer console, and one-click ZIP export — all client-side, with no login wall.</p></div>
-        <div class="faq-item"><h3>Can I export my CodePen-style experiments?</h3><p>Yes. Export the whole workspace as a production-ready ZIP at any time, free.</p></div>
+        <div class="faq-item"><h3>Can I export my CodePen-style experiments?</h3><p>Yes. Export the project as a website ZIP or a single HTML file at any time, free.</p></div>
         <div class="faq-item"><h3>Does NitroIDE work offline?</h3><p>Yes. It is an installable PWA: load it once and keep coding without a connection.</p></div>
+        <div class="faq-item"><h3>Can I keep CodePen Pens private for free?</h3><p>No. <a href="https://codepen.io/features/privacy" target="_blank" rel="noopener">CodePen lists private Pens as a PRO feature</a>, and Pens on the free plan are public. In NitroIDE a project stays in your browser until you share or deploy it. A share link contains the code, so anyone with the link can read it.</p></div>
+        <div class="faq-item"><h3>What other CodePen alternatives should I consider?</h3><p>JSFiddle suits quick snippets, CodeSandbox and StackBlitz suit npm projects, and MDN Playground suits MDN examples. Our <a href="../blog/best-online-ide-free-2026-comparison.html">comparison of free online IDEs</a> and our <a href="codepen-vs-codesandbox.html">CodePen vs CodeSandbox</a> page go into more detail.</p></div>
       </div>
     </div>
 <div class="pricing-section reveal-8" id="statsRow">

@@ -6,18 +6,18 @@
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Migrate Your Monorepo to a Browser Workspace | NitroIDE</title>
-  <meta name="title" content="Migrate Your Monorepo to a Browser Workspace | NitroIDE">
-  <meta name="description" content="Most web IDEs crash when loading massive codebases. Learn how NitroIDE handles 50-package Turborepos with background indexing and zero UI lag.">
-  <meta name="keywords" content="Monorepo browser IDE, Turborepo online editor, large codebase online IDE, enterprise web IDE, migrate to cloud IDE, import GitHub monorepo web, Lerna browser support">
+  <title>Monorepos in a Browser Editor: What Works and What Does Not</title>
+  <meta name="title" content="Monorepos in a Browser Editor: What Works and What Does Not">
+  <meta name="description" content="NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.">
+  <meta name="keywords" content="monorepo browser editor, github.dev vs codespaces, edit monorepo online, isolate component from monorepo, frontend prototype browser">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Blog" href="/rss.xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html">
-  <meta property="og:title" content="Migrate Your Monorepo to a Browser Workspace | NitroIDE">
-  <meta property="og:description" content="Most web IDEs crash when loading massive codebases. Learn how NitroIDE handles 50-package Turborepos with background indexing and zero UI lag.">
+  <meta property="og:title" content="Monorepos in a Browser Editor: What Works and What Does Not">
+  <meta property="og:description" content="NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,11 +26,11 @@
   <meta property="article:published_time" content="2026-07-17">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html">
-  <meta name="twitter:title" content="Migrate Your Monorepo to a Browser Workspace | NitroIDE">
-  <meta name="twitter:description" content="Most web IDEs crash when loading massive codebases. Learn how NitroIDE handles 50-package Turborepos with background indexing and zero UI lag.">
+  <meta name="twitter:title" content="Monorepos in a Browser Editor: What Works and What Does Not">
+  <meta name="twitter:description" content="NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Migrate Your Monorepo to a Browser Workspace | NitroIDE","description":"Most web IDEs crash when loading massive codebases. Learn how NitroIDE handles 50-package Turborepos with background indexing and zero UI lag.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","mainEntityOfPage":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Monorepos in a Browser Editor: What Works and What Does Not","description":"NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","mainEntityOfPage":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -39,7 +39,10 @@
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Migrate Your Monorepo to a Browser Workspace | NitroIDE","item":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://nitroide.com/blog/"},{"@type":"ListItem","position":3,"name":"Monorepos in a Browser Editor: What Works and What Does Not","item":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can NitroIDE open a GitHub repository?", "acceptedAnswer": {"@type": "Answer", "text": "No. It can open a single public raw file with ?url= or a Gist with ?gist=, but not a repository."}}, {"@type": "Question", "name": "Can I run npm or Turborepo in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "No. NitroIDE has no terminal and no package manager. Use Codespaces or your own machine."}}]}
   </script>
 </head>
 <body>
@@ -56,40 +59,54 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENTERPRISE ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
     
-    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Migrating Local Monorepos to the Web.</h1>
+    <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Monorepos in a Browser Editor: What Works and What Does Not.</h1>
     
     <!-- THE ARTICLE CONTENT -->
-    <p>Online code editors are usually showcased with simple, single-folder Todo apps. But in the real world, enterprise teams work in massive Monorepos powered by Turborepo, Nx, or Lerna. If you try to import a 50-package, 10,000-file monorepo into a standard online IDE, the browser will instantly freeze, and the Language Server will run out of memory trying to index the cross-package dependencies.</p><p>NitroIDE is built for enterprise scale. We designed our Virtual File System (VFS) and Language Server architecture specifically to handle massive, interdependent codebases without breaking a sweat.</p><h2>Intelligent Background Indexing</h2><p>When you connect your GitHub repository, NitroIDE doesn't greedily download and parse all 10,000 files into RAM. We use the GitHub API to perform a "Sparse Checkout." The VFS lazily loads the directory structure. When the TypeScript Language Server boots, it is placed in a dedicated Web Worker and instructed to index the codebase incrementally, ensuring the main UI thread never drops below 120fps.</p><div class="docs-code"><span class="code-comment">// Cross-package IntelliSense works flawlessly in the browser</span><br><span class="code-keyword">import</span> { Button } <span class="code-keyword">from</span> <span class="code-string">'@acme/ui'</span>; <span class="code-comment">// Defined in packages/ui</span><br><span class="code-keyword">import</span> { formatCurrency } <span class="code-keyword">from</span> <span class="code-string">'@acme/utils'</span>; <span class="code-comment">// Defined in packages/utils</span><br><br><span class="code-comment">// Hovering over 'formatCurrency' will instantly show the JSDoc</span><br><span class="code-comment">// signature parsed from the adjacent workspace package.</span><br><span class="code-keyword">const</span> total = <span class="code-func">formatCurrency</span>(<span class="code-num">1000</span>);</div><div class="pro-tip" style="border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.05);"><i class="ph-fill ph-buildings" style="color: #8b5cf6;"></i><div><p><strong>Turborepo Caching via OPFS:</strong> When you run <code>npx turbo build</code> in the NitroIDE terminal, the build artifacts are cached locally inside the browser's Origin Private File System (OPFS). Subsequent builds take milliseconds, exactly like your local machine, saving you from paying for remote cloud-caching services.</p></div></div><h2>The "Onboarding in Seconds" Guarantee</h2><p>Migrating a monorepo to NitroIDE solves the "Works on my machine" problem forever. Instead of spending 3 days onboarding a new senior engineer, you send them a secure NitroIDE workspace link. They click it, and within 2 seconds, they are looking at a fully configured, compiling monorepo.</p>
-
-    <h2>The Migration Playbook, Step by Step</h2>
-<p>Migrating a monorepo sounds like a weekend project, but the NitroIDE flow is closer to fifteen minutes. First, connect your GitHub account and pick the repository. Instead of cloning the entire history, NitroIDE performs a sparse checkout through the GitHub API: the directory tree arrives first, and file contents stream in lazily as you open them. Your 10,000-file Turborepo shows its full structure in seconds because nothing is waiting on a giant download to finish.</p>
-<p>Second, let the language server warm up in the background. It runs in a dedicated Web Worker and indexes incrementally, so the UI stays responsive while cross-package references resolve. Third, verify the workspace scripts: open the terminal, run your package manager's install, and confirm that imports across packages — <code>@acme/ui</code> into <code>@acme/web</code> — resolve with full IntelliSense. If you have moved projects between platforms before, the same import workflow powers our <a href="migrate-replit-to-nitroide-tutorial.html">Replit migration tutorial</a>, so the muscle memory transfers.</p>
-<h2>Dependencies Without the Download Spiral</h2>
-<p>The silent killer of browser IDEs is <code>node_modules</code>. A monorepo with fifty packages can easily pull hundreds of thousands of files, and re-downloading that tree on every visit is what makes lesser web editors feel broken. NitroIDE caches the dependency tree in the browser's Origin Private File System after the first install. Return tomorrow and the packages are already there — installs become incremental updates instead of full re-downloads.</p>
-<p>This is the same storage layer that makes build caching instant: Turborepo artifacts persist between sessions, so the second <code>npx turbo build</code> only rebuilds what changed. We go deeper into how this storage works — and why OPFS beats IndexedDB for file-shaped data — in our <a href="opfs-vs-indexeddb-virtual-file-system.html">OPFS vs IndexedDB explainer</a>. The short version: your dependencies live on your machine, in your browser, with native file-system performance.</p>
-<h2>Secrets and Environment Variables</h2>
-<p>Every monorepo has secrets — API keys, database URLs, signing tokens — and a browser workspace needs a sane story for them. NitroIDE keeps environment variables scoped to your local workspace: they are stored alongside your files in encrypted browser storage and injected at runtime, never baked into share links or exports. Send a colleague your workspace link and they get the code, not your production API key.</p>
-<p>For teams with real compliance requirements, this pairs with encrypted local storage so that even the bytes on disk are ciphertext. Our <a href="browser-storage-offline-apps-opfs-indexeddb-guide.html">browser storage guide</a> walks through exactly where each kind of data lives — OPFS, IndexedDB, and memory — so your security review gets concrete answers instead of hand-waving.</p>
-<h2>Common Migration Pitfalls</h2>
-<p>Most failed migrations fail for boring reasons, so here is the checklist we give enterprise teams. First, audit native dependencies: anything that shells out to a platform binary — image optimizers, native database drivers, some cryptography packages — needs a Wasm or pure-JS alternative in the browser. Second, check your build scripts for absolute paths; workspaces use virtual paths, and a hardcoded <code>/Users/yourname</code> will break for everyone else.</p>
-<p>Third, right-size your first import. You do not need all fifty packages on day one — start with the app and the two packages it depends on, verify the loop, then expand. Fourth, document the workspace setup in the repo README so the fast-onboarding promise survives contact with reality. A link plus a three-line README beats a link alone every time.</p>
-<h2>The Team Rollout Checklist</h2>
-<p>Rolling out to a team of twenty is a communication problem, not a technical one. Announce the workspace link in one place everyone reads, pin the README with setup notes, and nominate one engineer as the migration owner for the first week. Have that owner verify the three things that matter: install works, cross-package IntelliSense resolves, and the build passes. Everything else is polish.</p>
-<p>Then pay attention to the metric that actually matters: time from "new hire joins" to "first merged PR." When the workspace is a link instead of a three-day setup document, onboarding time stops depending on whose laptop is newest and which OS they run. That is the whole pitch — the environment stops being a variable, and "works on my machine" stops being anyone's problem.</p>
-
-    <h2>Keeping the Workspace Fast Over Time</h2>
-<p>A migrated monorepo stays fast only if you treat the browser like the finite machine it is. The good habits are boring: close file panes you are not using, because every open editor holds a model in memory. Keep <code>node_modules</code> cached in OPFS rather than reinstalling from scratch — incremental installs are the whole point of the cache. When a package stops being a dependency of anything, prune it; dead weight in the tree slows installs for everyone on the team.</p>
-<p>On the code side, the same discipline that keeps local editors fast applies here. Prefer the workspace's existing shared packages over vendoring a third copy of a utility. Keep build scripts free of absolute paths so the sparse checkout keeps working for the next engineer. None of this is exotic — it is the maintenance a monorepo always needed, made visible by the fact that the workspace is now shared infrastructure instead of one person's laptop.</p>
-
-    <h2>Start Small, Then Scale</h2>
-<p>If the full migration still feels like a leap, prove the workflow on a slice first. Import one app and its direct dependencies, run the build, and share the workspace link with a single teammate. Once that loop feels boring — open link, code, build, share — expanding to the rest of the monorepo is just repetition. The teams that succeed treat the browser workspace as the default from that point on, not as an experiment running alongside the old setup.</p>
+<p><strong>Short answer:</strong> NitroIDE is not a tool for monorepos. It has no terminal, no npm, no Git client and no way to import a repository. It is useful for a smaller job: taking one piece of front-end code out of a big project and working on it alone.</p>
+<p><strong>Correction, 28 December 2026:</strong> an earlier version of this article said NitroIDE could check out a monorepo, run <code>npx turbo build</code> in a terminal and index packages in the background. None of that existed. The article has been rewritten.</p>
+<h2>Match the tool to the job</h2>
+<div style="overflow-x: auto; margin: 20px 0;">
+<table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+<thead><tr><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">What you need</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Tool to consider</th><th scope="col" style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Why</th></tr></thead>
+<tbody>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Read or edit files across a repository</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://docs.github.com/en/codespaces/the-githubdev-web-based-editor">github.dev</a></td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A web editor for repositories on GitHub. It has no terminal and does not run your code</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Install packages, run Turborepo, Nx or tests</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;"><a href="https://docs.github.com/en/codespaces">GitHub Codespaces</a> or your own machine</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">A real computer with a terminal. Check the current free allowance</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Try one JavaScript package in the browser</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">StackBlitz</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Runs Node.js tooling in the browser. Large workspaces may still be too heavy</td></tr>
+<tr><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Rework one component or page layout</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">NitroIDE</td><td style="text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top;">Opens at once and has a live preview, but handles plain HTML, CSS and JavaScript only</td></tr>
+</tbody>
+</table>
+</div>
+<h2>Pulling one component out of a large repo</h2>
+<p>This works well for layout, styling and small interactions. It does not work for code that depends on shared packages, TypeScript or a build step.</p>
+<ol>
+<li><strong>Render the component in your real app</strong> and copy the HTML it produces from your browser's developer tools. That removes JSX, imports and data loading in one step.</li>
+<li><strong>Copy the CSS that applies to it.</strong> If the project uses Tailwind 3, start from the <a href="../tools/codebox.html?env=tailwind">Tailwind workspace</a> instead.</li>
+<li><strong>Paste both into the HTML and CSS panes</strong> of the <a href="../tools/codebox.html">NitroIDE editor</a>.</li>
+<li><strong>Change it with the live preview open</strong>, including at tablet and mobile width from the Menu.</li>
+<li><strong>Copy the finished CSS and markup back</strong> into the component in your repo, and let your normal tests and review do the rest.</li>
+</ol>
+<p>If the code already sits in a public Gist or a raw GitHub file, you can open it directly with <code>?gist=</code> or <code>?url=</code>. The <a href="../docs.html">docs</a> show both.</p>
+<h2>Limits to know before you start</h2>
+<ul>
+<li>NitroIDE projects have no folders. Every file sits in one flat list.</li>
+<li>JavaScript files share one global scope. Imports between your own files do not work.</li>
+<li>Projects live in one browser, in localStorage. That usually means a few megabytes in total.</li>
+<li>Do not paste proprietary code into a share link. The link contains the code, and anyone with the link can read it.</li>
+</ul>
+<h2>When to stay local</h2>
+<p>If your change touches more than one package, use a full checkout. A quick prototype is worth making only when it is quicker than running the real thing.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can NitroIDE open a GitHub repository?</h3>
+<p>No. It can open a single public raw file with ?url= or a Gist with ?gist=, but not a repository.</p>
+<h3>Can I run npm or Turborepo in NitroIDE?</h3>
+<p>No. NitroIDE has no terminal and no package manager. Use Codespaces or your own machine.</p>
 
     <!-- THE DYNAMIC, PERFECTLY ALIGNED CTA BOX -->
     <div style="background: #8b5cf61A; border: 1px solid #8b5cf64D; border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
-      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Import Your Monorepo.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Connect your GitHub account and import your largest enterprise codebase.</p>
+      <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Prototype one component.</h3>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Paste its HTML and CSS into a live preview. Nothing to install.</p>
       <a href="../tools/codebox.html" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none; color: #000; background: #8b5cf6;">
         Connect GitHub <i class="ph-bold ph-github-logo"></i>
       </a>
@@ -107,9 +124,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="migrate-replit-to-nitroide-tutorial.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Move a Project from Replit to NitroIDE (Manual Guide)</a></li>
-      <li><a href="aws-cloud9-alternative-local-compute.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">An Honest Cloud9 Alternative for Offline Coding | NitroIDE</a></li>
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Zero-Latency Browser IDE Architecture | NitroIDE</a></li>
+      <li><a href="codesandbox-stackblitz-alternative-local-webcontainers.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">CodeSandbox &amp; StackBlitz Alternative: No-Cloud Frontend IDE</a></li>
+      <li><a href="one-file-three-panes.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">One File, Three Panes: How the Workspace State Model Stays Boring on Purpose</a></li>
+      <li><a href="export-to-zip.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Export to ZIP: From Browser Session to Deployed Site</a></li>
       </ul>
     </div>
 

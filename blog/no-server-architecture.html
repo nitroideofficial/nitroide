@@ -27,10 +27,10 @@
   <meta name="twitter:description" content="NitroIDE's IDE runs fully client-side — no accounts, no backend stores your code. How that reshapes storage, identity, sharing, and trust, plus the exceptions.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-08-no-server-architecture.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-08-no-server-architecture.webp","headline":"No-Server IDE: Your Code Runs Only in Your Browser","description":"NitroIDE's IDE runs fully client-side — no accounts, no backend stores your code. How that reshapes storage, identity, sharing, and trust, plus the exceptions.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/no-server-architecture.html","mainEntityOfPage":"https://nitroide.com/blog/no-server-architecture.html","datePublished":"2026-10-08","dateModified":"2026-10-08"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-08-no-server-architecture.webp","headline":"No-Server IDE: Your Code Runs Only in Your Browser","description":"NitroIDE's IDE runs fully client-side — no accounts, no backend stores your code. How that reshapes storage, identity, sharing, and trust, plus the exceptions.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/no-server-architecture.html","mainEntityOfPage":"https://nitroide.com/blog/no-server-architecture.html","datePublished":"2026-10-08","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE really have no servers?", "acceptedAnswer": {"@type": "Answer", "text": "Your code runs only in your browser — no NitroIDE server stores it. The only server-shaped pieces are a stateless Cloudflare Worker relaying contact-form email, CDN configuration, static files, and third-party GA4 and Ko-fi embeds."}}, {"@type": "Question", "name": "Where are my projects stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser's localStorage under versioned keys. There is no account or sync, so export to ZIP to move projects between devices."}}, {"@type": "Question", "name": "Where do my AI keys go?", "acceptedAnswer": {"@type": "Answer", "text": "They live in your browser's localStorage and go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)"}}, {"@type": "Question", "name": "Can I share a project without a backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — share links put the compressed project in the URL itself, so the recipient opens a running app with no signup or fetch."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE really have no servers?", "acceptedAnswer": {"@type": "Answer", "text": "Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. None of them receive your code, except that opening a share link sends it to the web host in the address."}}, {"@type": "Question", "name": "Where are my projects stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser's localStorage under versioned keys. There is no account or sync, so export to ZIP to move projects between devices."}}, {"@type": "Question", "name": "Where do my AI keys go?", "acceptedAnswer": {"@type": "Answer", "text": "They live in your browser's localStorage and go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)"}}, {"@type": "Question", "name": "Can I share a project without a backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — share links put the compressed project in the URL itself, so the recipient opens a running app with no signup or fetch."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #22c55e; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ARCHITECTURE • <time datetime="2026-10-08">October 8, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-10-08">October 8, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">No-Server IDE: Your Code Runs Only in Your Browser</h1>
 
@@ -92,16 +92,16 @@
     <h2>The honest exceptions: features that "should" need a server</h2>
     <p>I'll name the places where pure client-side breaks down, because pretending otherwise would be dishonest:</p>
     <ul>
-      <li><strong>Contact forms can't send email from a static site.</strong> The contact form goes through a tiny Cloudflare Worker that relays to an email API. It's stateless — a mail pipe, not a database; submissions are emailed, never stored. It's the one piece of server-side infrastructure in the whole product, and it's deliberately dumb.</li>
+      <li><strong>Contact forms can't send email from a static site.</strong> The contact form goes through a tiny Cloudflare Worker that relays to an email API. It emails each message and keeps a private archive copy. It never sees your code. It's the main piece of server-side infrastructure in the whole product, and it's deliberately dumb.</li>
       <li><strong>Security headers can't be set by GitHub Pages.</strong> They live at the Cloudflare layer as transform rules — HSTS, nosniff, a permissions policy that disables camera, mic, and geolocation outright.</li>
       <li><strong>Site search, the blog, the RSS feed, the sitemap</strong> are all prebuilt static JSON generated by build scripts (search index, blog data from git history) and precached by the service worker. The "backend" is a build step.</li>
       <li><strong>Analytics and donations</strong> are third-party embeds: a GA4 tag, a Ko-fi link. No NitroIDE server touches either flow.</li>
     </ul>
-    <p>Notice the pattern: everything server-shaped is either a stateless relay, a CDN configuration, or a static file. Nothing in the system stores your code.</p>
+    <p>Notice the pattern: everything server-shaped is a small Worker, a CDN configuration or a static file. Nothing in the system stores your code.</p>
 
     <h2>The tradeoffs, stated plainly</h2>
     <p>No cross-device sync — that's the big one, and it's a real cost. localStorage quota is a hard ceiling you have to design around. Share links have size limits. Your API keys live in your own browser storage, which raises the stakes on XSS — which is exactly why the sanitizer work matters so much. And some features are simply refused: real-time collaboration needs a server, so there's no fake version of it.</p>
-    <p>But the wins are structural, not marketing. Hosting costs are effectively zero, which means the product can't die from a billing failure. Latency is zero for everything except the CDN fetch — there's no API round trip to optimize away. And the privacy claim is the strongest kind: not a promise, a property.</p>
+    <p>But the wins are structural, not marketing. Hosting costs are effectively zero, which means the product can't die from a billing failure. Editing and preview need no API round trip. And the privacy claim is the strongest kind: not a promise, a property.</p>
 
     <h2>What I'd tell anyone building no-server</h2>
     <ol>
@@ -120,7 +120,7 @@
 
     <h2>Frequently asked questions</h2>
     <h3>Does NitroIDE really have no servers?</h3>
-    <p>Your code runs only in your browser — no NitroIDE server stores it. The only server-shaped pieces are a stateless Cloudflare Worker relaying contact-form email, CDN configuration, static files, and third-party GA4 and Ko-fi embeds.</p>
+    <p>Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. None of them receive your code, except that opening a share link sends it to the web host in the address.</p>
     <h3>Where are my projects stored?</h3>
     <p>In your browser's localStorage under versioned keys. There is no account or sync, so export to ZIP to move projects between devices.</p>
     <h3>Where do my AI keys go?</h3>
@@ -141,9 +141,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #22c55e; text-decoration: none; font-weight: 500;">Zero-Latency Local Browser IDE Architecture</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #22c55e; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
       <li><a href="postmessage-sanitizer.html" style="color: #22c55e; text-decoration: none; font-weight: 500;">postMessage Sanitizer: A Recipe for Building iframe Tools</a></li>
-      <li><a href="instant-code-sharing-zero-backend.html" style="color: #22c55e; text-decoration: none; font-weight: 500;">I Deleted My Share Backend and Replaced It With a URL</a></li>
+      <li><a href="instant-code-sharing-zero-backend.html" style="color: #22c55e; text-decoration: none; font-weight: 500;">I Replaced My Share Backend With a URL | NitroIDE</a></li>
       </ul>
     </div>
 

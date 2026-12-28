@@ -21,7 +21,7 @@ The AI pair programmer is included free and uses **your own provider API key**. 
 - **OpenAI** — pay-per-use per OpenAI's pricing
 - **SambaNova** — per SambaNova's pricing (via a non-storing proxy)
 
-Your API key stays in your browser. NitroIDE never sees it.
+Your API key is stored in your browser. It goes straight to Groq, Gemini, OpenRouter or OpenAI. A SambaNova key passes through our proxy with each request, and the proxy does not store it.
 
 ## What costs money (not to NitroIDE)
 

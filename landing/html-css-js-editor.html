@@ -48,12 +48,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -70,17 +71,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Online HTML/CSS/JS Editor - NitroIDE",
+    "@type": "WebPage",
+    "name": "HTML Sandbox",
     "url": "https://nitroide.com/landing/html-css-js-editor.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "Free HTML sandbox and online editor for HTML, CSS and JavaScript: live preview, console and Emmet. No sign-up. Export a ZIP or share a link."
+    "description": "Free HTML sandbox and online editor for HTML, CSS and JavaScript: live preview, console and Emmet. No sign-up. Export a ZIP or share a link.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -102,7 +98,7 @@
       "name": "Where is my code saved?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In your browser's local storage on your own device — your code runs only in your browser and is never sent to NitroIDE. For safekeeping or moving between machines, export the project as a ZIP or push it to GitHub."
+        "text": "In your browser's local storage on your own device — your code runs in your browser and we do not store it. (Opening a share link does send the code to our web host, inside the address.) To keep a copy or move to another computer, use Back Up Project in the Menu."
       }
     },
     {
@@ -110,7 +106,7 @@
       "name": "Can I use libraries like GSAP, Tailwind, or jQuery?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Open the developer console inside the workspace and inject any library from unpkg — type > install gsap and it's available to your page instantly, no package manager involved."
+        "text": "Yes. Open the developer console inside the workspace and type install gsap. This works for libraries that publish a browser build. npm packages that need a bundler will not load."
       }
     },
     {
@@ -136,12 +132,20 @@
         "@type": "Answer",
         "text": "An HTML sandbox is a place to write, test and preview HTML, CSS and JavaScript in your browser, with no setup and no account. NitroIDE is one: type your code, watch the preview update, and export a ZIP when it is ready."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a CSS sandbox?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A CSS sandbox is a page where you can write CSS and see the result straight away, without touching a real site. In NitroIDE, put your markup in the HTML pane and your styles in the CSS pane. It runs plain CSS and Tailwind 3.4. It does not compile Sass."
+      }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Online HTML/CSS/JS Editor - NitroIDE","item":"https://nitroide.com/landing/html-css-js-editor.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"HTML Sandbox","item":"https://nitroide.com/landing/html-css-js-editor.html"}]}
   </script>
 </head>
 <body>
@@ -163,8 +167,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -227,24 +231,39 @@
         <div class="faq-item"><h3>Use something else when</h3><ul class="feature-list"><li><i class="ph-bold ph-x"></i> <span>The project needs npm, TypeScript, Sass or a bundler.</span></li><li><i class="ph-bold ph-x"></i> <span>It needs a server, a database or a login system.</span></li><li><i class="ph-bold ph-x"></i> <span>Several people must edit at the same time.</span></li></ul></div>
         <div class="faq-item"><h3>Try it now</h3><ol class="intent-steps"><li><a href="../tools/codebox.html?env=vanilla">Open a blank workspace</a>, or start from a <a href="../templates.html">template</a>.</li><li>Type in any pane. On a phone, use the file tabs at the top.</li><li>Check the console tab if something does not work.</li><li>Use Export for a ZIP, or Share for a link.</li></ol></div>
       </div>
-      <p class="intent-links">Related: <a href="test-tailwind-css-online.html">test Tailwind CSS</a> &middot; <a href="run-react-in-browser-no-install.html">run React in the browser</a> &middot; <a href="monaco-editor-online.html">Monaco editor online</a> &middot; <a href="codepen-alternative-no-login.html">CodePen alternative</a> &middot; <a href="export-code-to-zip.html">export code to ZIP</a></p>
+      <p class="intent-links">Related: <a href="test-tailwind-css-online.html">test Tailwind CSS</a> &middot; <a href="run-react-in-browser-no-install.html">run React in the browser</a> &middot; <a href="monaco-editor-online.html">Monaco editor online</a> &middot; <a href="codepen-alternative-no-login.html">CodePen alternative</a> &middot; <a href="export-code-to-zip.html">combine HTML, CSS and JS into one file</a> &middot; <a href="../blog/run-ai-generated-html.html">run HTML from ChatGPT or Claude</a></p>
     </section>
+
+    <section class="content-section reveal-6">
+      <div class="section-header">
+        <h2>Use It as a CSS Sandbox</h2>
+        <p>The CSS pane is the quickest one to experiment in. A CSS edit is applied to the running page after about 150 milliseconds, without a reload, so open menus and typed text stay where they are.</p>
+      </div>
+      <div class="docs-code" style="white-space: pre; overflow-x: auto; max-width: 760px; margin: 0 auto;">.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}</div>
+      <p style="max-width: 760px; margin: 18px auto 0;">Open the example, change <code>140px</code> to <code>220px</code>, and switch between desktop, tablet and mobile width in the Menu to see the cards wrap. More on that in <a href="responsive-design-tester.html">checking a page at three widths</a>.</p>
+      <p style="text-align: center; margin-top: 22px;"><a href="../tools/codebox.html?code=N4IgbgZgziBcoEsB2ATApgDwHQAsAuAtgDZwgA8BAhsgAQDGRlUUAvADoh2UBOKUHAPjZIaNMjzwIGaeo2btOPFIIDySNGQD0EqUTRCRYndNlNWHLr0EAVAO4B7Lcb0HR47pJMMzCy8pAC1jjcaBraHrr6wlpUyAIgADQgUHgAnnpYdMykmgBUNADCOJRIAOYylDRglEQArhWoNLaUeHQ4NHg4MgAOIWAIaLZYNLmawgBG9iipNMDColTcpciwNAAMANzzNBD2SHgAtBCUBAhEqatQqSloBAe1CAk0UCVQB1Bo3AgQW4bjlHQANalbj2WqoVYAYggAA5jhA6L8AL7CYSZJRQWbbFAIKDdRgXGgghAoX6iYkoA54W74lpoA50ex1AhIKCrELdNAtAAUlFqeHsRwQeCepyQVAw3IAjAAWNbdDBPKUQbgASlVZKJlG6qylADYFZrupQUDiyqsAEwyw3CFFINF+LGGY2m5ClVYAZgtCpo+ptf3svE+B24JoQtTZvu9GE1-yBILBEJokLWEAA7Hq9WhNYyiIHVrYcMLs9tqRhDjUEKUkKs6Gh9p9NXhQ6zhQg9qtm69dtwCOssBaoMjUUh0bxYDh7GBPk7RF3WT2CJ2W1BGNSAJrcg7WjAa23CRLJOhfbp4LAAKxgsBAICRSQBkmnADEzmgr6B8MRSMh0NhPyQkiyK9kjSDIgMPS9SCgY8EFPC8YDvTgUCQAAZZBASvABtABdJEgA" class="btn-secondary magnetic-btn"><i class="ph-bold ph-code"></i> Open this CSS example</a></p>
+    </section>
+
 
     
     <div class="reveal-6 content-section">
       <div class="section-header">
         <h2>A Complete Browser Sandbox for HTML, CSS, and JS.</h2>
-        <p>No build steps. No Webpack. Just write pure frontend code and watch the DOM update instantly. Perfect for prototyping, testing CSS layouts, and debugging JavaScript logic.</p>
+        <p>No build steps. No Webpack. Write front-end code and watch the page update. It suits prototyping, testing CSS layouts, and debugging JavaScript logic.</p>
       </div>
       
       <div class="bento-grid">
         <div class="bento-card bento-large">
           <i class="ph-duotone ph-lightning bento-icon"></i>
-          <h2>Near-Instant Live Preview</h2>
+          <h2>Live Preview as You Type</h2>
           <div class="bento-content-swap">
             <p class="bento-text">CSS edits are swapped into the running page without a reload. HTML and JavaScript edits re-run the page about half a second after you stop typing.</p>
             <div class="bento-code">
-              <span class="code-comment">&lt;!-- Updates instantly --&gt;</span><br>
+              <span class="code-comment">&lt;!-- Edit and watch it change --&gt;</span><br>
               <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"hero"</span><span class="code-tag">&gt;</span><br>
               &nbsp;&nbsp;<span class="code-tag">&lt;h1&gt;</span>Hello World<span class="code-tag">&lt;/h1&gt;</span><br>
               <span class="code-tag">&lt;/div&gt;</span>
@@ -269,7 +288,7 @@
           <i class="ph-duotone ph-plugs-connected bento-icon"></i>
           <h2>Import External CDNs</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Need GSAP, jQuery, or Three.js? Inject any library via unpkg instantly using our built-in dependency manager.</p>
+            <p class="bento-text">Need GSAP or jQuery? Add any library that has a browser build, from the dependency manager or the console. It loads from a CDN, so you need a connection.</p>
             <div class="bento-code">
               <span class="code-prompt">&gt;</span> install gsap<br>
               <span style="color: var(--success);">⚡ GSAP Ready.</span>
@@ -357,10 +376,11 @@
       </div>
       <div class="faq-block">
         <div class="faq-item"><h3>Is it really free? What's the catch?</h3><p>It's free with no catch hiding underneath: open the tab and code, with no trial timers and every built-in feature included. Your code lives in your browser's local storage, and the project itself is open source.</p></div>
-        <div class="faq-item"><h3>Where is my code saved?</h3><p>In your browser's local storage on your own device &mdash; your code runs only in your browser and is never sent to NitroIDE. For safekeeping or moving between machines, export the project as a ZIP or push it to GitHub.</p></div>
-        <div class="faq-item"><h3>Can I use libraries like GSAP, Tailwind, or jQuery?</h3><p>Yes. Open the developer console inside the workspace and inject any library from unpkg &mdash; type <code>&gt; install gsap</code> and it's available to your page instantly, no package manager involved.</p></div>
+        <div class="faq-item"><h3>Where is my code saved?</h3><p>In your browser's local storage on your own device &mdash; your code runs in your browser and we do not store it. (Opening a share link does send the code to our web host, inside the address.) To keep a copy or move to another computer, use Back Up Project in the Menu.</p></div>
+        <div class="faq-item"><h3>Can I use libraries like GSAP, Tailwind, or jQuery?</h3><p>Yes. Open the developer console inside the workspace and type <code>install gsap</code>. This works for libraries that publish a browser build. npm packages that need a bundler will not load.</p></div>
         <div class="faq-item"><h3>Does it work offline?</h3><p>Yes. NitroIDE is an installable PWA: load it once, and the editor, preview, and your saved projects keep working without a connection.</p></div>
         <div class="faq-item"><h3>How is this different from CodePen?</h3><p>CodePen is built around single pens stored on their servers. NitroIDE gives you multi-file projects, a full VS Code-grade editor, local-first privacy with no account, and one-click export to a real, deployable project.</p></div><div class="faq-item"><h3>What is an HTML sandbox?</h3><p>An HTML sandbox is a place to write, test and preview HTML, CSS and JavaScript in your browser, with no setup and no account. NitroIDE is one: type your code, watch the preview update, and export a ZIP when it is ready.</p></div>
+        <div class="faq-item"><h3>What is a CSS sandbox?</h3><p>A CSS sandbox is a page where you can write CSS and see the result straight away, without touching a real site. In NitroIDE, put your markup in the HTML pane and your styles in the CSS pane. It runs plain CSS and Tailwind 3.4. It does not compile Sass.</p></div>
       </div>
     </div>
 

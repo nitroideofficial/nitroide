@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="What WebAssembly can and can't do: modules, linear memory, WasmGC, threads, SIMD, SQLite.wasm — plus honest limits on Python-in-WASM and WebGPU.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"WebAssembly in the Browser: What It Can (and Can't) Do","description":"What WebAssembly can and can't do: modules, linear memory, WasmGC, threads, SIMD, SQLite.wasm — plus honest limits on Python-in-WASM and WebGPU.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","mainEntityOfPage":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","datePublished":"2026-09-23","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"WebAssembly in the Browser: What It Can (and Can't) Do","description":"What WebAssembly can and can't do: modules, linear memory, WasmGC, threads, SIMD, SQLite.wasm — plus honest limits on Python-in-WASM and WebGPU.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","mainEntityOfPage":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-28"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
@@ -53,7 +53,7 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-09-23">September 23, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">WebAssembly, Honestly: Power, Limits, and Real Use Cases.</h1>
 
@@ -78,7 +78,7 @@
     <div class="pro-tip" style="border-color: rgba(49, 120, 198, 0.3); background: rgba(49, 120, 198, 0.05);">
       <i class="ph-fill ph-database" style="color: #3178c6;"></i>
       <div>
-        <p><strong>Try it in NitroIDE:</strong> the preview pane is a real browser, so the SQLite snippet above runs there verbatim. A full SQL database with zero backend — that's the honest version of "full-stack in the browser."</p>
+        <p><strong>Try it in NitroIDE:</strong> the preview supports WebAssembly, so you can paste the SQLite snippet there. It loads from a CDN, so you need a connection. A full SQL database with zero backend — that's the honest version of "full-stack in the browser."</p>
       </div>
     </div>
 
@@ -112,7 +112,7 @@
     <!-- PERFECTLY CENTERED CTA BOX -->
     <div style="background: rgba(49, 120, 198, 0.05); border: 1px solid rgba(49, 120, 198, 0.2); border-radius: 16px; padding: 40px; text-align: center; margin-top: 60px;">
       <h3 style="font-size: 1.8rem; margin-bottom: 15px; color: var(--text);">Experiment With Real Browser Power.</h3>
-      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Load WASM modules, stream data, and prototype — all client-side, all offline-capable.</p>
+      <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 30px;">Load WASM modules, stream data, and prototype — all in your browser.</p>
       <a href="../tools/codebox.html" class="btn-launch primary-btn" style="display: inline-flex; width: auto; margin: 0 auto; text-decoration: none;">Launch NitroIDE <i class="ph-bold ph-cube"></i></a>
     </div>
     <!-- Newsletter signup -->
@@ -130,7 +130,7 @@
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
       <li><a href="web-workers-multithreading-browser-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Web Workers &amp; Multithreading: A Practical Guide | NitroIDE</a></li>
       <li><a href="browser-performance-scheduler-observers-memory-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser Performance: Scheduler &amp; Memory | NitroIDE</a></li>
-      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Zero-Latency Browser IDE Architecture | NitroIDE</a></li>
+      <li><a href="zero-latency-local-browser-ide-architecture.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser IDE Architecture: How NitroIDE Runs Without a Server</a></li>
       </ul>
     </div>
 

@@ -72,21 +72,23 @@
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "softwareVersion": "31.0",
+    "softwareVersion": "31.1",
     "isAccessibleForFree": true,
     "browserRequirements": "Requires a modern browser with JavaScript enabled",
-    "description": "NitroIDE is a free, client-side browser IDE featuring the Monaco editor, live preview, offline support, and a built-in AI pair-programmer for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "image": "https://nitroide.com/og-banner.png",
     "screenshot": "https://nitroide.com/og-banner.png",
     "featureList": [
-      "Client-side HTML, CSS, and JavaScript editing",
-      "Monaco editor workspace",
-      "Instant live preview",
-      "Local code execution",
-      "ZIP export",
-      "Offline-ready browser workspace",
-      "Built-in AI pair-programmer (bring your own key: Groq, Gemini, OpenRouter, OpenAI)",
-      "Surgical AI code edits with diff preview and one-click restore"
+      "HTML, CSS and JavaScript editing in the Monaco editor",
+      "Live preview in a sandboxed frame",
+      "Console with readable objects and error locations",
+      "Projects saved in the browser, with no account",
+      "Offline use after the first visit",
+      "Export as a website ZIP, a single HTML file or an editable backup",
+      "Share links and read-only embeds",
+      "Deploy to GitHub Pages or Netlify with your own token",
+      "AI assistant with your own API key (Groq, Gemini, OpenRouter, OpenAI, SambaNova)",
+      "AI edits shown as a diff before they are applied"
     ],
     "author": {
       "@type": "Person",
@@ -104,7 +106,8 @@
       "founder": {
         "@type": "Person",
         "name": "Yash Panchal"
-      }
+      },
+      "@id": "https://nitroide.com/#organization"
     },
     "offers": {
       "@type": "Offer",
@@ -115,7 +118,8 @@
       "https://github.com/nitroideofficial/nitroide",
       "https://x.com/trynitroide",
       "https://www.instagram.com/nitroideofficial/"
-    ]
+    ],
+    "@id": "https://nitroide.com/#app"
   }
   </script>
 
@@ -137,7 +141,7 @@
         "name": "Which AI providers does NitroIDE support?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "NitroIDE uses a bring-your-own-key model supporting Groq, Gemini, OpenRouter, and OpenAI. The provider is auto-detected from your key, and the setup modal lists your key's actual models."
+          "text": "NitroIDE uses a bring-your-own-key model supporting Groq, Gemini, OpenRouter, OpenAI and SambaNova. The provider is auto-detected from your key, and the setup modal lists your key's actual models."
         }
       },
       {
@@ -145,7 +149,7 @@
         "name": "Does NitroIDE store my AI API key on its servers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Your API key is stored in your own browser's localStorage and your browser talks directly to the AI provider (SambaNova requests pass through a non-storing proxy). NitroIDE has no AI backend, so your key never touches NitroIDE servers."
+          "text": "No. Your API key is stored in your own browser's localStorage, unencrypted. For Groq, Gemini, OpenRouter and OpenAI, your browser talks directly to the provider. SambaNova requests, including the key, pass through a proxy we run, which does not store them. On a shared computer, remove the key when you finish."
         }
       },
       {
@@ -163,18 +167,14 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebSite",
+    "@id": "https://nitroide.com/#website",
     "name": "NitroIDE",
     "url": "https://nitroide.com/",
     "inLanguage": "en-US",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "NitroIDE is a free browser IDE for HTML, CSS and JavaScript: Monaco editors, live preview, console, templates and ZIP export. No account needed."
+    "publisher": {
+      "@id": "https://nitroide.com/#organization"
+    }
   }
   </script>	
 </head>
@@ -196,7 +196,7 @@
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
         <div class="reveal-1 badge badge-primary">
-          <i class="ph-bold ph-rocket-launch"></i> v31.0
+          <i class="ph-bold ph-rocket-launch"></i> v31.1
         </div>
         <div class="reveal-1 badge badge-secondary">
           <i class="ph-bold ph-check"></i> Free, no account
@@ -271,7 +271,7 @@
       <div class="bento-grid">
         <div class="bento-card bento-large">
           <i class="ph-duotone ph-lightning bento-icon"></i>
-          <h2>Instant HTML, CSS & JS Preview</h2>
+          <h2>Live HTML, CSS & JS Preview</h2>
           <div class="bento-content-swap">
             <p class="bento-text">CSS edits are swapped into the running page. HTML and JavaScript edits re-run it about half a second after you stop typing.</p>
             <div class="bento-code">
@@ -301,7 +301,7 @@
           <i class="ph-duotone ph-tree-structure bento-icon"></i>
           <h2>JavaScript State Visualizer</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Debug complex JavaScript objects in real-time. Bind variables to our global hook and watch them update in the online workspace.</p>
+            <p class="bento-text">Pass a value to Nitro.watch() and see it as readable JSON in the State tab. It updates each time your code calls it.</p>
             <div class="bento-code">
               <span class="code-comment">// Watch any variable</span><br>
               <span class="code-func">Nitro</span>.watch(<br>
@@ -380,8 +380,8 @@
         <h2>An Offline-Ready Monaco Editor Sandbox.</h2>
         <p>Open it once while online and the editor, preview and saved projects keep working without a connection. See the <a href="landing/offline-html-editor.html">offline HTML editor</a> and <a href="landing/monaco-editor-online.html">Monaco editor</a> guides.</p>
         <ul class="feature-list">
-          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Powered by the exact same text-editing core as VS Code with Emmet support.</span></li>
-          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Instantly toggle your live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
           <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files. They are joined into one page when the preview runs.</span></li>
         </ul>
       </div>
@@ -543,11 +543,11 @@
     </div>
     <div class="home-faq-card">
       <h3>Which AI providers does NitroIDE support?</h3>
-      <p>NitroIDE uses a bring-your-own-key model supporting Groq, Gemini, OpenRouter, and OpenAI. The provider is auto-detected from your key, and the setup modal lists your key's actual models.</p>
+      <p>NitroIDE uses a bring-your-own-key model supporting Groq, Gemini, OpenRouter, OpenAI and SambaNova. The provider is auto-detected from your key, and the setup modal lists your key's actual models. <a href="/blog/ai-pair-programmer-byok.html">Setup steps and what is sent</a>.</p>
     </div>
     <div class="home-faq-card">
       <h3>Does NitroIDE store my AI API key on its servers?</h3>
-      <p>No. Your API key is stored in your own browser's localStorage and your browser talks directly to the AI provider (SambaNova requests pass through a non-storing proxy). NitroIDE has no AI backend, so your key never touches NitroIDE servers.</p>
+      <p>No. Your API key is stored in your own browser's localStorage, unencrypted. For Groq, Gemini, OpenRouter and OpenAI, your browser talks directly to the provider. SambaNova requests, including the key, pass through a proxy we run, which does not store them. On a shared computer, remove the key when you finish.</p>
     </div>
     <div class="home-faq-card">
       <h3>Is NitroIDE free?</h3>

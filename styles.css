@@ -2947,3 +2947,11 @@ nitro-header .nav-open-cta{white-space:nowrap}
 /* Content must not depend on the reveal animation running. */
 @media (scripting:none){[class*="reveal-"]{opacity:1!important;transform:none!important}}
 .cmp a,.feature-showcase a,.content-section>p a,.section-header a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}
+/* ================= v31.1 ================= */
+/* Code blocks in articles had no styling and long lines were cut off. */
+.docs-content pre{overflow-x:auto;margin:20px 0 30px;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--card);line-height:1.6}
+.docs-content pre code{padding:0;border:0;background:none;color:var(--text);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.86rem;white-space:pre}
+.docs-content ol{line-height:1.8;font-size:1.05rem;color:var(--text-muted);padding-left:1.5em;margin-bottom:20px}
+.docs-content :is(p,li,td,th,h2,h3)>code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+.docs-content div[style*="overflow-x"]>table{min-width:560px}
+.content-section ol a,.faq-item a{color:var(--brand);text-decoration:underline;text-underline-offset:3px}

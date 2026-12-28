@@ -22,16 +22,6 @@ OFFERS_SA_EXPANDED = (
     "    }"
 )
 OFFERS_SA_COMPACT = '"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }'
-OFFERS_WA_EXPANDED = (
-    '"offers": {\n'
-    '      "@type": "Offer",\n'
-    '      "price": "0.00",\n'
-    '      "priceCurrency": "USD"\n'
-    "    }"
-)
-OFFERS_WA_COMPACT = (
-    '"offers": { "@type": "Offer", "price": "0.00", "priceCurrency": "USD" }'
-)
 FOOTER_STANDARD = '<script defer src="../script.js"></script>'
 
 
@@ -57,9 +47,6 @@ def render(page, template):
         "%%EXTRA_STYLE%%": (page["extra_style"] + "\n") if page.get("extra_style") else "",
         "%%OFFERS_SA%%": OFFERS_SA_COMPACT if page.get("compact_offers") else OFFERS_SA_EXPANDED,
         "%%WEBAPP_NAME%%": page["webapp_name"],
-        "%%WEBAPP_OS%%": page["webapp_os"],
-        "%%OFFERS_WA%%": OFFERS_WA_COMPACT if page.get("compact_offers") else OFFERS_WA_EXPANDED,
-        "%%WEBAPP_DESCRIPTION%%": page["webapp_description"],
         "%%FAQ_JSONLD%%": ("\n  " + page["faq_jsonld"] + "\n") if page.get("faq_jsonld") else "",
         "%%ITEMLIST_JSONLD%%": ("\n  " + page["itemlist_jsonld"] + "\n") if page.get("itemlist_jsonld") else "",
         "%%BODY%%": page["body"],

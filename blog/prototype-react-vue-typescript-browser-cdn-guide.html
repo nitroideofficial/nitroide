@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Prototype React, Vue, and TypeScript in the browser with zero build step — import maps, esm.sh, in-browser transpile, and an honest comparison with cloud IDEs.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Prototype React, Vue & TypeScript — No Build Step | NitroIDE","description":"Prototype React, Vue, and TypeScript in the browser with zero build step — import maps, esm.sh, in-browser transpile, and an honest comparison with cloud IDEs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/prototype-react-vue-typescript-browser-cdn-guide.html","mainEntityOfPage":"https://nitroide.com/blog/prototype-react-vue-typescript-browser-cdn-guide.html","datePublished":"2026-09-23","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Prototype React, Vue & TypeScript — No Build Step | NitroIDE","description":"Prototype React, Vue, and TypeScript in the browser with zero build step — import maps, esm.sh, in-browser transpile, and an honest comparison with cloud IDEs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/prototype-react-vue-typescript-browser-cdn-guide.html","mainEntityOfPage":"https://nitroide.com/blog/prototype-react-vue-typescript-browser-cdn-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-28"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
@@ -53,7 +53,7 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">FRAMEWORKS &amp; TOOLS • <time datetime="2026-09-23">September 23, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Skip npm. Prototype Frameworks at CDN Speed.</h1>
 
@@ -73,7 +73,7 @@
     <div class="pro-tip" style="border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.05);">
       <i class="ph-fill ph-lightning" style="color: #38bdf8;"></i>
       <div>
-        <p><strong>What about HMR?</strong> True Hot Module Replacement (state-preserving updates) needs a dev server watching your files. What a browser playground gives you instead is <strong>instant full reload</strong> — often under 50ms locally, which feels just as fast for prototypes. Anyone promising "real HMR" with zero infrastructure is stretching the term.</p>
+        <p><strong>What about HMR?</strong> True Hot Module Replacement (state-preserving updates) needs a dev server watching your files. What a browser playground gives you instead is <strong>instant full reload</strong> a moment after you stop typing. Component state resets each time. Anyone promising "real HMR" with zero infrastructure is stretching the term.</p>
       </div>
     </div>
 
@@ -101,7 +101,7 @@
     <div class="pro-tip" style="border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.05);">
       <i class="ph-fill ph-airplane" style="color: #38bdf8;"></i>
       <div>
-        <p><strong>The offline superpower:</strong> once esm.sh modules are cached, CDN-based prototypes keep working without internet — and NitroIDE itself is an offline PWA. That's a workflow no cloud container can match: prototype React on a plane, push to a real repo later.</p>
+        <p><strong>What works offline:</strong> the NitroIDE editor does, after one online visit. CDN modules may load from the browser's own cache, but do not count on it. For a flight, paste the library into your project or stick to plain JavaScript.</p>
       </div>
     </div>
 
@@ -130,9 +130,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="how-to-use-react-without-npm.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Build React Apps Without npm | Browser AST Transpilation</a></li>
-      <li><a href="rxjs-redux-state-visualization-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Visualizing RxJS and Redux State in Real-Time | NitroIDE</a></li>
-      <li><a href="ast-manipulation-auto-formatting-babel.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Real-Time Auto-Formatting via AST Manipulation | NitroIDE</a></li>
+      <li><a href="how-to-use-react-without-npm.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Use React Without npm: React 18 and React 19 Examples</a></li>
+      <li><a href="rxjs-redux-state-visualization-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Watch Redux and RxJS State in the Browser With Nitro.watch</a></li>
+      <li><a href="ast-manipulation-auto-formatting-babel.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Format Code in the Browser: Monaco, Prettier and ASTs</a></li>
       </ul>
     </div>
 

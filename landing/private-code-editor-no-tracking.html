@@ -59,12 +59,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -81,17 +82,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "NitroIDE - Secure Private Code Editor",
+    "@type": "WebPage",
+    "name": "Private Code Editor",
     "url": "https://nitroide.com/landing/private-code-editor-no-tracking.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "A private code editor in your browser: no account, no code uploads and no code telemetry. See exactly what the site does and does not load."
+    "description": "A private code editor in your browser: no account, no code uploads and no code telemetry. See exactly what the site does and does not load.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -105,7 +101,7 @@
       "name": "Does NitroIDE upload my code?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Your code runs only in your browser and is never uploaded to NitroIDE. If you use the optional AI assistant, the code you send goes only to the AI provider you choose. The site itself loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code."
+        "text": "Not while you edit and preview. If you open a share link, the code in that link reaches our web host as part of the address, and we do not store it. If you use the optional AI assistant, the code you send goes to the AI provider you choose. The site itself loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code."
       }
     },
     {
@@ -131,12 +127,20 @@
         "@type": "Answer",
         "text": "Yes. Once loaded, NitroIDE works offline as an installable PWA."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the website free of tracking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your code is private, but the website loads Google Analytics, Google AdSense and Sentry error reporting. The address of this page says “no tracking” because it was written about code, not page visits. The privacy page lists everything."
+      }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"NitroIDE - Secure Private Code Editor","item":"https://nitroide.com/landing/private-code-editor-no-tracking.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Private Code Editor","item":"https://nitroide.com/landing/private-code-editor-no-tracking.html"}]}
   </script>
 </head>
 <body>
@@ -158,8 +162,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main" style="font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1.1; margin-bottom: 20px;">
@@ -172,7 +176,7 @@
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        Cloud editors store your keystrokes on their servers. NitroIDE processes everything locally via your V8 engine: your code runs only in your browser and is never uploaded to NitroIDE. (If you use the optional AI assistant, the code you send goes to the AI provider you choose.)
+        Cloud editors store your keystrokes on their servers. NitroIDE does the work on your own device: your code runs in your browser, and we do not store it. It leaves your device only if you share a link, deploy, or use the AI assistant. (If you use the optional AI assistant, the code you send goes to the AI provider you choose.)
       </p>
       
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -226,7 +230,7 @@
           <div class="bento-content-swap">
             <p class="bento-text">NitroIDE uses Monaco, the open-source editor component from VS Code: the same highlighting, multi-cursor editing and bracket matching. VS Code extensions do not run here.</p>
             <div class="bento-code">
-              <span class="code-comment">// The exact same editing experience</span><br>
+              <span class="code-comment">// The editor component used by VS Code</span><br>
               <span class="code-keyword">import</span> * <span class="code-keyword">as</span> monaco <span class="code-keyword">from</span> <span class="code-string">'monaco-editor'</span>;<br>
               monaco.editor.<span class="code-func">create</span>(document.<span class="code-func">getElementById</span>(<span class="code-string">'container'</span>));
             </div>
@@ -323,8 +327,8 @@
         <h2>A Familiar Editor Layout.</h2>
         <p>HTML, CSS and JavaScript sit side by side above the preview, in dark or light mode. Panels resize and collapse.</p>
         <ul class="feature-list">
-          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Powered by the exact same text-editing core as VS Code with Emmet support.</span></li>
-          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Instantly toggle your live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
           <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files in the sidebar. They are joined into one page when the preview runs.</span></li>
         </ul>
       </div>
@@ -351,10 +355,11 @@
         <p>Straight answers about privacy.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>Does NitroIDE upload my code?</h3><p>No. Your code runs only in your browser and is never uploaded to NitroIDE. If you use the optional AI assistant, the code you send goes only to the AI provider you choose. The site itself loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code.</p></div>
+        <div class="faq-item"><h3>Does NitroIDE upload my code?</h3><p>Not while you edit and preview. If you open a share link, the code in that link reaches our web host as part of the address, and we do not store it. If you use the optional AI assistant, the code you send goes to the AI provider you choose. The site itself loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code.</p></div>
         <div class="faq-item"><h3>Do I need an account?</h3><p>You don’t need an account. There are no user accounts in NitroIDE — open the tab and code.</p></div>
         <div class="faq-item"><h3>Is my code tracked?</h3><p>Your code is not tracked. The site itself loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code. We also count a few product actions, such as opening the editor or exporting a ZIP, without any code or file names.</p></div>
         <div class="faq-item"><h3>Can I work offline?</h3><p>Yes. Once loaded, NitroIDE works offline as an installable PWA.</p></div>
+        <div class="faq-item"><h3>Is the website free of tracking?</h3><p>No. Your code is private, but the website loads Google Analytics, Google AdSense and Sentry error reporting. The address of this page says “no tracking” because it was written about code, not page visits. The <a href="../legal.html">privacy page</a> lists everything.</p></div>
       </div>
     </div>
 <div class="pricing-section reveal-8" id="statsRow">

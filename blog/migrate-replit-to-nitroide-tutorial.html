@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="No automatic Replit importer here — this guide doesn't pretend otherwise. Manual steps to move an HTML/CSS/JS project from Replit to NitroIDE in five minutes.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Move a Project from Replit to NitroIDE (Manual Guide)","description":"No automatic Replit importer here — this guide doesn't pretend otherwise. Manual steps to move an HTML/CSS/JS project from Replit to NitroIDE in five minutes.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/migrate-replit-to-nitroide-tutorial.html","mainEntityOfPage":"https://nitroide.com/blog/migrate-replit-to-nitroide-tutorial.html","datePublished":"2026-07-17","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Move a Project from Replit to NitroIDE (Manual Guide)","description":"No automatic Replit importer here — this guide doesn't pretend otherwise. Manual steps to move an HTML/CSS/JS project from Replit to NitroIDE in five minutes.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/migrate-replit-to-nitroide-tutorial.html","mainEntityOfPage":"https://nitroide.com/blog/migrate-replit-to-nitroide-tutorial.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
@@ -53,13 +53,13 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">PROTOTYPING &amp; WORKFLOW • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Moving a frontend project from Replit to NitroIDE.</h1>
 
     <!-- THE ARTICLE CONTENT -->
     <p>Let's get the important part out of the way first: <strong>there is no automatic Replit importer in NitroIDE.</strong> No OAuth handshake, no "connect your Replit account" button, no sync. If you came here looking for a one-click migration, this page will not give you one — because that feature doesn't exist.</p>
-    <p>That isn't a bug; it's the architecture. Replit runs your code on cloud servers. NitroIDE is a 100% client-side editor: your code lives in your browser's own storage, the preview renders in an iframe on your machine, and nothing you type leaves your computer unless you export it.</p>
+    <p>That isn't a bug; it's the architecture. Replit runs your code on cloud servers. NitroIDE is a 100% client-side editor: your code lives in your browser's own storage, the preview renders in an iframe on your machine, and your code stays on your computer unless you share a link, deploy it or use the AI assistant.</p>
     <p>The good news: for a frontend project — plain HTML, CSS, and JavaScript — the manual process takes about five minutes. This guide walks you through exactly that, nothing more.</p>
 
     <h2>Before you start: the checklist</h2>
@@ -131,9 +131,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="migrate-local-monorepo-browser-based-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Migrate Your Monorepo to a Browser Workspace | NitroIDE</a></li>
+      <li><a href="migrate-local-monorepo-browser-based-ide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Monorepos in a Browser Editor: What Works and What Does Not</a></li>
       <li><a href="best-online-ide-free-2026-comparison.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">6 Best Free Online IDEs in 2026, and When to Use Each | NitroIDE</a></li>
-      <li><a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">The Most Advanced HTML, CSS, &amp; JS Online Editor in 2026</a></li>
+      <li><a href="html-css-js-online-editor-playground.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">How to Choose an Online HTML, CSS and JS Editor</a></li>
       </ul>
     </div>
 

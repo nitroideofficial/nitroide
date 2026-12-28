@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Responsive Design Tester: Check Media Queries Online</title>
   <meta name="title" content="Responsive Design Tester: Check Media Queries Online">
-  <meta name="description" content="Instantly test mobile, tablet, and desktop CSS breakpoints with our near-instant responsive design simulator. No deployment required.">
+  <meta name="description" content="Check HTML and CSS at desktop, tablet (768px) and mobile (375px) widths while you edit. A free live preview for your own code, not for live website addresses.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/responsive-design-tester.html">
   <meta property="og:title" content="Responsive Design Tester: Check Media Queries Online">
-  <meta property="og:description" content="Test CSS media queries and responsive breakpoints instantly inside the IDE. Toggle between mobile, tablet, and desktop views with near-instant.">
+  <meta property="og:description" content="Check HTML and CSS at desktop, tablet (768px) and mobile (375px) widths while you edit. A free live preview for your own code, not for live website addresses.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/responsive-design-tester.html">
   <meta property="twitter:title" content="Responsive Design Tester: Check Media Queries Online">
-  <meta property="twitter:description" content="Test CSS media queries and responsive breakpoints instantly inside the IDE. Toggle between mobile, tablet, and desktop views with near-instant.">
+  <meta property="twitter:description" content="Check HTML and CSS at desktop, tablet (768px) and mobile (375px) widths while you edit. A free live preview for your own code, not for live website addresses.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -48,12 +48,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -70,17 +71,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Responsive Design Tester - NitroIDE",
+    "@type": "WebPage",
+    "name": "Responsive Design Tester",
     "url": "https://nitroide.com/landing/responsive-design-tester.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "Instantly test mobile, tablet, and desktop CSS breakpoints with our near-instant responsive design simulator."
+    "description": "Check HTML and CSS at desktop, tablet (768px) and mobile (375px) widths while you edit. A free live preview for your own code, not for live website addresses.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -94,7 +90,7 @@
       "name": "Which viewports can I simulate?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard mobile, tablet, and desktop presets cover the common breakpoints, and the fluid resize handle lets you test any width in between — including the awkward in-between sizes where layouts usually break."
+        "text": "Three presets: full width, tablet (768px) and mobile (375px). For other widths, use the responsive mode in your browser's developer tools."
       }
     },
     {
@@ -102,7 +98,7 @@
       "name": "Does the emulated preview behave like a real device?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Your page runs in an isolated iframe, so media queries and viewport units respond exactly as they would in a real browser window — with none of the editor's own UI interfering with measurements."
+        "text": "Partly. Media queries and viewport units follow the preview's width. It does not simulate touch, pixel density or a phone's browser, so test on a real device before you publish."
       }
     },
     {
@@ -118,7 +114,7 @@
       "name": "Do I have to refresh after changing my CSS?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Hot module replacement pushes style changes into the preview the moment you type, at whatever viewport width you're currently testing."
+        "text": "No. CSS changes appear about 150 milliseconds after you stop typing, at whichever width is selected."
       }
     },
     {
@@ -128,12 +124,20 @@
         "@type": "Answer",
         "text": "Completely. Everything — your code, the preview, the viewport tests — runs locally in your browser. Nothing is uploaded to NitroIDE, and there is no code telemetry — the site loads Google Analytics, AdSense and Sentry, and none of them receive your code."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I test a live website by its address?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This tool previews code you write or paste. To check a published site, use your browser’s developer tools."
+      }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Responsive Design Tester - NitroIDE","item":"https://nitroide.com/landing/responsive-design-tester.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Responsive Design Tester","item":"https://nitroide.com/landing/responsive-design-tester.html"}]}
   </script>
 </head>
 <body>
@@ -155,21 +159,21 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
         Test Breakpoints.<br>
         <span class="hollow-text">
-          Near-Instant.
-          <span class="glow-layer" aria-hidden="true">Near-Instant.</span>
-          <span class="fill-layer" aria-hidden="true">Near-Instant.</span>
+          Three Widths.
+          <span class="glow-layer" aria-hidden="true">Three Widths.</span>
+          <span class="fill-layer" aria-hidden="true">Three Widths.</span>
         </span>
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        The ultimate online responsive design tester. Write CSS media queries and instantly toggle between mobile, tablet, and desktop views without ever leaving the IDE.
+        Write media queries and check your own page at desktop, tablet and mobile width while you edit.
       </p>
 
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -212,7 +216,7 @@
 
     <div class="reveal-7 content-section">
       <div class="section-header">
-        <h2>Pixel-Perfect Responsive Debugging.</h2>
+        <h2>Three Widths, One Editor.</h2>
         <p>Stop dragging your browser window back and forth. Simulate mobile, tablet, and desktop viewports simultaneously to debug complex CSS media queries with absolute precision.</p>
       </div>
 
@@ -221,9 +225,9 @@
           <i class="ph-duotone ph-devices bento-icon"></i>
           <h2>Live Viewport Emulation</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Toggle between standard breakpoints instantly. Our isolated iframe environment ensures your CSS behaves exactly as it would on real hardware, without interference from the editor UI.</p>
+            <p class="bento-text">Switch between full width, 768px and 375px. The preview is a separate frame, so media queries react to its width and not to the editor window.</p>
             <div class="bento-code">
-              <span class="code-comment">/* Test breakpoints instantly */</span><br>
+              <span class="code-comment">/* Changes at 768px */</span><br>
               <span class="code-keyword">@media</span> (<span class="code-attr">max-width</span>: <span class="code-num">768px</span>) {<br>
               &nbsp;&nbsp;<span class="code-tag">.grid</span> { <span class="code-attr">grid-template-columns</span>: <span class="code-num">1fr</span>; }<br>
               }
@@ -235,7 +239,7 @@
           <i class="ph-duotone ph-arrows-out-line-horizontal bento-icon"></i>
           <h2>Fluid Resize Controls</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Identify layout breaks by smoothly dragging the viewport width. Pinpoint the exact pixel where your typography or flexbox layout starts to fail.</p>
+            <p class="bento-text">For widths in between, export the page and use the responsive mode in your browser's developer tools. It can test any width and simulates touch.</p>
             <div class="bento-code">
               <span class="code-prompt">&gt;</span> Current Width: <span class="code-num">428px</span><br>
               <span style="color: var(--success);">📱 iPhone 14 Pro Layout</span>
@@ -245,7 +249,7 @@
 
         <div class="bento-card">
           <i class="ph-duotone ph-paint-brush bento-icon"></i>
-          <h2>Hot Module Reloading</h2>
+          <h2>CSS Updates Without a Reload</h2>
           <div class="bento-content-swap">
             <p class="bento-text">Tweak your media query variables in the CSS panel and watch the emulated viewport update without a page refresh. Unmatched speed for UI polishing.</p>
             <div class="bento-code">
@@ -316,13 +320,13 @@
         <div class="bento-card">
           <h2>Step 3 &mdash; Drag to find the break</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Drag the viewport edge fluidly and watch the live width readout. You'll spot the exact pixel where a grid collapses or type starts to overflow.</p>
+            <p class="bento-text">Look for text that wraps badly, buttons that overlap and content that scrolls sideways.</p>
           </div>
         </div>
         <div class="bento-card">
           <h2>Step 4 &mdash; Iterate without refreshing</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Tweak a media query and the emulated viewport updates instantly through hot module replacement. Fix, drag, verify &mdash; in seconds.</p>
+            <p class="bento-text">Change a media query and the preview updates without a reload. Then check the other two widths.</p>
           </div>
         </div>
       </div>
@@ -334,11 +338,12 @@
         <p>Straight answers about responsive testing.</p>
       </div>
       <div class="faq-block">
-        <div class="faq-item"><h3>Which viewports can I simulate?</h3><p>Standard mobile, tablet, and desktop presets cover the common breakpoints, and the fluid resize handle lets you test any width in between &mdash; including the awkward in-between sizes where layouts usually break.</p></div>
-        <div class="faq-item"><h3>Does the emulated preview behave like a real device?</h3><p>Your page runs in an isolated iframe, so media queries and viewport units respond exactly as they would in a real browser window &mdash; with none of the editor's own UI interfering with measurements.</p></div>
+        <div class="faq-item"><h3>Which viewports can I simulate?</h3><p>Three presets: full width, tablet (768px) and mobile (375px). For other widths, use the responsive mode in your browser's developer tools.</p></div>
+        <div class="faq-item"><h3>Does the emulated preview behave like a real device?</h3><p>Partly. Media queries and viewport units follow the preview's width. It does not simulate touch, pixel density or a phone's browser, so test on a real device before you publish.</p></div>
         <div class="faq-item"><h3>Can I test Tailwind's responsive prefixes here?</h3><p>Yes. Write classes like <code>md:grid-cols-2</code> or <code>lg:px-8</code> and toggle the viewport emulator to watch each breakpoint kick in live.</p></div>
-        <div class="faq-item"><h3>Do I have to refresh after changing my CSS?</h3><p>No. Hot module replacement pushes style changes into the preview the moment you type, at whatever viewport width you're currently testing.</p></div>
+        <div class="faq-item"><h3>Do I have to refresh after changing my CSS?</h3><p>No. CSS changes appear about 150 milliseconds after you stop typing, at whichever width is selected.</p></div>
         <div class="faq-item"><h3>Is my design work private?</h3><p>Completely. Everything &mdash; your code, the preview, the viewport tests &mdash; runs locally in your browser. Nothing is uploaded to NitroIDE, and there is no code telemetry — the site loads Google Analytics, AdSense and Sentry, and none of them receive your code.</p></div>
+        <div class="faq-item"><h3>Can I test a live website by its address?</h3><p>No. This tool previews code you write or paste. To check a published site, use your browser’s developer tools.</p></div>
       </div>
     </div>
 

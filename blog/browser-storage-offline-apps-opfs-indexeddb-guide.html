@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Browser Storage: OPFS & IndexedDB | NitroIDE","description":"OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","mainEntityOfPage":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","datePublished":"2026-09-23","dateModified":"2026-09-24"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Browser Storage: OPFS & IndexedDB | NitroIDE","description":"OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","mainEntityOfPage":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-28"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
@@ -53,13 +53,13 @@
 
     <div style="font-size: 0.85rem; color: #00e5ff; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">SYSTEM ARCHITECTURE • <time datetime="2026-09-23">September 23, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-09-24">September 24, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Your Browser Is a Database. Use It Like One.</h1>
 
     <p>Modern browsers ship a full storage stack: a private filesystem (OPFS), a transactional NoSQL database (IndexedDB), an HTTP cache you control (Cache Storage), and a background proxy (Service Workers) that decides what loads when the network dies. Used together, they let a web app work fully offline — no server required.</p>
 
-    <p>This guide walks the whole stack with runnable examples. And since NitroIDE itself is an offline-first PWA that persists your files locally, everything here mirrors patterns that work in production today.</p>
+    <p>This guide walks the whole stack with runnable examples. One warning first: these storage examples do not run inside the NitroIDE preview, because its sandbox blocks localStorage, IndexedDB and OPFS. Write them there if you like, then export the page and open it from a local web server. NitroIDE itself uses a service worker and localStorage. For measured speeds, see <a href="opfs-vs-indexeddb-virtual-file-system.html">OPFS vs IndexedDB</a>.</p>
 
     <h2>OPFS: a real filesystem in the browser</h2>
     <p>The <strong>Origin Private File System</strong> gives your origin a private directory with near-native file performance — ideal for large assets, WASM modules, or virtual file systems:</p>
@@ -135,8 +135,8 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="opfs-vs-indexeddb-virtual-file-system.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Zero-Trust Storage: Encrypting OPFS with AES-GCM | NitroIDE</a></li>
-      <li><a href="offline-first-browser-ide-pwa.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Offline-First IDE: Code on an Airplane | NitroIDE</a></li>
+      <li><a href="opfs-vs-indexeddb-virtual-file-system.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">OPFS vs IndexedDB: Which to Use, With Measured Results</a></li>
+      <li><a href="offline-first-browser-ide-pwa.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Coding on a Plane: Offline HTML, CSS and JavaScript Checklist</a></li>
       <li><a href="browser-security-webcrypto-sandboxing-guide.html" style="color: #00e5ff; text-decoration: none; font-weight: 500;">Browser Security: WebCrypto &amp; Sandboxing Patterns | NitroIDE</a></li>
       </ul>
     </div>

@@ -7,7 +7,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NitroIDE Docs: Editor, Share Links, Embeds &amp; Export</title>
-  <meta name="title" content="NitroIDE Documentation: Master the Near-Instant Browser IDE">
+  <meta name="title" content="NitroIDE Docs: Editor, Share Links, Embeds & Export">
   <meta name="description" content="How to use NitroIDE: files, console commands, CDN libraries, share links, embeds, gist import, ZIP export, offline use and troubleshooting.">
   <meta name="keywords" content="NitroIDE docs, browser IDE guide, local code editor tutorial, Monaco editor online documentation, frontend workspace setup">
   <meta name="author" content="NitroIDE">
@@ -24,7 +24,7 @@
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/docs.html">
-  <meta property="twitter:title" content="NitroIDE Documentation: Master the Near-Instant Browser IDE">
+  <meta property="twitter:title" content="NitroIDE Docs: Editor, Share Links, Embeds & Export">
   <meta property="twitter:description" content="How to use NitroIDE: files, console commands, CDN libraries, share links, embeds, gist import, ZIP export, offline use and troubleshooting.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
@@ -49,7 +49,7 @@
       "applicationSubCategory": "Web IDE",
       "operatingSystem": "Web Browser",
       "url": "https://nitroide.com/",
-      "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+      "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -59,48 +59,80 @@
         "https://github.com/nitroideofficial/nitroide",
         "https://x.com/trynitroide",
         "https://www.instagram.com/nitroideofficial/"
-      ]
+      ],
+      "@id": "https://nitroide.com/#app"
     },
     {
       "@context": "https://schema.org",
       "@type": "TechArticle",
       "headline": "NitroIDE Documentation: Local Browser IDE Guide",
-      "description": "Learn how to use NitroIDE's near-instant, client-side web development environment.",
-      "author": { "@type": "Organization", "name": "NitroIDE" },
-      "publisher": { 
-        "@type": "Organization", 
-        "name": "NitroIDE", 
-        "logo": { "@type": "ImageObject", "url": "https://nitroide.com/logo/logo_white.png" } 
+      "description": "How to use NitroIDE, a free browser IDE for HTML, CSS and JavaScript.",
+      "author": {
+        "@type": "Organization",
+        "name": "NitroIDE"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "NitroIDE",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://nitroide.com/logo/logo_white.png"
+        }
       }
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "Is NitroIDE completely free?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes, NitroIDE is free and open source. Because it runs entirely in your browser's local memory, there are no server costs passed down to users." }
-      }, {
-        "@type": "Question",
-        "name": "Does NitroIDE require an internet connection?",
-        "acceptedAnswer": { "@type": "Answer", "text": "For vanilla HTML, CSS, and JS, NitroIDE works completely offline. An internet connection is only required if you need to fetch external libraries via the CDN injector." }
-      }, {
-        "@type": "Question",
-        "name": "How do I save my code in NitroIDE?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Code is auto-saved to your browser's local storage. To keep an editable copy, use Back Up Project in the Menu. To get a website you can publish, use Download Website ZIP or Export as 1-File." }
-      }, {
-        "@type": "Question",
-        "name": "Can I use frameworks like React, Vue, or Tailwind CSS?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. While NitroIDE does not use a package.json file, you can load any library that publishes a browser build from a CDN such as unpkg or cdnjs." }
-      }, {
-        "@type": "Question",
-        "name": "How do I share my code with other developers?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The Share button generates a link (nitroide.com/tools/codebox.html?code=...) with your project compressed into the URL. Creating it uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient's browser. Links over about 8,000 characters are rejected, so use ZIP export for larger projects." }
-      }, {
-        "@type": "Question",
-        "name": "Can I use NitroIDE on my phone or tablet?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The NitroIDE interface is fully responsive. It is perfect for quickly reviewing code or testing CSS media queries with our device emulator." }
-      }]
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is NitroIDE completely free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, NitroIDE is free and open source. Because it runs entirely in your browser's local memory, there are no server costs passed down to users."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does NitroIDE require an internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For vanilla HTML, CSS, and JS, NitroIDE works completely offline. An internet connection is only required if you need to fetch external libraries via the CDN injector."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I save my code in NitroIDE?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Code is auto-saved to your browser's local storage. To keep an editable copy, use Back Up Project in the Menu. To get a website you can publish, use Download Website ZIP or Export as 1-File."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use frameworks like React, Vue, or Tailwind CSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. While NitroIDE does not use a package.json file, you can load any library that publishes a browser build from a CDN such as unpkg or cdnjs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I share my code with other developers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The Share button generates a link (nitroide.com/tools/codebox.html?code=...) with your project compressed into the URL. Creating it uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient's browser. Links over about 8,000 characters are rejected, so use ZIP export for larger projects."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use NitroIDE on my phone or tablet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The NitroIDE interface is fully responsive. It is perfect for quickly reviewing code or testing CSS media queries with our device emulator."
+          }
+        }
+      ]
     }
   ]
   </script>
@@ -178,8 +210,8 @@
     </nav>
     <section id="intro">
       <h1>NitroIDE Documentation</h1>
-      <p>Welcome to the official guide for NitroIDE, the near-instant, entirely client-side <strong>browser IDE</strong>. Powered by the <strong>Monaco Editor engine</strong>, NitroIDE transforms your browser into a fully functioning frontend workspace.</p>
-      <p>Because it uses your browser's native capabilities (via HTML5 <code>srcdoc</code> and local sandbox evaluation), your code runs only in your browser for editing and preview. This keeps your code in your browser, with offline code editing and instantaneous execution speeds.</p>
+      <p>Welcome to the official guide for NitroIDE, a free <strong>browser IDE</strong> for HTML, CSS and JavaScript. It uses the <strong>Monaco editor</strong> and runs your code in your own browser.</p>
+      <p>Because it uses your browser's native capabilities (via HTML5 <code>srcdoc</code> and local sandbox evaluation), your code runs only in your browser for editing and preview. CSS edits appear about 150 milliseconds after you stop typing, and HTML or JavaScript edits after about half a second.</p>
     </section>
 
     <section id="vfs">
@@ -256,7 +288,7 @@ setInterval(() => {
 
     <section id="layout">
       <h2>Device Emulation</h2>
-      <p>In the Menu, you can instantly toggle the live iframe dimensions between Desktop, Tablet, and Mobile views. This allows you to test your CSS media queries and responsive breakpoints seamlessly without leaving the workspace.</p>
+      <p>In the Menu, you can switch the preview between full width, tablet (768px) and mobile (375px). This allows you to test your CSS media queries and responsive breakpoints seamlessly without leaving the workspace.</p>
     </section>
 
     <section id="shortcuts">
@@ -275,7 +307,7 @@ setInterval(() => {
       <ul>
         <li><code>Back Up Project</code> : Keeps every file separate and unchanged, with file names, open files and libraries. Import the ZIP again (Menu &rarr; Import) to get the project back as a new project. Use this to move to another computer. <em>Back Up All</em> in the Project Manager saves every project. Time Machine history is not included.</li>
         <li><code>Download Website ZIP</code> : A finished site: <code>index.html</code>, <code>style.css</code> and <code>script.js</code>, ready to publish. Extra files are merged into those three, so it is not an editable backup of a larger project.</li>
-        <li><code>Export as 1-File</code> : Bundles all of your CSS modules, JS modules, and CDN links into a single portable HTML file.</li>
+        <li><code>Export as 1-File</code> : Bundles all of your CSS modules, JS modules, and CDN links into a single portable HTML file. To put it online, follow <a href="blog/playground-to-portfolio.html">publishing to GitHub Pages or Netlify</a>.</li>
       </ul>
     </section>
 
@@ -310,22 +342,22 @@ setInterval(() => {
       <h2>Frequently Asked Questions</h2>
       
       <h3>Is NitroIDE completely free?</h3>
-      <p>Yes. NitroIDE is a 100% free and open-source project. Because the entire IDE architecture relies on your browser's local memory to compile and execute code, there are no expensive backend cloud servers to maintain, allowing us to keep the tool free forever.</p>
+      <p>Yes. NitroIDE is a 100% free and open-source project. Your code runs in your own browser, so there are no servers to pay for on your behalf. The site is supported by donations and ads.</p>
 
       <h3>Does NitroIDE require an internet connection?</h3>
-      <p>NitroIDE is designed to function as an offline code editor for vanilla HTML, CSS, and JavaScript. The only time an active internet connection is required is if you use the Developer Console to fetch external libraries (like React or Tailwind) via the CDN injector.</p>
+      <p>NitroIDE is designed to function as an offline code editor for vanilla HTML, CSS, and JavaScript. You need a connection for the first visit, and later for React and other CDN libraries, share links, gists, deploys and the AI assistant. Tailwind 3.4 is included with the editor and works offline.</p>
 
       <h3>How do I save my code in NitroIDE?</h3>
       <p>Code is auto-saved to your browser's local storage — press <span class="key">Ctrl</span> + <span class="key">S</span> any time to save and recompile. To keep an editable copy, use <strong>Back Up Project</strong> in the Menu. To get a website you can publish, use <strong>Download Website ZIP</strong> or <strong>Export as 1-File</strong>.</p>
 
       <h3>Where is my code stored?</h3>
-      <p>Your code runs only in your browser. All keystrokes, modules, and virtual files are stored strictly within your browser's local <code>localStorage</code> API. There is no code telemetry. The site loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code.</p>
+      <p>Your code runs only in your browser. Projects are stored as plain, unencrypted text in your browser's <code>localStorage</code>, so anyone who can use your browser profile can read them. The same applies to a saved AI key; see <a href="blog/ai-pair-programmer-byok.html">using your own AI key</a>. There is no code telemetry. The site loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code.</p>
 
       <h3>Can I use frameworks like React, Vue, or Tailwind CSS?</h3>
       <p>Absolutely. While NitroIDE does not use a <code>package.json</code> or a traditional node server, you can load any library that publishes a browser build with the dependency manager. Just type <code>install react</code> or <code>install tailwind</code> in the Developer Console to pull the minified builds directly into your workspace.</p>
 
       <h3>How do I share my code with other developers?</h3>
-      <p>Yes — hit the <strong>Share</strong> button in the editor and you get a link like <code>nitroide.com/tools/codebox.html?code=...</code> with your entire project compressed into the URL itself. Creating the link uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient&apos;s browser. We do not store it. For very large projects the URL can get long — then use <strong>Export Code to ZIP</strong> and send the standalone files, or push them to your own GitHub repository.</p>
+      <p>Yes — hit the <strong>Share</strong> button in the editor and you get a link like <code>nitroide.com/tools/codebox.html?code=...</code> with your entire project compressed into the URL itself. Creating the link uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient&apos;s browser. We do not store it. For very large projects the URL can get long — then use <strong>Download Website ZIP</strong> and send the files, or push them to your own GitHub repository.</p>
 
       <h3>Can I use NitroIDE on my phone or tablet?</h3>
       <p>Yes! The NitroIDE interface is fully responsive. While typing complex logic on a mobile keyboard isn't always ideal, the workspace is perfect for quickly reviewing code, testing CSS media queries with our built-in device emulator, or debugging JavaScript on the go.</p>
@@ -336,7 +368,7 @@ setInterval(() => {
       <p>New here? Here's the fastest path from zero to a running project:</p>
       <ol>
         <li><strong>Open the workspace</strong> — hit <a href="tools/codebox.html">Launch Workspace</a>. No signup, no download; the editor loads straight into a sample project.</li>
-        <li><strong>Pick a template</strong> — skip the blank page with one of twelve <a href="templates.html">starter templates</a> (portfolio, todo app, games, tools). Each opens directly in the editor via <code>?template=slug</code>.</li>
+        <li><strong>Pick a template</strong> — or <a href="blog/run-ai-generated-html.html">paste a page written by ChatGPT or Claude</a> — to skip the blank page with one of twelve <a href="templates.html">starter templates</a> (portfolio, todo app, games, tools). Each opens directly in the editor via <code>?template=slug</code>.</li>
         <li><strong>Learn the palette</strong> — press <span class="key">Ctrl</span> + <span class="key">K</span> to open the command palette. Every IDE action (format, export, layouts, themes) lives there, fuzzy-searchable.</li>
         <li><strong>Share or export</strong> — hit the Share button for a link, or <code>export zip</code> in the console to download the website. Done.</li>
       </ol>
@@ -371,7 +403,7 @@ setInterval(() => {
       <h3>Offline mode isn't working</h3>
       <p>Offline support kicks in after your first online visit — the service worker needs one successful load to cache the app. If it still fails, check that you're opening the installed app (or the same browser profile), not a private/incognito window, which blocks service workers.</p>
       <h3>localStorage doesn't work inside the preview</h3>
-      <p>The preview runs in a sandboxed iframe with an opaque origin — a security isolation that stops code in shared links from touching your saved projects. That means <code>localStorage</code>, <code>sessionStorage</code>, and cookies are unavailable inside the preview pane; in Safari, touching them throws a <code>SecurityError</code>. Wrap storage access in <code>try/catch</code>:</p>
+      <p>The preview runs in a sandboxed iframe with an opaque origin — a security isolation that stops code in shared links from touching your saved projects. That means <code>localStorage</code>, <code>sessionStorage</code>, and cookies are unavailable inside the preview pane. Touching them throws a <code>SecurityError</code>. Wrap storage access in <code>try/catch</code>:</p>
       <pre class="docs-code"><code>function safeGet(key) {
   try { return localStorage.getItem(key); }
   catch (e) { return null; } // preview sandbox blocks storage

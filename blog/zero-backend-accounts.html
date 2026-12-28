@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="NitroIDE has no sign-in, no accounts, no cloud sync — by design. What that buys you in speed and privacy, and what it honestly costs in sync, collaboration and backups.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-10-zero-backend-accounts.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-10-zero-backend-accounts.webp","headline":"Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In","description":"NitroIDE has no sign-in, no accounts, no cloud sync — by design. What that buys you in speed and privacy, and what it honestly costs in sync, collaboration and backups.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/zero-backend-accounts.html","mainEntityOfPage":"https://nitroide.com/blog/zero-backend-accounts.html","datePublished":"2026-11-10","dateModified":"2026-11-10"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-10-zero-backend-accounts.webp","headline":"Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In","description":"NitroIDE has no sign-in, no accounts, no cloud sync — by design. What that buys you in speed and privacy, and what it honestly costs in sync, collaboration and backups.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/zero-backend-accounts.html","mainEntityOfPage":"https://nitroide.com/blog/zero-backend-accounts.html","datePublished":"2026-11-10","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't NitroIDE have user accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Accounts need a server and a user database, and NitroIDE has neither by design. With no accounts there is no user table to breach, no passwords to leak, and no server that could see your code — but it also means no cloud sync and no live collaboration."}}, {"@type": "Question", "name": "What happens to my projects if I clear my browser data?", "acceptedAnswer": {"@type": "Answer", "text": "Projects live in your browser's localStorage, so clearing browser data deletes them. There is no account to restore them from. Export to ZIP bundles the whole workspace into a file you own — one click, and it's the honest version of a backup when there is no cloud to back up to."}}, {"@type": "Question", "name": "Can I use NitroIDE on two devices?", "acceptedAnswer": {"@type": "Answer", "text": "There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is the share link: the ?code= link carries the whole workspace compressed into the URL itself, so opening it on another device gives you a running copy instantly — no account needed on either side."}}]}
@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #a78bfa; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">NO-SERVER ARCHITECTURE • <time datetime="2026-11-10">November 10, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-11-10">November 10, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In</h1>
 
@@ -67,7 +67,7 @@
 
     <h2>What you actually get</h2>
     <p>The obvious win is speed: the time from "I have an idea" to "I'm typing code" is the time it takes the page to load. There is no onboarding funnel to survive, no email to confirm, no plan to pick. Open the URL and you're in the editor.</p>
-    <p>The less obvious win is privacy. With no accounts, there is no user table to breach, no password hashes to leak, no email list to sell or lose. Your projects live in your browser's localStorage — under keys like <code>nitro_projects</code> — and your AI provider keys, if you use the built-in pair programmer, are stored the same way, in your browser, and go only to the provider you chose. The app's own copy says it plainly: your keys never leave this browser. There is no server on my side that could even see your code if it wanted to, because there is no server on my side at all.</p>
+    <p>The less obvious win is privacy. With no accounts, there is no user table to breach, no password hashes to leak, no email list to sell or lose. Your projects live in your browser's localStorage — under keys like <code>nitro_projects</code> — and your AI provider keys, if you use the built-in pair programmer, are stored the same way, in your browser, and go only to the provider you chose. They are sent only to that provider with each request. (SambaNova requests pass through a proxy of ours that does not store them.) No server of mine stores your code. The one time code reaches the web host is when someone opens a share link, because the link contains it.</p>
     <p>There's a third win that took me longer to appreciate: no account means no lock-in and no "sign up to continue" dark pattern waiting for you on day thirty. The tool can't hold your work hostage behind a paywall, because it never held your work in the first place.</p>
 
     <h2>What it costs — the part nobody advertises</h2>
@@ -85,7 +85,7 @@
     <p>No account. No password. No problem — as long as you know what you're trading for it.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-11-10" style="color: #a78bfa; text-decoration: none;">nitroide.com</a></p>
+    <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-11-10" style="color: #a78bfa; text-decoration: none;">nitroide.com</a></p>
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #a78bfa; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
@@ -111,7 +111,7 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="privacy-as-a-feature.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">Privacy as a Feature: Your Code Never Leaves Your Machine</a></li>
+      <li><a href="privacy-as-a-feature.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">Privacy as a Feature: What Stays on Your Device</a></li>
       <li><a href="export-to-zip.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">Export to ZIP: From Browser Session to Deployed Site</a></li>
       <li><a href="no-server-architecture.html" style="color: #a78bfa; text-decoration: none; font-weight: 500;">No-Server IDE: Your Code Runs Only in Your Browser</a></li>
       </ul>

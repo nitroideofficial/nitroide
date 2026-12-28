@@ -27,7 +27,7 @@
   <meta name="twitter:description" content="Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp","headline":"JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication","description":"Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","mainEntityOfPage":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","datePublished":"2026-10-29","dateModified":"2026-10-29"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp","headline":"JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication","description":"Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","mainEntityOfPage":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","datePublished":"2026-10-29","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a plugin to add JSON-LD schema?", "acceptedAnswer": {"@type": "Answer", "text": "No. JSON-LD is just JSON inside a script tag on the page, so on a static site you write the block by hand in the same file as the page it describes — no plugin, build step, or server required."}}, {"@type": "Question", "name": "Which JSON-LD types does a static indie site need?", "acceptedAnswer": {"@type": "Answer", "text": "Three cover almost everything: SoftwareApplication for the product page, BlogPosting for every article, and FAQPage only where the page visibly answers questions."}}, {"@type": "Question", "name": "What voids a BlogPosting block?", "acceptedAnswer": {"@type": "Answer", "text": "Copy-paste without editing. It is the easiest block to clone across articles, which makes it the easiest to ship with the previous article's headline, description, or URL still in it. Check that mainEntityOfPage equals the URL of the page you are looking at."}}, {"@type": "Question", "name": "When should FAQPage schema be used?", "acceptedAnswer": {"@type": "Answer", "text": "Only where the page visibly contains those questions and answers, mirroring them exactly. If the visible FAQ changes and the schema does not, the page and its schema disagree in a format designed to be machine-checked."}}]}
@@ -56,7 +56,7 @@
 
     <div style="font-size: 0.85rem; color: #38bdf8; margin-bottom: 15px; font-weight: 700; letter-spacing: 1px;">ENGINEERING • <time datetime="2026-10-29">October 29, 2026</time></div>
 
-    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-10-29">October 29, 2026</time></div>
+    <div style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">By <a href="https://nitroide.com/about.html#author" style="color: inherit; text-decoration: underline;">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
 
     <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 30px; letter-spacing: -1.5px;">JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication</h1>
 
@@ -74,7 +74,7 @@
   "operatingSystem": "Web Browser",
   "url": "https://nitroide.com/",
   "isAccessibleForFree": true,
-  "description": "NitroIDE is a zero-latency, client-side browser IDE featuring the Monaco editor, live preview, offline support, and a built-in AI pair-programmer for HTML, CSS, and JavaScript.",
+  "description": "Free browser editor for HTML, CSS and JavaScript with live preview.",
   "featureList": [
     "Client-side HTML, CSS, and JavaScript editing",
     "Instant live preview",
@@ -92,12 +92,12 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": "How NitroIDE Renders Code Instantly: srcdoc + postMessage",
-  "description": "NitroIDE's preview renders with near-zero latency: one sandboxed iframe, srcdoc rendering, an anti-flicker swap, and postMessage updates. Honest tradeoffs.",
+  "description": "NitroIDE's preview runs without a server: one sandboxed iframe, srcdoc rendering, an anti-flicker swap, and postMessage updates. Honest tradeoffs.",
   "author": { "@type": "Person", "name": "Yash Panchal", "url": "https://nitroide.com/about.html#author" },
   "publisher": { "@type": "Organization", "name": "NitroIDE" },
   "mainEntityOfPage": "https://nitroide.com/blog/0ms-preview-srcdoc-postmessage-no-bundler.html",
   "datePublished": "2026-09-26",
-  "dateModified": "2026-09-26"
+  "dateModified": "2026-10-29"
 }</code></pre>
     <p>Two fields do more work than they look like they should. <code>mainEntityOfPage</code> is the canonical URL of the article itself — it is what ties this block to this page and stops a copied block from describing the wrong URL. And <code>dateModified</code> is the field that makes updates visible: when I correct or extend an article, <code>dateModified</code> moves and <code>datePublished</code> does not. An article that was fixed last week but whose schema still says it is untouched is telling machines it is older than it is.</p>
     <p>The mistake that voids this recipe is copy-paste without editing. It is the easiest block to clone across articles, which makes it the easiest to ship with the previous article's headline, description, or URL still in it. Every new article gets a fresh block, and the check is one line: does <code>mainEntityOfPage</code> equal the URL of the page I am looking at?</p>
@@ -140,7 +140,7 @@
     <p>None of this needs a plugin, a build step, or a server. It needs three small blocks, kept honest, in the same files as the pages they describe. That is the whole trick — and on a static site, it is the only trick that stays true.</p>
 
     <h2>Try it</h2>
-    <p>I build NitroIDE — a browser-based IDE where your code never leaves your machine: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-29" style="color: #38bdf8; text-decoration: none;">nitroide.com</a></p>
+    <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-10-29" style="color: #38bdf8; text-decoration: none;">nitroide.com</a></p>
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide" style="color: #38bdf8; text-decoration: none;">github.com/nitroideofficial/nitroide</a></p>
 
@@ -167,9 +167,9 @@
     <div class="related-articles" style="max-width: 640px; margin: 50px auto 0; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.08);">
       <h3 style="font-size: 1.25rem; margin-bottom: 16px; color: var(--text);;">Related articles</h3>
       <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 10px;">
-      <li><a href="seo-checklist-for-indie-hackers.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">SEO Checklist for Indie Hackers: Sitemap, Schema, and llms.txt — the Three Files That Do the Talking</a></li>
-      <li><a href="localstorage-as-database.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">localStorage Is My Database (For Now): The Patterns That Work, the Limits That Bite, and When to Graduate</a></li>
-      <li><a href="vanilla-js-blog-engine.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">I Built a Blog Engine With No Build Step: One JSON File, a noscript List, and a Gated RSS Feed</a></li>
+      <li><a href="seo-checklist-for-indie-hackers.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">SEO Checklist: Sitemap, Schema, and llms.txt | NitroIDE</a></li>
+      <li><a href="localstorage-as-database.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">localStorage Is My Database: Patterns, Limits, Graduation</a></li>
+      <li><a href="vanilla-js-blog-engine.html" style="color: #38bdf8; text-decoration: none; font-weight: 500;">I Built a Blog Engine With No Build Step | NitroIDE</a></li>
       </ul>
     </div>
 

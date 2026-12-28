@@ -59,12 +59,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -81,17 +82,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "NitroIDE - VS Code Online Alternative",
+    "@type": "WebPage",
+    "name": "Run React in the Browser",
     "url": "https://nitroide.com/landing/run-react-in-browser-no-install.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "Run React in the browser with no npm or install. Write JSX with React 18 and Babel already loaded, see it render, then export a working page."
+    "description": "Run React in the browser with no npm or install. Write JSX with React 18 and Babel already loaded, see it render, then export a working page.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -136,7 +132,7 @@
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"NitroIDE - VS Code Online Alternative","item":"https://nitroide.com/landing/run-react-in-browser-no-install.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Run React in the Browser","item":"https://nitroide.com/landing/run-react-in-browser-no-install.html"}]}
   </script>
 </head>
 <body>
@@ -158,8 +154,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -239,7 +235,7 @@
           <div class="bento-content-swap">
             <p class="bento-text">NitroIDE uses Monaco, the open-source editor component from VS Code: the same highlighting, multi-cursor editing and bracket matching. VS Code extensions do not run here.</p>
             <div class="bento-code">
-              <span class="code-comment">// The exact same editing experience</span><br>
+              <span class="code-comment">// The editor component used by VS Code</span><br>
               <span class="code-keyword">import</span> * <span class="code-keyword">as</span> monaco <span class="code-keyword">from</span> <span class="code-string">'monaco-editor'</span>;<br>
               monaco.editor.<span class="code-func">create</span>(document.<span class="code-func">getElementById</span>(<span class="code-string">'container'</span>));
             </div>
@@ -347,11 +343,11 @@
         <ul class="feature-list">
   <li>
     <i class="ph-bold ph-check"></i> 
-    <span><strong>Monaco Editor Engine:</strong> Powered by the exact same text-editing core as VS Code with Emmet support.</span>
+    <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span>
   </li>
   <li>
     <i class="ph-bold ph-check"></i> 
-    <span><strong>Device Emulation:</strong> Instantly toggle your live preview between Desktop, Tablet, and Mobile breakpoints.</span>
+    <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span>
   </li>
   <li>
     <i class="ph-bold ph-check"></i> 

@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tailwind CSS Online Editor &amp; Playground | Free</title>
   <meta name="title" content="Tailwind CSS Online Editor &amp; Playground | Free">
-  <meta name="description" content="Prototype Tailwind CSS designs instantly in your browser. Our near-instant editor features a live preview and pre-injected CDN. No setup required.">
+  <meta name="description" content="Try Tailwind CSS 3.4 classes in your browser with a live preview. No npm, no config file and no account. Works offline after your first visit.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/tailwind-online-editor.html">
   <meta property="og:title" content="Tailwind CSS Online Editor &amp; Playground | Free">
-  <meta property="og:description" content="Prototype Tailwind CSS designs instantly in your browser. Our near-instant editor features a live preview and pre-injected CDN.">
+  <meta property="og:description" content="Try Tailwind CSS 3.4 classes in your browser with a live preview. No npm, no config file and no account. Works offline after your first visit.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/tailwind-online-editor.html">
   <meta property="twitter:title" content="Tailwind CSS Online Editor &amp; Playground | Free">
-  <meta property="twitter:description" content="Prototype Tailwind CSS designs instantly in your browser. Our near-instant editor features a live preview and pre-injected CDN.">
+  <meta property="twitter:description" content="Try Tailwind CSS 3.4 classes in your browser with a live preview. No npm, no config file and no account. Works offline after your first visit.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -48,12 +48,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -70,17 +71,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Tailwind CSS Online Editor - NitroIDE",
+    "@type": "WebPage",
+    "name": "Tailwind CSS Online Editor",
     "url": "https://nitroide.com/landing/tailwind-online-editor.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "Prototype Tailwind CSS designs instantly in your browser. Our near-instant editor features a live preview and pre-injected CDN."
+    "description": "Try Tailwind CSS 3.4 classes in your browser with a live preview. No npm, no config file and no account. Works offline after your first visit.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -102,7 +98,7 @@
       "name": "Are arbitrary values supported?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Because compilation happens in the browser via the Play CDN, arbitrary values like text-[13px] or grid-cols-[1fr_2fr] work exactly as they do in a configured project."
+        "text": "Yes. Because compilation happens in the browser via the Play CDN, arbitrary values like text-[13px] or grid-cols-[1fr_2fr] work too."
       }
     },
     {
@@ -118,7 +114,7 @@
       "name": "Can I use this to learn Tailwind?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It's well suited for it: instant visual feedback on every class you type makes the relationship between utilities and rendered output obvious, which is the fastest way to build intuition."
+        "text": "It's well suited for it: you see what each class does right after you type it."
       }
     },
     {
@@ -126,14 +122,14 @@
       "name": "Can I take my code into a real project afterward?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Export the workspace as a ZIP and move the markup into any project with Tailwind set up — the classes are standard utilities, so nothing needs converting."
+        "text": "Yes. Export the workspace as a ZIP and move the markup into a project that uses Tailwind 3. Some class names and defaults changed in Tailwind 4, so check those if your project uses it."
       }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Tailwind CSS Online Editor - NitroIDE","item":"https://nitroide.com/landing/tailwind-online-editor.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Tailwind CSS Online Editor","item":"https://nitroide.com/landing/tailwind-online-editor.html"}]}
   </script>
 </head>
 <body>
@@ -155,8 +151,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -169,7 +165,7 @@
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        A fast, free Tailwind CSS playground in your browser. Write utility classes, see changes instantly, and export in one click. No npm installs or config files required.
+        A fast, free Tailwind CSS playground in your browser. Write utility classes, see the result, and export the page. No npm installs or config files required.
       </p>
 
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -213,15 +209,15 @@
     <div class="reveal-7 content-section">
       <div class="section-header">
         <h2>Tailwind CSS. Without the Config.</h2>
-        <p>A fast way to test utility classes online. We pre-inject the Tailwind CDN so you can start building pixel-perfect, responsive layouts the second the editor loads.</p>
+        <p>A fast way to test utility classes online. Tailwind 3.4 is already loaded, so you can start typing classes straight away.</p>
       </div>
 
       <div class="bento-grid">
         <div class="bento-card bento-large">
           <i class="ph-duotone ph-wind bento-icon"></i>
-          <h2>Instant Utility Rendering</h2>
+          <h2>See Each Class as You Add It</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Type a class, see the result. The client-side engine parses your utility classes in real-time, delivering immediate visual feedback for complex grid and flexbox layouts.</p>
+            <p class="bento-text">Type a class, see the result. Tailwind's own browser script reads your classes and adds the CSS they need.</p>
             <div class="bento-code">
               <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"flex items-center justify-center min-h-screen bg-zinc-950"</span><span class="code-tag">&gt;</span><br>
               &nbsp;&nbsp;<span class="code-tag">&lt;h1</span> <span class="code-attr">class</span>=<span class="code-string">"text-4xl font-bold text-cyan-400"</span><span class="code-tag">&gt;</span>NitroIDE<span class="code-tag">&lt;/h1&gt;</span><br>
@@ -236,7 +232,7 @@
           <div class="bento-content-swap">
             <p class="bento-text">Testing Tailwind's <code>md:</code> and <code>lg:</code> breakpoints is effortless. Toggle the viewport emulator to see how your design shifts across devices.</p>
             <div class="bento-code">
-              <span class="code-comment">&lt;!-- Test breakpoints instantly --&gt;</span><br>
+              <span class="code-comment">&lt;!-- Changes at each breakpoint --&gt;</span><br>
               <span class="code-tag">&lt;div</span> <span class="code-attr">class</span>=<span class="code-string">"w-full md:w-1/2 lg:w-1/3"</span><span class="code-tag">&gt;</span>...<span class="code-tag">&lt;/div&gt;</span>
             </div>
           </div>
@@ -246,7 +242,7 @@
           <i class="ph-duotone ph-file-archive bento-icon"></i>
           <h2>Export Ready-to-Use HTML</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Once your Tailwind layout is perfect, export the entire workspace as a single <code>.zip</code> file, ready to drop straight into your production environment.</p>
+            <p class="bento-text">Export the project as a ZIP when you are happy with it. The export uses Tailwind's browser script, which is meant for development. For a live site, build a CSS file with Tailwind's own tools.</p>
             <div class="bento-code">
               <span class="code-prompt">&gt;</span> export zip<br>
               <span style="color: var(--success);">📦 Downloading bundle...</span>
@@ -334,10 +330,10 @@
       </div>
       <div class="faq-block">
         <div class="faq-item"><h3>Do I need to install or configure Tailwind?</h3><p>No. The Tailwind Play CDN is already wired into the workspace, so you start typing utilities immediately &mdash; no tailwind.config.js, no build step, no dependencies to manage.</p></div>
-        <div class="faq-item"><h3>Are arbitrary values supported?</h3><p>Yes. Because compilation happens in the browser via the Play CDN, arbitrary values like <code>text-[13px]</code> or <code>grid-cols-[1fr_2fr]</code> work exactly as they do in a configured project.</p></div>
+        <div class="faq-item"><h3>Are arbitrary values supported?</h3><p>Yes. Because compilation happens in the browser via the Play CDN, arbitrary values like <code>text-[13px]</code> or <code>grid-cols-[1fr_2fr]</code> work too.</p></div>
         <div class="faq-item"><h3>How do I test responsive designs?</h3><p>Use Tailwind's responsive prefixes (<code>sm:</code>, <code>md:</code>, <code>lg:</code>, <code>xl:</code>) and switch the viewport emulator between mobile, tablet, and desktop to watch each variant apply live.</p></div>
-        <div class="faq-item"><h3>Can I use this to learn Tailwind?</h3><p>It's well suited for it: instant visual feedback on every class you type makes the relationship between utilities and rendered output obvious, which is the fastest way to build intuition.</p></div>
-        <div class="faq-item"><h3>Can I take my code into a real project afterward?</h3><p>Yes. Export the workspace as a ZIP and move the markup into any project with Tailwind set up &mdash; the classes are standard utilities, so nothing needs converting.</p></div>
+        <div class="faq-item"><h3>Can I use this to learn Tailwind?</h3><p>It's well suited for it: you see what each class does right after you type it.</p></div>
+        <div class="faq-item"><h3>Can I take my code into a real project afterward?</h3><p>Yes. Export the workspace as a ZIP and move the markup into a project that uses Tailwind 3. Some class names and defaults changed in Tailwind 4, so check those if your project uses it.</p></div>
       </div>
     </div>
 

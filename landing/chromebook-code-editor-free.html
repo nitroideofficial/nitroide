@@ -8,7 +8,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Code on Chromebook | Free Browser IDE (No Linux Required)</title>
   <meta name="title" content="Code on Chromebook | Free Browser IDE (No Linux Required)">
-  <meta name="description" content="The best free code editor for school Chromebooks. No Linux container needed. Write HTML, CSS, and JS natively in your browser with near-instant.">
+  <meta name="description" content="Write HTML, CSS and JavaScript on a Chromebook, in Chrome, with no Linux setup and no account. Works offline after one visit. Test it on school devices.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
@@ -17,14 +17,14 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nitroide.com/landing/chromebook-code-editor-free.html">
   <meta property="og:title" content="Code on Chromebook | Free Browser IDE">
-  <meta property="og:description" content="The best free code editor for school Chromebooks. No Linux container needed. Write HTML, CSS, and JS natively in your browser.">
+  <meta property="og:description" content="Write HTML, CSS and JavaScript on a Chromebook, in Chrome, with no Linux setup and no account. Works offline after one visit. Test it on school devices.">
   <meta property="og:image" content="https://nitroide.com/og-banner.png">
   <meta property="og:site_name" content="NitroIDE">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://nitroide.com/landing/chromebook-code-editor-free.html">
   <meta property="twitter:title" content="Code on Chromebook | Free Browser IDE">
-  <meta property="twitter:description" content="The best free code editor for school Chromebooks. No Linux container needed. Write HTML, CSS, and JS natively in your browser.">
+  <meta property="twitter:description" content="Write HTML, CSS and JavaScript on a Chromebook, in Chrome, with no Linux setup and no account. Works offline after one visit. Test it on school devices.">
   <meta property="twitter:image" content="https://nitroide.com/og-banner.png">
 
   <link rel="icon" type="image/x-icon" href="https://nitroide.com/favicon.ico">
@@ -59,12 +59,13 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
+    "@id": "https://nitroide.com/#app",
     "name": "NitroIDE",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "Web IDE",
     "operatingSystem": "Web Browser",
     "url": "https://nitroide.com/",
-    "description": "NitroIDE is a near-instant, client-side browser IDE featuring the Monaco editor, live preview, and offline support for HTML, CSS, and JavaScript.",
+    "description": "NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -81,17 +82,12 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "NitroIDE - VS Code Online Alternative",
+    "@type": "WebPage",
+    "name": "Code Editor for Chromebook",
     "url": "https://nitroide.com/landing/chromebook-code-editor-free.html",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0.00",
-      "priceCurrency": "USD"
-    },
-    "description": "A lightweight, near-instant alternative to VS Code Online powered by the client-side Monaco Editor engine."
+    "description": "Write HTML, CSS and JavaScript on a Chromebook, in Chrome, with no Linux setup and no account. Works offline after one visit. Test it on school devices.",
+    "about": { "@id": "https://nitroide.com/#app" },
+    "publisher": { "@type": "Organization", "@id": "https://nitroide.com/#organization", "name": "NitroIDE", "url": "https://nitroide.com/" }
   }
   </script>
 
@@ -131,12 +127,20 @@
         "@type": "Answer",
         "text": "In your browser’s storage on your own device. Use Back Up Project in the Menu to move projects to another machine."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Will it work on a school-managed Chromebook?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on your school. Some filters block coding sites or app installation, and we cannot change that. The editor needs no installation or account, so if the page opens, it should work. Ask your teacher or IT team if it is blocked. Guest mode deletes your projects when you sign out."
+      }
     }
   ]
 }
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"NitroIDE - VS Code Online Alternative","item":"https://nitroide.com/landing/chromebook-code-editor-free.html"}]}
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"NitroIDE","item":"https://nitroide.com/"},{"@type":"ListItem","position":2,"name":"Code Editor for Chromebook","item":"https://nitroide.com/landing/chromebook-code-editor-free.html"}]}
   </script>
 </head>
 <body>
@@ -158,8 +162,8 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.0</div>
-        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Near-Instant</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.1</div>
+        <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
       <h1 class="reveal-2 hero-title-main">
@@ -172,7 +176,7 @@
       </h1>
       
       <p class="reveal-3 hero-subtitle">
-        No need to enable Linux or bypass your school administrator. NitroIDE gives you the exact same Monaco Editor engine used in VS Code, running perfectly inside Chrome.
+        No need to enable Linux or bypass your school administrator. NitroIDE uses Monaco, the editor component inside VS Code, and runs in Chrome.
       </p>
 
       <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
@@ -216,7 +220,7 @@
     <div class="reveal-6 content-section">
       <div class="section-header">
         <h2>Built for Low-End Hardware.</h2>
-        <p>Chromebooks are notorious for freezing when running heavy web apps. NitroIDE was engineered to run on absolute minimal RAM by bypassing cloud servers entirely.</p>
+        <p>The editor runs in one Chrome tab. In our test it used about 300 MB of memory with the starter project, so close other heavy tabs on a 4 GB Chromebook.</p>
       </div>
       
       <div class="bento-grid">
@@ -226,7 +230,7 @@
           <div class="bento-content-swap">
             <p class="bento-text">NitroIDE uses Monaco, the open-source editor component from VS Code: the same highlighting, multi-cursor editing and bracket matching. VS Code extensions do not run here.</p>
             <div class="bento-code">
-              <span class="code-comment">// The exact same editing experience</span><br>
+              <span class="code-comment">// The editor component used by VS Code</span><br>
               <span class="code-keyword">import</span> * <span class="code-keyword">as</span> monaco <span class="code-keyword">from</span> <span class="code-string">'monaco-editor'</span>;<br>
               monaco.editor.<span class="code-func">create</span>(document.<span class="code-func">getElementById</span>(<span class="code-string">'container'</span>));
             </div>
@@ -323,8 +327,8 @@
         <h2>A Familiar Editor Layout.</h2>
         <p>HTML, CSS and JavaScript sit side by side above the preview, in dark or light mode. Panels resize and collapse.</p>
         <ul class="feature-list">
-          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Powered by the exact same text-editing core as VS Code with Emmet support.</span></li>
-          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Instantly toggle your live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
           <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files in the sidebar. They are joined into one page when the preview runs.</span></li>
         </ul>
       </div>
@@ -347,7 +351,7 @@
     <div class="reveal-6 content-section">
       <div class="section-header">
         <h2>Install It as an App</h2>
-        <p>NitroIDE is a PWA &mdash; install it on your device and code fully offline, in its own window, with zero browser chrome.</p>
+        <p>NitroIDE is a PWA &mdash; install it on your device and code fully offline, in its own window.</p>
       </div>
       <div class="bento-grid">
         <div class="bento-card">
@@ -385,6 +389,7 @@
         <div class="faq-item"><h3>Will NitroIDE run on a low-end school Chromebook?</h3><p>Yes. It is a browser tab, not a heavy desktop app: the editor keeps a low memory footprint and your code runs locally in the browser.</p></div>
         <div class="faq-item"><h3>Can I code offline on my Chromebook?</h3><p>Yes. Once the page has loaded, NitroIDE works offline as an installable PWA — your saved projects stay on the device.</p></div>
         <div class="faq-item"><h3>Where is my code saved on a Chromebook?</h3><p>In your browser’s storage on your own device. Use Back Up Project in the Menu to move projects to another machine.</p></div>
+        <div class="faq-item"><h3>Will it work on a school-managed Chromebook?</h3><p>That depends on your school. Some filters block coding sites or app installation, and we cannot change that. The editor needs no installation or account, so if the page opens, it should work. Ask your teacher or IT team if it is blocked. Guest mode deletes your projects when you sign out.</p></div>
       </div>
     </div>
 <div class="pricing-section reveal-8" id="statsRow">
@@ -429,7 +434,7 @@
       <div class="showcase-text">
         <div class="badge"><i class="ph-bold ph-download-simple"></i> Install as an App</div>
         <h2>Install NitroIDE Like a Native App.</h2>
-        <p>NitroIDE is a fully installable Progressive Web App. Pin it to your home screen, taskbar, or dock — no app store, no download, no admin rights required. Once installed it launches instantly, works offline, and keeps your code on your device.</p>
+        <p>NitroIDE is a fully installable Progressive Web App. Pin it to your home screen, taskbar, or dock — no app store, no download, no admin rights required. Once installed, it opens in its own window, works offline and keeps your code on your device.</p>
         <ul class="feature-list">
           <li>
             <i class="ph-bold ph-check"></i>
