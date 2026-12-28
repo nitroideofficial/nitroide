@@ -32,17 +32,12 @@ i[class^=ph]{vertical-align:middle;display:inline-flex;align-items:center;justif
 .fixed-nav,.floating-nav{position:fixed;z-index:var(--z-nav)}
 .logo{letter-spacing:-.5px}
 .floating-nav .logo,.logo{text-decoration:none!important}
-.floating-nav{display:flex;align-items:center;justify-content:space-between;opacity:0;pointer-events:none;visibility:hidden;width:max-content;max-width:90%;box-shadow:0 20px 40px rgba(0,0,0,.6)}
-.floating-nav.scrolled{opacity:1;pointer-events:auto;visibility:visible}
 .floating-nav .logo{display:flex;align-items:center;font-size:.95rem}
 .floating-nav .logo span,.nav-actions{gap:8px;align-items:center;display:flex}
 .logo,.status-ping{align-items:center}
 .status-ping{display:flex;gap:6px;border-radius:20px;font-family:'JetBrains Mono',monospace}
 html.light-mode .file-item:hover,html.light-mode .status-ping{background:rgba(0,0,0,.03)}
-.ping-dot{width:6px;height:6px;background:var(--success);border-radius:50%;box-shadow:0 0 8px var(--success);animation:2s ease-in-out infinite pingPulse}
-@keyframes pingPulse{
-0%,100%{opacity:.4;transform:scale(.8)}
-50%{opacity:1;transform:scale(1.2)}}
+.ping-dot{width:6px;height:6px;background:var(--success);border-radius:50%;box-shadow:0 0 8px var(--success)}
 .header-row{display:flex;justify-content:space-between;align-items:center}
 .fixed-nav{margin:0}
 .btn-outline:hover{border-color:var(--text-muted)}
@@ -121,10 +116,8 @@ html.light-mode .execution-pipeline{background:#fff;box-shadow:0 30px 60px rgba(
 html.light-mode .code-block-anim{box-shadow:0 20px 40px rgba(0,0,0,.05)}
 .typewriter-line{overflow:hidden}
 .energy-beam-track{width:100%;position:relative}
-.energy-particle{position:absolute;background:var(--brand);border-radius:50%}
 .engine-core,.mockup-header{position:relative;display:flex}
 .engine-core{align-items:center;justify-content:center;transform-style:preserve-3d}
-.core-icon{color:var(--brand)}
 .mockup-title,.term-tab,.terminal-comment,.terminal-prompt{color:var(--text-muted)}
 .mockup-window{overflow:hidden;text-align:left;display:flex;flex-direction:column}
 html.light-mode .mockup-window{box-shadow:0 30px 60px rgba(0,0,0,.05)}
@@ -336,7 +329,6 @@ html.light-mode .con-func{color:#8250df}
 .hide-in-mobile,.ide-resizer.horiz,.ws-hide-mobile{display:none!important}
 .premium-hero h1{font-size:2.8rem;letter-spacing:-1px}
 .hero-ctas{flex-direction:column}
-.floating-nav{gap:10px}
 .stat-num{font-size:2.2rem}
 #codebox,.container-ide,.ide-card{height:100dvh;max-height:100dvh;overflow:hidden}
 .ws-header{padding:3px 10px;height:42px}
@@ -374,7 +366,7 @@ html.light-mode .file-sidebar.mobile-open{box-shadow:10px 0 30px rgba(0,0,0,.05)
 .container{padding-top:12px!important}
 nitro-header .container{padding-bottom:0!important}
 nitro-footer .footer-watermark+.container{padding-top:0!important;padding-bottom:0!important}}
-.hollow-text .fill-layer{position:absolute;left:0;top:0;height:100%;-webkit-text-fill-color:transparent;animation:5s linear infinite textShimmer;will-change:background-position}
+.hollow-text .fill-layer{position:absolute;left:0;top:0;height:100%;-webkit-text-fill-color:transparent;will-change:background-position}
 .ws-header{display:flex;justify-content:space-between;align-items:center;padding:3px 12px;height:42px;background:var(--card);border-bottom:1px solid var(--border);position:relative;z-index:999;width:100%}
 .ws-left,.ws-right{display:flex;align-items:center;gap:12px}
 .ws-btn,.ws-logo{display:flex;align-items:center}
@@ -393,9 +385,6 @@ nitro-footer .footer-watermark+.container{padding-top:0!important;padding-bottom
 .file-actions{flex-shrink:0;display:flex}
 body:not(.workspace-body) .logo:hover img{transform:scale(1)}
 #techMarquee{transition:opacity var(--dur-500)}
-@keyframes textShimmer{
-0%{background-position:200% center}
-100%{background-position:-200% center}}
 .hero-title-main{position:relative;z-index:1}
 @media(min-width:769px){
 .hero-title-main{animation:none}
@@ -597,7 +586,7 @@ html.light-mode .eco-stream-card:hover{border-color:rgba(0,0,0,.2);background:rg
 .pulse-blog-link.is-hashnode .pulse-read-more{color:#6da2ff}
 .pulse-loading{display:flex;align-items:center;justify-content:center;gap:8px;min-height:150px;margin:0;color:var(--text-muted);text-align:center}
 .ecosystem-pulse-section .pulse-blog-box > .pulse-loading{min-height:270px}
-.pulse-loading i{animation:pulseSpin 1s linear infinite}
+.pulse-loading i{animation:pulseSpin 1s linear 8}
 @keyframes pulseSpin{
 to{transform:rotate(360deg)}}
 .ecosystem-pulse-section .pulse-ticker-box{min-height:270px;padding:10px;gap:8px;justify-content:flex-start}
@@ -1040,7 +1029,7 @@ html.light-mode{
   --shadow-pop:0 0 0 1px rgba(15,20,30,.04),0 16px 40px rgba(15,20,30,.14);
 }
 *{padding:0}
-body{font-family:Inter,-apple-system,system-ui,sans-serif;letter-spacing:-.003em}
+body{font-family:Inter,'Inter Arial','Inter Roboto',-apple-system,system-ui,sans-serif;letter-spacing:-.003em}
 button,input,select,textarea{font-family:inherit;letter-spacing:inherit}
 code,pre,kbd,samp{font-family:var(--mono);letter-spacing:0}
 h1,h2,h3{text-wrap:balance}
@@ -1084,10 +1073,8 @@ nitro-header{min-height:64px}
 nitro-header>.container{padding-top:0;padding-bottom:0}
 .container{max-width:calc(var(--page) + 40px);transition:none}
 .header-row{height:64px;padding:0;margin:0;border:0}
-.floating-nav,.fixed-nav{top:0;left:0;right:0;transform:translateY(-100%);height:56px;padding:0 max(20px,calc((100vw - var(--page))/2));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform var(--dur-250) var(--ease-out),opacity var(--dur-150),visibility var(--dur-250);gap:16px}
-.fixed-nav{transform:none}
-html.light-mode .floating-nav,html.light-mode .fixed-nav{background:color-mix(in srgb,var(--bg) 94%,transparent);box-shadow:none}
-.floating-nav.scrolled{transform:none}
+.floating-nav,.fixed-nav{top:0;left:0;right:0}
+.fixed-nav{height:56px;padding:0 max(20px,calc((100% - var(--page))/2));border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);gap:16px}
 .floating-nav .logo{gap:16px}
 .status-ping{border:0;background:none;padding:0;color:var(--text-muted);font-size:.8125rem;font-weight:400}
 .ping-dot{display:none}
@@ -1100,7 +1087,7 @@ body:not(.workspace-body) .logo:hover img{animation:logoGlitch .32s steps(4) 1!i
 .theme-toggle:hover{background:var(--hover);border-color:transparent;color:var(--text)}
 .theme-toggle i{font-size:1rem;color:var(--text-muted)}
 nitro-header button.theme-toggle>span.hide-in-mobile{font-size:.8125rem;font-weight:400;opacity:1;color:var(--text-muted)}
-.header-row button.theme-toggle.hide-in-mobile{border-color:var(--line);margin:0 4px 0 8px}
+.nav-in button.theme-toggle.hide-in-mobile{border-color:var(--line);margin:0 4px 0 8px}
 .cmd-badge{font-family:var(--mono);font-size:.6875rem!important;font-weight:400;padding:1px 5px;background:var(--raised);color:var(--text-muted)}
 nitro-header a.btn-compact{border-radius:var(--btn-radius);padding:0 14px;height:36px;margin-left:4px;font-size:.875rem}
 .fixed-nav .btn{height:36px;font-size:.875rem;font-weight:600;background:var(--btn-primary-bg);color:var(--btn-primary-color);border-color:transparent}
@@ -1115,8 +1102,6 @@ nitro-header a.btn-compact{border-radius:var(--btn-radius);padding:0 14px;height
 .hero-title-main,.premium-hero h1{font-size:clamp(2.5rem,6.2vw,4.5rem);font-weight:700;letter-spacing:-.045em;line-height:1.04;margin-bottom:20px;animation:none;color:var(--text-muted)}
 .hollow-text{color:var(--text)!important;-webkit-text-stroke:0!important;-webkit-text-fill-color:currentColor;display:inline;position:static}
 .hollow-text .fill-layer,.hollow-text .glow-layer{display:none}
-/* The signature: a text caret after the headline. Still, not blinking. */
-.hollow-text::after{content:"";display:inline-block;width:.07em;min-width:3px;height:.82em;margin-left:.08em;vertical-align:-.08em;background:var(--brand)}
 .hero-subtitle,.premium-hero p{font-size:1.125rem;line-height:1.6;max-width:620px;margin:0 auto 32px;color:var(--text-soft);padding:0;text-wrap:balance}
 .hero-ctas{gap:12px;margin-bottom:32px}
 .execution-pipeline{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:var(--radius-card);box-shadow:none!important;height:auto;max-width:620px;padding:0;margin:0 auto 32px;overflow:hidden}
@@ -1125,7 +1110,6 @@ nitro-header a.btn-compact{border-radius:var(--btn-radius);padding:0 14px;height
 .typewriter-line{animation:none;width:auto;border:0}
 .pipe-center{margin:0;min-width:48px}
 .energy-beam-track,html.light-mode .energy-beam-track{height:1px;background:var(--line-strong)}
-.energy-particle{animation:none;opacity:1;left:auto;right:-3px;top:-3px;width:7px;height:7px;box-shadow:none}
 .pipe-right{width:132px;justify-content:flex-start;perspective:none}
 .engine-core{width:72px;height:72px;border-radius:var(--radius-card);background:var(--bg);border:1px solid var(--line-strong);animation:none;box-shadow:none;transform:none}
 .engine-core::before,.engine-core::after{display:none}
@@ -1297,7 +1281,7 @@ html.light-mode .feedback-backdrop,html.light-mode .cmd-palette-backdrop{backgro
 .cmd-item-left i{font-size:1rem;color:var(--text-muted)}
 .workspace-body .cmd-icon-wrap{width:20px;height:20px;border:0;background:none;color:var(--text-muted)}
 .workspace-body .ws-command-item:hover{background:var(--hover);outline:0}
-.workspace-body .ws-command-item.selected,.workspace-body .ws-command-item:focus-visible{background:var(--pressed);color:var(--text);outline:0;box-shadow:inset 2px 0 0 var(--brand)}
+.workspace-body .ws-command-item.selected,.workspace-body .ws-command-item:focus-visible{background:var(--pressed);color:var(--text);outline:0}
 .workspace-body .ws-command-item.selected .cmd-icon-wrap{color:var(--text)}
 .cmd-item-right{background:none;padding:0;font-family:var(--mono);font-weight:400;font-size:.6875rem;min-width:0;color:var(--text-muted)}
 .workspace-body .cmd-item-right{min-width:0}
@@ -1379,7 +1363,7 @@ html.light-mode .workspace-body{--workspace-surface:#fff;--workspace-elevated:va
 .workspace-body .out-tab-group{gap:0;padding:0;height:100%}
 .workspace-body .out-tab{height:100%;min-height:0;padding:0 12px;border:0;border-radius:0;background:none;font-size:.8125rem;font-weight:400;color:var(--text-muted);gap:7px}
 .workspace-body .out-tab:hover{background:var(--hover);color:var(--text)}
-.workspace-body .out-tab.active{color:var(--text);box-shadow:inset 0 2px 0 var(--brand)}
+.workspace-body .out-tab.active{color:var(--text)}
 .workspace-body .out-tab:focus-visible{outline-offset:-2px}
 #consoleBadge{background:none!important;color:var(--error)!important;padding:0!important;font-size:.9375rem!important}
 .workspace-body .iframe-wrap{background:none}
@@ -1432,7 +1416,7 @@ html.light-mode .workspace-body{--workspace-surface:#fff;--workspace-elevated:va
 #shareModal .share-social-row svg{width:14px;height:14px}
 .deploy-tabs{display:flex;gap:2px;margin-bottom:16px;border-bottom:1px solid var(--line)}
 .deploy-tabs .filter-btn{height:34px;border-radius:0;font-size:.8125rem}
-.deploy-tabs .filter-btn.active{background:none;box-shadow:inset 0 -2px 0 var(--brand)}
+.deploy-tabs .filter-btn.active{background:none}
 .deploy-pane label{display:block;margin-bottom:4px}
 .deploy-pane input{height:38px;margin:0 0 14px;padding:0 12px;font-size:.875rem}
 .deploy-pane input[type=password]{font-family:var(--mono);font-size:.8125rem}
@@ -1563,7 +1547,7 @@ nitro-footer .footer-brand>a{margin-bottom:20px}
   nitro-header{min-height:56px}
   nitro-header .container{padding-top:0!important}
   .header-row{height:56px;padding:0!important;margin:0!important}
-  .floating-nav,.fixed-nav{width:auto;padding:0 16px;height:52px}
+  .fixed-nav{padding:0 16px;height:52px}
   .nav-actions{gap:2px}
   .theme-toggle,nitro-header a.theme-toggle,nitro-header button.theme-toggle{padding:0 10px;min-width:38px;justify-content:center}
   .theme-toggle i{font-size:1.125rem}
@@ -1601,7 +1585,7 @@ nitro-footer .footer-brand>a{margin-bottom:20px}
   .workspace-body .workspace-status{min-width:24px;width:24px}
   .workspace-body .mobile-vfs-tabs{padding:0;gap:0;height:40px;background:var(--workspace-elevated);border-bottom:1px solid var(--line)}
   .workspace-body .mob-tab{height:100%;padding:0 14px;border:0;border-radius:0;background:none;font-family:inherit;font-size:.8125rem;display:flex;align-items:center;gap:7px;flex:none}
-  .workspace-body .mob-tab.active{background:var(--workspace-surface);color:var(--text);box-shadow:inset 0 2px 0 var(--brand)}
+  .workspace-body .mob-tab.active{background:var(--workspace-surface);color:var(--text)}
   .workspace-body .ide-resizer.vert{height:13px!important;flex-basis:13px!important;border-block:1px solid var(--line);background:linear-gradient(var(--line-strong),var(--line-strong)) center/32px 3px no-repeat,var(--workspace-elevated);box-sizing:border-box}
   .workspace-body .output-tabs{height:42px}
   .workspace-body .file-sidebar{background:var(--card)}
@@ -1970,3 +1954,172 @@ html.light-mode .docs-content :is(p,li,td,h3,div) [style*="color: #"]:not([style
 @media (max-width:400px){.workspace-body .ws-right .ws-icon-text-btn{width:33px;min-width:33px}.workspace-body .ws-compile-btn{padding:0 10px;margin-left:2px}}
 @media (max-width:389px){.workspace-body .ws-header{padding:0 4px}.workspace-body .ws-left{gap:0}.workspace-body .ws-right .ws-icon-text-btn{width:32px;min-width:32px}.workspace-body .ws-compile-btn{padding:0 8px}}
 .ecosystem-archive .eco-filter-count{color:inherit}
+
+/* ==========================================================================
+   NitroIDE Signal Motion
+   A signal travels along lines that are already there. Three verbs:
+   Trace  - a hairline draws to show what is active.
+   Travel - a signal goes from a cause to its result.
+   Settle - something arrives within a few pixels. Nothing bounces.
+   Everything ends by itself in a calm state. Transform and opacity only.
+   ========================================================================== */
+:root{
+  --sig-quick:140ms;--sig-base:200ms;--sig-trace:240ms;--sig-line:700ms;
+  --e-settle:cubic-bezier(.2,.7,.2,1);--e-travel:cubic-bezier(.45,0,.15,1);
+  --sig-on-primary:#007c91;
+}
+html.light-mode{--sig-on-primary:#22d3ee}
+
+/* --- Navbar: one bar that never moves. Scrolling only draws the surface behind it. --- */
+.floating-nav{height:64px}
+.nav-in{position:relative;box-sizing:border-box;max-width:calc(var(--page) + 40px);height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:transform var(--sig-base) var(--e-settle)}
+.floating-nav::before{content:"";position:absolute;inset:0 0 8px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity var(--sig-base)}
+.floating-nav::after{content:"";position:absolute;left:0;right:0;bottom:8px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:0 50%;transition:transform 420ms var(--e-travel)}
+.floating-nav.scrolled::before{opacity:1}
+.floating-nav.scrolled::after{transform:none}
+.floating-nav.scrolled .nav-in{transform:translateY(-4px)}
+.floating-nav .status-ping{opacity:0;transform:translateX(-4px);transition:opacity var(--sig-base),transform var(--sig-base) var(--e-settle)}
+.floating-nav.scrolled .status-ping{opacity:1;transform:none}
+/* Reading progress runs along the navbar's own line. */
+.scroll-progress{top:55px;height:1px}
+.nav-actions>a.theme-toggle{position:relative}
+.nav-actions>a.theme-toggle:hover{background:none}
+.nav-actions>a.theme-toggle::after{left:12px;right:12px;bottom:3px;height:1px}
+
+/* --- Trace: links, buttons, cards, tabs --- */
+.nav-actions>a.theme-toggle::after,.btn-launch::after,.btn-secondary::after,.nav-open-cta::after,.bento-card::after,.rel-card::after,.show-card::after,.docs-sidebar a::before,.out-tab::after,.mob-tab::after,.deploy-tabs .filter-btn::after{content:"";position:absolute;background:var(--brand);transform:scaleX(0);transform-origin:100% 50%;transition:transform var(--sig-trace) var(--e-travel);pointer-events:none}
+:is(.nav-actions>a.theme-toggle,.btn-launch,.btn-secondary,.nav-open-cta):is(:hover,:focus-visible)::after,.nav-actions>a[aria-current]::after,:is(.bento-card,.rel-card,.show-card):is(:hover,:focus-within)::after{transform:none;transform-origin:0 50%}
+.btn-launch,.btn-secondary,.nav-open-cta,.rel-card,.show-card{position:relative;overflow:hidden}
+.btn-launch::after,.btn-secondary::after,.nav-open-cta::after{left:0;right:0;bottom:0;height:2px}
+.btn-launch::after,.nav-open-cta::after{background:var(--sig-on-primary)}
+.btn-launch:active,.btn-secondary:active,.btn:active{transform:translateY(1px)}
+.btn-launch>i:last-child,.btn-secondary>i:last-child,.tpl-open>i,.post-back>i,.pulse-archive-link>i{transition:transform var(--sig-quick) var(--e-settle)}
+:is(.btn-launch,.btn-secondary,.tpl-open,.pulse-archive-link):is(:hover,:focus-visible)>i:last-child{transform:translateX(3px)}
+.post-back:is(:hover,:focus-visible)>i{transform:translateX(-3px)}
+.bento-card::after,.rel-card::after,.show-card::after{left:0;right:0;top:0;height:1px;z-index:3}
+.tpl-thumb{position:relative}
+.docs-sidebar a{position:relative}
+.docs-sidebar a.active{border-left-color:var(--line)}
+.docs-sidebar a::before{left:-1px;top:0;bottom:0;width:1px;transform:scaleY(0);transform-origin:50% 0}
+.docs-sidebar a.active::before{transform:none}
+.out-tab,.mob-tab,.deploy-tabs .filter-btn{position:relative}
+.out-tab::after,.mob-tab::after{left:0;right:0;top:0;height:2px;transition:none}
+.deploy-tabs .filter-btn::after{left:0;right:0;bottom:0;height:2px;transition:none}
+.workspace-body :is(.out-tab,.mob-tab).active::after,.deploy-tabs .filter-btn.active::after{transform:none}
+.sig-slide.active::after{animation:sigSlide var(--sig-trace) var(--e-travel)}
+@keyframes sigSlide{from{transform:translateX(var(--sig-x)) scaleX(var(--sig-w));transform-origin:0 50%}to{transform:none;transform-origin:0 50%}}
+
+/* --- Code to preview ---
+   The carrier is exactly as wide as the wire, so -100% is where the code meets it and 0 is the bolt, at any size.
+   0 pointer | .6s signal lights at the origin | .72s leaves | 1.4s arrives, bolt answers | 1.48s label | 2.5s rest */
+.pipe-center,.pipe-right,.code-block-anim{position:relative}
+.pipe-center{align-self:stretch;height:auto;z-index:4}
+.energy-particle{position:absolute;left:0;right:0;top:-3px;height:7px;opacity:0;transform:translateX(-100%)}
+.energy-particle::before{content:"";position:absolute;right:-3.5px;top:0;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.energy-particle::after{content:"";position:absolute;right:0;top:2.5px;width:36px;height:2px;background:linear-gradient(90deg,transparent,var(--brand));transform:scaleX(0);transform-origin:100% 50%}
+.code-block-anim::before{content:"";position:absolute;left:0;top:20px;width:2px;height:1.7em;background:var(--brand);opacity:0}
+.core-icon{color:var(--text-soft)}
+.engine-core::after{content:"";display:block;position:absolute;inset:-1px;border:1px solid var(--brand);border-radius:inherit;opacity:0}
+.pipe-right::after{content:"Live preview";position:absolute;left:-14px;width:100px;top:calc(50% + 46px);text-align:center;font:400 .6875rem/1.4 var(--mono);color:var(--text-muted)}
+.sig-run .code-block-anim::before{animation:sigPointer 660ms steps(5,end)}
+.sig-run .energy-particle{animation:sigTravel 800ms 600ms linear}
+.sig-run .energy-particle::before{animation:sigLight 120ms 600ms var(--e-settle) backwards}
+.sig-run .energy-particle::after{animation:sigTail 800ms 600ms linear}
+.sig-run .core-icon{animation:sigHit 620ms 1400ms var(--e-settle)}
+.sig-run .engine-core::after{animation:sigRing 560ms 1400ms var(--e-settle)}
+.sig-run .pipe-right::after{animation:sigLabel 1000ms 1480ms var(--e-settle)}
+@keyframes sigPointer{from{transform:none;opacity:1}99%{opacity:1}to{transform:translateY(500%);opacity:0}}
+@keyframes sigTravel{from{transform:translateX(-100%);opacity:1}15%{transform:translateX(-100%);animation-timing-function:cubic-bezier(.4,.05,.7,.95)}to{transform:none;opacity:1}}
+@keyframes sigLight{from{transform:scale(0)}}
+@keyframes sigTail{0%,15%{transform:scaleX(0)}35%,85%{transform:none}to{transform:scaleX(0)}}
+@keyframes sigHit{25%{transform:scale(1.16);color:var(--brand)}60%{color:var(--brand)}to{transform:none}}
+@keyframes sigRing{from{transform:none;opacity:.9}to{transform:scale(1.3);opacity:0}}
+@keyframes sigLabel{0%{transform:translateY(3px)}20%,60%{transform:none;color:var(--text)}}
+
+/* --- Code samples --- */
+.bento-code{position:relative}
+.bento-code::before{content:"";position:absolute;left:-14px;top:20px;width:2px;height:1.7em;background:var(--brand);opacity:0}
+/* The card obeys the CSS it displays. */
+.sig-shape::before{content:"";display:block;position:absolute;z-index:3;inset:10px;border:1px solid var(--brand);border-radius:0;opacity:0;pointer-events:none;transition:opacity var(--sig-base),border-radius 320ms var(--e-travel)}
+.sig-shape:is(:hover,:focus-within)::before{opacity:.55;border-radius:var(--shape);transition-delay:80ms,260ms}
+.sig-shape::after{display:none}
+.cursor-blink{animation:none}
+.sig-seen .cursor-blink{animation:sigBlink 900ms 200ms steps(1,end) 3}
+@keyframes sigBlink{50%{opacity:0}}
+/* A frame is traced once when first reached. Its content is always visible. */
+:is(.bento-grid,.home-faq-grid,.intent-grid,.rel-grid,.show-grid,.stats-grid,.pulse-grid,.f-listed-badges){position:relative}
+.sig-seen:not(.mockup-window)::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--brand);transform-origin:0 50%;z-index:4;pointer-events:none;animation:sigLine var(--sig-line) var(--e-travel) both}
+@keyframes sigLine{0%{transform:scaleX(0)}60%{transform:none;transform-origin:0 50%}61%{transform:none;transform-origin:100% 50%}to{transform:scaleX(0);transform-origin:100% 50%}}
+
+/* --- Dialogs, search, menus, messages --- */
+.feedback-card::before,.cmd-input-wrap::after{content:"";position:absolute;left:0;right:0;height:1px;background:var(--brand);transform:scaleX(0);pointer-events:none}
+.feedback-card{position:relative}
+.feedback-card::before{top:0}
+.cmd-input-wrap{position:relative}
+.cmd-input-wrap::after{bottom:-1px}
+.feedback-backdrop.active .feedback-card::before,.cmd-palette-backdrop.active .cmd-input-wrap::after{animation:sigOpen 460ms var(--e-travel)}
+@keyframes sigOpen{0%{transform:scaleX(0);opacity:1}55%{transform:none;opacity:1}to{transform:none;opacity:0}}
+.workspace-body .ws-command-item{position:relative}
+.ws-command-item::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--brand);transform:scaleY(0);transition:transform var(--sig-quick) var(--e-settle)}
+.ws-command-item:is(.selected,:focus-visible)::before{transform:none}
+.options-dropdown.active{animation:sigDrop var(--sig-quick) var(--e-settle)}
+@keyframes sigDrop{from{opacity:0;transform:translateY(-4px)}}
+.toast{overflow:hidden;transform:translate(-50%,6px);transition:opacity var(--sig-base),transform var(--sig-base) var(--e-settle),visibility var(--sig-base)}
+.toast.show{transform:translate(-50%,0)}
+/* The line shows how long the message stays. */
+.toast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%}
+.toast.show::after{animation:sigTime var(--toast-ms,2500ms) linear}
+@keyframes sigTime{from{transform:none}}
+
+/* --- Editor: feedback for things that really happened. Code and preview are never animated. --- */
+.editor-panel::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--brand);transform:scaleX(0);z-index:12;pointer-events:none}
+.editor-panel.sig-wire::after{animation:sigWire 620ms var(--e-travel)}
+@keyframes sigWire{0%{transform:scaleX(0);opacity:1}55%{transform:none;opacity:1}to{transform:none;opacity:0}}
+.workspace-body .out-tab.sig-arrive::after{animation:sigWire 620ms 200ms var(--e-travel)}
+.status-dot{position:relative}
+.status-dot::after{content:"";position:absolute;inset:-1px;border:1px solid var(--brand);border-radius:50%;opacity:0}
+.workspace-status.sig-saved .status-dot::after{animation:sigDot 460ms var(--e-settle)}
+@keyframes sigDot{from{opacity:.9}to{transform:scale(2.6);opacity:0}}
+.workspace-body .editor-panel:focus-within .editor-header-pill{box-shadow:none}
+.editor-header-pill::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--brand);transform:scaleX(0);transform-origin:0 50%;transition:transform var(--sig-trace) var(--e-travel);pointer-events:none}
+.editor-panel:not(.collapsed):focus-within .editor-header-pill::before{transform:none}
+.ws-btn{position:relative}
+.ws-btn::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--brand);transform:scaleX(0);pointer-events:none}
+.ws-btn.sig-done::after{animation:sigWire 900ms var(--e-travel)}
+.ws-btn.sig-done .ph-download-simple{animation:sigDrop3 420ms var(--e-settle)}
+@keyframes sigDrop3{40%{transform:translateY(3px)}}
+.ai-statuscard{position:relative}
+.ai-statuscard.ok::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--success);transform:scaleX(0);animation:sigWire 900ms var(--e-travel)}
+
+/* --- Theme: a scan line crosses the page. The line is the gap between the old page and the new one, so it cannot drift. --- */
+::view-transition{pointer-events:none;background:var(--brand)}
+::view-transition-group(root),::view-transition-image-pair(root){animation:none;isolation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation:460ms var(--e-travel) both sigOld}
+::view-transition-new(root){animation-name:sigNew}
+@keyframes sigOld{from{clip-path:inset(2px 0 0)}to{clip-path:inset(calc(100% + 2px) 0 0)}}
+@keyframes sigNew{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+
+@media (max-width:768px){
+  .floating-nav{height:56px}
+  .nav-in{gap:0}
+  .floating-nav::before{inset:0 0 4px}
+  .floating-nav::after{bottom:4px}
+  .floating-nav.scrolled .nav-in{transform:translateY(-2px)}
+  .scroll-progress{top:51px}
+  .docs-sidebar a::before{display:none}
+}
+/* Touch has no hover, so nothing stays traced after a tap. */
+@media (hover:none){:is(.bento-card,.rel-card,.show-card,.btn-launch,.btn-secondary,.nav-open-cta):hover::after{transform:scaleX(0)}.sig-shape:hover::before{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ==========================================================================
+   Steady first paint. No fixed heights: only the real width of an icon and
+   the real proportions of Inter are reserved while the files arrive.
+   ========================================================================== */
+@font-face{font-family:'Inter Arial';font-weight:100 550;src:local('Arial'),local('ArialMT'),local('Liberation Sans');size-adjust:106.6%;ascent-override:90.9%;descent-override:22.6%;line-gap-override:0%}
+@font-face{font-family:'Inter Arial';font-weight:551 900;src:local('Arial Bold'),local('Arial-BoldMT'),local('Liberation Sans Bold');size-adjust:102%;ascent-override:95%;descent-override:23.7%;line-gap-override:0%}
+@font-face{font-family:'Inter Roboto';font-weight:100 550;src:local('Roboto'),local('Roboto-Regular');size-adjust:107.7%;ascent-override:90%;descent-override:22.4%;line-gap-override:0%}
+@font-face{font-family:'Inter Roboto';font-weight:551 900;src:local('Roboto Bold'),local('Roboto-Bold');size-adjust:108.4%;ascent-override:89.4%;descent-override:22.3%;line-gap-override:0%}
+:where(i[class^=ph]){width:1em;height:1em;line-height:1;flex:none}
+/* Four facts were always a few pixels from wrapping on phones. Two by two never depends on a font or a badge. */
+@media (max-width:480px){.badge-row:has(>:nth-child(4)){display:grid;grid-template-columns:auto auto;justify-content:center;justify-items:start;gap:4px 14px}}

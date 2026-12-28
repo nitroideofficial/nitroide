@@ -22,7 +22,7 @@ OFFERS_SA_EXPANDED = (
     "    }"
 )
 OFFERS_SA_COMPACT = '"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }'
-FOOTER_STANDARD = '<script defer src="../script.js"></script>'
+FOOTER_STANDARD = '<script defer src="../script.js?v=314"></script>'
 
 
 def render(page, template):

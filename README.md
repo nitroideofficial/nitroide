@@ -60,6 +60,10 @@ It does not run npm projects, TypeScript, back ends or other languages.
 * **Calmer pages** — Glow, tilt, moving buttons and looping animations are gone.
 * **AI chat** — A suggested edit has a dashed outline until you apply it. Click the model name to change your key or model.
 * **Accessibility** — Better contrast in light theme, clearer keyboard focus, larger touch controls on phones, and wide code blocks can be scrolled with the keyboard.
+* **Signal Motion** — A short signal now shows what just happened. In the editor, a line appears under the file that updated the preview. On the homepage, the code example runs through to its live preview.
+* **Navigation bar** — The bar stays in place when you scroll. It used to shrink toward the left.
+* **Steadier pages** — Text no longer jumps on phones while fonts and icons load, and a new release can no longer show new pages with old styles.
+* **Quiet by default** — Every animation ends by itself, none runs over your code or preview, and all of them follow your reduced motion setting.
 
 ---
 

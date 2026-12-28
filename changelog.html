@@ -34,7 +34,7 @@
   
   <link rel="manifest" href="manifest.json">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Changelog" href="/rss-changelog.xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=314">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
 <script>if(localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light-mode');</script>
 
@@ -108,6 +108,10 @@
           <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Calmer pages:</strong> Glow, tilt, moving buttons and looping animations are gone.</div></li>
           <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>AI chat:</strong> A suggested edit has a dashed outline until you apply it. Click the model name to change your key or model.</div></li>
           <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Accessibility:</strong> Better contrast in light theme, clearer keyboard focus, larger touch controls on phones, and wide code blocks can be scrolled with the keyboard.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Signal Motion:</strong> A short signal now shows what just happened. In the editor, a line appears under the file that updated the preview. On the homepage, the code example runs through to its live preview.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Navigation bar:</strong> The bar stays in place when you scroll. It used to shrink toward the left.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Steadier pages:</strong> Text no longer jumps on phones while fonts and icons load, and a new release can no longer show new pages with old styles.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Quiet by default:</strong> Every animation ends by itself, none runs over your code or preview, and all of them follow your reduced motion setting.</div></li>
         </ul>
       </div>
     </div>
@@ -443,6 +447,6 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script defer src="script.js"></script>
+<script defer src="script.js?v=314"></script>
 </body>
 </html>

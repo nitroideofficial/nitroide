@@ -1,5 +1,7 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
-const CACHE = 'nitroide-v513';
+const CACHE = 'nitroide-v514';
+// The ?v= number every page uses for styles.css and script.js. Change all of them together.
+const ASSET_VERSION = '314';
 // Vendor runtime cache: stable across app deploys. Monaco (~15.2MB on disk,
 // lazy chunks included) and other
 // /vendor/* files are fetched once and kept here. The app-shell CACHE above is
@@ -51,7 +53,16 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => {
+        // Pages request these two with ?v=, so a new page can never meet an old
+        // copy in a CDN. Precache that same version, stored under the bare path.
+        const own = ['/styles.css', '/script.js'];
+        const fresh = APP_SHELL.filter((u) => own.indexOf(u) < 0).map((u) => u.indexOf('/vendor/') === 0 ? u : new Request(u, { cache: 'reload' }));
+        return cache.addAll(fresh).then(() => Promise.all(own.map((u) => fetch(u + '?v=' + ASSET_VERSION, { cache: 'reload' }).then((r) => {
+          if (!r.ok) throw new Error(u + ' ' + r.status);
+          return cache.put(u, r);
+        }))));
+      })
       .then(() => self.skipWaiting())
       .catch((err) => {
         // Audit 2026-10-31 (#15): a failed precache must FAIL the install, not
