@@ -1,5 +1,5 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
-const CACHE = 'nitroide-v516';
+const CACHE = 'nitroide-v517';
 // The ?v= number every page uses for styles.css and script.js. Change all of them together.
 const ASSET_VERSION = '314';
 // Vendor runtime cache: stable across app deploys. Monaco (~15.2MB on disk,

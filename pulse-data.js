@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 29, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "Publish a Website Without Git: From Browser Editor to Live URL",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7543656637421559808/"
+},
+  {
+  date: "Dec 29, 2026",
   platform: "CoderLegion",
   icon: "ph-globe",
   color: "#7c3aed",
