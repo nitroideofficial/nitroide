@@ -1,6 +1,6 @@
 # NitroIDE
 
-> Version: 2026-12-28 (v31.2). This file is updated on every release.
+> Version: 2026-12-29 (v31.2). This file is updated on every release.
 
 > NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.
 
@@ -135,7 +135,7 @@
 - [TypeScript Online: Where to Compile It (Not in NitroIDE)](https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html)
 - [Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End](https://nitroide.com/blog/measuring-feedback-loop.html)
 - [Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes](https://nitroide.com/blog/error-messages-that-teach.html)
-- [From Playground to Portfolio: Shipping a Small Site Straight From the Browser](https://nitroide.com/blog/playground-to-portfolio.html)
+- [Publish a Website Without Git: From Browser Editor to Live URL](https://nitroide.com/blog/playground-to-portfolio.html)
 - [The PWA Recipe: Manifest, Service Worker, and Install Prompt for a Static Site](https://nitroide.com/blog/pwa-recipe.html)
 - [The ?code= URL, Part Two: What URL-Encoded Code Can't Do](https://nitroide.com/blog/code-url-part-two.html)
 - [How NitroIDE Versions in Public: The Honest Changelog Habit](https://nitroide.com/blog/versions-in-public.html)

@@ -92,10 +92,10 @@
       <pubDate>Tue, 24 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
-      <title>From Playground to Portfolio: Shipping a Small Site Straight From the Browser</title>
+      <title>Publish a Website Without Git: From Browser Editor to Live URL</title>
       <link>https://nitroide.com/blog/playground-to-portfolio.html</link>
       <guid>https://nitroide.com/blog/playground-to-portfolio.html</guid>
-      <description>NitroIDE's deploy ladder: share link, single-file export, ZIP, then one-click publish to GitHub Pages or Netlify — straight from the browser, token going browser-to-host with no server in between.</description>
+      <description>Publish a static HTML/CSS/JS site from your browser to GitHub Pages or Netlify — no Git install, no terminal. Tested steps, token safety, and the honest limits.</description>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
