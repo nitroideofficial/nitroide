@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 29, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "Publish a Website Without Git: From Browser Editor to Live URL",
+  link: "https://nitroide.hashnode.dev/publish-a-website-without-git-from-browser-editor-to-live-url"
+},
+  {
   date: "Dec 27, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
