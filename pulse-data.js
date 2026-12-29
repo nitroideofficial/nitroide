@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 29, 2026",
+  platform: "CoderLegion",
+  icon: "ph-globe",
+  color: "#7c3aed",
+  title: "Publish a Website Without Git: From Browser Editor to Live URL",
+  link: "https://coderlegion.com/40542/publish-a-website-without-git-from-browser-editor-to-live-url"
+},
+  {
+  date: "Dec 29, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
