@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 29, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Publish a website without Git — from browser editor to live URL",
+  link: "https://peerlist.io/scroll/post/ACTHLKL8M6KP7ED7JIPQBKGG68GMQ7"
+},
+  {
+  date: "Dec 29, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
