@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 31, 2026",
+  platform: "LinkedIn",
+  icon: "ph-linkedin-logo",
+  color: "#0a66c2",
+  title: "What do you use to run HTML an AI gave you?",
+  link: "https://www.linkedin.com/feed/update/urn:li:share:7544379742309974016/"
+},
+  {
+  date: "Dec 31, 2026",
   platform: "Hashnode",
   icon: "ph-hash",
   color: "#2962ff",
