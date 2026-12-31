@@ -1,7 +1,7 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
-const CACHE = 'nitroide-v560';
+const CACHE = 'nitroide-v561';
 // The ?v= number every page uses for styles.css and script.js. Change all of them together.
-const ASSET_VERSION = '320';
+const ASSET_VERSION = '321';
 // Our own code. Requested as path?v=N and cached under that exact address, so a page can
 // only ever be answered with the version it asked for.
 const OWN = ['/styles.css', '/script.js'].concat(['monitor.js', 'store.js', 'core.js', 'project.js', 'preview.js', 'ui.js', 'lens.js', 'picture.js', 'editor.css'].map((f) => '/editor/' + f), ['bolt.css', 'home.css', 'bolt.js', 'demo.js'].map((f) => '/assets/signal/' + f));

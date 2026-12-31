@@ -238,6 +238,8 @@ const nitroReady = (async () => {
     if (home && home.rev !== u.rev) currentProject.rev = u.rev || 1;
     _nitroDirty = !0; _nitroSaveFailed = !0; setTimeout(() => nitroSaveFailed(), 1200);
   }
+  /* Opening a link or a starter as a project needs the files after this one. On a real network they can still be on their way. */
+  if ((_envName || (nitroShared && !nitroShared.broken)) && typeof clearState !== "function") await new Promise((r) => addEventListener("DOMContentLoaded", r, { once: !0 }));
   if (_envName && !(nitroShared && !nitroShared.broken)) await openScratchProject(_envName, nitroCopy(defaultVfs), null, _envCdns.slice());
   else if (nitroShared && !nitroShared.broken) {
     const ok = await openScratchProject(nitroShared.name || "Shared project", nitroShared.vfs, nitroShared.activeFiles, nitroShared.cdnLinks, nitroShared.kind);

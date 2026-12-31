@@ -1,6 +1,6 @@
 /* NitroIDE site shell: header, footer, search, theme, feedback, analytics. Every page loads this.
    The editor itself lives in /editor/ and only tools/codebox.html loads it. */
-var NITRO_SCRIPT_VERSION="320";
+var NITRO_SCRIPT_VERSION="321";
 /* ---------- asking first ----------
    Google Analytics, the AdSense script and Sentry load only after a yes. Until then nothing of them is requested and no cookie is set.
    NITRO_ASK_FIRST=false goes back to loading them for everybody, as in v31.2.
