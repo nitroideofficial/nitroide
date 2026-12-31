@@ -2,6 +2,14 @@
 const pulseLogs = [
   {
   date: "Dec 31, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "What do you use to run HTML an AI gave you?",
+  link: "https://peerlist.io/scroll/post/ACTHR8DGJJM9OQNR7CDGAROGOALLMR"
+},
+  {
+  date: "Dec 31, 2026",
   platform: "LinkedIn",
   icon: "ph-linkedin-logo",
   color: "#0a66c2",
