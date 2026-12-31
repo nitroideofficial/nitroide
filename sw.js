@@ -1,7 +1,10 @@
 // sw.js — NitroIDE PWA service worker (network-first for pages + script.js, cache-first for vendor assets)
-const CACHE = 'nitroide-v522';
+const CACHE = 'nitroide-v560';
 // The ?v= number every page uses for styles.css and script.js. Change all of them together.
-const ASSET_VERSION = '314';
+const ASSET_VERSION = '320';
+// Our own code. Requested as path?v=N and cached under that exact address, so a page can
+// only ever be answered with the version it asked for.
+const OWN = ['/styles.css', '/script.js'].concat(['monitor.js', 'store.js', 'core.js', 'project.js', 'preview.js', 'ui.js', 'lens.js', 'picture.js', 'editor.css'].map((f) => '/editor/' + f), ['bolt.css', 'home.css', 'bolt.js', 'demo.js'].map((f) => '/assets/signal/' + f));
 // Vendor runtime cache: stable across app deploys. Monaco (~15.2MB on disk,
 // lazy chunks included) and other
 // /vendor/* files are fetched once and kept here. The app-shell CACHE above is
@@ -17,9 +20,9 @@ const APP_SHELL = [
   '/',
   '/index.html',
   '/tools/codebox.html',
-  '/styles.css',
-  '/script.js',
   '/search-index.json',
+  '/templates.json',
+  '/vendor/acorn/acorn.min.js',
   '/manifest.json',
   '/favicon.ico',
   '/logo/logo_white.png',
@@ -54,14 +57,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => {
-        // Pages request these two with ?v=, so a new page can never meet an old
-        // copy in a CDN. Precache that same version, stored under the bare path.
-        const own = ['/styles.css', '/script.js'];
-        const fresh = APP_SHELL.filter((u) => own.indexOf(u) < 0).map((u) => u.indexOf('/vendor/') === 0 ? u : new Request(u, { cache: 'reload' }));
-        return cache.addAll(fresh).then(() => Promise.all(own.map((u) => fetch(u + '?v=' + ASSET_VERSION, { cache: 'reload' }).then((r) => {
-          if (!r.ok) throw new Error(u + ' ' + r.status);
-          return cache.put(u, r);
-        }))));
+        const fresh = APP_SHELL.map((u) => u.indexOf('/vendor/') === 0 ? u : new Request(u, { cache: 'reload' }));
+        return cache.addAll(fresh.concat(OWN.map((u) => new Request(u + '?v=' + ASSET_VERSION, { cache: 'reload' }))));
       })
       .then(() => self.skipWaiting())
       .catch((err) => {
@@ -151,14 +148,14 @@ self.addEventListener('fetch', (event) => {
   try {
     var u = new URL(request.url);
     isDocument = (request.mode === 'navigate' || request.destination === 'document');
-    if (u.search && (isDocument || u.pathname === '/script.js' || u.pathname === '/styles.css')) cacheKey = u.origin + u.pathname;
+    if (u.search && isDocument) cacheKey = u.origin + u.pathname;
   } catch (e) {}
   // Network-first for pages and the main logic bundle: deploys show up on the
   // next refresh instead of hiding behind the cache. Cache is offline fallback.
   // Heavy vendor assets (fonts, icons) stay cache-first for fast loads. Monaco is
   // also cache-first here on first IDE use — it is just no longer precached.
   var networkFirst = isDocument;
-  try { var pth = new URL(request.url).pathname; if (pth === '/script.js' || pth === '/styles.css') networkFirst = true; } catch (e) {}
+  try { var pth = new URL(request.url).pathname; if (OWN.indexOf(pth) >= 0) networkFirst = true; } catch (e) {}
   if (networkFirst) {
     event.respondWith(
       fetch(request).then(function (response) {

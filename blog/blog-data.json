@@ -378,7 +378,7 @@
     "CATEGORY": "ENGINEERING",
     "DATE": "SEPTEMBER 2026",
     "H1_TITLE": "WebAssembly, Honestly: Power, Limits, and Real Use Cases.",
-    "CONTENT": "<p>Let's clear something up first: <strong>WebAssembly doesn't let you run Python, Java, or C# in a browser IDE the way a native runtime does.</strong> Tools like Pyodide (Python compiled to WASM) exist, but they're hundreds of megabytes, slow to boot, and can't touch the real filesystem or spawn processes. If someone promises you a full Python data-science environment inside a purely client-side web page, be skeptical.</p>",
+    "CONTENT": "<p>Let's clear something up first: <strong>WebAssembly doesn't let you run Python, Java, or C# in a browser IDE the way a native runtime does.</strong> Tools like Pyodide (Python compiled to WASM) exist, but the core alone is about 14 MB before any packages (version 314, unpacked), it takes seconds to boot, and can't touch the real filesystem or spawn processes. If someone promises you a full Python data-science environment inside a purely client-side web page, be skeptical.</p>",
     "CTA_TITLE": "Experiment With Real Browser Power.",
     "CTA_DESC": "Load WASM modules, stream data, and prototype — all in your browser.",
     "CTA_LINK": "../tools/codebox.html",

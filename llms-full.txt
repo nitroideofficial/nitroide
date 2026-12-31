@@ -5,11 +5,12 @@
 
 ## Scope (important)
 - Definition: NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.
-- Does not have: npm, TypeScript or Sass compiling, a terminal, other languages, a back end, accounts, sync, live collaboration, Vim or Emacs modes, encrypted storage, repository import, folders, hosting.
-- Storage: projects and AI keys are kept unencrypted in this browser's localStorage. Clearing site data deletes them. Back Up Project saves an editable copy.
-- Preview: a sandboxed iframe with no storage access. localStorage, cookies, IndexedDB and OPFS raise a SecurityError inside it. CSS edits apply after about 150 ms; HTML and JavaScript edits after about 550 ms on a small page (measured 28 December 2026).
+- Does not have: npm, TypeScript or Sass compiling, a terminal, other languages, a back end, accounts, sync, live collaboration, Vim or Emacs modes, encrypted storage, repository import, hosting.
+- Project kinds: a playground (three panes, files joined into one page) or a website (folders, several pages, images, ES modules between project files).
+- Storage: projects are kept unencrypted in this browser's IndexedDB, AI keys only for the open tab, or in localStorage if you choose to keep them. Clearing site data deletes them. Back Up Project saves an editable copy.
+- Preview: a sandboxed iframe on an opaque origin. localStorage and sessionStorage work through a per-project stand-in (256 KB). IndexedDB, OPFS, the Cache API, service workers, cookies and history.pushState do not work there. CSS edits apply after about 150 ms; HTML and JavaScript edits after about 550 ms on a small page (measured 28 December 2026).
 - Versions: Monaco 0.58, Tailwind CSS 3.4.17 (included with the editor) and React 18 with Babel (from a CDN). Both need a connection in the preview.
-- Share links: carry the compressed project in the address, up to about 8,000 characters. Embeds show the live preview only.
+- Share links: carry the compressed project after #code=, which browsers do not send to the server. Not encrypted. Images are not included. Old ?code= links still open. Embeds show the live preview only.
 - Frontend-only: HTML, CSS, and JavaScript. No Node.js, no backend, no database.
 - NitroIDE cannot run server-side code, host APIs, or replace CodeSandbox/Replit-style backends.
 - What it is for: instant frontend coding, prototyping, learning, demos, and shareable snippets.
@@ -17,6 +18,20 @@
 ## Pricing
 - 100% free, no account required, no paywall. Free forever — the only plan.
 - The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See https://nitroide.com/pricing.md
+
+## What's new in v32.0 (The Foundation Update)
+
+- **Website projects** — Folders, several linked pages, images, fonts and ES modules between your own files. ZIPs and folders are imported and exported with every path unchanged. npm packages are not installed.
+- **Projects** — Kept in IndexedDB instead of localStorage, so there is far more room. Search, pin, rename, duplicate, a 30-day Trash, and switching without a page reload. Existing projects are carried over automatically.
+- **Preview** — Appears before the editor has finished loading. Exact screen sizes, zoom, full screen, a side-by-side phone view, a Problems list, and links between pages.
+- **NitroLens** — Click something in the preview to see its HTML line and the CSS rules behind it.
+- **Loops that never end** in plain JavaScript (not JSX) are stopped after four seconds, with the line named, instead of freezing the tab.
+- **localStorage works in the preview**, kept separately for each project. The Todo and Countdown templates can save again.
+- **Share links** carry the project after a # sign, which is not sent to our web host. Old links and embeds still open.
+- **AI chat** shows who receives which files before you send, removes text that looks like a secret key, and does not apply an answer to code that has changed since.
+- **Paste HTML**, a start screen for new projects, file tabs with separate undo histories, Lightweight mode, and full code or full preview on phones with a symbol bar.
+- **Homepage, “Code takes shape”** — A lightning bolt of crystal and polished metal, made of 29 plain HTML elements. Watch it being built from HTML, CSS and JavaScript, turn it, change its material, and open it with NitroLens to see the line behind each facet. Then take the same three files into the editor.
+- **You are asked first** — Google Analytics, error reports and the ad script load only after you say yes. Error reports no longer contain the text of an error.
 
 ## What's new in v31.2 (December 2026)
 - **Code font** — The editor now shows code in JetBrains Mono, where every character has the same width. A site-wide style had replaced it with the font used for normal text.
@@ -58,22 +73,22 @@
 ## AI pair programmer (new in v30, October 2026)
 - Built-in AI pair programmer: a conversational chat in a right-hand sidebar inside the IDE workspace.
 - Bring your own key (BYOK): works with Groq, Gemini, OpenRouter, OpenAI, and SambaNova (via a non-storing proxy). The provider is auto-detected from the key; the setup modal lists the key's actual models (no typed model IDs).
-- Privacy: for Groq, Gemini, OpenRouter, and OpenAI, the browser talks directly to the chosen AI provider. SambaNova passes through a non-storing Cloudflare Worker proxy. API keys are stored in the browser's own localStorage and are sent only to that provider (a SambaNova key passes through a proxy that does not store it).
+- Privacy: for Groq, Gemini, OpenRouter, and OpenAI, the browser talks directly to the chosen AI provider. SambaNova passes through a non-storing Cloudflare Worker proxy. API keys are stored in the browser's own storage and are sent only to that provider (a SambaNova key passes through a proxy that does not store it).
 - Smart file selection: the AI sees the project files (up to 8,000 characters of each) and picks the right one from the request — styling goes to CSS, structure to HTML, logic to JS.
 - Surgical edits: the AI proposes FIND/REPLACE edit blocks rendered as reviewable cards with side-by-side diffs. Auto-apply is off by default; every apply takes an in-memory checkpoint with one-click Restore. Ambiguous or unknown edit targets are refused rather than guessed.
 - Provider fallback: when one provider hits a rate limit, the AI switches to the next saved key and shows a note.
 
 ## Privacy
-- Projects are stored in the browser. NitroIDE does not collect or store code. Opening a share link sends the compressed code to the web host as part of the URL.
-- The site loads Google Analytics 4 (loads for every visitor; page addresses are sanitized to path + utm_* params; a few product events without code or file names), Google AdSense and Sentry error reporting. None of them receive code.
-- Contact/feedback forms go to a Cloudflare Worker that archives them privately and emails the operator via Resend. Newsletter uses Buttondown. Share links compress the workspace into the URL itself (?code=). Links over about 8,000 characters are rejected by the host.
+- Projects are stored in the browser. NitroIDE does not collect or store code. Share links keep the code after a # sign, which browsers do not send to the web host; anyone with the link can read it. Older ?code= links do send it as part of the URL.
+- After the visitor agrees, the site loads Google Analytics 4 (page addresses are sanitized to path + plain utm_* words; a few product events without code or file names), Google AdSense (not in the editor) and Sentry error reporting. We send none of them code. In the editor, Analytics and Sentry run in a sandboxed frame without access to projects, keys, cookies or storage.
+- Contact/feedback forms go to a Cloudflare Worker that archives them privately and emails the operator via Resend. Newsletter uses Buttondown. Share links hold the compressed workspace after a # sign (#code=), which browsers do not send to our web host. Links made before version 32 use ?code= and are sent with the page request. Long links may be cut by chat apps; the Share dialog warns about that and offers a ZIP.
 - See the privacy policy: https://nitroide.com/legal.html#privacy
 
 ## Offline
 - Works offline after first load (PWA + service worker).
 
 ## Sharing and embedding
-- Sharing: the Share button generates a `?code=` link containing the compressed workspace.
+- Sharing: the Share button generates a `#code=` link containing the compressed workspace.
 - Embedding: append `?embed=1` to the workspace URL for a chromeless embed.
 - Import: `?gist=<id>` loads a GitHub Gist, `?url=<raw-file-url>` imports a raw file, `?template=<slug>` loads a starter template.
 - API: `Nitro.watch(name, data)` renders a live, syntax-highlighted JSON tree of any watched value in the IDE's State tab. See https://nitroide.com/docs.html
@@ -205,9 +220,8 @@
 Source: https://nitroide.com/blog/run-ai-generated-html.html
 Date: December 2026
 
-Short answer: copy the whole code block, from <!DOCTYPE html> to </html>, paste it into the HTML pane of the NitroIDE editor, and clear the CSS and JavaScript panes. The page appears in the preview. If it looks right but nothing happens when you click, open the Console tab. The cause is often the storage error shown below.
-
-We tested every step here on 28 December 2026 in Chromium, using a page written by Claude for this tutorial. We did not test a page from ChatGPT, but a complete HTML file works the same way whichever tool wrote it.
+Short answer: copy the whole code block, from <!DOCTYPE html> to </html>, open the NitroIDE editor, choose New Project and Paste HTML, and press Run it. If the page looks right but nothing happens when you click, the strip under the preview names the line that failed.
+We tested every step here on 30 December 2026 in Chromium, with NitroIDE 32, using a page written by Claude for this tutorial. We did not test a page from ChatGPT, but a complete HTML file works the same way whichever tool wrote it.
 
 ## Do you need another tool at all?
 
@@ -216,25 +230,21 @@ Perhaps not. ChatGPT can show a preview for supported code blocks, including HTM
 ## Step 1: Copy one complete page
 
 Ask for everything in a single file. This wording works well:
-
 Put this page in one HTML file, with all the CSS and JavaScript inside it.
-
-If the answer comes as three blocks instead, that is fine too. They go into the three panes in step 2.
+If the answer comes as three blocks instead, copy the whole message. The next step sorts them out.
 
 ## Step 2: Paste it into the editor
 
 - Open the editor. No account is needed.
-- Click in the HTML pane, press Ctrl+A (Cmd+A on a Mac), and paste.
-- Click in the CSS pane, press Ctrl+A and then Delete. Do the same in the JavaScript pane. This removes the sample project, whose styles and script would otherwise run together with your page.
-- Wait about half a second. The preview updates by itself.
+- Click the project name at the top, then New Project, then Paste HTML. On a first visit this choice is already on screen.
+- Paste. NitroIDE tells you what it found: a complete page, or separate HTML, CSS and JavaScript.
+- Press Run it.
 
-If you have separate HTML, CSS and JavaScript blocks, paste each into its own pane instead.
+A complete page becomes its own project and runs exactly as written. A chat answer with separate code blocks goes into the three panes, and the sentences around the code are left out.
 
-## Step 3: Read the console
+## Step 3: Find out why a button does nothing
 
 This is the page Claude wrote, a small tip calculator that remembers your last tip:
-
-```
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -278,56 +288,39 @@ This is the page Claude wrote, a small tip calculator that remembers your last t
 </script>
 </body>
 </html>
-```
+It runs at once and shows Total: 55.77. Generated pages do not always. A common mistake is a script that looks for an element under a slightly different name. To show what that looks like, we changed one word: the script now asks for total-amount, while the page still says total.
 
-In the preview, the card and both boxes appear, but the total is missing. The Console tab shows why:
+The styling worked, so it is easy to think the page is fine. Click the file name in the strip and the cursor goes to the line. “Cannot set properties of null” nearly always means this: the script asked for something that is not on the page. Compare the name in getElementById with the id in the HTML.
 
-The script stopped at the first localStorage line.
+## Step 4: If it saves something, check that too
 
-The styling worked, so it is easy to think the page is fine. The script stopped at the first localStorage line, and nothing after it ran.
-
-## Step 4: Fix the storage error
-
-NitroIDE runs previews in a sandbox that blocks localStorage and cookies, so that code you paste cannot read your saved projects. Other preview tools use similar sandboxes. AI-written pages often use localStorage without checking that it is available.
-
-Add this helper above the first use:
-
-```
+This calculator remembers your last tip with localStorage. NitroIDE gives each project its own small storage, so it works in the preview: change the tip to 20, press Compile, and 20 is still there. (Before version 32 the preview blocked storage, and this very page stopped with a SecurityError.)
+Other preview tools may still block it. If your page has to run in one, put this helper above the first use, and call store.get and store.set instead:
 const store = {
   get(key) { try { return localStorage.getItem(key); } catch { return null; } },
   set(key, value) { try { localStorage.setItem(key, value); } catch {} }
 };
-```
-
-Then change two lines:
-
-- localStorage.getItem('tip') becomes store.get('tip')
-- localStorage.setItem('tip', tip.value) becomes store.set('tip', tip.value)
-
-Now the script finishes and the total appears: 55.77 for a bill of 48.50 with a 15% tip.
-
-After the fix, the total appears and the console is empty.
-
-Open the fixed version in the editor. Because the project travels inside the link, it may look long.
 
 ## Step 5: Save it and check it outside the preview
 
 - Choose Export, then Export as 1-File. You get one .html file.
 - Open it in your browser, or upload it to any static host.
 
-Outside the sandbox, storage works again. We exported the fixed page, served it from a local web server, changed the tip to 20 and reloaded. It remembered 20.
-
-To send it to someone, use Share. The link contains the whole page, so do not share anything private. Very long pages do not fit in a link (the limit is about 8,000 characters after compression), and NitroIDE will suggest a file instead.
+We exported the page, opened it in a new tab, changed the tip to 20 and reloaded. It remembered 20.
+To send it to someone, use Share. The link contains the whole page, so do not share anything private. It sits after a # in the address, which browsers do not send to our server, but anyone who has the link can read it. Chat apps may cut very long links, and NitroIDE warns you when that is likely.
 
 ## When it still does not work
 
-| What you see | Likely cause | What to do |
-| SecurityError about localStorage | The preview sandbox | Use the helper above |
-| exports is not defined, or Cannot use import statement outside a module | The code is a React component, not a web page | Follow React without npm, or ask for plain HTML and JavaScript |
-| Missing pictures | The page points to files that were never created | Replace them with a full image address or a CSS gradient |
-| Unstyled page | A style library did not load | Check your connection, and look for a blocked address in the console |
-| A form or login does nothing | It needs a server, which this page does not have | That part has to be built separately |
-| Only half the page | The answer was cut off | Look for </html> at the end, and ask the assistant to continue |
+What you see | Likely cause | What to do
+
+SecurityError about localStorage | A preview tool that blocks storage | Use the helper above
+exports is not defined, or Cannot use import statement outside a module | The code is a React component, not a web page | Follow React without npm, or ask for plain HTML and JavaScript
+Cannot set properties of null | The script uses a name that is not on the page | Compare the id values, as in step 3
+The tab stops responding | A loop that never ends | NitroIDE stops it after four seconds and names the line
+Missing pictures | The page points to files that were never created | Replace them with a full image address or a CSS gradient
+Unstyled page | A style library did not load | Check your connection, and look for a blocked address in the console
+A form or login does nothing | It needs a server, which this page does not have | That part has to be built separately
+Only half the page | The answer was cut off | Look for </html> at the end, and ask the assistant to continue
 
 React artifacts from Claude are source code, not finished pages. A small one can run in NitroIDE's React workspace after three edits, described in that article. One that imports icon sets or UI components needs a proper build tool.
 
@@ -335,7 +328,7 @@ React artifacts from Claude are source code, not finished pages. A small one can
 
 - Read what it connects to. Search the code for fetch(, http and <script src. Any page you run can send what you type into it to another website.
 - Never paste passwords or API keys into generated code, or into a preview.
-- Check it with a keyboard and at phone width. The Menu has tablet and mobile views.
+- Check it with a keyboard and at phone width. The bar under the preview has phone and tablet sizes.
 - Check the numbers. Code that runs is not always code that is right.
 
 Paste your HTML into the editor
@@ -416,17 +409,7 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: http
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Does NitroIDE's contact form use a third-party form service?
-
-No. Submissions POST to a Cloudflare Worker at nitroide.com/api/contact, are archived in Workers KV, and are emailed via Resend. The form service that used to see and store every submission is gone from the path; Resend only delivers the mail.
-
-### How does the form stop spam without a CAPTCHA?
-
-Four cheap layers: a honeypot field that returns fake success to bots, server-side 10–5,000 character limits, a tripwire rejecting messages with more than 3 URLs, and a Cloudflare rate limit of 10 requests per 10 seconds per IP.
-
-### What are the honest limits of the no-backend contact form?
+## What are the honest limits of the no-backend contact form?
 
 Resend still delivers the mail, the KV archive and auto-reply are best-effort so a mail outage can cause a duplicate on retry, base64 attachments inflate payloads by roughly a third, and anonymous feedback sometimes arrives with no way to follow up.
 
@@ -515,15 +498,13 @@ No. The diff is a read-only Monaco editor whose original and modified sides are 
 
 It is refused as ambiguous. A FIND target must match exactly once — zero matches is "target not found", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule.
 
-### What are the AI diff view's honest limits?
-
-Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only.
-
 ---
 
 ### Building a Console Panel That Talks to a Sandboxed Iframe
 Source: https://nitroide.com/blog/console-panel-sandboxed-iframe.html
 Date: December 2026
+
+Changed in version 32, December 2026. The two gaps admitted below are closed. The console keeps the latest 5,000 lines, and an endless loop is stopped after four seconds, with its line named.
 
 Every browser IDE has the same awkward problem: the code you run and the console you read live in two different worlds. In NitroIDE, user code runs in a preview iframe with sandbox="allow-scripts allow-modals allow-popups allow-forms" — and deliberately no allow-same-origin. That makes the preview an opaque origin. The editor page cannot reach into it, cannot read its DOM, and cannot peek at its console.
 
@@ -608,25 +589,13 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Why can't the editor just read the preview's console directly?
-
-The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console — the console has to report itself across a postMessage bridge injected before user code runs.
-
-### Why does the parent check event.source instead of event.origin?
-
-An opaque-origin frame reports event.origin as the string "null", so there is no origin to allowlist. The parent verifies event.source is the contentWindow of an iframe inside the codebox — plural, because previews are double-buffered and the incoming frame posts before it becomes live.
-
-### What are the console panel's honest limits?
-
-console.dir, groups and timers are not bridged, objects are JSON snapshots rather than live references, there is no cap on entries, and the preview's eval listener does not verify event.source — the sandbox is the boundary.
-
 ---
 
 ### The Share-Link Threat Model: What a ?code= URL Can and Can't Do to You
 Source: https://nitroide.com/blog/share-link-threat-model.html
 Date: December 2026
+
+Changed in version 32, December 2026. One threat on this list is smaller now. Links use #code=, so opening one no longer puts the code in our host’s request log. It is still not a secret: whoever has the link has the code. A shared page that loops forever can no longer freeze the editor either.
 
 A NitroIDE share link is a URL that runs someone else's JavaScript in your browser the moment you open it. That is the feature. No account, no upload, no server holding the project — the whole workspace travels inside the link itself, and the preview renders it on click.
 
@@ -676,10 +645,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
 ## Frequently asked questions
-
-### Can a NitroIDE share link read my saved projects?
-
-No. The preview iframe has no allow-same-origin, so it runs on an opaque origin and cannot read the parent page's DOM or the localStorage where saved projects live.
 
 ### Is a share link encrypted or revocable?
 
@@ -760,17 +725,7 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Why does every Pulse post bump the service worker version?
-
-Because the version is the cache name. The publishing pipeline bumps the number in sw.js on every Pulse update — roughly four times a day — so the browser installs a new worker and the new app shell ships with it.
-
-### Why is Monaco cached separately from the app shell?
-
-Monaco is about 10 MB. When one cache held everything, every version bump wiped it and returning visitors re-downloaded the whole editor. A stable vendor cache means Monaco downloads once and survives deploys; only the app shell wipes on every update.
-
-### Why doesn't the update toast appear on my first visit?
+## Why doesn't the update toast appear on my first visit?
 
 The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open.
 
@@ -779,6 +734,8 @@ The toast fires on controllerchange, which only happens when a previous worker a
 ### One File, Three Panes: How the Workspace State Model Stays Boring on Purpose
 Source: https://nitroide.com/blog/one-file-three-panes.html
 Date: December 2026
+
+Changed in version 32, December 2026. The flat map described here still runs every playground. Folders did arrive after all, but as a second kind of project next to it, not by growing this one. The map kept its shape: a folder is simply a name with a slash in it.
 
 Every IDE has a workspace model. VS Code has folders, workspace files, settings files, and an extension host to keep them all in sync. NitroIDE has one JSON object.
 
@@ -846,17 +803,11 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
+## How does saving work without a Save button?
 
-### Why are there no folders in NitroIDE?
+Saving is a side effect of previewing. About half a second after a run, NitroIDE writes the open project to IndexedDB (before version 32: all projects to localStorage). The status line says "Saved" once that has really happened.
 
-By design. The workspace model is a flat map — filename as the key, file contents as a string — so there is no tree to render and no nesting to maintain. If a project needs a directory tree, this model says no: three panes, one flat list.
-
-### How does saving work without a Save button?
-
-Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says "Saved".
-
-### What happens when localStorage fills up?
+### What happens when storage is full?
 
 Since v31, no project is ever deleted to make room. NitroIDE trims old history if that helps. If it does not, the status says Not saved and you are asked to back up before anything unsaved is lost.
 
@@ -926,20 +877,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Why is automaticLayout off in NitroIDE?
-
-Because the panes resize constantly — draggable splits and panel toggles — so layout is explicit instead: a ResizeObserver watches the panels and a layout function runs the editors, with a 300 ms guard after a panel toggle. Auto-layout would be fighting the splitter; manual layout owns it.
-
-### Why is the minimap off by default?
-
-A minimap on a three-pane layout is pixels spent twice — a shrunken copy of code you can already see. It stays off until someone asks for it, and flipping the checkbox just calls updateOptions on all three editors.
-
-### What happens if Monaco fails to load?
-
-There is no editor — plain textareas were replaced by Monaco outright, so there is no fallback editor. The mitigation is a single session-guarded auto-reload, then an "Editor failed to load" card with a reload link rendered into each of the three panes. That failure still fires in Sentry, and the planned Monaco upgrade is deferred because the data doesn't prove it would fix it.
-
 ---
 
 ### How NitroIDE Stays Fast on a 4 GB Machine: The Memory Budget of a Browser IDE
@@ -986,7 +923,7 @@ The preview itself is double-buffered. Each run builds a fresh iframe, and the s
 
 ## Storage has a budget too
 
-Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, NitroIDE trims old history if that is enough and otherwise tells you the change was not saved. Since v31 it never deletes a project. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.
+Projects lived in localStorage until version 32, which gives you roughly 5 MB and no more. They are now in IndexedDB, which has far more room, but not without end. Saves are debounced, not written per keystroke. And when the disk is full, NitroIDE tells you the change was not saved and keeps it on screen. Since v31 it never deletes a project. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.
 
 ## What's still heavy
 
@@ -1010,13 +947,9 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 Because most visitors never open the IDE, and Monaco is by far the largest part of the site. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it.
 
-### Does NitroIDE really run well on 4 GB of RAM?
+### What happens when storage is full?
 
-The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause.
-
-### What happens when localStorage fills up?
-
-Saves are debounced, and when a write hits the quota, NitroIDE trims old Time Machine history if that makes it fit. Since v31 it never deletes a project: if there is still no room, it says Not saved and offers a backup. Running out of storage is handled as a normal event, not an error.
+Your change stays on screen, the status says it is not saved, and you are asked to make a backup. No project is ever deleted to make room.
 
 ---
 
@@ -1082,25 +1015,13 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Why does NitroIDE have three version numbers?
-
-Because they change at different rates. The product version (v30.5) moves slowly and deliberately with named releases; the main script counter (293) moves with every patch; and the service worker cache (v387) gets bumped every time any shipped file changes. Forcing all three onto one number would mean either renaming the product every Tuesday or shipping fixes without any version trace.
-
-### Why record removals in a changelog?
-
-Removals are the entries that prove the rest of the list is real. A changelog that only ever grows is a brochure. Writing down what was removed — 9 unused Monaco language packs in v29, the beta bar in v30, dead visitor counters in v25 — gives readers a reason to believe the additions too.
-
-### How do users find out about a new version?
-
-They don't have to open the changelog page. When the service worker activates a new version, the site shows a "New version available" toast with a Refresh button and a dismiss X. The changelog is the record; the toast is the delivery.
-
 ---
 
 ### The ?code= URL, Part Two: What URL-Encoded Code Can't Do
 Source: https://nitroide.com/blog/code-url-part-two.html
 Date: November 2026
+
+Changed in version 32, December 2026. Links are now made with #code= instead of ?code=. The part after # never reaches the server, which removes both the 8,000-character limit and the copy of your code in a request log. The limits described here still apply to old links.
 
 In part one I showed how NitroIDE shares a whole workspace in a link: the three files and the CDN list get JSON-stringified, compressed with LZ-string, and stuffed into a ?code= query parameter. No server, no database, no account — the URL is the database. Readers liked it. Several asked the obvious follow-up: what breaks? A URL is a terrible database, and I measured exactly where it stops working.
 
@@ -1164,10 +1085,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 ### Why does compression make small share links longer?
 
 LZ-string is a dictionary compressor, and the dictionary itself costs characters. For a small payload the overhead is bigger than the savings — a 367-byte demo workspace compresses to 417 characters. Repetition is what the compressor eats; short snippets have almost none.
-
-### What happens when a NitroIDE share link gets truncated?
-
-The truncated payload decompresses to null, JSON.parse throws, and the catch swallows the error. The recipient sees the default empty workspace — indistinguishable from opening the IDE fresh. There is no error message and no way to tell a broken link from an empty one.
 
 ### How do I share a workspace that is too big for a URL?
 
@@ -1236,7 +1153,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 });
 ```
 
-NitroIDE's install lives in the IDE itself — an "Install App" item in the Prefs menu — because that is where a user decides the tool is worth keeping. The button appears when the event fires and disappears on appinstalled. The part people forget is the platforms that never fire the event at all: iOS has no beforeinstallprompt, so the same menu item shows a hint instead — "To install on iOS: tap Share, then 'Add to Home Screen'." And on desktop browsers without the event, the fallback points at the browser menu. One menu item, three paths, no dead ends.
+NitroIDE's install lives in the IDE itself — an "Install App" item in the Menu — because that is where a user decides the tool is worth keeping. The button appears when the event fires and disappears on appinstalled. The part people forget is the platforms that never fire the event at all: iOS has no beforeinstallprompt, so the same menu item shows a hint instead — "To install on iOS: tap Share, then 'Add to Home Screen'." And on desktop browsers without the event, the fallback points at the browser menu. One menu item, three paths, no dead ends.
 
 ## The update dance — the part that traps users on old code
 
@@ -1263,20 +1180,6 @@ For what happens when you ship an update to people who already installed the app
 I build NitroIDE — a browser IDE that runs your code in your own browser: nitroide.com
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
-
-## Frequently asked questions
-
-### Why does NitroIDE use two service worker caches?
-
-The app-shell cache is bumped on every deploy, which happens several times a day — and every wipe used to force a full re-download of Monaco, about 10MB, on the next editor visit. The vendor cache only changes when a file under /vendor/ actually changes, so deploys stay cheap and the editor stays fast.
-
-### Why isn't Monaco precached?
-
-A homepage visitor who never opens the IDE used to download ~10MB of editor during service-worker install. Now Monaco is runtime-cached on first IDE use instead. Precaching is for the app shell, not for the heaviest thing you own.
-
-### How do I install NitroIDE on iOS?
-
-iOS has no beforeinstallprompt event, so there is no install button to catch. In the IDE, open the Prefs menu and choose "Install App" — on iOS it shows the hint instead: tap Share, then "Add to Home Screen".
 
 ---
 
@@ -1411,7 +1314,7 @@ That's the whole design: an error message should be a next step, not a dead end.
 
 ## Step 4, honestly: what it can't catch
 
-This only catches what the browser reports as an error. A missing </div> renders wrong silently. A typo'd CSS property does nothing, quietly. A promise rejection and a failed image load arrive without a line number at all — there is no line to point at, so you get the message and the URL and nothing clickable.
+This only catches what the browser reports as an error. A missing </div> renders wrong silently. A typo'd CSS property does nothing, quietly. A failed image load has no line to point at, so you get the message and the file name. Since version 32, a rejected promise shows its line when the browser provides one, and all errors are also listed in the Problems tab.
 
 That's the boundary, and it's the next thing to tackle: a lint pass before run that flags the silent cases — unclosed tags, unknown CSS properties — the way the console flags the loud ones. Direction, not a promise. But the principle is set: if the tool knows something is wrong, it should show you where, and take you there.
 
@@ -1421,19 +1324,9 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
+## What errors can't NitroIDE's preview catch?
 
-### How does NitroIDE know which line of my code threw the error?
-
-Your code runs inside a generated document, so the raw line number points at that document, not your script. The injected script counts the lines of its own wrapper and subtracts them (JS_OFFSET), so the reported line is your script.js line.
-
-### What happens when an error fires in the preview?
-
-Three things at once: the status bar switches to a sticky "Error on line N", the console shows a clickable [Line N] link that scrolls the editor to the line, focuses it and highlights it for 2.5 seconds, and a badge appears on the console tab if the panel is closed.
-
-### What errors can't NitroIDE's preview catch?
-
-Anything the browser doesn't report as an error. A missing closing tag renders wrong silently, a typo'd CSS property does nothing, and promise rejections and failed resource loads arrive without a line number at all.
+Anything the browser doesn't report as an error. A missing closing tag renders wrong silently, a typo'd CSS property does nothing, and a file that fails to load is reported by name, without a line. Since version 32, rejected promises show their line when the browser provides one.
 
 ---
 
@@ -1485,17 +1378,7 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### How fast is NitroIDE's live preview?
-
-Measured with real keystrokes into the real editor, medians of five trials on a small document: a CSS edit applies in 150ms, an HTML edit paints in 550ms, and a manual Run click paints in 61ms.
-
-### Why does an HTML edit take 550ms if the rebuild is only 50-70ms?
-
-Because of the 500ms debounce. Each HTML rebuild is a new iframe and a fresh JavaScript context, so rebuilding on every keystroke would thrash — typing "hello" would be five rebuilds, five script re-runs, five paints, most of them thrown away. The debounce trades half a second of latency for zero wasted work.
-
-### Does a bigger page slow the preview down?
+## Does a bigger page slow the preview down?
 
 Yes, in the rebuild step: big JavaScript, CDN scripts and a large DOM all land in the 50-70ms rebuild, which grows with your document. The 150ms and 500ms debounces are constants from the code and hold everywhere, whatever you type.
 
@@ -1570,10 +1453,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ## Frequently asked questions
 
-### Does NitroIDE compile TypeScript?
-
-No. It has no TypeScript compiler — the editor's TypeScript service is configured with noEmit: true, so it type-checks your code and never emits JavaScript. Compile in the TS Playground, in StackBlitz, or locally with tsc.
-
 ### Can I open a .ts file in NitroIDE?
 
 No — the file creator accepts .html, .css and .js only, and rejects anything else. If you paste TypeScript into the JavaScript pane, the type annotations are syntax errors to the JavaScript parser and the preview breaks. That's expected, not a bug.
@@ -1587,6 +1466,8 @@ The official TS Playground at typescriptlang.org/play. Paste your code, it compi
 ### How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects
 Source: https://nitroide.com/blog/preview-sandbox-shared-links.html
 Date: November 2026
+
+Changed in version 32, December 2026. The boundary is the same, with one gap filled: a page in the preview now gets its own small localStorage from the editor instead of an error. It cannot see NitroIDE’s storage or another project’s. New links use #code=.
 
 NitroIDE's best feature is also its scariest one, and I mean that as a compliment to the feature.
 
@@ -1647,17 +1528,9 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ## Frequently asked questions
 
-### Can a NitroIDE share link read my saved projects?
-
-No. The preview iframe runs on an opaque origin — its sandbox deliberately omits allow-same-origin — so code inside it cannot reach the parent page's DOM, localStorage, cookies, or IndexedDB. Your saved projects are invisible to it.
-
-### Does the sandbox block everything a malicious share link could do?
-
-No. Sandboxed preview code can still make network requests, so it could exfiltrate anything you type into the preview itself, and it can render a fake login form inside the preview pane. The sandbox protects your saved data, not your judgment — don't paste secrets into a stranger's demo.
-
 ### Why does code using localStorage break inside the preview?
 
-An opaque origin has no storage to touch, so localStorage access inside the preview throws a SecurityError. That's the intended tradeoff: the same wall that keeps a stranger's link away from your saved projects also means demo code that persists state won't work inside the preview pane.
+It did until version 32, because an opaque origin has no storage. The preview now gets a localStorage of its own, kept per project and separate from your saved projects. IndexedDB and cookies are still blocked.
 
 ---
 
@@ -1745,25 +1618,17 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Does NitroIDE compile Solidity?
-
-No. It has no Solidity compiler, no EVM, and it can't open .sol files — the editor takes .html, .css and .js only. Compile in Remix, or locally with Hardhat or Foundry.
-
-### Can I open a .sol file in NitroIDE?
+## Can I open a .sol file in NitroIDE?
 
 No — the file creator rejects anything that isn't .html, .css or .js. If you paste Solidity into the JavaScript pane it gets treated as JavaScript and breaks. That's expected, not a bug.
-
-### What's the fastest way to compile Solidity in a browser?
-
-Remix IDE at remix.ethereum.org. New file, paste the contract, open the Solidity Compiler tab, pick 0.8.x, hit Compile — then Deploy & Run on the Remix VM to test it before spending real gas.
 
 ---
 
 ### Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In
 Source: https://nitroide.com/blog/zero-backend-accounts.html
 Date: November 2026
+
+Changed in version 32, December 2026. Projects have moved from localStorage to IndexedDB. Clearing browser data still deletes them, so the advice about backups stands. Deleting a project by mistake no longer does: it stays in the Trash for 30 days.
 
 Every tool you use asks you to log in before it does anything useful. Email, password, verify your inbox, pick a plan, maybe a credit card "just for verification". By the time you've done all of that, the idea you opened the tab for has already cooled off.
 
@@ -1813,17 +1678,19 @@ Accounts need a server and a user database, and NitroIDE has neither by design. 
 
 ### What happens to my projects if I clear my browser data?
 
-Projects live in your browser's localStorage, so clearing browser data deletes them. There is no account to restore them from. Export to ZIP bundles the whole workspace into a file you own — one click, and it's the honest version of a backup when there is no cloud to back up to.
+Projects live in your browser, so clearing browser data deletes them. There is no account to restore them from. Use Back Up Project or Back Up All: it makes one file with everything, which NitroIDE can read back. The website ZIP is for publishing, not for backups.
 
 ### Can I use NitroIDE on two devices?
 
-There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is the share link: the ?code= link carries the whole workspace compressed into the URL itself, so opening it on another device gives you a running copy instantly — no account needed on either side.
+There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is a backup file, or a share link: it carries the code of the project, but no images, and opening it on another device gives you a copy.
 
 ---
 
 ### The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server
 Source: https://nitroide.com/blog/codebox-engine.html
 Date: November 2026
+
+Changed in version 32, December 2026. Two things described here have changed. Switching files no longer replaces the text of one shared editor model, so each file has its own undo history. And the first preview no longer waits for Monaco.
 
 Every browser IDE has the same three panes: the editor on one side, the live preview on the other, and a console somewhere underneath. What users never see is the plumbing between them — and in a tool with no server, that plumbing has to do all the work a backend normally would.
 
@@ -1871,25 +1738,17 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Why does the preview run in a sandboxed iframe?
-
-The sandbox is what keeps preview code away from the rest of the tool. Preview code can run, show alerts and submit forms, but it cannot reach the parent page, touch saved projects, or read anything outside its own document — which is why opening a stranger's shared link is safe.
-
-### How does NitroIDE's console capture output from the preview?
+## How does NitroIDE's console capture output from the preview?
 
 The parent page and the sandboxed iframe talk over postMessage in both directions. The preview forwards console.log calls and errors to the parent, which renders them in NitroIDE's console tab. The console input line works the other way: JavaScript typed there executes against the running preview.
-
-### Why did the preview flicker on every rebuild?
-
-The swap was happening on a timer, before the new frame had actually painted. The fix swaps only after the new preview has painted, with a 1.5-second fallback so a slow page never hangs the editor. When a UI glitch survives a timing fix, the timing was probably never the problem.
 
 ---
 
 ### Export to ZIP: From Browser Session to Deployed Site
 Source: https://nitroide.com/blog/export-to-zip.html
 Date: November 2026
+
+Changed in version 32, December 2026. This describes playgrounds, where extra files are merged on export. Website projects are different: their ZIP has the same folders, names and images you see in the explorer.
 
 There is a moment every browser-IDE demo has to survive: the user finishes something they like, and then asks, "Okay — but how do I get it out?"
 
@@ -1935,25 +1794,13 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### What files does NitroIDE's Download ZIP include?
-
-Exactly the three workspace files as they are in your session: index.html, style.css and script.js. The archive is built in your browser with JSZip — nothing is uploaded to be zipped.
-
-### Will a site exported as a ZIP work without an internet connection?
-
-Your own code will. But if your project links a third-party library from a CDN mid-session, the exported files still reference that CDN, so the deployed site needs an internet connection to fetch those links.
-
-### Why did Download ZIP once stop working silently?
-
-JSZip's UMD wrapper saw Monaco's AMD loader and registered itself as an anonymous AMD module instead of setting window.JSZip, so the download code's global was never defined. The fix loads JSZip before the Monaco loader and shields the loader while JSZip evaluates.
-
 ---
 
 ### Privacy as a Feature: What Stays on Your Device and What Does Not
 Source: https://nitroide.com/blog/privacy-as-a-feature.html
 Date: November 2026
+
+Changed in version 32, December 2026. Share links changed for the better. They used to send the code to our web host as part of the address; now it sits after a # and stays in the browser. Projects are kept in IndexedDB, still unencrypted, still only on your device.
 
 Your code is the most personal thing you type all day. It holds half-formed ideas, client work, passwords you meant to move, and the project you have not told anyone about yet. Most online editors treat that as cargo: the moment you type, it travels to a server, gets stored in someone else's database, and is governed by someone else's retention policy and breach history.
 
@@ -2007,25 +1854,17 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
+## Where does NitroIDE store my projects?
 
-### Where does NitroIDE store my projects?
-
-In your browser's localStorage, on the same machine you typed them on. There is no server and no database, so nothing is uploaded anywhere.
-
-### Can someone else's shared code read my saved projects?
-
-No. The preview runs in a sandboxed iframe with an opaque origin, so code in a share link or preview cannot reach the editor's localStorage or your project list.
-
-### What is the catch with local-first storage?
-
-Your projects live in one browser: no cross-device sync, and clearing site data removes them. ZIP export is the portable backup. And a share link hands your code to whoever receives it, so never put secrets in a project you plan to share.
+In your browser, on the machine you typed them on: in IndexedDB since version 32, before that in localStorage. They are not encrypted, and they are not uploaded unless you share, deploy or use the AI chat.
 
 ---
 
 ### Embeds: Putting a Live NitroIDE Playground Inside Your Docs
 Source: https://nitroide.com/blog/embeds-live-playground-in-docs.html
 Date: October 2026
+
+Changed in version 32, December 2026. New embeds use ?embed=1#code=. Existing ones with &code= keep working, so there is nothing to replace. Pages in an embed can now use localStorage, but what they store is gone when the reader leaves.
 
 Every tutorial has the same weak spot: the code sample. A static block shows what the code looks like. It cannot show what the code does. The reader has to copy it, open an editor, paste it, and run it — and every step in that chain is a step where a reader leaves.
 
@@ -2084,17 +1923,7 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### How do you embed a NitroIDE playground in a page?
-
-Take any NitroIDE share URL, add ?embed=1 to it, and drop it in an iframe. It shows the live preview only, with no editor, file explorer, console or menus. A footer link opens the project in the full editor.
-
-### Why is the embed read-only?
-
-A tutorial embed is a demonstration, not a workspace. If readers could edit in place, the next reader would see someone else's experiment instead of the tutorial. The footer link "Built with NitroIDE — open & edit" opens the exact workspace in the full editor for anyone who wants to change it.
-
-### Where should you not use a NitroIDE embed?
+## Where should you not use a NitroIDE embed?
 
 GitHub READMEs strip iframes from rendered Markdown, so an embed there renders as nothing — link out with the "Open in NitroIDE" badge instead. And demos whose point is console output lose their punchline, because the embed hides the console; those belong in the full editor.
 
@@ -2208,24 +2037,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Do I need a plugin to add JSON-LD schema?
-
-No. JSON-LD is just JSON inside a script tag on the page, so on a static site you write the block by hand in the same file as the page it describes — no plugin, build step, or server required.
-
-### Which JSON-LD types does a static indie site need?
-
-Three cover almost everything: SoftwareApplication for the product page, BlogPosting for every article, and FAQPage only where the page visibly answers questions.
-
-### What voids a BlogPosting block?
-
-Copy-paste without editing. It is the easiest block to clone across articles, which makes it the easiest to ship with the previous article's headline, description, or URL still in it. Check that mainEntityOfPage equals the URL of the page you are looking at.
-
-### When should FAQPage schema be used?
-
-Only where the page visibly contains those questions and answers, mirroring them exactly. If the visible FAQ changes and the schema does not, the page and its schema disagree in a format designed to be machine-checked.
-
 ---
 
 ### SEO Checklist: Sitemap, Schema, and llms.txt | NitroIDE
@@ -2300,29 +2111,17 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### What three files does an indie site need for SEO?
+## What three files does an indie site need for SEO?
 
 A sitemap that proves every page exists, JSON-LD schema that says what each page is, and a short llms.txt that maps the site for AI readers. Together they cover findability, understanding, and trust.
-
-### How should sitemap lastmod dates be set?
-
-From a real source, such as git history: the last commit that touched each page sets its lastmod. A hand-edited date that never changes teaches crawlers to ignore your dates.
-
-### When should FAQPage schema be used?
-
-Only where the page genuinely answers questions visibly. Schema that describes content the page does not show is a mismatch waiting to be flagged.
-
-### Why does a stale llms.txt matter?
-
-Unlike a broken sitemap, a stale llms.txt produces no error. It just keeps answering questions about a site that no longer exists, misleading exactly the readers it was written for.
 
 ---
 
 ### Offline-First on GitHub Pages: What Works, Where It Ends
 Source: https://nitroide.com/blog/offline-first-github-pages.html
 Date: October 2026
+
+Changed in version 32, December 2026. Projects have moved to IndexedDB, and new share links use #code=, so rule 5 now matters only for old links. Our own scripts are cached under the exact version a page asks for, after we found that a new page could meet an old script.
 
 NitroIDE runs on GitHub Pages. That means there is no server: no Node process, no database, no code that runs on request. Pages are static files, and GitHub serves them exactly as they are — it cannot even set custom response headers, which is why my security headers live at the Cloudflare layer instead.
 
@@ -2394,29 +2193,17 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Can a static site on GitHub Pages really work offline?
-
-Yes, after the first visit: a service worker caches the app shell and serves it when the network is gone. The first visit always needs the network — a worker cannot cache what the browser has never downloaded.
-
-### Should HTML pages be cache-first or network-first?
+## Should HTML pages be cache-first or network-first?
 
 Network-first for your own pages and scripts, so users never get silently trapped on an old version. Cache-first suits heavy vendor assets like Monaco, fonts, and icons, which change rarely and are harmless if briefly stale.
-
-### What should a service worker never cache?
-
-Anything with side effects or fresh state — API calls, form submissions, auth. A cached POST response is a bug waiting to happen, and a stale GET of current state is worse than a slow one.
-
-### How do you test offline mode properly?
-
-Use DevTools offline mode and do a normal reload, not a hard reload — a hard reload bypasses the service worker and tests nothing. Then check the app boots, the editor works, and a previously opened project loads.
 
 ---
 
 ### localStorage Is My Database: Patterns, Limits, Graduation
 Source: https://nitroide.com/blog/localstorage-as-database.html
 Date: October 2026
+
+Changed in version 32, December 2026. NitroIDE has graduated. With images, folders and a Trash, projects outgrew the 5 MB this article is about, and they now live in IndexedDB. Settings stayed in localStorage, where they fit. The rule of thumb at the end held up: we moved when saves became too big to rewrite whole.
 
 NitroIDE has no server and no database. Your projects still survive a browser restart, a closed tab, and a Monday morning. The entire persistence layer is localStorage — one API, string keys, string values, about 5 MB per origin.
 
@@ -2476,24 +2263,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### How much can localStorage actually hold?
-
-About 5 MB per origin, counted roughly in UTF-16 code units, so non-ASCII text costs more than you think. There is no way to buy more — when the store is full, writes throw QuotaExceededError.
-
-### Why does NitroIDE save whole documents instead of individual files?
-
-One key per JSON document keeps reads to two parses and writes to one stringify. The cost is that every save rewrites the whole document, which is why saves are batched instead of fired per keystroke.
-
-### What should never go in localStorage?
-
-Tokens and secrets: any script on your origin can read the whole store, so an XSS anywhere reads everything. NitroIDE's preview iframe runs on an opaque origin precisely so user code cannot reach the parent's store.
-
-### When should I switch from localStorage to IndexedDB?
-
-When you need queries or indexes, more than a few megabytes, binary data, or safe multi-tab writes. If you catch yourself building an index, a migration, or a merge strategy on top of localStorage, you have already outgrown it.
-
 ---
 
 ### I Built a Blog Engine With No Build Step | NitroIDE
@@ -2540,24 +2309,6 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### How do you run a blog with no CMS and no build step?
-
-With five files: one JSON file (blog-data.json) as the index, one self-contained HTML page per post, a client-side-rendered index page, a hand-edited RSS file, and a sitemap. The publishing checklist replaces the build step — every post is verified against each file before it ships.
-
-### How do search engines read a blog index that renders with JavaScript?
-
-They don't have to: blog/index.html carries a <noscript> block with every article as a plain link, regenerated from blog-data.json at publish time. JS visitors see the card grid instead — the page never shows both.
-
-### How do you keep a hand-edited RSS feed from breaking?
-
-With a validation gate before every commit: the file must parse as XML, and the count of <item> opens must equal closes. The gate exists because the live feed broke three times — Sep 2026, Oct 8, and Oct 10 — a missing closing tag each time.
-
-### Where do the sitemap's lastmod dates come from?
-
-From git history: each URL's <lastmod> is derived from git log -1 --format=%cs for that file. A sitemap that claims everything changed today teaches crawlers to stop trusting it.
-
 ---
 
 ### 12 Starters, Zero Blank Pages: Template Gallery Tour
@@ -2586,7 +2337,7 @@ Link in Bio — a polished personal links page: avatar, name, bio, link buttons,
 
 ## Apps and tools: when you're learning by building something real
 
-Todo App — a vanilla JS todo list with add, complete, delete, and localStorage persistence once the page is exported. (Storage is blocked inside the preview.) Reach for this when you're learning state: it's the smallest app that teaches real patterns — a list in memory, rendering from state, persistence across reloads. Every framework tutorial uses a todo for a reason; this one has no framework in the way.
+Todo App — a vanilla JS todo list with add, complete, delete, and localStorage persistence. Since version 32 it also remembers your tasks in the preview. Reach for this when you're learning state: it's the smallest app that teaches real patterns — a list in memory, rendering from state, persistence across reloads. Every framework tutorial uses a todo for a reason; this one has no framework in the way.
 
 Analog + Digital Clock — a smooth animated analog clock face with a live digital readout. Reach for this when you want to see animation done with code — timers, transforms, and a face that redraws every second. A good template for learning how setInterval and CSS transforms cooperate.
 
@@ -2594,7 +2345,7 @@ CSS Gradient Generator — an interactive tool: pick colors and angle, preview t
 
 Markdown Previewer — type Markdown on the left, watch it render as HTML on the right, live. Reach for this when you want to learn two-way live rendering: input in, transformed output out, no save button anywhere. The pattern shows up everywhere — editors, playgrounds, form builders.
 
-Countdown Timer — an event countdown with big glowing digits. Set any target date and time. Reach for this when you need a deadline widget — a launch, an exam, a birthday. It saves the date in localStorage, which works after you export or deploy the page. The preview itself blocks storage.
+Countdown Timer — an event countdown with big glowing digits. Set any target date and time. Reach for this when you need a deadline widget — a launch, an exam, a birthday. It saves the date in localStorage, which since version 32 also works in the preview.
 
 ## Experiments: when you want to try something without the toolchain
 
@@ -2621,24 +2372,6 @@ Twelve starters. Zero blank pages. Pick one and start editing.
 I build NitroIDE — a browser IDE that runs your code in your own browser: nitroide.com
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
-
-## Frequently asked questions
-
-### Do NitroIDE templates need an account or a signup?
-
-No. Every template opens directly in the browser IDE with working code and a live preview. There is no signup, no download, and no create-project wizard — pick one and you are editing within seconds.
-
-### How do NitroIDE templates work?
-
-Every template is a link of the form codebox.html?template=<slug>. Opening it loads the IDE with that template's code already in the editor and the preview already running. Edit anything and the preview updates when you pause; when you are done, export to ZIP or share a live ?code= link.
-
-### Can I use React or Tailwind in NitroIDE without installing anything?
-
-Yes — two templates exist for exactly that. Tailwind via CDN loads Tailwind from a CDN with no build step, and React 18 Counter loads React 18 from a CDN with hooks, no JSX compiler. Try the real thing in the browser before committing to a toolchain.
-
-### What is the one rule for picking a template?
-
-Match the template to what you are actually building or learning — not the shiniest one. A portfolio template will not teach you state; a todo app will not land you a client. Once you have picked, delete what you do not need: a template is a head start, not a contract.
 
 ---
 
@@ -2720,29 +2453,13 @@ I build NitroIDE — a browser IDE that runs your code in your own browser: nitr
 
 ⭐ If you enjoyed this, star NitroIDE on GitHub: github.com/nitroideofficial/nitroide
 
-## Frequently asked questions
-
-### Why does NitroIDE have no Content-Security-Policy?
-
-CSP is the most powerful header and the easiest to get wrong. A bad CSP breaks the product: blocked scripts, dead embeds, templates that silently stop working. A missing CSP breaks nothing. NitroIDE loads user code, templates, CDN libraries, and embeds — the policy will ship once it is tested against all of them, not to silence a scanner.
-
-### Why no X-Frame-Options header?
-
-X-Frame-Options is legacy. The modern replacement is CSP's frame-ancestors directive, which lands with the CSP work. Shipping the old header now would be theater — one more line that looks like security without the policy behind it.
-
-### What does COEP require-corp break?
-
-Any cross-origin subresource that doesn't opt in: a font, a CDN script, an analytics pixel, an embed. The fix is discipline, not a weaker header: serve everything you can same-origin, and for anything genuinely cross-origin, make sure it sends Cross-Origin-Resource-Policy or is fetched in CORS mode.
-
-### Why does the HSTS header leave out preload?
-
-Preload is a one-way door — once you're on the browser preload list, every subdomain must serve valid HTTPS forever, and removal takes months. One year + includeSubDomains is the strong posture without the irreversible commitment.
-
 ---
 
 ### HMR Without a Bundler: How Instant Preview Updates Work
 Source: https://nitroide.com/blog/hmr-without-a-bundler.html
 Date: October 2026
+
+Changed in version 32, December 2026. Saving is no longer part of the same step as running. Projects go to IndexedDB on their own, so a slow disk cannot hold up the preview. The CSS path described here is unchanged, and now also works for each stylesheet of a website project.
 
 Type a character in Vite and the browser updates before your finger leaves the key. It feels like magic, but it isn't — it's a dev server, a WebSocket, a module graph, and a client runtime, all cooperating to patch the running page instead of reloading it.
 
@@ -2814,14 +2531,6 @@ NitroIDE is free, no signup, and your code runs only in your browser: nitroide.c
 
 For CSS, yes — the parent postMessages the fresh stylesheet and the preview swaps one style tag's text with no reload and no state loss. HTML and JS edits get a fast full reload instead, which is deliberately not called HMR.
 
-### Why do HTML and JS edits reset the preview's state?
-
-Because those edits rebuild the preview from scratch via srcdoc: the DOM is rebuilt, scripts re-run from the top, timers restart, and form state resets. That clean slate is the point — you always see a fresh run.
-
-### Does NitroIDE use a dev server or bundler?
-
-No. The build step is string concatenation of the in-memory files and the deploy step is assigning the result to the preview iframe's srcdoc attribute. There is no server, no watcher, and no config file.
-
 ### Why doesn't the preview flash white on every keystroke?
 
 Rebuilds render into a hidden iframe first; after its load event plus two requestAnimationFrame ticks, the new iframe is promoted and the old one removed. A generation counter discards stale rebuilds overtaken by newer typing.
@@ -2831,6 +2540,8 @@ Rebuilds render into a hidden iframe first; after its load event plus two reques
 ### Nitro.watch(): A Live State Panel for My Browser IDE
 Source: https://nitroide.com/blog/state-watcher.html
 Date: October 2026
+
+Changed in version 32, December 2026. The State tab now also shows the value before the current one and how often it changed. Nitro.watch() returns what you pass it, so you can wrap it around an expression.
 
 You know the ritual. You scatter console.log through your code, reload, and then do archaeology: scroll up through the noise, squint at timestamps, try to remember which log came from which branch, and hope the interesting one didn't get buried under a loop that fired 400 times. In vanilla JS there's no Redux DevTools to lean on — just you and the dig site.
 
@@ -2899,17 +2610,9 @@ NitroIDE is free, no signup, and your code runs only in your browser: nitroide.c
 
 ## Frequently asked questions
 
-### What does Nitro.watch() do?
-
-One call — Nitro.watch('name', value) — renders the value as a live, syntax-highlighted JSON tree in NitroIDE's State tab, updating on every call with the same name.
-
 ### Does Nitro.watch() work with circular objects?
 
 No — JSON.stringify runs in your preview code, so a circular object throws at the watch() call itself before anything is sent.
-
-### Can a watched value inject HTML into the IDE?
-
-No — the watch name is HTML-escaped, and the data is re-parsed as JSON and escaped before highlighting, so markup renders as harmless text.
 
 ### Does watching a value slow down my app?
 
@@ -2920,6 +2623,8 @@ Each call stringifies, sends, parses, and re-renders the panel, so watch on stat
 ### No-Server IDE: Your Code Runs Only in Your Browser
 Source: https://nitroide.com/blog/no-server-architecture.html
 Date: October 2026
+
+Changed in version 32, December 2026. Projects are now kept in IndexedDB, and shared code no longer reaches our web host, because links carry it after a #. The rest of the picture is the same: there is still no server that holds your work.
 
 NitroIDE has no servers that store your code. Not "serverless" — there is no backend for your code at all. No API, no database, no accounts, no containers, no WebSocket tier. The entire IDE — Monaco editor, live preview, console, state watcher, project storage — runs inside your browser tab. Deployment is static files on GitHub Pages behind Cloudflare.
 
@@ -2993,15 +2698,15 @@ NitroIDE is free, no signup, and your code runs only in your browser: nitroide.c
 
 ### Does NitroIDE really have no servers?
 
-Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. None of them receive your code, except that opening a share link sends it to the web host in the address.
+Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. We send none of them your code. Only an old ?code= link sends its code to the web host, as part of the address; links made since version 32 do not.
 
 ### Where are my projects stored?
 
-In your browser's localStorage under versioned keys. There is no account or sync, so export to ZIP to move projects between devices.
+In your browser, in IndexedDB since version 32. There is no account or sync, so use Back Up Project to move projects between devices.
 
 ### Where do my AI keys go?
 
-They live in your browser's localStorage and go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)
+They stay in your browser, until you close the tab or, if you choose so, until you remove them. They go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)
 
 ### Can I share a project without a backend?
 
@@ -3012,6 +2717,8 @@ Yes — share links put the compressed project in the URL itself, so the recipie
 ### An AI Code Editor That Uses Your Own API Key
 Source: https://nitroide.com/blog/ai-pair-programmer-byok.html
 Date: October 2026
+
+Changed in version 32, December 2026. The line above the message box now names who receives which files. Text that looks like a secret key is removed first, you can stop other providers from answering, and a new key is forgotten when you close the tab unless you choose to keep it.
 
 The most useful bug report I got this year was one sentence long: "AI always add and change things in script." Not a stack trace, not a repro — just the lived experience of every developer who has watched an AI assistant confidently rewrite the wrong file, touch code it wasn't asked about, and leave no way back.
 
@@ -3046,7 +2753,7 @@ NitroIDE has no AI backend of its own. For Groq, Gemini, OpenRouter, and OpenAI 
 
 you → NitroIDE (browser) → Groq / Gemini / OpenRouter / OpenAI
 
-Keys live in your browser's own localStorage, namespaced per provider, and are never stored on NitroIDE servers. For Groq, Gemini, OpenRouter, and OpenAI there is no proxy code path; SambaNova passes through a non-storing Cloudflare Worker proxy. Groq, OpenRouter, and OpenAI go out as Bearer headers; Gemini uses the ?key= query parameter because that's what Google's API requires (and the setup UI says so openly).
+Keys stay in your browser: until you close the tab, or, if you tick “Keep my keys”, in localStorage. They are not encrypted, are kept apart per provider, and are never stored on NitroIDE servers. For Groq, Gemini, OpenRouter, and OpenAI there is no proxy code path; SambaNova passes through a non-storing Cloudflare Worker proxy. Groq, OpenRouter, and OpenAI go out as Bearer headers; Gemini gets its key in the x-goog-api-key header, so it is never part of an address.
 
 Bring your own key also means bring your own billing: Groq, Gemini, and OpenRouter all have free tiers, so the AI pair programmer costs nothing to try. The setup modal auto-detects the provider from your key and lists that key's actual models — no typed model IDs to get wrong.
 
@@ -3096,10 +2803,6 @@ No — it proposes surgical find/replace edits with diff previews, and you apply
 ### What happens if the AI is unsure about an edit?
 
 Trust controls refuse ambiguous changes instead of guessing, and a checkpoint is saved before every apply so you can restore.
-
-### Does NitroIDE use an AI backend or proxy?
-
-For Groq, Gemini, OpenRouter, and OpenAI your key goes direct to the provider; SambaNova passes through a non-storing Cloudflare Worker proxy.
 
 ### Does the AI cost extra?
 
@@ -3294,6 +2997,8 @@ NitroIDE is free, no signup, runs entirely in your browser: nitroide.com. And if
 Source: https://nitroide.com/blog/instant-code-sharing-zero-backend.html
 Date: September 2026
 
+Changed in version 32, December 2026. The parameter has moved from ?code= to #code=. That one character keeps the code in the browser: our host no longer sees it, and its 8,000-character limit no longer applies. Old links still open.
+
 Every "share" feature you've ever used is really three servers in a trench coat: a database to store the thing, an auth system to gate it, and an API to move it around. When I set out to add code sharing to NitroIDE, I had a problem: NitroIDE has no servers that store your code. The whole IDE runs in your browser — editor, live preview, console — no code telemetry. So I did the dumbest thing that could possibly work: I stuffed the entire shared project into the URL itself.
 
 It worked so well I never built the backend.
@@ -3348,6 +3053,8 @@ NitroIDE is free, no signup, and the share engine described above is the actual 
 ### A Live Preview With No Server: srcdoc + postMessage, No Bundler
 Source: https://nitroide.com/blog/0ms-preview-srcdoc-postmessage-no-bundler.html
 Date: September 2026
+
+Changed in version 32, December 2026. The tradeoff named below is gone. The preview still runs on an opaque origin, but it now gets a stand-in for localStorage, kept by the editor for each project. The sandbox did not have to be loosened for that.
 
 In an IDE that runs your project on a cloud machine, the preview pipeline looks like this: keystroke → websocket → cloud container → bundler → HMR diff → back to your tab. Every hop adds milliseconds, and a cold container adds seconds. It's a good system. It's also a Rube Goldberg machine for the specific job of showing you what your HTML looks like.
 
@@ -3655,6 +3362,8 @@ Try it now: Paste the Blob-worker example above into the JavaScript pane, open t
 ### Your Browser Is a Database. Use It Like One
 Source: https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html
 Date: September 2026
+
+Changed in version 32, December 2026. Inside the NitroIDE preview, localStorage examples now work. IndexedDB and OPFS examples still need a page served from its own address. NitroIDE itself has moved its projects to IndexedDB.
 
 Modern browsers ship a full storage stack: a private filesystem (OPFS), a transactional NoSQL database (IndexedDB), an HTTP cache you control (Cache Storage), and a background proxy (Service Workers) that decides what loads when the network dies. Used together, they let a web app work fully offline — no server required.
 
@@ -4100,7 +3809,7 @@ Try it live: edit and run this example right here, no signup needed.
 Source: https://nitroide.com/blog/webassembly-browser-honest-guide.html
 Date: September 2026
 
-Let's clear something up first: WebAssembly doesn't let you run Python, Java, or C# in a browser IDE the way a native runtime does. Tools like Pyodide (Python compiled to WASM) exist, but they're hundreds of megabytes, slow to boot, and can't touch the real filesystem or spawn processes. If someone promises you a full Python data-science environment inside a purely client-side web page, be skeptical.
+Let's clear something up first: WebAssembly doesn't let you run Python, Java, or C# in a browser IDE the way a native runtime does. Tools like Pyodide (Python compiled to WASM) exist, but the core alone is about 14 MB before any packages (version 314, unpacked), it takes seconds to boot, and can't touch the real filesystem or spawn processes. If someone promises you a full Python data-science environment inside a purely client-side web page, be skeptical.
 
 What WebAssembly actually is: a portable, sandboxed binary format that lets you run near-native-speed code — compiled from C, C++, or Rust — inside the browser's security sandbox. That's genuinely powerful for the right jobs. This guide covers what those jobs are, how WASM really works, and how to use it from plain JavaScript.
 
@@ -4786,10 +4495,6 @@ Multiple cursors cover a lot of what people use Vim macros for: the same small e
 
 ## Frequently asked questions
 
-### Does NitroIDE have a Vim mode?
-
-No. NitroIDE has no Vim or Emacs mode. It uses the standard Monaco editor shortcuts.
-
 ### Can I add Vim mode to NitroIDE myself?
 
 Not from the settings. NitroIDE is open source, so you could add a library such as monaco-vim to your own copy, but we have not tested that.
@@ -4893,7 +4598,7 @@ Projects are saved in the browser you used, on that computer. There is no cloud 
 ## Notes for teachers
 
 - No student accounts. Students do not enter a name or an email address to use the editor.
-- What the site loads. Code stays in the browser unless a student shares, deploys or uses the AI assistant. The website itself loads Google Analytics, Google AdSense and Sentry error reporting. Read the privacy page and check it against your school's rules. We do not claim any education privacy certification.
+- What the site loads. Code stays in the browser unless a student shares, deploys or uses the AI assistant. The website itself loads Google Analytics, Google AdSense and Sentry error reporting only if the visitor agrees. Read the privacy page and check it against your school's rules. We do not claim any education privacy certification.
 - AI is off until a key is added. The assistant needs a student's own API key, so it does nothing by default.
 - Test on a school device first. Network filters differ, and we cannot promise the site is allowed on yours.
 - For offline lessons, have each student open the editor once while online and wait about ten seconds.
@@ -4996,6 +4701,8 @@ No. It runs plain HTML, CSS and JavaScript, plus JSX in the React starter.
 Source: https://nitroide.com/blog/offline-first-browser-ide-pwa.html
 Date: July 2026
 
+Changed in version 32, December 2026. Your code is now kept in IndexedDB on your device, which has far more room.
+
 Short answer: open the NitroIDE editor once while you are online, wait about ten seconds, and test it with Wi-Fi off before you leave. After that, editing, preview, saving and exporting work without a connection. AI, share links, deploys and most libraries do not.
 
 Correction, 28 December 2026: an earlier version of this article said NitroIDE used IndexedDB, the Origin Private File System and WebAssembly compilers for offline work. It uses a service worker and localStorage. The article has been rewritten.
@@ -5095,13 +4802,7 @@ So make a backup. Choose Back Up Project from the Menu and save the ZIP to the F
 
 Native editors on the App Store can use the Files app directly, and some support Git or other languages. That makes them better for bigger projects. A browser editor wins when you do not want to install anything, or when you want the same tool on a laptop, a Chromebook and an iPad.
 
-## Frequently asked questions
-
-### Does NitroIDE have an iPad app?
-
-No. It runs in Safari, and you can add it to your Home Screen so it opens in its own window.
-
-### Does it work with an external keyboard?
+## Does it work with an external keyboard?
 
 Typing and common shortcuts use the keyboard, but Safari reserves some combinations. Test the ones you depend on.
 
@@ -5146,15 +4847,9 @@ On a borrowed computer: use a private window, do not save an AI key, and take a 
 
 Your projects live in one browser on one machine. If that laptop is lost and you have no backup, the work is gone. No setting can change that, so make the backup a habit.
 
-## Frequently asked questions
-
-### Can I log in to NitroIDE on another computer?
+## Can I log in to NitroIDE on another computer?
 
 No. There are no accounts. Move projects with Back Up Project or a share link.
-
-### Is it safe to use a borrowed computer?
-
-Use a private window, do not save an AI key, and take your backup before closing the window.
 
 ---
 
@@ -5245,6 +4940,8 @@ For a static site, portfolio, landing page, or client-side tool — yes. Five mi
 ### OPFS vs IndexedDB: Which to Use, With Measured Results
 Source: https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html
 Date: July 2026
+
+Changed in version 32, December 2026. NitroIDE now stores projects in IndexedDB. We considered OPFS and left it: our files are small, and saving a project has to be one step that either happens or does not, which is what an IndexedDB transaction gives.
 
 Short answer: use IndexedDB for records you look up by key, such as notes, drafts and settings. Use the Origin Private File System (OPFS) for large files, or when a worker needs to read and change parts of a file. Use localStorage only for a small amount of text.
 
@@ -5624,13 +5321,7 @@ The three files total about 630 KB before compression and come from a CDN, so th
 - Matching a team's style: use the project's own Prettier configuration in your repository. A browser copy will not know your settings.
 - Removing unused code or renaming safely: that is a job for a linter or your desktop editor, not a formatter.
 
-## Frequently asked questions
-
-### Does NitroIDE use Prettier?
-
-No. Its Format Code command uses the formatters built into the Monaco editor.
-
-### Does Format Code work offline?
+## Does Format Code work offline?
 
 Yes, once the editor has been opened online once. The Prettier example needs a connection because it loads from a CDN.
 
@@ -5723,6 +5414,8 @@ Not reliably. The editor works offline, but the preview is a sandboxed frame tha
 ### Browser IDE Architecture: How NitroIDE Runs Your Code Without a Server
 Source: https://nitroide.com/blog/zero-latency-local-browser-ide-architecture.html
 Date: July 2026
+
+Changed in version 32, December 2026. Storage is now IndexedDB, not one JSON text in localStorage, and pages in the preview have a working localStorage of their own.
 
 Short answer: NitroIDE is a static website. The editor, the preview and the storage all run in your browser. Nothing you type has to travel to a server to be edited, run or saved.
 

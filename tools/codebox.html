@@ -4,13 +4,14 @@
   
 
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <title>NitroIDE Editor: Write HTML, CSS &amp; JS in Your Browser</title>
   <meta name="title" content="NitroIDE Editor: Write HTML, CSS &amp; JS in Your Browser">
   <meta name="description" content="Open the NitroIDE workspace: three Monaco editors, live preview, console, templates, ZIP export and share links. Free, with no account.">
   <meta name="author" content="NitroIDE">
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
+  <meta name="google-adsense-account" content="ca-pub-3578199654426674">
   <link rel="canonical" href="https://nitroide.com/tools/codebox.html">
 
   <meta property="og:type" content="website">
@@ -34,7 +35,8 @@
   <script>if(localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light-mode');</script>
   
   <link rel="manifest" href="../manifest.json">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
+  <link rel="stylesheet" href="/editor/editor.css?v=320">
   
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
@@ -105,6 +107,7 @@
             <img src="../logo/logo_white.png" alt="NitroIDE" class="logo-dark">
             <img src="../logo/logo_black.png" alt="NitroIDE" class="logo-light">
           </a>
+          <button class="ws-name" id="projectName" onclick="openDashboard()"><span>Workspace</span><i class="ph-bold ph-caret-down" aria-hidden="true"></i></button>
         </div>
         
         <div class="ws-right">
@@ -138,46 +141,47 @@
         </div>
 
         <div id="optionsMenu" class="options-dropdown">
-<button class="dropdown-item hide-on-desktop" onclick="openDashboard()"><i class="ph-bold ph-kanban"></i> Project Manager</button>
-<div class="dropdown-divider hide-on-desktop"></div>
-          <div class="dropdown-category">Command</div>
+          <button class="dropdown-item hide-on-desktop" onclick="openDashboard()"><i class="ph-bold ph-kanban"></i> Project Manager</button>
           <button class="dropdown-item" onclick="toggleOptions();toggleCmdK()"><i class="ph-bold ph-command"></i> Command Palette <span class="hint">Ctrl+K</span></button>
+          <button class="dropdown-item" onclick="openSettings()"><i class="ph-bold ph-gear"></i> Settings</button>
           <button class="dropdown-item" onclick="toggleOptions();openAiSetupModal()"><i class="ph-bold ph-faders"></i> AI Key & Model</button>
           <div class="dropdown-divider"></div>
           <div class="dropdown-category">Editor</div>
-          <label class="toggle-wrap" title="Slide-out code map">
-            <div><i class="ph-bold ph-map-trifold"></i> Code Minimap</div> 
+          <button class="dropdown-item" onclick="formatCode()"><i class="ph-bold ph-magic-wand"></i> Format Code</button>
+          <button class="dropdown-item" onclick="toggleWordWrap()" id="wordWrapBtn"><i class="ph-bold ph-text-align-justify"></i> Word Wrap</button>
+          <label class="toggle-wrap" title="A small map of the code at the edge">
+            <div><i class="ph-bold ph-map-trifold"></i> Code Minimap</div>
             <input type="checkbox" id="minimapToggle" onchange="toggleMinimap()">
           </label>
-          <label class="toggle-wrap" title="Auto-run code">
-            <div><i class="ph-bold ph-lightning"></i> Auto-Run</div> 
+          <label class="toggle-wrap" title="Run the page while you type">
+            <div><i class="ph-bold ph-lightning"></i> Auto-Run</div>
             <input type="checkbox" id="autoRunToggle" checked onchange="handleAutoRunToggle()">
           </label>
-          <button class="dropdown-item" onclick="changeFontSize(2)"><i class="ph-bold ph-plus"></i> Increase Font Size</button>
-          <button class="dropdown-item" onclick="changeFontSize(-2)"><i class="ph-bold ph-minus"></i> Decrease Font Size</button>
-          <button class="dropdown-item" id="wordWrapBtn" onclick="toggleWordWrap()"><i class="ph-bold ph-text-align-justify"></i> Toggle Word Wrap</button>
-          <button class="dropdown-item" onclick="formatCode()"><i class="ph-bold ph-magic-wand"></i> Format Code</button>
+          <div class="menu-row"><span>Font size</span><button type="button" onclick="changeFontSize(-2)" aria-label="Decrease font size"><i class="ph-bold ph-minus"></i></button><button type="button" onclick="changeFontSize(2)" aria-label="Increase font size"><i class="ph-bold ph-plus"></i></button></div>
           <div class="dropdown-divider"></div>
-          <div class="dropdown-category">View</div>
-          <button class="dropdown-item" onclick="toggleOutputTabs()"><i class="ph-bold ph-arrows-out-line-vertical"></i> Toggle Split View</button>
-          <button class="dropdown-item" onclick="setDevice('desktop')"><i class="ph-bold ph-monitor"></i> Desktop View</button>
-          <button class="dropdown-item" onclick="setDevice('tablet')"><i class="ph-bold ph-device-tablet"></i> Tablet View</button>
-          <button class="dropdown-item" onclick="setDevice('mobile')"><i class="ph-bold ph-device-mobile"></i> Mobile View</button>
+          <div class="dropdown-category">Preview</div>
+          <div class="menu-row"><span>Screen</span><button type="button" onclick="setDevice('desktop')" title="Full width" aria-label="Preview at full width"><i class="ph-bold ph-monitor"></i></button><button type="button" onclick="setDevice('tablet')" title="Tablet" aria-label="Preview at tablet size"><i class="ph-bold ph-device-tablet"></i></button><button type="button" onclick="setDevice('mobile')" title="Phone" aria-label="Preview at phone size"><i class="ph-bold ph-device-mobile"></i></button></div>
+          <button class="dropdown-item" onclick="nitroSavePicture()" id="pictureItem" hidden><i class="ph-bold ph-camera"></i> Save Preview as Picture</button>
+          <button class="dropdown-item" onclick="toggleOutputTabs()"><i class="ph-bold ph-arrows-out-line-vertical"></i> Hide or Show Output Bar</button>
           <div class="dropdown-divider"></div>
           <div class="dropdown-category">Project</div>
-          <button class="dropdown-item" onclick="toggleCDN()"><i class="ph-bold ph-package"></i> Manage Dependencies</button>
           <button class="dropdown-item" onclick="document.getElementById('fileImportInput').click()"><i class="ph-bold ph-folder-open"></i> Import ZIP / Files</button>
-          <input type="file" id="fileImportInput" aria-label="Import ZIP / Files" accept=".zip,.html,.css,.js" multiple style="display:none;" onchange="handleImport(event)">
-          <button class="dropdown-item" onclick="openTimeMachine()"><i class="ph-bold ph-clock-counter-clockwise"></i> History — Time Machine</button>
-          <button class="dropdown-item" onclick="toggleOptions();openShareModal()"><i class="ph-bold ph-share-network"></i> Share Workspace</button>
-          <button class="dropdown-item" onclick="toggleOptions();copyEmbedCode()"><i class="ph-bold ph-code"></i> Copy Embed Code</button>
-          <button class="dropdown-item" onclick="openDeployModal('github')"><i class="ph-bold ph-rocket-launch"></i> Deploy — Publish Site</button>
-          <button class="dropdown-item" onclick="installAppHint()"><i class="ph-bold ph-download-simple"></i> Install App</button>
-          <button class="dropdown-item" onclick="exportSingleFile()"><i class="ph-bold ph-file-code"></i> Export as 1-File</button>
-          <button class="dropdown-item" onclick="downloadZip()"><i class="ph-bold ph-file-archive"></i> Download Website ZIP</button>
-          <button class="dropdown-item" onclick="backupProject()" title="Keeps every file separate, for importing back into NitroIDE"><i class="ph-bold ph-folder-open"></i> Back Up Project</button>
+          <input type="file" id="fileImportInput" aria-label="Import ZIP / Files" accept=".zip,.html,.htm,.css,.js,.mjs,.json,.svg,.txt,.md,.xml,image/*,audio/*,video/*,.woff,.woff2,.ttf,.otf" multiple hidden onchange="handleImport(event)">
+          <button class="dropdown-item hide-in-mobile" onclick="document.getElementById('folderImportInput').click()"><i class="ph-bold ph-folder-plus"></i> Import Folder</button>
+          <input type="file" id="folderImportInput" aria-label="Import a folder" webkitdirectory hidden onchange="handleImport(event)">
+          <button class="dropdown-item" onclick="toggleOptions();nitroConvertToSite()"><i class="ph-bold ph-tree-structure"></i> Turn Into a Website Project</button>
+          <button class="dropdown-item" onclick="toggleCDN()"><i class="ph-bold ph-package"></i> Manage Dependencies</button>
+          <button class="dropdown-item" onclick="openTimeMachine()"><i class="ph-bold ph-clock-counter-clockwise"></i> History</button>
           <div class="dropdown-divider"></div>
-          <div class="dropdown-category">Appearance</div>
+          <div class="dropdown-category">Save and publish</div>
+          <button class="dropdown-item" onclick="backupProject()" title="Keeps every file separate, for importing back into NitroIDE"><i class="ph-bold ph-folder-open"></i> Back Up Project</button>
+          <button class="dropdown-item" onclick="downloadZip()"><i class="ph-bold ph-file-archive"></i> Download Website ZIP</button>
+          <button class="dropdown-item" onclick="exportSingleFile()"><i class="ph-bold ph-file-code"></i> Export as 1-File</button>
+          <button class="dropdown-item" onclick="openDeployModal('github')"><i class="ph-bold ph-rocket-launch"></i> Deploy — Publish Site</button>
+          <button class="dropdown-item" onclick="toggleOptions();copyEmbedCode()"><i class="ph-bold ph-code"></i> Copy Embed Code</button>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item" onclick="installAppHint()"><i class="ph-bold ph-download-simple"></i> Install App</button>
+          <button class="dropdown-item" onclick="toggleOptions();nitroChoice.show(this)"><i class="ph-bold ph-shield-check"></i> Privacy Choices</button>
           <button class="dropdown-item" onclick="toggleTheme()" id="themeBtn"><i class="ph-bold ph-sun"></i> Light Mode</button>
         </div>
 
@@ -204,6 +208,7 @@
         <div id="fileSidebar" class="file-sidebar collapsed">
           <div class="sidebar-header">
             <span>Explorer</span>
+            <button class="btn btn-compact btn-outline" onclick="createNewFile()" title="New file" aria-label="New file" style="margin-left:auto;margin-right:4px"><i class="ph-bold ph-file-plus"></i></button>
             <button class="btn btn-compact btn-outline" onclick="toggleSidebar('close')" title="Collapse" aria-label="Collapse"><i class="ph-bold ph-caret-left"></i></button>
           </div>
           <div class="file-list" id="vfsList"></div>
@@ -239,6 +244,7 @@
               </div>
               <div id="jsWrap" style="flex: 1; min-height: 0; width: 100%;"></div>
             </div>
+            <div id="symbolBar" class="symbol-bar" role="toolbar" aria-label="Coding symbols"></div>
           </div>
 
           <div class="ide-resizer vert"></div>
@@ -247,18 +253,48 @@
             
             <div class="output-tabs">
               <div class="out-tab-group">
-                <button class="out-tab active" onclick="switchOutputTab('preview', this)"><i class="ph-bold ph-browser"></i> Preview</button>
-                <button class="out-tab" onclick="switchOutputTab('console', this)"><i class="ph-bold ph-terminal"></i> Console <span id="consoleBadge" style="background:var(--error); color:white; padding:2px 6px; border-radius:10px; font-size:0.7rem; display:none;"><i class="ph-bold ph-warning"></i></span></button>
-                <button class="out-tab" onclick="switchOutputTab('state', this)"><i class="ph-bold ph-tree-structure"></i> State</button>
+                <button class="out-tab phone-only" data-view-btn="code" aria-pressed="false" onclick="nitroPhoneView('code')"><i class="ph-bold ph-code"></i> Code</button>
+                <button class="out-tab active" onclick="switchOutputTab('preview', this);nitroPhoneTab()"><i class="ph-bold ph-browser"></i> Preview</button>
+                <button class="out-tab" onclick="switchOutputTab('console', this);nitroPhoneTab()"><i class="ph-bold ph-terminal"></i> Console <span id="consoleBadge" class="problem-badge" style="display:none;"><i class="ph-bold ph-warning"></i><span class="sr-only">has errors</span></span></button>
+                <button class="out-tab" aria-label="Problems" onclick="switchOutputTab('problems', this);nitroPhoneTab()"><i class="ph-bold ph-warning-circle"></i> <span class="tab-word">Problems</span> <span id="problemBadge" class="problem-badge" hidden></span></button>
+                <button class="out-tab" aria-label="State" onclick="switchOutputTab('state', this);nitroPhoneTab()"><i class="ph-bold ph-tree-structure"></i> <span class="tab-word">State</span></button>
               </div>
-              
-              
+              <div class="preview-tools" id="previewTools" role="toolbar" aria-label="Preview tools">
+                <div id="previewNav" hidden>
+                  <button class="ws-btn" id="navBack" onclick="nitroGoTo(nitroTrail[nitroTrailAt-1],'',-1)" title="Back" aria-label="Previous page in the preview"><i class="ph-bold ph-arrow-left"></i></button>
+                  <button class="ws-btn desk-only" id="navNext" onclick="nitroGoTo(nitroTrail[nitroTrailAt+1],'',1)" title="Forward" aria-label="Next page in the preview"><i class="ph-bold ph-arrow-right"></i></button>
+                  <select id="pageSelect" class="desk-only" aria-label="Page shown in the preview" onchange="nitroGoTo(this.value)"></select>
+                </div>
+                <span id="previewSize" class="preview-size desk-only" aria-live="off"></span>
+                <select id="sizeSelect" class="desk-only" aria-label="Screen size" onchange="nitroPickSize(this.value)"></select>
+                <input id="sizeW" class="desk-only" type="number" min="200" max="4000" aria-label="Width in pixels" placeholder="W" onchange="nitroSetView({w:Math.max(0,Math.min(4000,+this.value||0)),h:+document.getElementById('sizeH').value||0})">
+                <input id="sizeH" class="desk-only" type="number" min="200" max="4000" aria-label="Height in pixels" placeholder="H" onchange="nitroSetView({h:Math.max(0,Math.min(4000,+this.value||0)),w:+document.getElementById('sizeW').value||1280})">
+                <button class="ws-btn desk-only wide-only" onclick="(v=>nitroSetView({w:v.h||0,h:v.w||0}))(nitroView())" title="Turn the screen" aria-label="Swap width and height"><i class="ph-bold ph-device-rotate"></i></button>
+                <select id="zoomSelect" class="desk-only" aria-label="Zoom" onchange="nitroSetView({zoom:this.value==='fit'?'fit':+this.value})"><option value="fit">Fit</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option></select>
+                <button class="ws-btn desk-only" id="compareBtn" aria-pressed="false" onclick="nitroToggleCompare()" title="Show it at phone width too" aria-label="Compare with phone width"><i class="ph-bold ph-columns"></i></button>
+                <button class="ws-btn" id="lensBtn" aria-pressed="false" onclick="nitroToggleLens()" title="NitroLens: click something in the preview to see its code" aria-label="NitroLens, inspect the preview"><i class="ph-bold ph-crosshair"></i></button>
+                <button class="ws-btn desk-only" onclick="nitroRestartPreview()" title="Start the preview again" aria-label="Restart preview"><i class="ph-bold ph-arrow-clockwise"></i></button>
+                <button class="ws-btn desk-only" id="fullBtn" aria-pressed="false" onclick="nitroFullscreen()" title="Full screen" aria-label="Full screen preview"><i class="ph-bold ph-corners-out"></i></button>
+                <button class="ws-btn phone-only" data-view-btn="split" aria-pressed="true" onclick="nitroPhoneView('split')" title="Code and preview together" aria-label="Show code and preview together"><i class="ph-bold ph-square-split-vertical"></i></button>
+              </div>
             </div>
 
             <div id="outPreview" class="iframe-wrap active">
               <iframe id="liveIframe" title="Live preview" sandbox="allow-scripts allow-modals allow-popups allow-forms"></iframe>
+              <div id="previewPaused" class="preview-paused" role="alert" hidden>
+                <p>The preview is paused. Last time, this project stopped responding before it finished loading. Your code is safe and you can edit it.</p>
+                <div><button class="btn btn-compact primary-btn" onclick="nitroRestartPreview()">Run it again</button><button class="btn btn-compact btn-outline" onclick="switchOutputTab('problems')">See problems</button></div>
+              </div>
+              <div id="previewProblem" class="preview-problem" role="status" hidden>
+                <span id="previewProblemText"></span>
+                <button type="button" class="lens-link" id="previewProblemGo"></button>
+                <button type="button" class="ws-btn ws-icon-btn" aria-label="Hide this error" onclick="_nitroStripShut=true;nitroRenderProblems()"><i class="ph-bold ph-x"></i></button>
+              </div>
+              <aside id="lensPanel" class="lens-panel" aria-label="NitroLens" hidden></aside>
             </div>
-            
+
+            <div id="outProblems" class="console-wrap"><div id="problemList" class="problem-list" aria-live="polite"></div></div>
+
             <div id="outConsole" class="console-wrap">
               <div class="console-header">
                  <div class="console-filters">
@@ -267,6 +303,7 @@
                    <button class="filter-btn" onclick="filterConsole('warn', this)">Warnings</button>
                    <button class="filter-btn" onclick="filterConsole('error', this)">Errors</button>
                  </div>
+                 <input type="search" class="console-find" aria-label="Search the console" placeholder="Search" oninput="nitroSearchConsole(this.value)">
                  <button class="btn btn-compact btn-outline" onclick="clearConsole(true)" title="Clear Console" aria-label="Clear Console"><i class="ph-bold ph-trash"></i></button>
               </div>
               <div id="consoleLogs" class="console-logs"><div class="console-entry con-log-line"><div class="console-content" style="color: var(--text-muted); font-style: italic;">// Developer Console initialized.</div></div></div>
@@ -279,7 +316,7 @@
             <div id="outState" class="console-wrap">
               <div class="console-header">
                   <div class="console-hint">
-                      Bind variables via: <code>Nitro.watch('Label', yourData)</code>
+                      Show a value here: <code>Nitro.watch('name', value)</code>
                   </div>
                   <button class="btn btn-compact btn-outline" onclick="clearState()" title="Clear State Cache" aria-label="Clear State Cache"><i class="ph-bold ph-trash"></i></button>
               </div>
@@ -307,6 +344,7 @@
             </div>
             <div id="aiChatMessages" class="ai-chat-messages"></div>
             <div id="aiChatContext" class="ai-chat-context"></div>
+            <p id="aiDisclosure" class="ai-disclosure" hidden></p>
             <div class="ai-chat-input-wrap">
               <textarea id="aiChatInput" rows="1" aria-label="Ask about your code" placeholder="Ask about your code..." onkeydown="aiChatKeydown(event)" oninput="aiChatAutoresize()"></textarea>
               <button class="ai-chat-send" onclick="aiChatSendOrStop()" aria-label="Send"><i class="ph-bold ph-arrow-up"></i></button>
@@ -339,7 +377,7 @@
       <h2 id="aiSetupHeading"><i class="ph-bold ph-faders"></i> AI Key & Model</h2>
       <button onclick="closeAiSetupModal()" aria-label="Close"><i class="ph-bold ph-x"></i></button>
     </div>
-    <p class="feedback-desc">Bring your own key — free tiers work. Your key stays in this browser; the AI talks directly to the provider you choose (SambaNova goes through a non-storing proxy). Code goes to the AI provider you choose, never to NitroIDE. If that provider is rate-limited, your next saved key is used.</p>
+    <p class="feedback-desc">Use your own key. Free ones work.</p>
     <ol class="ai-setup-steps">
       <li><b>Get a free key</b> — <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a>, <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> or <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> (no card needed).</li>
       <li><b>Paste it below</b> — the provider is detected automatically.</li>
@@ -348,16 +386,16 @@
     </ol>
     <div class="ai-privacy-note">
       <i class="ph-bold ph-shield-check"></i>
-      <span><b>Your keys are stored in this browser</b> and sent only to the AI provider you chose (SambaNova passes through a non-storing proxy). We don't store them or log them, and code goes only to the AI provider you choose, never to NitroIDE. Remove a key anytime and it's gone.<br><span style="opacity:.85;">Gemini note: Google's API authentication sends your key as part of the request URL. Depending on your browser environment, URLs may be retained in browser history or related browser records. NitroIDE does not store your key on its own servers.</span></span>
+<span><b>Your key goes only to the AI provider you chose</b> (SambaNova passes through a non-storing proxy), and so does the code you send. NitroIDE has no copy of either. A key is stored as plain text in this browser, so use one with a spending limit, and don't keep it on a shared computer.</span>
     </div>
     <div class="feedback-body">
       <label for="aiSetupKey">API Key</label>
       <input id="aiSetupKey" type="password" autocomplete="off" spellcheck="false" placeholder="Paste key — provider auto-detected" oninput="aiSetupKeyTyped()">
       <div id="aiSetupDetected" class="ai-chat-detected"></div>
+      <label class="ai-keep"><input type="checkbox" id="aiSetupKeep"> <span><b>Keep my keys in this browser.</b> Otherwise they are forgotten when you close this tab.</span></label>
       <div id="aiSetupKeysList" class="ai-keys-list"></div>
       <label for="aiSetupModel">Model</label>
       <select id="aiSetupModel"><option value="">Paste a key first...</option></select>
-      <p class="ai-chat-help">Free keys, no card: <a href="https://console.groq.com/keys" target="_blank" rel="noopener">Groq</a> &middot; <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Gemini</a> &middot; <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a></p>
       <div class="ai-setup-actions">
         <button class="btn btn-compact primary-btn" onclick="aiSetupSave()"><i class="ph-bold ph-check"></i> Save</button>
         <button class="btn btn-compact btn-outline danger-btn" onclick="aiSetupClearKey()">Remove key</button>
@@ -394,15 +432,15 @@
 <div class="feedback-backdrop" id="timeMachineModal" role="dialog" aria-modal="true" aria-labelledby="timeMachineHeading" tabindex="-1" onclick="handleTimeMachineBackdrop(event)">
   <div class="feedback-card time-machine-card">
     <div class="feedback-header">
-      <h2 id="timeMachineHeading"><i class="ph-bold ph-clock-counter-clockwise"></i> Local Time Machine</h2>
-      <button onclick="closeTimeMachine()" aria-label="Close Local Time Machine"><i class="ph-bold ph-x"></i></button>
+      <h2 id="timeMachineHeading"><i class="ph-bold ph-clock-counter-clockwise"></i> History</h2>
+      <button onclick="closeTimeMachine()" aria-label="Close history"><i class="ph-bold ph-x"></i></button>
     </div>
     <div class="feedback-body time-machine-body">
       <div class="time-machine-topbar">
-        <p class="feedback-desc">Every manual Compile keeps a local restore point for this project.</p>
-        <button class="btn btn-compact btn-outline" onclick="clearTimeSnapshots()"><i class="ph-bold ph-trash"></i> Clear</button>
+        <p class="feedback-desc">Every time you press Compile, this version is kept here. The last 12 stay, in this browser.</p>
+        <button class="btn btn-compact btn-outline" onclick="clearTimeSnapshots()">Clear All</button>
       </div>
-      <div id="timeMachineList" class="time-machine-list"></div>
+      <div id="timeMachineList" class="time-machine-list" role="group" aria-label="Kept versions" tabindex="-1" data-autofocus></div>
     </div>
   </div>
 </div>
@@ -415,27 +453,74 @@
     <div class="feedback-body">
       <div class="proj-bar">
           <p class="feedback-desc">Projects are saved in this browser only. To keep a copy or move to another computer, back them up, then import that ZIP there.</p>
+          <input type="search" class="proj-find" aria-label="Find a project" placeholder="Find a project" oninput="nitroFindProject(this.value)">
           <button class="btn btn-compact btn-outline" onclick="backupProject(true)">Back Up All</button>
           <button class="btn btn-compact primary-btn" onclick="createNewProject()"><i class="ph-bold ph-plus"></i> New Project</button>
       </div>
-      <div id="projectGrid">
-          </div>
+      <div id="projectGrid"></div>
+      <details id="projectTrash" class="proj-trash" hidden><summary>Trash</summary><ul id="trashList"></ul></details>
     </div>
   </div>
 </div>
-<div id="onboardOverlay" style="display:none;">
-  <div role="dialog" aria-modal="true" aria-labelledby="onboardTitle" class="onboard-card">
+<div class="feedback-backdrop" id="startModal" role="dialog" aria-modal="true" aria-labelledby="startTitle" tabindex="-1">
+  <div class="feedback-card" style="max-width:620px;">
     <div class="feedback-header">
-      <h2 id="onboardTitle">Welcome to NitroIDE</h2>
-      <button id="onboardClose" aria-label="Dismiss onboarding"><i class="ph-bold ph-x"></i></button>
+      <h2 id="startTitle">What would you like to make?</h2>
+      <button onclick="closeStart()" aria-label="Close"><i class="ph-bold ph-x"></i></button>
     </div>
-    <p>Type in any pane and the preview updates. Your work saves in this browser.</p>
-    <ol>
-      <li><a id="onboardTemplateLink" href="?template=todo-app">1. Open a template</a> &mdash; start from a working app</li>
-      <li><button type="button" id="onboardShare">2. Get a share link</button> &mdash; or download the website, both in the top bar</li>
-      <li class="onboard-kbd"><b>3. Press <kbd class="key">Ctrl+K</kbd></b> &mdash; every command in one place</li>
-    </ol>
-    <button id="onboardDone" class="btn primary-btn">Start coding</button>
+    <div class="feedback-body">
+      <div id="start-choose">
+        <p class="feedback-desc" id="startLead">Everything you make stays in this browser. No account, nothing to install.</p>
+        <div class="start-grid">
+          <button type="button" class="start-card" data-autofocus onclick="nitroStartBlank()"><i class="ph-bold ph-columns" aria-hidden="true"></i><b>Blank playground</b><span>HTML, CSS and JavaScript side by side, with an instant preview.</span></button>
+          <button type="button" class="start-card" onclick="nitroStartStep('paste')"><i class="ph-bold ph-clipboard-text" aria-hidden="true"></i><b>Paste HTML</b><span>Run a page you copied, for example from ChatGPT or Claude.</span></button>
+          <button type="button" class="start-card" onclick="nitroStartStep('templates')"><i class="ph-bold ph-squares-four" aria-hidden="true"></i><b>Choose a template</b><span>Start from something that already works.</span></button>
+          <button type="button" class="start-card" onclick="document.getElementById('fileImportInput').click();closeStart()"><i class="ph-bold ph-folder-open" aria-hidden="true"></i><b>Import a project</b><span>A ZIP, a NitroIDE backup, or separate files.</span></button>
+          <button type="button" class="start-card wide" onclick="nitroStartBlank('site')"><i class="ph-bold ph-tree-structure" aria-hidden="true"></i><b>Website with several files</b><span>Folders, linked pages, images and ES modules.</span></button>
+        </div>
+        <div class="start-foot"><button class="btn btn-compact btn-outline" id="startSkip" onclick="closeStart()">Just show me the editor</button></div>
+      </div>
+      <div id="start-paste" hidden>
+        <label for="pasteBox" class="feedback-desc" style="display:block;margin-bottom:8px;">Paste a page, a piece of HTML, or a whole chat answer with code blocks.</label>
+        <textarea id="pasteBox" class="paste-box" spellcheck="false" autocomplete="off" placeholder="&lt;!DOCTYPE html&gt;…" oninput="nitroPasteHint()"></textarea>
+        <p class="feedback-desc" id="pasteHint" role="status"></p>
+        <div class="start-foot"><button class="btn btn-compact btn-outline" onclick="nitroStartStep('choose')">Back</button><button class="btn btn-compact primary-btn" id="pasteRun" disabled onclick="nitroRunPaste()"><i class="ph-fill ph-play"></i> Run it</button></div>
+      </div>
+      <div id="start-templates" hidden>
+        <div class="start-grid" id="templateList"></div>
+        <div class="start-foot"><button class="btn btn-compact btn-outline" onclick="nitroStartStep('choose')">Back</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>/* A first visitor sees the start screen at once. It accepts clicks as soon as the storage is open (nitroFirstScreen). */
+try{if(!localStorage.getItem("nitroide_onboarded")&&!localStorage.getItem("nitro_projects")&&!localStorage.getItem("nitro_store")&&!localStorage.getItem("nitro_vfs")&&!location.search&&!location.hash){var s=document.getElementById("startModal");s.querySelector(".feedback-card").inert=true;s.classList.add("active")}}catch(e){}</script>
+<div class="feedback-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" tabindex="-1">
+  <div class="feedback-card" style="max-width:520px;">
+    <div class="feedback-header">
+      <h2 id="settingsTitle">Settings</h2>
+      <button onclick="closeSettings()" aria-label="Close settings"><i class="ph-bold ph-x"></i></button>
+    </div>
+    <div class="feedback-body">
+      <label class="set-row"><span>Editors <small id="setLayoutFor"></small></span><select id="setLayout" onchange="nitroSetting('layout')"><option value="panes">Three panes</option><option value="tabs">One, with file tabs</option></select></label>
+      <label class="set-row"><span>Preview position</span><select id="setBeside" onchange="nitroSetting('layout')"><option value="below">Below the code</option><option value="beside">Beside the code</option></select></label>
+      <label class="set-row"><span>Auto-run waits <small>How long to wait after you stop typing</small></span><select id="setDelay" onchange="nitroSetting('delay',this.value)"><option value="300">0.3 s</option><option value="500">0.5 s</option><option value="1000">1 s</option><option value="2000">2 s</option></select></label>
+      <label class="set-row"><span>Loop protection <small>Stops a loop that runs for 4 seconds without a pause, instead of freezing the tab</small></span><input type="checkbox" id="setGuard" onchange="nitroToggleGuard(this.checked)"></label>
+      <label class="set-row"><span>Lightweight mode <small>For computers with little memory: fewer background checks and effects</small></span><input type="checkbox" id="setLite" onchange="nitroSetting('lite',this.checked)"></label>
+      <label class="set-row"><span>Symbol bar on phones <small>Brackets, quotes, Tab and undo above the keyboard</small></span><input type="checkbox" id="setSymbols" onchange="nitroSetting('symbols',this.checked)"></label>
+      <label class="set-row"><span>AI: let another saved provider answer <small>When the chosen one is busy, your message and files go to the next one</small></span><input type="checkbox" id="setFallback" onchange="saveWorkspacePrefs({aiFallback:this.checked});aiChatRenderContext()"></label>
+      <label class="set-row"><span>AI: forget keys when this tab closes</span><input type="checkbox" id="setSessionKeys" onchange="aiSetSessionKeys(this.checked)"></label>
+      <div class="set-row"><span>What the preview saved <small>Data your pages put in localStorage, kept per project</small></span><button class="btn btn-compact btn-outline" onclick="nitroClearPreviewData()">Clear</button></div>
+    </div>
+  </div>
+</div>
+<div class="feedback-backdrop" id="assetModal" role="dialog" aria-modal="true" aria-labelledby="assetTitle" tabindex="-1">
+  <div class="feedback-card" style="max-width:520px;">
+    <div class="feedback-header">
+      <h2 id="assetTitle">File</h2>
+      <button onclick="document.getElementById('assetModal').classList.remove('active')" aria-label="Close"><i class="ph-bold ph-x"></i></button>
+    </div>
+    <div class="feedback-body asset-body" id="assetBody"></div>
   </div>
 </div>
 <div class="feedback-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareHeading" tabindex="-1">
@@ -475,7 +560,7 @@
         <button id="deployTabNlBtn" class="filter-btn" onclick="deploySwitchTab('netlify')">Netlify</button>
       </div>
       <div id="deployTabGh" class="deploy-pane">
-        <p class="feedback-desc">Free hosting at <strong>username.github.io/repo</strong>. Needs a classic personal access token with the <strong>repo</strong> scope (broad — it can touch all your repos, so use a short expiry).<br><a href="https://github.com/settings/tokens/new?scopes=repo&description=NitroIDE%20deploy" target="_blank" rel="noopener">Create token &rarr;</a></p>
+        <p class="feedback-desc">Free hosting at <code>username.github.io/repo</code>. <b>Safest:</b> make an empty public repository on GitHub first, then a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a> for that repository only, with Contents, Pages and Administration set to read and write. A <a href="https://github.com/settings/tokens/new?scopes=repo&description=NitroIDE" target="_blank" rel="noopener">classic token</a> with the <code>repo</code> scope can create the repository for you, but it can also change every repository you own, so give it a short expiry. NitroIDE does not store the token.</p>
         <label for="ghToken">GitHub Token</label>
         <input id="ghToken" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_...">
         <label for="ghRepo">Repo / Site Name</label>
@@ -497,7 +582,13 @@
   </div>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
+<script src="/editor/monitor.js?v=320" defer></script>
+<script src="/editor/store.js?v=320" defer></script>
+<script src="/editor/core.js?v=320" defer></script>
+<script src="/editor/project.js?v=320" defer></script>
+<script src="/editor/preview.js?v=320" defer></script>
+<script src="/editor/ui.js?v=320" defer></script>
 <script>
 // v27: mobile editor pass -----------------------------------------------
 // PWA install: header button when installable (no floating overlap on mobile),
@@ -545,33 +636,6 @@ function installAppHint() {
   }
 }
 
-// First-run onboarding overlay (gated on localStorage; skipped in embed mode)
-// Focus-managed like the dialogs below: focus moves inside on open and Tab
-// is trapped; Escape-to-close is owned by the global handler in script.js.
-(function(){
-  var ov=document.getElementById('onboardOverlay');
-  if(!ov||window.location.search.indexOf('embed=1')>=0) return;
-  var seen=false;
-  try{ seen=!!localStorage.getItem('nitroide_onboarded'); }catch(e){ seen=true; }
-  function dismiss(){ try{ localStorage.setItem('nitroide_onboarded','1'); }catch(e){} ov.style.display='none'; }
-  var c=document.getElementById('onboardClose'), d=document.getElementById('onboardDone'), t=document.getElementById('onboardTemplateLink'), sh=document.getElementById('onboardShare');
-  if(!seen){ ov.style.display='flex'; setTimeout(function(){ if(c) c.focus(); }, 50); }
-  if(c) c.addEventListener('click', dismiss);
-  if(d) d.addEventListener('click', dismiss);
-  if(sh) sh.addEventListener('click', function(){ dismiss(); openShareModal(); });
-  if(t) t.addEventListener('click', function(){ try{ localStorage.setItem('nitroide_onboarded','1'); }catch(e){} });
-  // Tab trap while the overlay is open (DOM order: close, template link, done).
-  document.addEventListener('keydown', function(e){
-    if(e.key!=='Tab'||ov.style.display==='none') return;
-    var items=[c,t,sh,d].filter(function(n){ return !!n; });
-    if(!items.length) return;
-    var first=items[0], last=items[items.length-1];
-    if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
-    else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
-    else if(!ov.contains(document.activeElement)){ e.preventDefault(); first.focus(); }
-  });
-})();
-
 // Keep aria-expanded in step with the menu, whichever code path opens or closes it.
 (function(){
   var m=document.getElementById('optionsMenu'), b=document.getElementById('optionsBtn');
@@ -581,61 +645,6 @@ function installAppHint() {
 
 // Embed button moved to Prefs menu (copyEmbedCode in script.js)
 
-// Dialog focus management (a11y): the six .feedback-backdrop dialogs are
-// opened/closed in script.js via classList .active, which this file must not
-// touch — so observe the class instead. On open, move focus inside (after a
-// short delay so script.js's own focus moves win); trap Tab inside; on close,
-// restore focus to the element that was focused before the dialog opened.
-// Escape-to-close is untouched: the global handler in script.js still owns it.
-(function(){
-  var DIALOG_IDS = ['aiDiffModal','aiSetupModal','timeMachineModal','projectDashboard','shareModal','deployModal'];
-  var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
-  var lastTrigger = null;
-  var openDialog = null;
-  function focusablesIn(el){
-    return Array.prototype.filter.call(el.querySelectorAll(FOCUSABLE), function(n){
-      return n.offsetParent !== null || n === document.activeElement;
-    });
-  }
-  // Remember the trigger: capture-phase click, only when no dialog is open.
-  document.addEventListener('click', function(){
-    if (!openDialog) { try { lastTrigger = document.activeElement; } catch(e){ lastTrigger = null; } }
-  }, true);
-  function onOpen(dlg){
-    openDialog = dlg;
-    setTimeout(function(){
-      if (!dlg.classList.contains('active')) return;
-      // Respect a focus move script.js already made inside the dialog.
-      if (dlg.contains(document.activeElement)) return;
-      var items = focusablesIn(dlg);
-      if (items.length) items[0].focus();
-      else dlg.focus();
-    }, 200);
-  }
-  function onClose(dlg){
-    if (openDialog === dlg) openDialog = null;
-    if (lastTrigger && lastTrigger.focus && document.contains(lastTrigger)) {
-      try { lastTrigger.focus(); } catch(e){}
-    }
-  }
-  DIALOG_IDS.forEach(function(id){
-    var dlg = document.getElementById(id);
-    if (!dlg) return;
-    new MutationObserver(function(){
-      if (dlg.classList.contains('active')) onOpen(dlg); else onClose(dlg);
-    }).observe(dlg, { attributes: true, attributeFilter: ['class'] });
-  });
-  // Tab trap: keep Tab / Shift+Tab inside the open dialog.
-  document.addEventListener('keydown', function(e){
-    if (e.key !== 'Tab' || !openDialog) return;
-    var items = focusablesIn(openDialog);
-    if (!items.length) { e.preventDefault(); openDialog.focus(); return; }
-    var first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    else if (!openDialog.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
-  });
-})();
 </script>
 </body>
 </html>

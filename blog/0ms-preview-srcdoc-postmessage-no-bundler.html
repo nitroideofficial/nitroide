@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="How NitroIDE updates a live preview inside one browser tab with srcdoc and postMessage: the sandbox, the double buffer, the timing and the trade-offs.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-09-26-0ms-preview.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-09-26-0ms-preview.webp","headline":"Live Preview Without a Server: srcdoc + postMessage","description":"How NitroIDE updates a live preview inside one browser tab with srcdoc and postMessage: the sandbox, the double buffer, the timing and the trade-offs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/0ms-preview-srcdoc-postmessage-no-bundler.html","mainEntityOfPage":"https://nitroide.com/blog/0ms-preview-srcdoc-postmessage-no-bundler.html","datePublished":"2026-09-26","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-09-26-0ms-preview.webp","headline":"Live Preview Without a Server: srcdoc + postMessage","description":"How NitroIDE updates a live preview inside one browser tab with srcdoc and postMessage: the sandbox, the double buffer, the timing and the trade-offs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/0ms-preview-srcdoc-postmessage-no-bundler.html","mainEntityOfPage":"https://nitroide.com/blog/0ms-preview-srcdoc-postmessage-no-bundler.html","datePublished":"2026-09-26","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the preview update so fast?", "acceptedAnswer": {"@type": "Answer", "text": "One sandboxed srcdoc iframe, incremental postMessage updates with CSS patched in place, and an anti-flicker double-buffer swap — no bundler, no server round-trip."}}, {"@type": "Question", "name": "Is the network latency really zero?", "acceptedAnswer": {"@type": "Answer", "text": "The network leg is zero because there is no network leg — keystroke to pixels happens inside one browser tab; the remaining cost is local parse and render."}}, {"@type": "Question", "name": "What does the sandbox block?", "acceptedAnswer": {"@type": "Answer", "text": "The iframe runs without allow-same-origin on an opaque origin, so it cannot read the parent's localStorage where saved projects live — even from a malicious share link."}}, {"@type": "Question", "name": "What is the tradeoff?", "acceptedAnswer": {"@type": "Answer", "text": "User code in the preview that touches localStorage gets a SecurityError in every browser. That is the price of making share links safe by construction."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does the preview update so fast?", "acceptedAnswer": {"@type": "Answer", "text": "One sandboxed srcdoc iframe, incremental postMessage updates with CSS patched in place, and an anti-flicker double-buffer swap — no bundler, no server round-trip."}}, {"@type": "Question", "name": "Is the network latency really zero?", "acceptedAnswer": {"@type": "Answer", "text": "The network leg is zero because there is no network leg — keystroke to pixels happens inside one browser tab; the remaining cost is local parse and render."}}, {"@type": "Question", "name": "What is the tradeoff?", "acceptedAnswer": {"@type": "Answer", "text": "The page has no real browser storage. Since version 32 NitroIDE gives it a localStorage of its own, kept per project, but IndexedDB, cookies and service workers stay blocked."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">SYSTEM ARCHITECTURE • <time datetime="2026-09-26">September 26, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>A Live Preview With No Server: srcdoc + postMessage, No Bundler.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> The tradeoff named below is gone. The preview still runs on an opaque origin, but it now gets a stand-in for <code>localStorage</code>, kept by the editor for each project. The sandbox did not have to be loosened for that.</aside>
 
     <p>In an IDE that runs your project on a cloud machine, the preview pipeline looks like this: keystroke → websocket → cloud container → bundler → HMR diff → back to your tab. Every hop adds milliseconds, and a cold container adds seconds. It's a good system. It's also a Rube Goldberg machine for the specific job of <em>showing you what your HTML looks like</em>.</p>
     <p>NitroIDE does the same job with one iframe and zero network. There is no network leg. Your code goes from keystroke to pixels inside a single browser tab. This post is the full architecture: how the preview is built, why it never flickers, and the tradeoffs I accepted to get there.</p>
@@ -177,17 +178,14 @@ next.srcdoc = documentText;
       <p>Type, pause and watch it update. No bundler and no server.</p>
       <a href="../tools/codebox.html?env=vanilla" class="btn-launch primary-btn">Launch the IDE <i class="ph-bold ph-terminal-window"></i></a>
     </div>
-    <h2>Frequently asked questions</h2>
-    <h3>How does the preview update so fast?</h3>
-    <p>One sandboxed <code>srcdoc</code> iframe, incremental <code>postMessage</code> updates with CSS patched in place, and an anti-flicker double-buffer swap — no bundler, no server round-trip.</p>
-    <h3>Is the network latency really zero?</h3>
-    <p>The network leg is zero because there is no network leg — keystroke to pixels happens inside one browser tab; the remaining cost is local parse and render.</p>
-    <h3>What does the sandbox block?</h3>
-    <p>The iframe runs without <code>allow-same-origin</code> on an opaque origin, so it cannot read the parent's <code>localStorage</code> where saved projects live — even from a malicious share link.</p>
-    <h3>What is the tradeoff?</h3>
-    <p>User code in the preview that touches <code>localStorage</code> gets a <code>SecurityError</code> in every browser. That is the price of making share links safe by construction.</p>
-
-    <!-- Newsletter signup -->
+<h2>Frequently asked questions</h2>
+<h3>How does the preview update so fast?</h3>
+<p>One sandboxed <code>srcdoc</code> iframe, incremental <code>postMessage</code> updates with CSS patched in place, and an anti-flicker double-buffer swap — no bundler, no server round-trip.</p>
+<h3>Is the network latency really zero?</h3>
+<p>The network leg is zero because there is no network leg — keystroke to pixels happens inside one browser tab; the remaining cost is local parse and render.</p>
+<h3>What is the tradeoff?</h3>
+<p>The page has no real browser storage. Since version 32 NitroIDE gives it a localStorage of its own, kept per project, but IndexedDB, cookies and service workers stay blocked.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -231,7 +229,7 @@ next.srcdoc = documentText;
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp","headline":"HMR Without a Bundler: How Instant Preview Updates Work","description":"How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/hmr-without-a-bundler.html","mainEntityOfPage":"https://nitroide.com/blog/hmr-without-a-bundler.html","datePublished":"2026-10-13","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-13-hmr-without-a-bundler.webp","headline":"HMR Without a Bundler: How Instant Preview Updates Work","description":"How NitroIDE updates its preview without a dev server or bundler: debounce, joined files, an srcdoc swap, and CSS patched into the running page.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/hmr-without-a-bundler.html","mainEntityOfPage":"https://nitroide.com/blog/hmr-without-a-bundler.html","datePublished":"2026-10-13","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE have real HMR?", "acceptedAnswer": {"@type": "Answer", "text": "For CSS, yes — the parent postMessages the fresh stylesheet and the preview swaps one style tag's text with no reload and no state loss. HTML and JS edits get a fast full reload instead, which is deliberately not called HMR."}}, {"@type": "Question", "name": "Why do HTML and JS edits reset the preview's state?", "acceptedAnswer": {"@type": "Answer", "text": "Because those edits rebuild the preview from scratch via srcdoc: the DOM is rebuilt, scripts re-run from the top, timers restart, and form state resets. That clean slate is the point — you always see a fresh run."}}, {"@type": "Question", "name": "Does NitroIDE use a dev server or bundler?", "acceptedAnswer": {"@type": "Answer", "text": "No. The build step is string concatenation of the in-memory files and the deploy step is assigning the result to the preview iframe's srcdoc attribute. There is no server, no watcher, and no config file."}}, {"@type": "Question", "name": "Why doesn't the preview flash white on every keystroke?", "acceptedAnswer": {"@type": "Answer", "text": "Rebuilds render into a hidden iframe first; after its load event plus two requestAnimationFrame ticks, the new iframe is promoted and the old one removed. A generation counter discards stale rebuilds overtaken by newer typing."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE have real HMR?", "acceptedAnswer": {"@type": "Answer", "text": "For CSS, yes — the parent postMessages the fresh stylesheet and the preview swaps one style tag's text with no reload and no state loss. HTML and JS edits get a fast full reload instead, which is deliberately not called HMR."}}, {"@type": "Question", "name": "Why doesn't the preview flash white on every keystroke?", "acceptedAnswer": {"@type": "Answer", "text": "Rebuilds render into a hidden iframe first; after its load event plus two requestAnimationFrame ticks, the new iframe is promoted and the old one removed. A generation counter discards stale rebuilds overtaken by newer typing."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">ENGINEERING • <time datetime="2026-10-13">October 13, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>HMR Without a Bundler: How Instant Preview Updates Work</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Saving is no longer part of the same step as running. Projects go to IndexedDB on their own, so a slow disk cannot hold up the preview. The CSS path described here is unchanged, and now also works for each stylesheet of a website project.</aside>
 
     <p>Type a character in Vite and the browser updates before your finger leaves the key. It feels like magic, but it isn't — it's a dev server, a WebSocket, a module graph, and a client runtime, all cooperating to patch the running page instead of reloading it.</p>
 
@@ -113,17 +114,12 @@
 
     <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Does NitroIDE have real HMR?</h3>
-    <p>For CSS, yes — the parent postMessages the fresh stylesheet and the preview swaps one style tag's text with no reload and no state loss. HTML and JS edits get a fast full reload instead, which is deliberately not called HMR.</p>
-    <h3>Why do HTML and JS edits reset the preview's state?</h3>
-    <p>Because those edits rebuild the preview from scratch via srcdoc: the DOM is rebuilt, scripts re-run from the top, timers restart, and form state resets. That clean slate is the point — you always see a fresh run.</p>
-    <h3>Does NitroIDE use a dev server or bundler?</h3>
-    <p>No. The build step is string concatenation of the in-memory files and the deploy step is assigning the result to the preview iframe's srcdoc attribute. There is no server, no watcher, and no config file.</p>
-    <h3>Why doesn't the preview flash white on every keystroke?</h3>
-    <p>Rebuilds render into a hidden iframe first; after its load event plus two requestAnimationFrame ticks, the new iframe is promoted and the old one removed. A generation counter discards stale rebuilds overtaken by newer typing.</p>
-
-    <!-- Newsletter signup -->
+<h2>Frequently asked questions</h2>
+<h3>Does NitroIDE have real HMR?</h3>
+<p>For CSS, yes — the parent postMessages the fresh stylesheet and the preview swaps one style tag's text with no reload and no state loss. HTML and JS edits get a fast full reload instead, which is deliberately not called HMR.</p>
+<h3>Why doesn't the preview flash white on every keystroke?</h3>
+<p>Rebuilds render into a hidden iframe first; after its load event plus two requestAnimationFrame ticks, the new iframe is promoted and the old one removed. A generation counter discards stale rebuilds overtaken by newer typing.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -167,7 +163,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

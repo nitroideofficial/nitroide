@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="NitroIDE share links run arbitrary code on click — so the preview iframe runs on an opaque origin with no allow-same-origin. How srcdoc + postMessage keep editor, preview and console in sync without ever sharing origin privileges.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-12-preview-sandbox-shared-links.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-12-preview-sandbox-shared-links.webp","headline":"How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects","description":"NitroIDE share links run arbitrary code on click — so the preview iframe runs on an opaque origin with no allow-same-origin. How srcdoc + postMessage keep editor, preview and console in sync without ever sharing origin privileges.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/preview-sandbox-shared-links.html","mainEntityOfPage":"https://nitroide.com/blog/preview-sandbox-shared-links.html","datePublished":"2026-11-12","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-12-preview-sandbox-shared-links.webp","headline":"How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects","description":"NitroIDE share links run arbitrary code on click — so the preview iframe runs on an opaque origin with no allow-same-origin. How srcdoc + postMessage keep editor, preview and console in sync without ever sharing origin privileges.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/preview-sandbox-shared-links.html","mainEntityOfPage":"https://nitroide.com/blog/preview-sandbox-shared-links.html","datePublished":"2026-11-12","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a NitroIDE share link read my saved projects?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preview iframe runs on an opaque origin — its sandbox deliberately omits allow-same-origin — so code inside it cannot reach the parent page's DOM, localStorage, cookies, or IndexedDB. Your saved projects are invisible to it."}}, {"@type": "Question", "name": "Does the sandbox block everything a malicious share link could do?", "acceptedAnswer": {"@type": "Answer", "text": "No. Sandboxed preview code can still make network requests, so it could exfiltrate anything you type into the preview itself, and it can render a fake login form inside the preview pane. The sandbox protects your saved data, not your judgment — don't paste secrets into a stranger's demo."}}, {"@type": "Question", "name": "Why does code using localStorage break inside the preview?", "acceptedAnswer": {"@type": "Answer", "text": "An opaque origin has no storage to touch, so localStorage access inside the preview throws a SecurityError. That's the intended tradeoff: the same wall that keeps a stranger's link away from your saved projects also means demo code that persists state won't work inside the preview pane."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a NitroIDE share link read my saved projects?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preview iframe runs on an opaque origin — its sandbox deliberately omits allow-same-origin — so code inside it cannot reach the parent page's DOM, localStorage, cookies, or IndexedDB. Your saved projects are invisible to it."}}, {"@type": "Question", "name": "Why does code using localStorage break inside the preview?", "acceptedAnswer": {"@type": "Answer", "text": "It did until version 32, because an opaque origin has no storage. The preview now gets a localStorage of its own, kept per project and separate from your saved projects. IndexedDB and cookies are still blocked."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">NO-SERVER ARCHITECTURE • <time datetime="2026-11-12">November 12, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>How the Preview Sandbox Keeps a Shared Link From Touching Your Saved Projects</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> The boundary is the same, with one gap filled: a page in the preview now gets its own small <code>localStorage</code> from the editor instead of an error. It cannot see NitroIDE’s storage or another project’s. New links use <code>#code=</code>.</aside>
 
     <p>NitroIDE's best feature is also its scariest one, and I mean that as a compliment to the feature.</p>
     <p>Send someone a link — <code>nitroide.com/tools/codebox.html?code=...</code> — and they get a running app instantly. No signup, no install, no "clone this repo first". The whole workspace is compressed into the URL itself, so the person who opens it is looking at live, editable code in about a second.</p>
@@ -96,16 +97,12 @@
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Can a NitroIDE share link read my saved projects?</h3>
-    <p>No. The preview iframe runs on an opaque origin — its sandbox deliberately omits <code>allow-same-origin</code> — so code inside it cannot reach the parent page's DOM, localStorage, cookies, or IndexedDB. Your saved projects are invisible to it.</p>
-    <h3>Does the sandbox block everything a malicious share link could do?</h3>
-    <p>No. Sandboxed preview code can still make network requests, so it could exfiltrate anything you type into the preview itself, and it can render a fake login form inside the preview pane. The sandbox protects your saved data, not your judgment — don't paste secrets into a stranger's demo.</p>
-    <h3>Why does code using localStorage break inside the preview?</h3>
-    <p>An opaque origin has no storage to touch, so <code>localStorage</code> access inside the preview throws a SecurityError. That's the intended tradeoff: the same wall that keeps a stranger's link away from your saved projects also means demo code that persists state won't work inside the preview pane.</p>
-
-
-    <!-- Newsletter signup -->
+<h2>Frequently asked questions</h2>
+<h3>Can a NitroIDE share link read my saved projects?</h3>
+<p>No. The preview iframe runs on an opaque origin — its sandbox deliberately omits <code>allow-same-origin</code> — so code inside it cannot reach the parent page's DOM, localStorage, cookies, or IndexedDB. Your saved projects are invisible to it.</p>
+<h3>Why does code using localStorage break inside the preview?</h3>
+<p>It did until version 32, because an opaque origin has no storage. The preview now gets a localStorage of its own, kept per project and separate from your saved projects. IndexedDB and cookies are still blocked.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -149,7 +146,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

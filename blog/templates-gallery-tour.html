@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="A tour of all twelve NitroIDE templates: portfolio, landing page, todo app, gradient generator, React and Tailwind, and when to use each one.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-17-templates-gallery-tour.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-17-templates-gallery-tour.webp","headline":"12 Starters, Zero Blank Pages: Template Gallery Tour","description":"A tour of all twelve NitroIDE templates: portfolio, landing page, todo app, gradient generator, React and Tailwind, and when to use each one.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/templates-gallery-tour.html","mainEntityOfPage":"https://nitroide.com/blog/templates-gallery-tour.html","datePublished":"2026-10-17","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-17-templates-gallery-tour.webp","headline":"12 Starters, Zero Blank Pages: Template Gallery Tour","description":"A tour of all twelve NitroIDE templates: portfolio, landing page, todo app, gradient generator, React and Tailwind, and when to use each one.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/templates-gallery-tour.html","mainEntityOfPage":"https://nitroide.com/blog/templates-gallery-tour.html","datePublished":"2026-10-17","dateModified":"2026-12-31"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do NitroIDE templates need an account or a signup?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every template opens directly in the browser IDE with working code and a live preview. There is no signup, no download, and no create-project wizard — pick one and you are editing within seconds."}}, {"@type": "Question", "name": "How do NitroIDE templates work?", "acceptedAnswer": {"@type": "Answer", "text": "Every template is a link of the form codebox.html?template=<slug>. Opening it loads the IDE with that template's code already in the editor and the preview already running. Edit anything and the preview updates when you pause; when you are done, export to ZIP or share a live ?code= link."}}, {"@type": "Question", "name": "Can I use React or Tailwind in NitroIDE without installing anything?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — two templates exist for exactly that. Tailwind via CDN loads Tailwind from a CDN with no build step, and React 18 Counter loads React 18 from a CDN with hooks, no JSX compiler. Try the real thing in the browser before committing to a toolchain."}}, {"@type": "Question", "name": "What is the one rule for picking a template?", "acceptedAnswer": {"@type": "Answer", "text": "Match the template to what you are actually building or learning — not the shiniest one. A portfolio template will not teach you state; a todo app will not land you a client. Once you have picked, delete what you do not need: a template is a head start, not a contract."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -80,7 +78,7 @@
 
     <h2>Apps and tools: when you're learning by building something real</h2>
 
-    <p><strong><a href="../tools/codebox.html?template=todo-app">Todo App</a></strong> — a vanilla JS todo list with add, complete, delete, and localStorage persistence once the page is exported. (Storage is blocked inside the preview.) Reach for this when you're learning state: it's the smallest app that teaches real patterns — a list in memory, rendering from state, persistence across reloads. Every framework tutorial uses a todo for a reason; this one has no framework in the way.</p>
+    <p><strong><a href="../tools/codebox.html?template=todo-app">Todo App</a></strong> — a vanilla JS todo list with add, complete, delete, and localStorage persistence. Since version 32 it also remembers your tasks in the preview. Reach for this when you're learning state: it's the smallest app that teaches real patterns — a list in memory, rendering from state, persistence across reloads. Every framework tutorial uses a todo for a reason; this one has no framework in the way.</p>
 
     <p><strong><a href="../tools/codebox.html?template=clock">Analog + Digital Clock</a></strong> — a smooth animated analog clock face with a live digital readout. Reach for this when you want to see animation done with code — timers, transforms, and a face that redraws every second. A good template for learning how <code>setInterval</code> and CSS transforms cooperate.</p>
 
@@ -88,7 +86,7 @@
 
     <p><strong><a href="../tools/codebox.html?template=markdown-preview">Markdown Previewer</a></strong> — type Markdown on the left, watch it render as HTML on the right, live. Reach for this when you want to learn two-way live rendering: input in, transformed output out, no save button anywhere. The pattern shows up everywhere — editors, playgrounds, form builders.</p>
 
-    <p><strong><a href="../tools/codebox.html?template=countdown">Countdown Timer</a></strong> — an event countdown with big glowing digits. Set any target date and time. Reach for this when you need a deadline widget — a launch, an exam, a birthday. It saves the date in localStorage, which works after you export or deploy the page. The preview itself blocks storage.</p>
+    <p><strong><a href="../tools/codebox.html?template=countdown">Countdown Timer</a></strong> — an event countdown with big glowing digits. Set any target date and time. Reach for this when you need a deadline widget — a launch, an exam, a birthday. It saves the date in localStorage, which since version 32 also works in the preview.</p>
 
     <h2>Experiments: when you want to try something without the toolchain</h2>
 
@@ -112,17 +110,7 @@
 
     <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Do NitroIDE templates need an account or a signup?</h3>
-    <p>No. Every template opens directly in the browser IDE with working code and a live preview. There is no signup, no download, and no create-project wizard — pick one and you are editing within seconds.</p>
-    <h3>How do NitroIDE templates work?</h3>
-    <p>Every template is a link of the form <code>codebox.html?template=&lt;slug&gt;</code>. Opening it loads the IDE with that template's code already in the editor and the preview already running. Edit anything and the preview updates when you pause; when you are done, export to ZIP or share a live <code>?code=</code> link.</p>
-    <h3>Can I use React or Tailwind in NitroIDE without installing anything?</h3>
-    <p>Yes — two templates exist for exactly that. Tailwind via CDN loads Tailwind from a CDN with no build step, and React 18 Counter loads React 18 from a CDN with hooks, no JSX compiler. Try the real thing in the browser before committing to a toolchain.</p>
-    <h3>What is the one rule for picking a template?</h3>
-    <p>Match the template to what you are actually building or learning — not the shiniest one. A portfolio template will not teach you state; a todo app will not land you a client. Once you have picked, delete what you do not need: a template is a head start, not a contract.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -166,7 +154,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

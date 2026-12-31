@@ -27,11 +27,11 @@
   <meta name="twitter:description" content="What WebAssembly can and can't do: modules, linear memory, WasmGC, threads, SIMD, SQLite.wasm — plus honest limits on Python-in-WASM and WebGPU.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"WebAssembly in the Browser: What It Can (and Can't) Do","description":"What WebAssembly can and can't do: modules, linear memory, WasmGC, threads, SIMD, SQLite.wasm — plus honest limits on Python-in-WASM and WebGPU.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","mainEntityOfPage":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"WebAssembly in the Browser: What It Can (and Can't) Do","description":"What WebAssembly can and can't do: modules, linear memory, WasmGC, threads, SIMD, SQLite.wasm — plus honest limits on Python-in-WASM and WebGPU.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","mainEntityOfPage":"https://nitroide.com/blog/webassembly-browser-honest-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-31"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
   <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
 
@@ -57,7 +57,7 @@
 
     <h1>WebAssembly, Honestly: Power, Limits, and Real Use Cases.</h1>
 
-    <p>Let's clear something up first: <strong>WebAssembly doesn't let you run Python, Java, or C# in a browser IDE the way a native runtime does.</strong> Tools like Pyodide (Python compiled to WASM) exist, but they're hundreds of megabytes, slow to boot, and can't touch the real filesystem or spawn processes. If someone promises you a full Python data-science environment inside a purely client-side web page, be skeptical.</p>
+    <p>Let's clear something up first: <strong>WebAssembly doesn't let you run Python, Java, or C# in a browser IDE the way a native runtime does.</strong> Tools like Pyodide (Python compiled to WASM) exist, but the core alone is about 14 MB before any packages (version 314, unpacked), it takes seconds to boot, and can't touch the real filesystem or spawn processes. If someone promises you a full Python data-science environment inside a purely client-side web page, be skeptical.</p>
 
     <p>What WebAssembly <em>actually</em> is: a portable, sandboxed binary format that lets you run near-native-speed code — compiled from C, C++, or Rust — inside the browser's security sandbox. That's genuinely powerful for the right jobs. This guide covers what those jobs are, how WASM really works, and how to use it from plain JavaScript.</p>
 
@@ -159,7 +159,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

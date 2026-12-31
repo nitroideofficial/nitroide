@@ -30,12 +30,12 @@
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-22-ai-diff-view.webp","headline":"The AI Diff View: How Surgical Edits Get Reviewed Before They Land","description":"NitroIDE's AI edits are reviewed in a read-only Monaco diff editor before they land: preview without applying, ambiguous FIND targets refused, checkpoints before apply — and no per-hunk accept yet.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/ai-diff-view.html","mainEntityOfPage":"https://nitroide.com/blog/ai-diff-view.html","datePublished":"2026-12-22","dateModified":"2026-12-22"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can reviewing an AI diff in NitroIDE change my file?", "acceptedAnswer": {"@type": "Answer", "text": "No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file."}}, {"@type": "Question", "name": "What happens if an AI edit's FIND target matches twice?", "acceptedAnswer": {"@type": "Answer", "text": "It is refused as ambiguous. A FIND target must match exactly once \u2014 zero matches is \"target not found\", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule."}}, {"@type": "Question", "name": "What are the AI diff view's honest limits?", "acceptedAnswer": {"@type": "Answer", "text": "Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can reviewing an AI diff in NitroIDE change my file?", "acceptedAnswer": {"@type": "Answer", "text": "No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file."}}, {"@type": "Question", "name": "What happens if an AI edit's FIND target matches twice?", "acceptedAnswer": {"@type": "Answer", "text": "It is refused as ambiguous. A FIND target must match exactly once — zero matches is \"target not found\", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -110,10 +110,7 @@ aiDiffEditor.setModel({ original: origModel, modified: modModel });</code></pre>
 <p>No. The diff is a read-only Monaco editor whose original and modified sides are throwaway inmemory models, never your live editor models, so reviewing cannot mutate your file.</p>
 <h3>What happens if an AI edit's FIND target matches twice?</h3>
 <p>It is refused as ambiguous. A FIND target must match exactly once — zero matches is "target not found", two or more is refused rather than applied to the first copy. The fuzzy fallback has the same exactly-one rule.</p>
-<h3>What are the AI diff view's honest limits?</h3>
-<p>Apply is all-or-nothing per edit set with no per-hunk accept or reject, the diff is read-only so you cannot tweak code inside the review, the plain code-block path can compare against the wrong file if you switch tabs, and language detection is extension-only.</p>
-
-        <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -157,7 +154,7 @@ aiDiffEditor.setModel({ original: origModel, modified: modModel });</code></pre>
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

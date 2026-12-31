@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="NitroIDE's preview catches runtime errors, maps the line number back to your script.js, and jumps your cursor to the exact line with a 2.5s highlight.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-19-error-messages-that-teach.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-19-error-messages-that-teach.webp","headline":"Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes","description":"NitroIDE's preview catches runtime errors, maps the line number back to your script.js, and jumps your cursor to the exact line with a 2.5s highlight. Plus the honest boundary: HTML and CSS typos stay silent.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/error-messages-that-teach.html","mainEntityOfPage":"https://nitroide.com/blog/error-messages-that-teach.html","datePublished":"2026-11-19","dateModified":"2026-11-19"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-19-error-messages-that-teach.webp","headline":"Error Messages That Teach: Turning Preview Errors Into Next-Step Fixes","description":"NitroIDE's preview catches runtime errors, maps the line number back to your script.js, and jumps your cursor to the exact line with a 2.5s highlight. Plus the honest boundary: HTML and CSS typos stay silent.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/error-messages-that-teach.html","mainEntityOfPage":"https://nitroide.com/blog/error-messages-that-teach.html","datePublished":"2026-11-19","dateModified":"2026-12-31"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How does NitroIDE know which line of my code threw the error?", "acceptedAnswer": {"@type": "Answer", "text": "Your code runs inside a generated document, so the raw line number points at that document, not your script. The injected script counts the lines of its own wrapper and subtracts them (JS_OFFSET), so the reported line is your script.js line."}}, {"@type": "Question", "name": "What happens when an error fires in the preview?", "acceptedAnswer": {"@type": "Answer", "text": "Three things at once: the status bar switches to a sticky 'Error on line N', the console shows a clickable [Line N] link that scrolls the editor to the line, focuses it and highlights it for 2.5 seconds, and a badge appears on the console tab if the panel is closed."}}, {"@type": "Question", "name": "What errors can't NitroIDE's preview catch?", "acceptedAnswer": {"@type": "Answer", "text": "Anything the browser doesn't report as an error. A missing closing tag renders wrong silently, a typo'd CSS property does nothing, and promise rejections and failed resource loads arrive without a line number at all."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -86,7 +84,7 @@
 <p>That's the whole design: an error message should be a next step, not a dead end. Where, what, and one click to the fix.</p>
 
 <h2>Step 4, honestly: what it can't catch</h2>
-<p>This only catches what the browser reports as an error. A missing <code>&lt;/div&gt;</code> renders wrong silently. A typo'd CSS property does nothing, quietly. A promise rejection and a failed image load arrive without a line number at all — there is no line to point at, so you get the message and the URL and nothing clickable.</p>
+<p>This only catches what the browser reports as an error. A missing <code>&lt;/div&gt;</code> renders wrong silently. A typo'd CSS property does nothing, quietly. A failed image load has no line to point at, so you get the message and the file name. Since version 32, a rejected promise shows its line when the browser provides one, and all errors are also listed in the Problems tab.</p>
 <p>That's the boundary, and it's the next thing to tackle: a lint pass before run that flags the silent cases — unclosed tags, unknown CSS properties — the way the console flags the loud ones. Direction, not a promise. But the principle is set: if the tool knows something is wrong, it should show you where, and take you there.</p>
 
 <h2>Try it</h2>
@@ -94,15 +92,9 @@
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-<h2>Frequently asked questions</h2>
-<h3>How does NitroIDE know which line of my code threw the error?</h3>
-<p>Your code runs inside a generated document, so the raw line number points at that document, not your script. The injected script counts the lines of its own wrapper and subtracts them (JS_OFFSET), so the reported line is your script.js line.</p>
-<h3>What happens when an error fires in the preview?</h3>
-<p>Three things at once: the status bar switches to a sticky "Error on line N", the console shows a clickable [Line N] link that scrolls the editor to the line, focuses it and highlights it for 2.5 seconds, and a badge appears on the console tab if the panel is closed.</p>
-<h3>What errors can't NitroIDE's preview catch?</h3>
-<p>Anything the browser doesn't report as an error. A missing closing tag renders wrong silently, a typo'd CSS property does nothing, and promise rejections and failed resource loads arrive without a line number at all.</p>
-
-    <!-- Newsletter signup -->
+<h2>What errors can't NitroIDE's preview catch?</h2>
+<p>Anything the browser doesn't report as an error. A missing closing tag renders wrong silently, a typo'd CSS property does nothing, and a file that fails to load is reported by name, without a line. Since version 32, rejected promises show their line when the browser provides one.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -146,7 +138,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

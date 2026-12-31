@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="Measured limits of NitroIDE's URL-encoded share links: small payloads expand, big projects hit 17,587-character URLs, and a truncated link fails silently into an empty editor — plus the escape hatches.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-26-code-url-part-two.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-26-code-url-part-two.webp","headline":"The ?code= URL, Part Two: What URL-Encoded Code Can't Do","description":"Measured limits of NitroIDE's URL-encoded share links: small payloads expand, big projects hit 17,587-character URLs, and a truncated link fails silently into an empty editor — plus the escape hatches.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/code-url-part-two.html","mainEntityOfPage":"https://nitroide.com/blog/code-url-part-two.html","datePublished":"2026-11-26","dateModified":"2026-11-26"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-26-code-url-part-two.webp","headline":"The ?code= URL, Part Two: What URL-Encoded Code Can't Do","description":"Measured limits of NitroIDE's URL-encoded share links: small payloads expand, big projects hit 17,587-character URLs, and a truncated link fails silently into an empty editor — plus the escape hatches.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/code-url-part-two.html","mainEntityOfPage":"https://nitroide.com/blog/code-url-part-two.html","datePublished":"2026-11-26","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does compression make small share links longer?", "acceptedAnswer": {"@type": "Answer", "text": "LZ-string is a dictionary compressor, and the dictionary itself costs characters. For a small payload the overhead is bigger than the savings — a 367-byte demo workspace compresses to 417 characters. Repetition is what the compressor eats; short snippets have almost none."}}, {"@type": "Question", "name": "What happens when a NitroIDE share link gets truncated?", "acceptedAnswer": {"@type": "Answer", "text": "The truncated payload decompresses to null, JSON.parse throws, and the catch swallows the error. The recipient sees the default empty workspace — indistinguishable from opening the IDE fresh. There is no error message and no way to tell a broken link from an empty one."}}, {"@type": "Question", "name": "How do I share a workspace that is too big for a URL?", "acceptedAnswer": {"@type": "Answer", "text": "Use the escape hatches already in the codebase: ?gist=<id> imports from GitHub Gist, and ?url=<raw-url> fetches code from any raw URL. The URL becomes a pointer again instead of carrying the whole workspace."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does compression make small share links longer?", "acceptedAnswer": {"@type": "Answer", "text": "LZ-string is a dictionary compressor, and the dictionary itself costs characters. For a small payload the overhead is bigger than the savings — a 367-byte demo workspace compresses to 417 characters. Repetition is what the compressor eats; short snippets have almost none."}}, {"@type": "Question", "name": "How do I share a workspace that is too big for a URL?", "acceptedAnswer": {"@type": "Answer", "text": "Use the escape hatches already in the codebase: ?gist=<id> imports from GitHub Gist, and ?url=<raw-url> fetches code from any raw URL. The URL becomes a pointer again instead of carrying the whole workspace."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">NO-SERVER ARCHITECTURE • <time datetime="2026-11-26">November 26, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-11-26">November 26, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>The ?code= URL, Part Two: What URL-Encoded Code Can't Do.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Links are now made with <code>#code=</code> instead of <code>?code=</code>. The part after <code>#</code> never reaches the server, which removes both the 8,000-character limit and the copy of your code in a request log. The limits described here still apply to old links.</aside>
 
 <p>In part one I showed how NitroIDE shares a whole workspace in a link: the three files and the CDN list get JSON-stringified, compressed with LZ-string, and stuffed into a <code>?code=</code> query parameter. No server, no database, no account — the URL <em>is</em> the database. Readers liked it. Several asked the obvious follow-up: what breaks? A URL is a terrible database, and I measured exactly where it stops working.</p>
 
@@ -103,12 +104,9 @@ if (sharedCode &amp;&amp; typeof LZString !== &quot;undefined&quot;) try {
 <h2>Frequently asked questions</h2>
 <h3>Why does compression make small share links longer?</h3>
 <p>LZ-string is a dictionary compressor, and the dictionary itself costs characters. For a small payload the overhead is bigger than the savings — a 367-byte demo workspace compresses to 417 characters. Repetition is what the compressor eats; short snippets have almost none.</p>
-<h3>What happens when a NitroIDE share link gets truncated?</h3>
-<p>The truncated payload decompresses to null, JSON.parse throws, and the catch swallows the error. The recipient sees the default empty workspace — indistinguishable from opening the IDE fresh. There is no error message and no way to tell a broken link from an empty one.</p>
 <h3>How do I share a workspace that is too big for a URL?</h3>
 <p>Use the escape hatches already in the codebase: <code>?gist=&lt;id&gt;</code> imports from GitHub Gist, and <code>?url=&lt;raw-url&gt;</code> fetches code from any raw URL. The URL becomes a pointer again instead of carrying the whole workspace.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -152,7 +150,7 @@ if (sharedCode &amp;&amp; typeof LZString !== &quot;undefined&quot;) try {
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

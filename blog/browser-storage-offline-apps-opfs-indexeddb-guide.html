@@ -27,11 +27,11 @@
   <meta name="twitter:description" content="OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Browser Storage: OPFS & IndexedDB | NitroIDE","description":"OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","mainEntityOfPage":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Browser Storage: OPFS & IndexedDB | NitroIDE","description":"OPFS, IndexedDB, service workers, background sync and Web Locks — the storage stack for offline-first browser apps, with runnable examples.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","mainEntityOfPage":"https://nitroide.com/blog/browser-storage-offline-apps-opfs-indexeddb-guide.html","datePublished":"2026-09-23","dateModified":"2026-12-30"}
   </script>
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
   <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
 
@@ -53,9 +53,10 @@
 
     <div class="post-kicker">SYSTEM ARCHITECTURE • <time datetime="2026-09-23">September 23, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>Your Browser Is a Database. Use It Like One.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Inside the NitroIDE preview, <code>localStorage</code> examples now work. IndexedDB and OPFS examples still need a page served from its own address. NitroIDE itself has moved its projects to IndexedDB.</aside>
 
     <p>Modern browsers ship a full storage stack: a private filesystem (OPFS), a transactional NoSQL database (IndexedDB), an HTTP cache you control (Cache Storage), and a background proxy (Service Workers) that decides what loads when the network dies. Used together, they let a web app work fully offline — no server required.</p>
 
@@ -166,7 +167,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

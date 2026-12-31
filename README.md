@@ -41,7 +41,7 @@ It does not run npm projects, TypeScript, back ends or other languages.
 
 * 🔥 Live preview, run in a sandboxed frame in your browser
 * 💻 Monaco Editor (VS Code engine)
-* 📦 Virtual File System (multi-file support)
+* 📦 Playgrounds, and website projects with folders, pages, images and ES modules
 * 🧠 Built-in CLI console
 * 📱 Device preview (responsive testing)
 * 🔒 Projects stored in your browser; code leaves only when you share, deploy or use AI
@@ -49,6 +49,20 @@ It does not run npm projects, TypeScript, back ends or other languages.
 * 🤖 Built-in AI pair programmer — bring your own key (Groq, Gemini, OpenRouter, OpenAI, SambaNova); surgical find/replace edits with diff preview and one-click restore
 
 ---
+
+## 🆕 What's New — v32.0 "The Foundation Update"
+
+* **Website projects** — Folders, several linked pages, images, fonts and ES modules between your own files. ZIPs and folders are imported and exported with every path unchanged. npm packages are not installed.
+* **Projects** — Kept in IndexedDB instead of localStorage, so there is far more room. Search, pin, rename, duplicate, a 30-day Trash, and switching without a page reload. Existing projects are carried over automatically.
+* **Preview** — Appears before the editor has finished loading. Exact screen sizes, zoom, full screen, a side-by-side phone view, a Problems list, and links between pages.
+* **NitroLens** — Click something in the preview to see its HTML line and the CSS rules behind it.
+* **Loops that never end** in plain JavaScript (not JSX) are stopped after four seconds, with the line named, instead of freezing the tab.
+* **localStorage works in the preview**, kept separately for each project. The Todo and Countdown templates can save again.
+* **Share links** carry the project after a # sign, which is not sent to our web host. Old links and embeds still open.
+* **AI chat** shows who receives which files before you send, removes text that looks like a secret key, and does not apply an answer to code that has changed since.
+* **Paste HTML**, a start screen for new projects, file tabs with separate undo histories, Lightweight mode, and full code or full preview on phones with a symbol bar.
+* **Homepage, “Code takes shape”** — A lightning bolt of crystal and polished metal, made of 29 plain HTML elements. Watch it being built from HTML, CSS and JavaScript, turn it, change its material, and open it with NitroLens to see the line behind each facet. Then take the same three files into the editor.
+* **You are asked first** — Google Analytics, error reports and the ad script load only after you say yes. Error reports no longer contain the text of an error.
 
 ## 🆕 What's New — v31.2 "The Refinement Update" (December 2026)
 

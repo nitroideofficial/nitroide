@@ -21,6 +21,7 @@
   <meta name="theme-color" content="#0a0a0a">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1, all">
   <meta name="google-site-verification" content="L2teoiwOSf06xjer7Aw_c4bdvd7XiETXI87t0q9eEdk">
+  <meta name="google-adsense-account" content="ca-pub-3578199654426674">
   <link rel="canonical" href="https://nitroide.com/">
 
   <meta property="og:type" content="website">
@@ -50,7 +51,9 @@
   <link rel="apple-touch-icon" href="https://nitroide.com/apple-touch-icon.png">
 
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=314">
+  <link rel="stylesheet" href="styles.css?v=320">
+  <link rel="stylesheet" href="/assets/signal/bolt.css?v=320">
+  <link rel="stylesheet" href="/assets/signal/home.css?v=320">
 
   
   <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
@@ -149,7 +152,7 @@
         "name": "Does NitroIDE store my AI API key on its servers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Your API key is stored in your own browser's localStorage, unencrypted. For Groq, Gemini, OpenRouter and OpenAI, your browser talks directly to the provider. SambaNova requests, including the key, pass through a proxy we run, which does not store them. On a shared computer, remove the key when you finish."
+          "text": "No. Your API key stays in your own browser, unencrypted: until you close the tab, or longer if you choose to keep it. For Groq, Gemini, OpenRouter and OpenAI, your browser talks directly to the provider. SambaNova requests, including the key, pass through a proxy we run, which does not store them. On a shared computer, remove the key when you finish."
         }
       },
       {
@@ -196,7 +199,7 @@
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
         <div class="reveal-1 badge badge-primary">
-          <i class="ph-bold ph-rocket-launch"></i> v31.2
+          <i class="ph-bold ph-rocket-launch"></i> v32.0
         </div>
         <div class="reveal-1 badge badge-secondary">
           <i class="ph-bold ph-check"></i> Free, no account
@@ -218,26 +221,45 @@
         NitroIDE is a free HTML, CSS and JavaScript editor with a live preview. Open it and start typing: no sign-up, no install. Projects save in your browser, and you can export a ZIP or share a link.
       </p>
 
-      <div class="reveal-4 execution-pipeline magnetic-btn hide-in-mobile">
-         <div class="pipe-left">
-           <div class="code-block-anim">
-             <div class="code-keyword">function <span class="code-func">compile</span>() {</div>
-             <div class="ml-1 code-text">engine.<span class="code-func">run</span>({</div>
-             <div class="ml-2 code-string typewriter-line">target: "local_memory",</div>
-             <div class="ml-2 code-string">output: "live_preview"</div>
-             <div class="ml-1 code-text">});</div>
-             <div class="code-keyword">}</div>
-           </div>
-         </div>
-         
-         <div class="pipe-center">
-            <div class="energy-beam-track"><div class="energy-particle"></div></div>
-         </div>
-         
-         <div class="pipe-right">
-            <div class="engine-core"><i class="ph-bold ph-lightning core-icon"></i></div>
-         </div>
-      </div>
+      <div class="hero-bolt scene">
+<div class="bolt crystal">
+  <!-- Behind: the frame -->
+  <i class="facet frame left-back back"></i>
+  <i class="facet frame notch-back back"></i>
+  <i class="facet frame heel-back back"></i>
+  <i class="facet frame right-back back"></i>
+  <i class="facet frame brow-back back"></i>
+  <i class="facet frame spine-back back"></i>
+  <!-- Behind: the crystal -->
+  <i class="facet body blade-back back"></i>
+  <i class="facet body edge-back back"></i>
+  <i class="facet body heart-back back"></i>
+  <i class="facet body shin-back back"></i>
+  <i class="facet body tail-back back"></i>
+  <i class="facet body cheek-back back"></i>
+  <i class="facet body soul-back back"></i>
+  <i class="facet body crown-back back"></i>
+  <!-- The light inside -->
+  <i class="facet core"></i>
+  <!-- In front: the frame -->
+  <i class="facet frame left"></i>
+  <i class="facet frame notch"></i>
+  <i class="facet frame heel"></i>
+  <i class="facet frame right"></i>
+  <i class="facet frame brow"></i>
+  <i class="facet frame spine"></i>
+  <!-- In front: the crystal -->
+  <i class="facet body blade"></i>
+  <i class="facet body edge"></i>
+  <i class="facet body heart"></i>
+  <i class="facet body shin"></i>
+  <i class="facet body tail"></i>
+  <i class="facet body cheek"></i>
+  <i class="facet body soul"></i>
+  <i class="facet body crown"></i>
+</div>
+</div>
+      <script>(function(){var b=document.querySelector(".hero-bolt"),n=navigator,c=n.connection||{},play=false;try{play=!matchMedia("(prefers-reduced-motion:reduce)").matches&&!c.saveData&&!(n.deviceMemory<=2)&&!(n.hardwareConcurrency<=2)&&!!b.animate&&!!window.DOMMatrix&&!sessionStorage.getItem("nitro_bolt")&&!location.hash&&scrollY<80}catch(e){}if(play)b.classList.add("waiting");var show=function(){b.classList.remove("waiting")},s=document.createElement("script");s.src="/assets/signal/bolt.js?v=320";s.async=true;s.onerror=show;document.head.appendChild(s);play&&setTimeout(function(){typeof NitroBolt==="undefined"&&show()},4000)})();</script>
 
       <div class="reveal-5 hero-ctas">
         <a href="tools/codebox.html" class="btn-launch magnetic-btn primary-btn">Start Coding <i class="ph-bold ph-terminal"></i></a>
@@ -262,6 +284,39 @@
       </div>
     </div>
     
+    <section class="content-section signal-demo" id="try" aria-labelledby="tryTitle">
+      <div class="section-header">
+        <h2 id="tryTitle">Code takes shape.</h2>
+        <p>Write the structure. Shape the details. Bring it to life.</p>
+      </div>
+      <div class="lab" data-stage="html">
+        <div class="lab-bar">
+          <div class="lab-tabs" role="tablist" aria-label="Files of the example">
+            <button type="button" role="tab" id="lab-html" data-stage="html" aria-selected="true" aria-controls="labCode"><b>index.html</b><span>Structure</span><i></i></button>
+            <button type="button" role="tab" id="lab-css" data-stage="css" aria-selected="false" aria-controls="labCode" tabindex="-1"><b>style.css</b><span>Material</span><i></i></button>
+            <button type="button" role="tab" id="lab-js" data-stage="js" aria-selected="false" aria-controls="labCode" tabindex="-1"><b>script.js</b><span>Behaviour</span><i></i></button>
+          </div>
+          <div class="lab-actions">
+            <button type="button" class="lab-lens" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M12 5a7 7 0 1 1 0 14 7 7 0 0 1 0-14Z"/></svg>NitroLens</button>
+            <button type="button" class="lab-replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></svg></button>
+            <a class="lab-open" href="tools/codebox.html">Open in NitroIDE</a>
+          </div>
+        </div>
+        <div class="lab-code" id="labCode" role="tabpanel" aria-labelledby="lab-html" tabindex="0"></div>
+        <div class="lab-view"><div class="lab-host"></div><div class="lab-tag" hidden></div>
+          <div class="lab-dock">
+            <div class="lab-materials" role="group" aria-label="Material"></div>
+            <div class="lab-parts" role="group" aria-label="Parts" hidden></div>
+            <p class="lab-tip" role="status" hidden></p>
+            <label class="lab-depth">Depth<input type="range" min="0" max="1.8" step="0.1" value="1"></label>
+          </div>
+        </div>
+        <p class="lab-note" role="status" hidden></p>
+        <noscript><p class="lab-note">This example needs JavaScript. <a href="tools/codebox.html">Open the editor</a></p></noscript>
+      </div>
+      <script>(function(){var t=document.querySelector(".lab"),go=function(){var s=document.createElement("script");s.src="/assets/signal/demo.js?v=320";s.onerror=function(){var n=t.querySelector(".lab-note");n.hidden=false;n.textContent="This example could not be loaded. The editor still works.";t.classList.add("failed")};document.body.appendChild(s)};if(!("IntersectionObserver"in window))return go();new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:"120px"}).observe(t)})();</script>
+    </section>
+
     <div class="reveal-6 content-section">
       <div class="section-header">
         <h2>A Complete Client-Side Web IDE for HTML, CSS, and JS.</h2>
@@ -329,7 +384,7 @@
           <i class="ph-duotone ph-lock-key bento-icon"></i>
           <h2>Your Code Stays in Your Browser</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Projects are saved in this browser and run in a sandboxed preview. Code leaves only when you share a link, deploy, or send it to an AI provider using your own key. The site itself loads Google Analytics, AdSense and Sentry; none of them receive your code. <a href="legal.html">Privacy details</a></p>
+            <p class="bento-text">Projects are saved in this browser and run in a sandboxed preview. Code leaves only when you share a link, deploy, or send it to an AI provider using your own key. The editor also uses Google Analytics and Sentry. Both run in a sealed frame that cannot read your projects or keys. Advertising scripts do not run in the editor. <a href="legal.html">Privacy details</a></p>
             <div class="bento-code">
               <span class="code-comment">// Local Execution Sandbox</span><br>
               <span class="code-keyword">const</span> frame = document.createElement(<span class="code-string">'iframe'</span>);<br>
@@ -382,7 +437,7 @@
         <ul class="feature-list">
           <li><i class="ph-bold ph-check"></i> <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span></li>
           <li><i class="ph-bold ph-check"></i> <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span></li>
-          <li><i class="ph-bold ph-check"></i> <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files. They are joined into one page when the preview runs.</span></li>
+          <li><i class="ph-bold ph-check"></i> <span><strong>Real websites:</strong> Folders, several linked pages, images and ES modules, imported and exported with every path unchanged.</span></li>
         </ul>
       </div>
       <div class="showcase-visual">
@@ -539,7 +594,7 @@
     </div>
     <div class="home-faq-card">
       <h3>Does NitroIDE store my AI API key on its servers?</h3>
-      <p>No. Your API key is stored in your own browser's localStorage, unencrypted. For Groq, Gemini, OpenRouter and OpenAI, your browser talks directly to the provider. SambaNova requests, including the key, pass through a proxy we run, which does not store them. On a shared computer, remove the key when you finish.</p>
+      <p>No. Your API key stays in your own browser, unencrypted: until you close the tab, or longer if you choose to keep it. For Groq, Gemini, OpenRouter and OpenAI, your browser talks directly to the provider. SambaNova requests, including the key, pass through a proxy we run, which does not store them. On a shared computer, remove the key when you finish.</p>
     </div>
     <div class="home-faq-card">
       <h3>Is NitroIDE free?</h3>
@@ -578,7 +633,7 @@
 <nitro-modals></nitro-modals>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script defer src="pulse-data.js"></script>
-<script defer src="script.js?v=314"></script>
+<script defer src="script.js?v=320"></script>
 
 </body>
 </html>

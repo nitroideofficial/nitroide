@@ -29,13 +29,11 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-29-json-ld-recipes-no-plugin.webp","headline":"JSON-LD Recipes: BlogPosting, FAQPage, SoftwareApplication","description":"Three copy-paste JSON-LD recipes for a static site: SoftwareApplication for the product, BlogPosting for articles, and FAQPage only for real FAQs.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","mainEntityOfPage":"https://nitroide.com/blog/json-ld-recipes-no-plugin.html","datePublished":"2026-10-29","dateModified":"2026-12-28"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a plugin to add JSON-LD schema?", "acceptedAnswer": {"@type": "Answer", "text": "No. JSON-LD is just JSON inside a script tag on the page, so on a static site you write the block by hand in the same file as the page it describes — no plugin, build step, or server required."}}, {"@type": "Question", "name": "Which JSON-LD types does a static indie site need?", "acceptedAnswer": {"@type": "Answer", "text": "Three cover almost everything: SoftwareApplication for the product page, BlogPosting for every article, and FAQPage only where the page visibly answers questions."}}, {"@type": "Question", "name": "What voids a BlogPosting block?", "acceptedAnswer": {"@type": "Answer", "text": "Copy-paste without editing. It is the easiest block to clone across articles, which makes it the easiest to ship with the previous article's headline, description, or URL still in it. Check that mainEntityOfPage equals the URL of the page you are looking at."}}, {"@type": "Question", "name": "When should FAQPage schema be used?", "acceptedAnswer": {"@type": "Answer", "text": "Only where the page visibly contains those questions and answers, mirroring them exactly. If the visible FAQ changes and the schema does not, the page and its schema disagree in a format designed to be machine-checked."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -144,17 +142,7 @@
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Do I need a plugin to add JSON-LD schema?</h3>
-    <p>No. JSON-LD is just JSON inside a script tag on the page, so on a static site you write the block by hand in the same file as the page it describes — no plugin, build step, or server required.</p>
-    <h3>Which JSON-LD types does a static indie site need?</h3>
-    <p>Three cover almost everything: SoftwareApplication for the product page, BlogPosting for every article, and FAQPage only where the page visibly answers questions.</p>
-    <h3>What voids a BlogPosting block?</h3>
-    <p>Copy-paste without editing. It is the easiest block to clone across articles, which makes it the easiest to ship with the previous article's headline, description, or URL still in it. Check that mainEntityOfPage equals the URL of the page you are looking at.</p>
-    <h3>When should FAQPage schema be used?</h3>
-    <p>Only where the page visibly contains those questions and answers, mirroring them exactly. If the visible FAQ changes and the schema does not, the page and its schema disagree in a format designed to be machine-checked.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -198,7 +186,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

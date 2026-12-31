@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp","headline":"How NitroIDE Versions in Public: The Honest Changelog Habit","description":"The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","mainEntityOfPage":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","datePublished":"2026-12-01","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-01-fast-on-a-4-gb-machine.webp","headline":"How NitroIDE Versions in Public: The Honest Changelog Habit","description":"The homepage never loads Monaco, the editor ships three languages, and CSS edits skip a rebuild. How NitroIDE limits memory, line by line.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","mainEntityOfPage":"https://nitroide.com/blog/fast-on-a-4-gb-machine.html","datePublished":"2026-12-01","dateModified":"2026-12-31"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't the homepage load the Monaco editor?", "acceptedAnswer": {"@type": "Answer", "text": "Because most visitors never open the IDE, and Monaco is by far the largest part of the site. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it."}}, {"@type": "Question", "name": "Does NitroIDE really run well on 4 GB of RAM?", "acceptedAnswer": {"@type": "Answer", "text": "The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "Saves are debounced, and when a write hits the quota, NitroIDE trims old Time Machine history if that makes it fit. Since v31 it never deletes a project: if there is still no room, it says Not saved and offers a backup. Running out of storage is handled as a normal event, not an error."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't the homepage load the Monaco editor?", "acceptedAnswer": {"@type": "Answer", "text": "Because most visitors never open the IDE, and Monaco is by far the largest part of the site. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it."}}, {"@type": "Question", "name": "What happens when storage is full?", "acceptedAnswer": {"@type": "Answer", "text": "Your change stays on screen, the status says it is not saved, and you are asked to make a backup. No project is ever deleted to make room."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -87,7 +87,7 @@
 <p>The preview itself is double-buffered. Each run builds a fresh iframe, and the swap only happens once the new frame has both loaded and painted — guarded by a generation counter and a 1.5-second paint guard. A slow older render can never overwrite a newer one. On a weak machine, that guard is the difference between a preview that flickers and one that just updates.</p>
 
 <h2>Storage has a budget too</h2>
-<p>Projects live in localStorage, which gives you roughly 5 MB and no more. Saves are debounced, not written per keystroke. And when the quota fills up, NitroIDE trims old history if that is enough and otherwise tells you the change was not saved. Since v31 it never deletes a project. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.</p>
+<p>Projects lived in localStorage until version 32, which gives you roughly 5 MB and no more. They are now in IndexedDB, which has far more room, but not without end. Saves are debounced, not written per keystroke. And when the disk is full, NitroIDE tells you the change was not saved and keeps it on screen. Since v31 it never deletes a project. Running out of storage is a normal event on a small machine, so it's handled as one: degrade gracefully, say so, keep working.</p>
 
 <h2>What's still heavy</h2>
 <p>Honesty requires the other side. The first time you open the IDE, about 3.4 MB of compressed Monaco files still come down. There is no way around that — it's the cost of a real editor, paid once and then cached. And I haven't run a formal heap profile, so this budget is structural, not a benchmark: it's enforced by what never loads, what gets disposed, and what gets debounced. No RAM figure was measured for this article. A later test on 28 December 2026 found about 300 MB for the editor tab with the starter project in Chromium; the <a href="../landing/low-ram-code-editor.html">low-RAM editor page</a> has the details.</p>
@@ -104,12 +104,9 @@
 <h2>Frequently asked questions</h2>
 <h3>Why doesn't the homepage load the Monaco editor?</h3>
 <p>Because most visitors never open the IDE, and Monaco is by far the largest part of the site. Loading it on the homepage would make every visitor pay the editor's download cost for a page they only came to read. The editor lives on its own page, and the service worker caches Monaco on first IDE use instead of precaching it.</p>
-<h3>Does NitroIDE really run well on 4 GB of RAM?</h3>
-<p>The budget is structural, not a benchmark: no formal heap profile has been run, so no RAM figure in this article is a measurement. What the code guarantees is what never loads, what gets disposed, and what gets debounced — the homepage never loads Monaco, the vendor cache survives deploys, and the preview rebuilds only after an adaptive pause.</p>
-<h3>What happens when localStorage fills up?</h3>
-<p>Saves are debounced, and when a write hits the quota, NitroIDE trims old Time Machine history if that makes it fit. Since v31 it never deletes a project: if there is still no room, it says Not saved and offers a backup. Running out of storage is handled as a normal event, not an error.</p>
-
-    <!-- Newsletter signup -->
+<h3>What happens when storage is full?</h3>
+<p>Your change stays on screen, the status says it is not saved, and you are asked to make a backup. No project is ever deleted to make room.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -153,7 +150,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

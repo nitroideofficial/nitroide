@@ -34,7 +34,7 @@
   <link rel="apple-touch-icon" href="https://nitroide.com/apple-touch-icon.png">
   
   <link rel="manifest" href="manifest.json">
-  <link rel="stylesheet" href="styles.css?v=314">
+  <link rel="stylesheet" href="styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
 <script>if(localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light-mode');</script>
@@ -105,7 +105,7 @@
           "name": "How do I save my code in NitroIDE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Code is auto-saved to your browser's local storage. To keep an editable copy, use Back Up Project in the Menu. To get a website you can publish, use Download Website ZIP or Export as 1-File."
+            "text": "Code is saved in your browser as you type. To keep an editable copy, use Back Up Project in the Menu. To get a website you can publish, use Download Website ZIP or Export as 1-File."
           }
         },
         {
@@ -121,7 +121,7 @@
           "name": "How do I share my code with other developers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. The Share button generates a link (nitroide.com/tools/codebox.html?code=...) with your project compressed into the URL. Creating it uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient's browser. Links over about 8,000 characters are rejected, so use ZIP export for larger projects."
+            "text": "Yes. The Share button makes a link that holds the whole project after a # sign. Browsers do not send that part to the server, so our web host does not receive the code. Anyone with the link can read it. Images are not included, and chat apps may cut very long links, so send a ZIP for larger projects."
           }
         },
         {
@@ -164,7 +164,8 @@
     <div class="sidebar-heading" style="margin-top: 10px;">Overview</div>
     <a href="#intro" class="nav-link">Introduction</a>
     <a href="#getting-started" class="nav-link">Getting Started</a>
-    <a href="#vfs" class="nav-link">Virtual File System</a>
+    <a href="#vfs" class="nav-link">Playgrounds and Websites</a>
+    <a href="#projects" class="nav-link">Projects and Trash</a>
     
     <div class="sidebar-heading">Core Features</div>
     <a href="#cli" class="nav-link">Developer Console</a>
@@ -172,7 +173,9 @@
     <a href="#cdn" class="nav-link">Dependency Injection</a>
     
     <div class="sidebar-heading">Workspace & Layout</div>
-    <a href="#layout" class="nav-link">Device Emulation</a>
+    <a href="#layout" class="nav-link">Preview Tools</a>
+    <a href="#lens" class="nav-link">NitroLens</a>
+    <a href="#settings" class="nav-link">Settings</a>
     <a href="#shortcuts" class="nav-link">Keyboard Shortcuts</a>
     <a href="#export" class="nav-link">Exporting Projects</a>
     
@@ -184,6 +187,7 @@
     <a href="#faq" class="nav-link">Frequently Asked Questions</a>
     <a href="#install-app" class="nav-link">Install as an App</a>
     <a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+    <a href="#guides" class="nav-link">Guides by Task</a>
     <a href="#api-reference" class="nav-link">API Reference</a>
   </div>
 
@@ -192,11 +196,14 @@
       <h2>On this page</h2>
       <ul>
         <li><a href="#intro">Introduction</a></li>
-        <li><a href="#vfs">Virtual File System</a></li>
+        <li><a href="#vfs">Playgrounds and Websites</a></li>
+        <li><a href="#projects">Projects, Trash and History</a></li>
         <li><a href="#cli">Developer Console</a></li>
         <li><a href="#state">State Visualizer</a></li>
         <li><a href="#cdn">Dependency Injection (CDN)</a></li>
-        <li><a href="#layout">Device Emulation</a></li>
+        <li><a href="#layout">Preview Tools</a></li>
+        <li><a href="#lens">NitroLens</a></li>
+        <li><a href="#settings">Settings and Lightweight Mode</a></li>
         <li><a href="#shortcuts">Keyboard Shortcuts</a></li>
         <li><a href="#export">Exporting Projects</a></li>
         <li><a href="#embed">Embed NitroIDE</a></li>
@@ -205,6 +212,7 @@
         <li><a href="#getting-started">Getting Started in 2 Minutes</a></li>
         <li><a href="#install-app">Install as an App (PWA)</a></li>
         <li><a href="#troubleshooting">Troubleshooting</a></li>
+        <li><a href="#guides">Guides by Task</a></li>
         <li><a href="#api-reference">API Reference</a></li>
       </ul>
     </nav>
@@ -215,20 +223,38 @@
     </section>
 
     <section id="vfs">
-      <h2>The Virtual File System: Your Local Workspace</h2>
-      <p>Unlike traditional playgrounds, NitroIDE supports a dynamic, multi-file architecture mimicking a real local environment.</p>
-      <p>Click the <strong>Explorer</strong> icon <i class="ph-bold ph-sidebar-simple" style="color:var(--text);"></i> in the workspace toolbar to open the sidebar. From here, you can:</p>
-      <ul>
-        <li><strong>Create:</strong> Click the <span class="key">+</span> icon to generate new <code>.html</code>, <code>.css</code>, or <code>.js</code> modules.</li>
-        <li><strong>Rename/Delete:</strong> Hover over any non-core file in the explorer to reveal the Edit and Trash actions.</li>
-        <li><strong>Compile:</strong> All files are joined into one page for the preview. JavaScript files share one global scope; ES module import/export between your own files is not supported.</li>
-      </ul>
+      <h2>Playgrounds and Websites</h2>
+      <p>There are two kinds of project. A <strong>playground</strong> has three panes for HTML, CSS and JavaScript, and is the fastest way to try something. A <strong>website</strong> is a real set of files: folders, several pages, images and fonts.</p>
+      <div class="table-wrap fits"><table>
+        <thead><tr><th scope="col">In the project</th><th scope="col">Playground</th><th scope="col">Website</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Pages</th><td>All HTML files are joined into one</td><td>Each file is its own page, and links between them work</td></tr>
+          <tr><th scope="row">CSS and JavaScript</th><td>Added to the page for you</td><td>Loaded only where a page links them</td></tr>
+          <tr><th scope="row"><code>import</code> and <code>export</code></th><td>No. All scripts share one scope</td><td>Yes, between your own files, with <code>&lt;script type="module"&gt;</code></td></tr>
+          <tr><th scope="row">Folders and relative paths</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">Images</th><td>Yes, by file name</td><td>Yes, by path</td></tr>
+        </tbody>
+      </table></div>
+      <p>Start either one from <strong>Projects &rarr; New Project</strong>. Importing a ZIP or a folder that has several pages, folders or images opens it as a website, with every path unchanged. <strong>Menu &rarr; Turn Into a Website Project</strong> makes a website copy of a playground.</p>
+      <p>Open the <strong>Explorer</strong> <i class="ph-bold ph-sidebar-simple" style="color:var(--text);"></i> to add, rename and delete files. In a website, type a path such as <code>js/menu.js</code> to make a folder. Every file keeps its own undo history and cursor position while the project is open.</p>
+      <p><strong>Limits:</strong> 2,000 files, 2 MB for one text file, 10 MB for one image, 50 MB of images per project. npm packages are not installed: load a library from a full address, or add an import map to your page.</p>
       <div class="pro-tip">
         <i class="ph-fill ph-lightbulb"></i>
         <div>
-          <p><strong>Hot Module Replacement:</strong> When you edit CSS, the engine intelligently replaces the specific style block in the preview without reloading the iframe, preserving your current scroll position and JavaScript state.</p>
+          <p><strong>Paste HTML:</strong> New Project &rarr; Paste HTML runs a page you copied from ChatGPT, Claude or anywhere else. A complete page runs exactly as written. A chat answer with separate code blocks is sorted into the right panes.</p>
         </div>
       </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects, Trash and History</h2>
+      <p>Click the project name in the top bar to open the Project Manager. You can search, pin, rename and duplicate projects, and switch between them without reloading the page.</p>
+      <ul>
+        <li><strong>Trash:</strong> deleted projects stay there for 30 days, images included. Restore them from the bottom of the Project Manager.</li>
+        <li><strong>History:</strong> every Compile keeps a restore point, up to 12 per project. One is also made before an import, a restore or deleting a file. Open it with Menu &rarr; History.</li>
+        <li><strong>Two tabs:</strong> a change saved in one tab appears in the other. If both changed the same project at the same time, both versions are kept.</li>
+      </ul>
+      <p>The status next to Compile tells you the truth about saving: <strong>Unsaved</strong> while you type, <strong>Saved</strong> once the browser has stored it.</p>
     </section>
 
     <section id="cli">
@@ -287,8 +313,30 @@ setInterval(() => {
     </section>
 
     <section id="layout">
-      <h2>Device Emulation</h2>
-      <p>In the Menu, you can switch the preview between full width, tablet (768px) and mobile (375px). This allows you to test your CSS media queries and responsive breakpoints seamlessly without leaving the workspace.</p>
+      <h2>Preview Tools</h2>
+      <p>The bar under the preview sets the size your page sees. Pick a phone, tablet or desktop, or type any width and height. The page is measured at that exact size and then scaled to fit, so media queries behave as they would on the device. It is not a phone: touch, fonts and browser bars still differ.</p>
+      <ul>
+        <li><strong>Compare</strong> shows the page at 390 pixels next to the main preview.</li>\n        <li><strong>Save Preview as Picture</strong> (in the Menu) saves what you see as a PNG. The browser asks whether NitroIDE may capture this tab; one picture is taken and nothing is sent anywhere. Works in Chrome and Edge on a computer.</li>
+        <li><strong>Save Preview as Picture</strong> (in the Menu) saves what you see as a PNG. The browser asks whether NitroIDE may capture this tab; one picture is taken and nothing is sent anywhere. Works in Chrome and Edge on a computer.</li>
+        <li><strong>Back, forward and the page list</strong> appear for website projects.</li>
+        <li><strong>Problems</strong> lists mistakes the editor sees and errors from the running page. Click one to go to the line.</li>
+        <li><strong>Restart</strong> starts the page again from your files.</li>
+      </ul>
+      <p>On a phone, use Code, Preview and the split button to see one half or both. A bar of brackets, quotes, Tab and undo sits above the keyboard.</p>
+      <h3>Loops that never end</h3>
+      <p>A loop that runs for four seconds without a pause is stopped, and the console names its line. Loops with a timer or <code>await</code> in them are not affected. JSX is not covered. If a page still freezes the tab, the project opens with the preview paused next time.</p>
+    </section>
+
+    <section id="lens">
+      <h2>NitroLens</h2>
+      <p>Press the crosshair in the preview bar, then click anything on your page. NitroLens shows the line in your HTML, the CSS rules that match with their file and line, and the resulting size and styles. Click a line to go there. With the cursor in a CSS rule, everything it styles is outlined.</p>
+      <p>Elements made by JavaScript have no line in your HTML, so NitroLens says that and names the nearest parent that does. Rules from libraries are shown without a line.</p>
+    </section>
+
+    <section id="settings">
+      <h2>Settings and Lightweight Mode</h2>
+      <p>Menu &rarr; Settings has the layout (three panes, or one editor with file tabs), the preview position, the auto-run delay and loop protection.</p>
+      <p><strong>Lightweight mode</strong> is for computers with little memory. It turns off cross-file checks, matching highlights and smooth effects, and waits longer before running. In our test it used 257 MB for the editor tab instead of 270 MB, and typing took about 18% less processor time.</p>
     </section>
 
     <section id="shortcuts">
@@ -305,17 +353,17 @@ setInterval(() => {
       <h2>Export HTML, CSS, & JS Projects</h2>
       <p>Because your code lives in your local machine's memory, exporting requires zero server communication or backend processing.</p>
       <ul>
-        <li><code>Back Up Project</code> : Keeps every file separate and unchanged, with file names, open files and libraries. Import the ZIP again (Menu &rarr; Import) to get the project back as a new project. Use this to move to another computer. <em>Back Up All</em> in the Project Manager saves every project. Time Machine history is not included.</li>
-        <li><code>Download Website ZIP</code> : A finished site: <code>index.html</code>, <code>style.css</code> and <code>script.js</code>, ready to publish. Extra files are merged into those three, so it is not an editable backup of a larger project.</li>
-        <li><code>Export as 1-File</code> : Bundles all of your CSS modules, JS modules, and CDN links into a single portable HTML file. To put it online, follow <a href="blog/playground-to-portfolio.html">publishing to GitHub Pages or Netlify</a>.</li>
+        <li><code>Back Up Project</code> : Keeps every file separate and unchanged, with file names, folders, images, open files and libraries. AI keys are never included. Import the ZIP again (Menu &rarr; Import) to get the project back as a new project. Use this to move to another computer. <em>Back Up All</em> in the Project Manager saves every project. Time Machine history is not included.</li>
+        <li><code>Download Website ZIP</code> : A website project comes out exactly as you see it in the explorer, folders and images included. A playground becomes <code>index.html</code>, <code>style.css</code> and <code>script.js</code>, with extra files merged into those three.</li>
+        <li><code>Export as 1-File</code> : Puts one page with its CSS, scripts and images into a single HTML file. To put it online, follow <a href="blog/playground-to-portfolio.html">publishing to GitHub Pages or Netlify</a>.</li>
       </ul>
     </section>
 
     <section id="embed">
       <h2>Embed NitroIDE</h2>
-      <p>You can embed any shared NitroIDE workspace directly into your own blog, documentation, or tutorial page with a single <code>iframe</code>. Append <code>?embed=1</code> to a codebox share URL to load a stripped-down, <strong>read-only</strong> viewer: everything else (editors, file explorer, console and menus) is hidden, leaving only the live preview.</p>
-      <p>Take any share URL (the <code>code</code> parameter from a shared workspace link) and drop this snippet into your page, replacing <code>YOUR_SHARE_CODE</code>:</p>
-      <pre class="docs-code"><code>&lt;iframe src="https://nitroide.com/tools/codebox.html?embed=1&amp;code=YOUR_SHARE_CODE" width="100%" height="500" frameborder="0"&gt;&lt;/iframe&gt;</code></pre>
+      <p>You can embed any shared NitroIDE workspace directly into your own blog, documentation, or tutorial page with a single <code>iframe</code>. The easiest way is <strong>Menu &rarr; Copy Embed Code</strong>. An embed loads a stripped-down, <strong>read-only</strong> viewer: everything else (editors, file explorer, console and menus) is hidden, leaving only the live preview.</p>
+      <p>The snippet looks like this, with the part of a share link after <code>#code=</code> in place of <code>YOUR_SHARE_CODE</code>. Older embeds that use <code>&amp;code=</code> keep working.</p>
+      <pre class="docs-code"><code>&lt;iframe src="https://nitroide.com/tools/codebox.html?embed=1#code=YOUR_SHARE_CODE" width="100%" height="500" frameborder="0"&gt;&lt;/iframe&gt;</code></pre>
       <div class="pro-tip">
         <i class="ph-fill ph-lightbulb"></i>
         <div>
@@ -348,19 +396,19 @@ setInterval(() => {
       <p>NitroIDE is designed to function as an offline code editor for vanilla HTML, CSS, and JavaScript. You need a connection for the first visit, and later for React, Tailwind and other libraries, share links, gists, deploys and the AI assistant.</p>
 
       <h3>How do I save my code in NitroIDE?</h3>
-      <p>Code is auto-saved to your browser's local storage — press <span class="key">Ctrl</span> + <span class="key">S</span> any time to save and recompile. To keep an editable copy, use <strong>Back Up Project</strong> in the Menu. To get a website you can publish, use <strong>Download Website ZIP</strong> or <strong>Export as 1-File</strong>.</p>
+      <p>Code is saved in your browser as you type — press <span class="key">Ctrl</span> + <span class="key">S</span> any time to save and recompile. To keep an editable copy, use <strong>Back Up Project</strong> in the Menu. To get a website you can publish, use <strong>Download Website ZIP</strong> or <strong>Export as 1-File</strong>.</p>
 
       <h3>Where is my code stored?</h3>
-      <p>Your code runs only in your browser. Projects are stored as plain, unencrypted text in your browser's <code>localStorage</code>, so anyone who can use your browser profile can read them. The same applies to a saved AI key; see <a href="blog/ai-pair-programmer-byok.html">using your own AI key</a>. There is no code telemetry. The site loads Google Analytics, Google AdSense and Sentry error reporting; none of them receive your code.</p>
+      <p>Your code runs only in your browser. Projects are stored as plain, unencrypted text in your browser (IndexedDB), so anyone who can use your browser profile can read them. The same applies to an AI key if you choose to keep it; otherwise it is forgotten when the tab closes; see <a href="blog/ai-pair-programmer-byok.html">using your own AI key</a>. There is no code telemetry. If you agree, the editor uses Google Analytics and Sentry error reporting. Both run in a sealed frame that cannot read your projects, keys or cookies, and we send neither of them your code. The advertising script of the rest of the site does not run in the editor.</p>
 
       <h3>Can I use frameworks like React, Vue, or Tailwind CSS?</h3>
       <p>Absolutely. While NitroIDE does not use a <code>package.json</code> or a traditional node server, you can load any library that publishes a browser build with the dependency manager. Just type <code>install react</code> or <code>install tailwind</code> in the Developer Console to pull the minified builds directly into your workspace.</p>
 
       <h3>How do I share my code with other developers?</h3>
-      <p>Yes — hit the <strong>Share</strong> button in the editor and you get a link like <code>nitroide.com/tools/codebox.html?code=...</code> with your entire project compressed into the URL itself. Creating the link uploads nothing. Opening it sends the code to our web host as part of the address, then rebuilds the project in the recipient&apos;s browser. We do not store it. For very large projects the URL can get long — then use <strong>Download Website ZIP</strong> and send the files, or push them to your own GitHub repository.</p>
+      <p>Yes — hit the <strong>Share</strong> button in the editor and you get a link that holds your whole project after a <code>#</code> sign. Browsers do not send that part to the server, so our web host never receives the code. It is compressed, not encrypted: anyone with the link can read it. Images are not included. For larger projects, send the <strong>Website ZIP</strong>.</p>
 
       <h3>Can I use NitroIDE on my phone or tablet?</h3>
-      <p>Yes! The NitroIDE interface is fully responsive. While typing complex logic on a mobile keyboard isn't always ideal, the workspace is perfect for quickly reviewing code, testing CSS media queries with our built-in device emulator, or debugging JavaScript on the go.</p>
+      <p>Yes! The NitroIDE interface is fully responsive. While typing complex logic on a mobile keyboard is slower than on a computer, a bar of brackets, quotes, Tab and undo above the keyboard helps, and you can switch between full code, full preview or both.</p>
     </section>
 
     <section id="getting-started">
@@ -395,41 +443,87 @@ setInterval(() => {
       <h2>Troubleshooting</h2>
       <p>Quick fixes for the most common hiccups:</p>
       <h3>The editor (Monaco) fails to load</h3>
-      <p>The editor bundle is large, so a flaky connection can interrupt it. Hard-refresh (<span class="key">Ctrl</span> + <span class="key">Shift</span> + <span class="key">R</span>), disable aggressive ad/script blockers for nitroide.com, and try again. Your files are safe — they're stored separately in localStorage.</p>
-      <h3>localStorage is full / quota errors</h3>
-      <p>Browsers cap localStorage around 5–10 MB per site. When storage is full, the status shows <strong>Not saved</strong> and NitroIDE asks before anything unsaved is lost. Use <strong>Back Up All</strong> in the Project Manager, then delete projects you no longer need.</p>
+      <p>The editor bundle is large, so a flaky connection can interrupt it. Hard-refresh (<span class="key">Ctrl</span> + <span class="key">Shift</span> + <span class="key">R</span>), disable aggressive ad/script blockers for nitroide.com, and try again. Your files are safe — they are stored separately from the editor.</p>
+      <h3>Storage is full</h3>
+      <p>Projects are kept in IndexedDB, where the browser decides how much room there is, usually hundreds of megabytes or more. If it refuses to store something, the status shows <strong>Not saved</strong> and NitroIDE asks before anything unsaved is lost. Use <strong>Back Up All</strong> in the Project Manager, then delete projects you no longer need and empty them from the Trash.</p>
       <h3>Share link is too long</h3>
-      <p>Share links carry your code in the URL, and our web host rejects addresses over about 8,000 characters. The Share dialog tells you when a project is too big. For big projects, use <code>export zip</code> or <em>Export as 1-File</em> and share the file instead.</p>
+      <p>A long link opens fine in a browser, but chat apps and social sites may cut it. The Share dialog warns you above 8,000 characters. For big projects, or projects with images, send the ZIP.</p>
       <h3>Offline mode isn't working</h3>
       <p>Offline support kicks in after your first online visit — the service worker needs one successful load to cache the app. If it still fails, check that you're opening the installed app (or the same browser profile), not a private/incognito window, which blocks service workers.</p>
-      <h3>localStorage doesn't work inside the preview</h3>
-      <p>The preview runs in a sandboxed iframe with an opaque origin — a security isolation that stops code in shared links from touching your saved projects. That means <code>localStorage</code>, <code>sessionStorage</code>, and cookies are unavailable inside the preview pane. Touching them throws a <code>SecurityError</code>. Wrap storage access in <code>try/catch</code>:</p>
-      <pre class="docs-code"><code>function safeGet(key) {
-  try { return localStorage.getItem(key); }
-  catch (e) { return null; } // preview sandbox blocks storage
-}</code></pre>
-      <p>Your projects saved in the IDE itself are unaffected — this only applies to code running inside the preview.</p>
+      <h3>What works inside the preview</h3>
+      <p>The preview is a sandboxed frame with no origin of its own. That is what stops code in a shared link from touching your projects. Your page still gets a working <code>localStorage</code> and <code>sessionStorage</code>: NitroIDE provides them, keeps up to 256 KB for each project, and can clear them in Settings.</p>
+      <p>IndexedDB, cookies, service workers and <code>history.pushState</code> do not work in the preview. They work once the page is published. See <a href="landing/vanilla-javascript-sandbox.html">the full table, tested in three browsers</a>.</p>
+    </section>
+
+    <section id="guides">
+      <h2>Guides by Task</h2>
+      <p>Each page answers one question, with what we tested and when another tool fits better.</p>
+      <div class="guide-map">
+        <div>
+          <h3>Your situation</h3>
+          <ul>
+            <li><a href="landing/low-ram-code-editor.html">A laptop with 4 GB of memory</a><span>what it uses, measured</span></li>
+            <li><a href="landing/chromebook-code-editor-free.html">A Chromebook</a><span>without turning on Linux</span></li>
+            <li><a href="landing/offline-html-editor.html">No connection</a><span>what works offline and what does not</span></li>
+            <li><a href="landing/private-code-editor-no-tracking.html">Code that should stay private</a><span>every request the editor makes</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>What you want to build</h3>
+          <ul>
+            <li><a href="landing/html-css-js-editor.html">A web page</a><span>HTML, CSS and JavaScript side by side</span></li>
+            <li><a href="landing/vanilla-javascript-sandbox.html">A JavaScript experiment</a><span>which browser features work in the preview</span></li>
+            <li><a href="landing/run-react-in-browser-no-install.html">Something in React</a><span>without npm</span></li>
+            <li><a href="landing/react-online-playground.html">A React component to try out</a><span>hooks and JSX</span></li>
+            <li><a href="landing/test-tailwind-css-online.html">A Tailwind class to test</a><span>version 3 or 4</span></li>
+            <li><a href="landing/tailwind-online-editor.html">A page with Tailwind</a><span>and how to take it live</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Checking and finishing</h3>
+          <ul>
+            <li><a href="landing/responsive-design-tester.html">See it at other screen sizes</a><span>exact pixels, two at a time</span></li>
+            <li><a href="landing/export-code-to-zip.html">Take the files with you</a><span>ZIP, one HTML file, or a backup</span></li>
+            <li><a href="blog/playground-to-portfolio.html">Put it online</a><span>GitHub Pages or Netlify, without Git</span></li>
+            <li><a href="landing/monaco-editor-online.html">Learn the editor</a><span>shortcuts that work in the browser</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Choosing a tool</h3>
+          <ul>
+            <li><a href="landing/codepen-alternative-no-login.html">CodePen</a></li>
+            <li><a href="landing/jsfiddle-alternative.html">JSFiddle</a></li>
+            <li><a href="landing/codesandbox-lightweight-alternative.html">CodeSandbox</a></li>
+            <li><a href="landing/codesandbox-vs-nitroide.html">CodeSandbox in detail</a></li>
+            <li><a href="landing/codepen-vs-codesandbox.html">CodePen or CodeSandbox</a></li>
+            <li><a href="landing/stackblitz-lightweight-alternative.html">StackBlitz</a></li>
+            <li><a href="landing/replit-alternative-free.html">Replit</a></li>
+            <li><a href="landing/vscode-online-alternative.html">VS Code</a></li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="api-reference">
       <h2>API Reference</h2>
       <p>The small public surface NitroIDE exposes to your project code and to share links. Everything here is already described elsewhere in these docs or implemented in the workspace script.</p>
       <h3>Nitro.watch(name, data)</h3>
-      <p>Call <code>Nitro.watch()</code> inside your project&apos;s <code>script.js</code> to send a value to the IDE&apos;s State tab. <code>name</code> is the label shown in the State tab; <code>data</code> is any value that can be serialized to JSON. The IDE renders it as a live, syntax-highlighted JSON tree. Call it again with the same name to update the displayed value.</p>
+      <p>Call <code>Nitro.watch()</code> inside your project&apos;s <code>script.js</code> to send a value to the IDE&apos;s State tab. <code>name</code> is the label shown in the State tab; <code>data</code> is any value that can be serialized to JSON. The State tab shows the value, the one before it, and how often it changed. The function returns <code>data</code>, so you can wrap it around an expression.</p>
       <div class="docs-code">Nitro.watch('Player Data', playerState);</div>
       <h3>Share and import URL parameters</h3>
       <p>All parameters go on the workspace URL, <code>tools/codebox.html</code>. Share links are generated by the Share button; import links load outside code into the editor.</p>
       <ul>
-        <li><code>?code=</code> &mdash; a share link. The Share button compresses your whole workspace (files plus active files) into this one parameter. Opening the link sends that parameter to our web host with the page request, and the workspace is rebuilt in the recipient&apos;s browser. The Share button itself uploads nothing. For very large projects the URL can get long &mdash; use ZIP export instead.</li>
+        <li><code>#code=</code> &mdash; a share link. It holds the compressed files. The part after <code>#</code> stays in the browser and is not sent to our web host. NitroIDE removes it from the address bar as soon as it has read it.</li>
+        <li><code>?code=</code> &mdash; the form used before version 32. These links still open. Because this part of an address is sent to the server, make a new link if that matters to you.</li>
         <li><code>?gist=</code> &mdash; loads a GitHub Gist by its ID, no raw URL required.</li>
         <li><code>?url=</code> &mdash; loads any publicly accessible raw file URL (for example a <code>raw.githubusercontent.com</code> link) directly into the editor.</li>
         <li><code>?template=</code> &mdash; loads a built-in starter template by its slug, for example <code>?template=portfolio</code>.</li>
       </ul>
       <h3>Embed parameters</h3>
       <ul>
-        <li><code>?embed=1</code> &mdash; appended to a codebox share URL, loads a stripped-down, read-only viewer: everything else (editors, file explorer, console and menus) is hidden, leaving only the live preview. Every embed carries a footer link reading &ldquo;Built with NitroIDE &mdash; open &amp; edit&rdquo;, which opens the exact workspace in the full editor.</li>
+        <li><code>?embed=1</code> &mdash; together with <code>#code=</code>, loads a stripped-down, read-only viewer: everything else (editors, file explorer, console and menus) is hidden, leaving only the live preview. Every embed carries a footer link reading &ldquo;Built with NitroIDE &mdash; open &amp; edit&rdquo;, which opens the exact workspace in the full editor.</li>
       </ul>
-      <p>Example embed URL: <code>tools/codebox.html?embed=1&amp;code=YOUR_SHARE_CODE</code></p>
+      <p>Example embed URL: <code>tools/codebox.html?embed=1#code=YOUR_SHARE_CODE</code></p>
     </section>
   </div>
 </div>
@@ -529,7 +623,8 @@ setInterval(() => {
               <div class="f-legal">
                 © 2026 NitroIDE <span>|</span> 
                 <a href="./legal.html" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'">Privacy</a> <span>|</span> 
-                <a href="./legal.html#license" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'">Terms</a> <span>|</span> 
+                <a href="./legal.html#license" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'">Terms</a> <span>|</span>
+                <button type="button" class="f-choices" onclick="nitroChoice.show(this)">Privacy choices</button> <span>|</span> 
                 <a href="https://status.nitroide.com" target="_blank" rel="noopener" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--text-muted)'">Status</a>
               </div>
               
@@ -595,6 +690,6 @@ setInterval(() => {
     sections.forEach(section => observer.observe(section));
   });
 </script>
-<script defer src="script.js?v=314"></script>
+<script defer src="script.js?v=320"></script>
 </body>
 </html>

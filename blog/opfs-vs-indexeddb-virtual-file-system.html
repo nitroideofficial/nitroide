@@ -30,12 +30,12 @@
   <meta name="twitter:description" content="OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"OPFS vs IndexedDB: Which to Use, With Measured Results","description":"OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","mainEntityOfPage":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"OPFS vs IndexedDB: Which to Use, With Measured Results","description":"OPFS vs IndexedDB vs localStorage, measured in Chromium: small writes, small reads and a 20 MB file. Plus a simple rule for choosing and code to copy.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","mainEntityOfPage":"https://nitroide.com/blog/opfs-vs-indexeddb-virtual-file-system.html","datePublished":"2026-07-17","dateModified":"2026-12-30"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -59,9 +59,10 @@
 
     <div class="post-kicker">STORAGE ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
     
     <h1>OPFS vs IndexedDB: Which to Use, With Measured Results.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> NitroIDE now stores projects in IndexedDB. We considered OPFS and left it: our files are small, and saving a project has to be one step that either happens or does not, which is what an IndexedDB transaction gives.</aside>
     
     <!-- THE ARTICLE CONTENT -->
 <p><strong>Short answer:</strong> use IndexedDB for records you look up by key, such as notes, drafts and settings. Use the Origin Private File System (OPFS) for large files, or when a worker needs to read and change parts of a file. Use localStorage only for a small amount of text.</p>
@@ -196,7 +197,7 @@ async function readFile(name) {
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

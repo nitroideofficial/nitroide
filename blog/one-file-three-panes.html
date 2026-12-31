@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button — and why that's the right call.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-08-one-file-three-panes.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-08-one-file-three-panes.webp","headline":"One File, Three Panes: How the Workspace State Model Stays Boring on Purpose","description":"A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button — and why that's the right call.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/one-file-three-panes.html","mainEntityOfPage":"https://nitroide.com/blog/one-file-three-panes.html","datePublished":"2026-12-08","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-08-one-file-three-panes.webp","headline":"One File, Three Panes: How the Workspace State Model Stays Boring on Purpose","description":"A NitroIDE project is one JSON object: a flat vfs map, three pane pointers, and one localStorage key. No folders, no database, no Save button — and why that's the right call.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/one-file-three-panes.html","mainEntityOfPage":"https://nitroide.com/blog/one-file-three-panes.html","datePublished":"2026-12-08","dateModified":"2026-12-30"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why are there no folders in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "By design. The workspace model is a flat map — filename as the key, file contents as a string — so there is no tree to render and no nesting to maintain. If a project needs a directory tree, this model says no: three panes, one flat list."}}, {"@type": "Question", "name": "How does saving work without a Save button?", "acceptedAnswer": {"@type": "Answer", "text": "Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says \"Saved\"."}}, {"@type": "Question", "name": "What happens when localStorage fills up?", "acceptedAnswer": {"@type": "Answer", "text": "Since v31, no project is ever deleted to make room. NitroIDE trims old history if that helps. If it does not, the status says Not saved and you are asked to back up before anything unsaved is lost."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +54,10 @@
 
     <div class="post-kicker">ARCHITECTURE • <time datetime="2026-12-08">December 8, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>One File, Three Panes: How the Workspace State Model Stays Boring on Purpose.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> The flat map described here still runs every playground. Folders did arrive after all, but as a second kind of project next to it, not by growing this one. The map kept its shape: a folder is simply a name with a slash in it.</aside>
 
 <p>Every IDE has a workspace model. VS Code has folders, workspace files, settings files, and an extension host to keep them all in sync. NitroIDE has one JSON object.</p>
 <p>A project is <code>{id, name, vfs, activeFiles, cdnLinks, lastModified}</code>. That's the whole model. This article is about why the boring choice is the right one for a browser IDE with no backend — and what it costs.</p>
@@ -95,15 +94,9 @@
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-<h2>Frequently asked questions</h2>
-<h3>Why are there no folders in NitroIDE?</h3>
-<p>By design. The workspace model is a flat map — filename as the key, file contents as a string — so there is no tree to render and no nesting to maintain. If a project needs a directory tree, this model says no: three panes, one flat list.</p>
-<h3>How does saving work without a Save button?</h3>
-<p>Saving is a side effect of previewing. Every auto-run copies the three editors into vfs, stamps lastModified, and writes the whole projects array back to localStorage — 150 ms after a CSS-only change, 200 ms for a full edit. The status line just says "Saved".</p>
-<h3>What happens when localStorage fills up?</h3>
-<p>Since v31, no project is ever deleted to make room. NitroIDE trims old history if that helps. If it does not, the status says Not saved and you are asked to back up before anything unsaved is lost.</p>
-
-    <!-- Newsletter signup -->
+<h2>How does saving work without a Save button?</h2>
+<p>Saving is a side effect of previewing. About half a second after a run, NitroIDE writes the open project to IndexedDB (before version 32: all projects to localStorage). The status line says "Saved" once that has really happened.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -147,7 +140,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

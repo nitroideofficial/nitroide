@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>NitroIDE usage and error counter</title></head><body><script>
+/* Google Analytics and Sentry for the editor, in a sandboxed frame that has no origin.
+   Scripts from other companies run here and nowhere else in the editor. They cannot reach the editor page, projects, AI keys,
+   cookies or browser storage. They learn only what comes through one private line from editor/monitor.js. This list is the same as there, and nothing else gets through. */
+const GA = "G-SH02J5Q7MB", SENTRY = "https://js.sentry-cdn.com/d137a3543f54289195f6a5f4cb3cb143.min.js";
+const ALLOW = {
+  events: {
+    editor_open: { entry: ["direct", "share", "template", "gist", "url", "import_failed", "react_starter", "tailwind_starter"] },
+    first_preview_run: { trigger: ["manual", "auto"] },
+    template_loaded: { template: ["portfolio", "landing-page", "css-art", "mini-game", "tailwind-demo", "react-counter", "todo-app", "clock", "gradient-generator", "markdown-preview", "countdown", "link-in-bio"] },
+    share_created: { method: ["link", "native", "embed"] }, share_opened: { method: ["x", "whatsapp", "telegram"] },
+    zip_exported: {}, html_exported: {}, lens_opened: {},
+    site_deployed: { target: ["github", "netlify"] }, site_deploy_pending: { target: ["github", "netlify"] },
+    ai_key_saved: { provider: ["groq", "gemini", "openrouter", "openai", "sambanova"] },
+    project_created: { kind: ["blank", "site", "paste"] }, project_imported: { kind: ["site"] },
+  },
+  errors: ["uncaught", "unhandled-rejection", "monaco-module-failed", "monaco-worker-failed", "monaco-loader-failed", "monaco-start-failed"],
+  kinds: ["Error", "TypeError", "ReferenceError", "RangeError", "SyntaxError", "URIError", "EvalError", "AggregateError", "QuotaExceededError", "InvalidStateError", "NotFoundError", "NotAllowedError", "SecurityError", "NetworkError", "DataCloneError", "DataError", "ConstraintError", "VersionError", "TransactionInactiveError", "ReadOnlyError", "UnknownError", "TimeoutError", "OperationError"],
+  hints: ["none", "null-access", "not-a-function", "not-defined", "not-an-object", "redeclared", "fetch-failed", "storage-full", "stack-overflow", "out-of-memory", "bad-syntax", "bad-json", "worker-script"],
+  files: ["/script.js", "/sw.js", "/tools/codebox.html", "/editor/monitor.js", "/editor/store.js", "/editor/core.js", "/editor/project.js", "/editor/preview.js", "/editor/ui.js", "/editor/lens.js", "/editor/picture.js", "monaco", "vendor"],
+  modules: ["editor", "editor-worker", "html-worker", "css-worker", "ts-worker", "json-worker", "language", "other"],
+  phases: ["loading", "factory", "configuration", "resolving"], flags: ["worker", "sw", "online", "visible"],
+};
+const own = (o, k) => typeof k === "string" && Object.prototype.hasOwnProperty.call(o, k), one = (list, v, or) => (typeof v === "string" && list.includes(v) ? v : or), text = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+window.dataLayer = [];
+function gtag() { dataLayer.push(arguments); }
+function load(src, more) { const s = document.createElement("script"); s.src = src; Object.assign(s, more); document.head.append(s); }
+let page = "", release = "", waiting = [], sdk = 0;
+/* A report is written here from known words. Nothing the SDK adds by itself is kept. */
+const clean = (e) => { const r = e && e.extra && e.extra.report; if (!r) return null; const d = JSON.parse(r), title = d.id + (d.hint === "none" ? "" : ": " + d.hint);
+  return { event_id: e.event_id, timestamp: e.timestamp, platform: "javascript", level: "error", release, tags: { script_version: release.split("@")[1], surface: "editor", id: d.id, hint: d.hint, ...(d.module && { module: d.module }), ...(d.phase && { phase: d.phase }), ...d.flags }, request: { url: "https://nitroide.com/tools/codebox.html" },
+    exception: { values: [{ type: d.kind, value: title, stacktrace: { frames: d.frames.map((f) => ({ filename: f.file, function: "?", lineno: f.line, in_app: f.file[0] === "/" })) } }] } }; };
+/* The SDK is fetched only when there is something to report. */
+function report(d) {
+  const ev = { extra: { report: JSON.stringify(d) } }; if (sdk === 2) return void Sentry.captureEvent(ev);
+  waiting.push(ev); if (sdk) return; sdk = 1;
+  window.sentryOnLoad = () => {
+    Sentry.init({ release, sendDefaultPii: false, defaultIntegrations: false, integrations: [], maxBreadcrumbs: 0, tracesSampleRate: 0, beforeSend: clean, beforeSendTransaction: () => null, beforeBreadcrumb: () => null });
+    sdk = 2; waiting.splice(0).forEach((e) => Sentry.captureEvent(e));
+  };
+  load(SENTRY, { crossOrigin: "anonymous" }); document.head.lastChild.setAttribute("data-lazy", "no");
+}
+function hear(d) {
+  if (!d || typeof d !== "object") return;
+  if (d.type === "event" && own(ALLOW.events, d.name)) { const p = {}, q = d.params || {}; for (const [k, words] of Object.entries(ALLOW.events[d.name])) { const v = own(q, k) ? one(words, q[k]) : undefined; if (v !== undefined) p[k] = v; } gtag("event", d.name, p); }
+  if (d.type === "error" && one(ALLOW.errors, d.id)) {
+    const r = { id: d.id, kind: one(ALLOW.kinds, d.kind, "Error"), hint: one(ALLOW.hints, d.hint, "none"), module: one(ALLOW.modules, d.module), phase: one(ALLOW.phases, d.phase), flags: {}, frames: [] };
+    ALLOW.flags.forEach((k) => { r.flags[k] = !!d.flags && d.flags[k] === true; });
+    for (const f of (Array.isArray(d.frames) ? d.frames : []).slice(0, 20)) if (f && one(ALLOW.files, f.file)) r.frames.push({ file: f.file, line: Number.isInteger(f.line) ? Math.max(0, Math.min(99999, f.line)) : 0 });
+    report(r);
+  }
+}
+addEventListener("message", function start(e) {
+  const d = e.data, line = e.ports && e.ports[0]; if (e.source !== parent || !line || !d || d.type !== "nitro-measure") return;
+  removeEventListener("message", start); page = text(d.page, 400); release = "nitroide@" + text(d.version, 12).replace(/\D/g, "");
+  line.onmessage = (m) => hear(m.data);
+  if (d.count !== true) return;
+  gtag("js", new Date());
+  gtag("config", GA, { page_location: page, page_title: "NitroIDE Editor", page_referrer: text(d.from, 200), client_id: /^\d{1,12}\.\d{9,11}$/.test(d.visitor) ? d.visitor : undefined, session_id: /^\d{9,11}$/.test(d.visit) ? d.visit : undefined, client_storage: "none", allow_google_signals: false, allow_ad_personalization_signals: false });
+  load("https://www.googletagmanager.com/gtag/js?id=" + GA, { async: true });
+});
+</script></body></html>

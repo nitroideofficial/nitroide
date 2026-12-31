@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="Publish a static HTML/CSS/JS site from your browser to GitHub Pages or Netlify — no Git install, no terminal. Tested steps, token safety, and the honest limits.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-29-publish-website-without-git.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-29-publish-website-without-git.webp","headline":"Publish a Website Without Git: From Browser Editor to Live URL","description":"Publish a static HTML/CSS/JS site from your browser to GitHub Pages or Netlify — no Git install, no terminal. Tested steps, token safety, and the honest limits.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/playground-to-portfolio.html","mainEntityOfPage":"https://nitroide.com/blog/playground-to-portfolio.html","datePublished":"2026-11-20","dateModified":"2026-12-29"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-29-publish-website-without-git.webp","headline":"Publish a Website Without Git: From Browser Editor to Live URL","description":"Publish a static HTML/CSS/JS site from your browser to GitHub Pages or Netlify — no Git install, no terminal. Tested steps, token safety, and the honest limits.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/playground-to-portfolio.html","mainEntityOfPage":"https://nitroide.com/blog/playground-to-portfolio.html","datePublished":"2026-11-20","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I publish a website without Git or a terminal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the site is static HTML/CSS/JS. From NitroIDE's deploy modal, your browser talks to GitHub Pages or Netlify directly: you paste a token, name the site, and click deploy. No Git install, no command line, no build step."}}, {"@type": "Question", "name": "Is it safe to paste a GitHub or Netlify token into a browser editor?", "acceptedAnswer": {"@type": "Answer", "text": "The token is sent by your browser straight to the host you chose; NitroIDE has no server in the path. But the tokens are broad — GitHub's repo scope covers all your repos and Netlify's token has full account access — so set a short expiry and delete the token after deploying."}}, {"@type": "Question", "name": "What kinds of sites can I publish this way?", "acceptedAnswer": {"@type": "Answer", "text": "Static sites only: portfolios, landing pages, demos, small tools. Anything needing a backend, database, or server-side code needs a different hosting path."}}, {"@type": "Question", "name": "Do I need a NitroIDE account?", "acceptedAnswer": {"@type": "Answer", "text": "No. The editor needs no account. You need a free account only on the host you publish to — GitHub or Netlify."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I publish a website without Git or a terminal?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the site is static HTML/CSS/JS. From NitroIDE's deploy modal, your browser talks to GitHub Pages or Netlify directly: you paste a token, name the site, and click deploy. No Git install, no command line, no build step."}}, {"@type": "Question", "name": "Is it safe to paste a GitHub or Netlify token into a browser editor?", "acceptedAnswer": {"@type": "Answer", "text": "The token is sent by your browser straight to the host you chose; NitroIDE has no server in the path. But the tokens are broad — GitHub's repo scope covers all your repos and Netlify's token has full account access — so set a short expiry and delete the token after deploying."}}, {"@type": "Question", "name": "What kinds of sites can I publish this way?", "acceptedAnswer": {"@type": "Answer", "text": "Static sites only: portfolios, landing pages, demos, small tools. Anything needing a backend, database, or server-side code needs a different hosting path."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,7 +56,7 @@
 
     <div class="post-kicker">DEPLOYMENT • <time datetime="2026-11-20">November 20, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-29">December 29, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>Publish a Website Without Git: From Browser Editor to Live URL.</h1>
 
@@ -66,11 +66,11 @@
 
 <h2>Before you start: what this can and cannot publish</h2>
 <p>This works for static sites: a portfolio, a landing page, a small tool, a demo. It does not work for anything that needs a server — no backend, no database, no server-side code. If your site needs those, this path is not it, and no amount of clicking will change that.</p>
-<p>Your project is flat files — <code>index.html</code>, <code>styles.css</code>, <code>script.js</code>, plus any extra files you added. There are no folders and no imports to configure, which is exactly why the publish step can stay simple. Deploys need a connection, obviously: your browser is about to talk to GitHub or Netlify directly.</p>
+<p>A playground publishes as three files: <code>index.html</code>, <code>style.css</code> and <code>script.js</code>. A website project publishes as it is, with its folders, pages and images. Either way there is nothing to configure. Deploys need a connection, obviously: your browser is about to talk to GitHub or Netlify directly.</p>
 
 <h2>Step 1: build and check the site in the editor</h2>
 <p>Open <a href="/tools/codebox.html">the editor</a>, write your HTML/CSS/JS, and use the live preview until the page looks right. CSS changes show in about 150ms; HTML and JavaScript changes take roughly 550ms on a small page, because the preview reloads. Check the console panel for errors before you publish — a broken script publishes just as happily as a working one.</p>
-<p>If you are not ready to publish yet, there are two smaller exits. A share link puts your code in the address itself (around an 8,000-character limit, and the code reaches the host when someone opens the link, so treat it as public) — <a href="preview-sandbox-shared-links.html">how the preview sandbox handles shared links</a> explains what that link can and cannot touch. An export gives you a single HTML file or a ZIP of the whole workspace — see <a href="/landing/export-code-to-zip.html">exporting your code to a ZIP</a> and <a href="export-to-zip.html">export to ZIP: from browser session to deployed site</a> if you want a copy on disk first. Publishing is the third exit: a URL that stays up.</p>
+<p>If you are not ready to publish yet, there are two smaller exits. A share link puts your code in the address itself (after a <code>#</code>, so it is not sent to our server, but anyone with the link can read it) — <a href="preview-sandbox-shared-links.html">how the preview sandbox handles shared links</a> explains what that link can and cannot touch. An export gives you a single HTML file or a ZIP of the whole workspace — see <a href="/landing/export-code-to-zip.html">exporting your code to a ZIP</a> and <a href="export-to-zip.html">export to ZIP: from browser session to deployed site</a> if you want a copy on disk first. Publishing is the third exit: a URL that stays up.</p>
 
 <h2>Step 2, option A: publish to GitHub Pages</h2>
 <p>GitHub Pages hosts your site free at <code>username.github.io/repo-name</code>. You need a free GitHub account. No Git install.</p>
@@ -139,10 +139,7 @@
 <p>The token is sent by your browser straight to the host you chose; NitroIDE has no server in the path. But the tokens are broad — GitHub's <code>repo</code> scope covers all your repos and Netlify's token has full account access — so set a short expiry and delete the token after deploying.</p>
 <h3>What kinds of sites can I publish this way?</h3>
 <p>Static sites only: portfolios, landing pages, demos, small tools. Anything needing a backend, database, or server-side code needs a different hosting path.</p>
-<h3>Do I need a NitroIDE account?</h3>
-<p>No. The editor needs no account. You need a free account only on the host you publish to — GitHub or Netlify.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -186,7 +183,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

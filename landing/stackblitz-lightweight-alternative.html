@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" href="https://nitroide.com/apple-touch-icon.png">
 
   <link rel="manifest" href="../manifest.json">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
   <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/duotone/style.css" media="print" onload="this.media='all'">
@@ -197,21 +197,21 @@
           <i class="ph-duotone ph-github-logo bento-icon"></i>
           <h2>Import via Gist</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Paste any public Gist ID into <code>nitroide.com/tools/codebox.html?gist=YOUR_ID</code> and your code loads straight into the editor. No export dance.</p>
+            <p class="bento-text">A public Gist opens directly: <code>nitroide.com/tools/codebox.html?gist=YOUR_ID</code>.</p>
           </div>
         </div>
         <div class="bento-card">
           <i class="ph-duotone ph-link bento-icon"></i>
           <h2>Import via URL</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Got a raw file link? Append <code>?url=YOUR_RAW_URL</code> to the workspace address and NitroIDE fetches it directly into your session.</p>
+            <p class="bento-text">For one file from a repository, add <code>?url=</code> and its raw address to the workspace link. Whole repositories need a ZIP.</p>
           </div>
         </div>
         <div class="bento-card">
           <i class="ph-duotone ph-stack bento-icon"></i>
           <h2>Start From a Template</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Skip the blank page. Twelve <a href="../templates.html" style="color:#22d3ee">starter templates</a> open in the editor — portfolios, games, tools and more.</p>
+            <p class="bento-text">Templates here are plain files rather than framework projects: open one, change a line, see it.</p>
           </div>
         </div>
       </div>
@@ -227,28 +227,28 @@
           <i class="ph-duotone ph-lock-key bento-icon"></i>
           <h2>Private by Architecture</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">NitroIDE keeps no database of projects. Your code executes in your browser's memory and is stored in your browser's localStorage. NitroIDE never receives it unless you open a share link, which carries the code in its address.</p>
+            <p class="bento-text">Projects are kept in this browser. Export gives you the same folders as a ZIP, ready for StackBlitz or a local setup when the project grows.</p>
           </div>
         </div>
         <div class="bento-card">
           <i class="ph-duotone ph-wifi-slash bento-icon"></i>
           <h2>Works Offline</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Install it as a PWA and keep coding on planes, trains and flaky café Wi-Fi. The editor, preview and your files all work without a connection.</p>
+            <p class="bento-text">StackBlitz can run Node.js inside the browser, which is impressive and heavy. If you only have a page to write, this opens faster and also works offline.</p>
           </div>
         </div>
         <div class="bento-card">
           <i class="ph-duotone ph-code bento-icon"></i>
           <h2>Real Monaco Editor</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">The same editing engine as VS Code — multi-cursor, bracket matching, find/replace and Emmet built in. Most VS Code editing shortcuts work the same way.</p>
+            <p class="bento-text">StackBlitz and NitroIDE both build on editors from the VS Code family, so your hands will know the shortcuts. The difference is what runs behind them.</p>
           </div>
         </div>
         <div class="bento-card">
           <i class="ph-duotone ph-currency-dollar bento-icon"></i>
           <h2>Free Forever</h2>
           <div class="bento-content-swap">
-            <p class="bento-text">Your code runs only in your browser, so there is nothing to meter and nothing to pay for — the price is $0, permanently.</p>
+            <p class="bento-text">There is no container to start, in the cloud or in the tab. That is why it is light, and also why it cannot run a dev server.</p>
           </div>
         </div>
       </div>
@@ -266,7 +266,8 @@
       </div>
     </div>
 
-    <div class="pricing-section reveal-8" id="statsRow">
+    <p class="intent-links landing-more">Also useful: <a href="codesandbox-lightweight-alternative.html">the same question for CodeSandbox</a> &middot; <a href="run-react-in-browser-no-install.html">React without a build</a></p>
+<div class="pricing-section reveal-8" id="statsRow">
       <div class="section-header">
         <h2>Switch in Under a Minute</h2>
         <p>Open the tab and code — your next project is one click away.</p>
@@ -316,7 +317,7 @@
 </nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
-<script defer src="../script.js?v=314"></script>
+<script defer src="../script.js?v=320"></script>
 
 </body>
 </html>

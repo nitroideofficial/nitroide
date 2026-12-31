@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="NitroIDE's codebox keeps three Monaco editors, a sandboxed srcdoc preview and a live console in sync entirely in the browser — no server in the loop.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-08-codebox-engine.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-08-codebox-engine.webp","headline":"The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server","description":"NitroIDE's codebox keeps three Monaco editors, a sandboxed srcdoc preview and a live console in sync entirely in the browser — no server in the loop.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/codebox-engine.html","mainEntityOfPage":"https://nitroide.com/blog/codebox-engine.html","datePublished":"2026-11-08","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-08-codebox-engine.webp","headline":"The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server","description":"NitroIDE's codebox keeps three Monaco editors, a sandboxed srcdoc preview and a live console in sync entirely in the browser — no server in the loop.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/codebox-engine.html","mainEntityOfPage":"https://nitroide.com/blog/codebox-engine.html","datePublished":"2026-11-08","dateModified":"2026-12-30"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does the preview run in a sandboxed iframe?", "acceptedAnswer": {"@type": "Answer", "text": "The sandbox is what keeps preview code away from the rest of the tool. Preview code can run, show alerts and submit forms, but it cannot reach the parent page, touch saved projects, or read anything outside its own document — which is why opening a stranger's shared link is safe."}}, {"@type": "Question", "name": "How does NitroIDE's console capture output from the preview?", "acceptedAnswer": {"@type": "Answer", "text": "The parent page and the sandboxed iframe talk over postMessage in both directions. The preview forwards console.log calls and errors to the parent, which renders them in NitroIDE's console tab. The console input line works the other way: JavaScript typed there executes against the running preview."}}, {"@type": "Question", "name": "Why did the preview flicker on every rebuild?", "acceptedAnswer": {"@type": "Answer", "text": "The swap was happening on a timer, before the new frame had actually painted. The fix swaps only after the new preview has painted, with a 1.5-second fallback so a slow page never hangs the editor. When a UI glitch survives a timing fix, the timing was probably never the problem."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +54,10 @@
 
     <div class="post-kicker">NO-SERVER ARCHITECTURE • <time datetime="2026-11-08">November 8, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>The Codebox Engine: How Editor, Preview and Console Stay in Sync Without a Server</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Two things described here have changed. Switching files no longer replaces the text of one shared editor model, so each file has its own undo history. And the first preview no longer waits for Monaco.</aside>
 
 
 <p>Every browser IDE has the same three panes: the editor on one side, the live preview on the other, and a console somewhere underneath. What users never see is the plumbing between them — and in a tool with no server, that plumbing has to do all the work a backend normally would.</p>
@@ -93,16 +92,9 @@
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Why does the preview run in a sandboxed iframe?</h3>
-    <p>The sandbox is what keeps preview code away from the rest of the tool. Preview code can run, show alerts and submit forms, but it cannot reach the parent page, touch saved projects, or read anything outside its own document — which is why opening a stranger's shared link is safe.</p>
-    <h3>How does NitroIDE's console capture output from the preview?</h3>
-    <p>The parent page and the sandboxed iframe talk over <code>postMessage</code> in both directions. The preview forwards <code>console.log</code> calls and errors to the parent, which renders them in NitroIDE's console tab. The console input line works the other way: JavaScript typed there executes against the running preview.</p>
-    <h3>Why did the preview flicker on every rebuild?</h3>
-    <p>The swap was happening on a timer, before the new frame had actually painted. The fix swaps only after the new preview has painted, with a 1.5-second fallback so a slow page never hangs the editor. When a UI glitch survives a timing fix, the timing was probably never the problem.</p>
-
-
-    <!-- Newsletter signup -->
+<h2>How does NitroIDE's console capture output from the preview?</h2>
+<p>The parent page and the sandboxed iframe talk over <code>postMessage</code> in both directions. The preview forwards <code>console.log</code> calls and errors to the parent, which renders them in NitroIDE's console tab. The console input line works the other way: JavaScript typed there executes against the running preview.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -146,7 +138,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

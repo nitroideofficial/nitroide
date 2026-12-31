@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="NitroIDE&#x27;s preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-12-17-console-panel-sandboxed-iframe.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-17-console-panel-sandboxed-iframe.webp","headline":"Building a Console Panel That Talks to a Sandboxed Iframe","description":"NitroIDE's preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/console-panel-sandboxed-iframe.html","mainEntityOfPage":"https://nitroide.com/blog/console-panel-sandboxed-iframe.html","datePublished":"2026-12-17","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-17-console-panel-sandboxed-iframe.webp","headline":"Building a Console Panel That Talks to a Sandboxed Iframe","description":"NitroIDE's preview runs on an opaque origin, so its console panel is fed by a postMessage bridge: serialization inside the sandbox, line-offset mapping, event.source checks, and an allowlist sanitizer.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/console-panel-sandboxed-iframe.html","mainEntityOfPage":"https://nitroide.com/blog/console-panel-sandboxed-iframe.html","datePublished":"2026-12-17","dateModified":"2026-12-30"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why can't the editor just read the preview's console directly?", "acceptedAnswer": {"@type": "Answer", "text": "The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console \u2014 the console has to report itself across a postMessage bridge injected before user code runs."}}, {"@type": "Question", "name": "Why does the parent check event.source instead of event.origin?", "acceptedAnswer": {"@type": "Answer", "text": "An opaque-origin frame reports event.origin as the string \"null\", so there is no origin to allowlist. The parent verifies event.source is the contentWindow of an iframe inside the codebox \u2014 plural, because previews are double-buffered and the incoming frame posts before it becomes live."}}, {"@type": "Question", "name": "What are the console panel's honest limits?", "acceptedAnswer": {"@type": "Answer", "text": "console.dir, groups and timers are not bridged, objects are JSON snapshots rather than live references, there is no cap on entries, and the preview's eval listener does not verify event.source \u2014 the sandbox is the boundary."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +54,10 @@
 
     <div class="post-kicker">ENGINEERING • <time datetime="2026-12-17">December 17, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>Building a Console Panel That Talks to a Sandboxed Iframe.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> The two gaps admitted below are closed. The console keeps the latest 5,000 lines, and an endless loop is stopped after four seconds, with its line named.</aside>
 <p>Every browser IDE has the same awkward problem: the code you run and the console you read live in two different worlds. In NitroIDE, user code runs in a preview iframe with <code>sandbox=&quot;allow-scripts allow-modals allow-popups allow-forms&quot;</code> — and deliberately no <code>allow-same-origin</code>. That makes the preview an opaque origin. The editor page cannot reach into it, cannot read its DOM, and cannot peek at its console.</p>
 <p>Which is exactly what you want for safety, and exactly what breaks the obvious implementation of a console panel. So the console is not read. It is <em>reported</em>, across a <code>postMessage</code> bridge, by code injected into the preview before your code runs. Here is how that bridge actually works, including the parts that are not pretty.</p>
 <h2>Step 1: override the console inside the preview</h2>
@@ -112,15 +111,7 @@ console.log = function(...a) {
 <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-17">nitroide.com</a></p>
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
-<h2>Frequently asked questions</h2>
-<h3>Why can&#x27;t the editor just read the preview&#x27;s console directly?</h3>
-<p>The preview iframe has no allow-same-origin, so it runs on an opaque origin. The parent page cannot reach into it or read its console — the console has to report itself across a postMessage bridge injected before user code runs.</p>
-<h3>Why does the parent check event.source instead of event.origin?</h3>
-<p>An opaque-origin frame reports event.origin as the string &quot;null&quot;, so there is no origin to allowlist. The parent verifies event.source is the contentWindow of an iframe inside the codebox — plural, because previews are double-buffered and the incoming frame posts before it becomes live.</p>
-<h3>What are the console panel&#x27;s honest limits?</h3>
-<p>console.dir, groups and timers are not bridged, objects are JSON snapshots rather than live references, there is no cap on entries, and the preview&#x27;s eval listener does not verify event.source — the sandbox is the boundary.</p>
-
-        <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -164,7 +155,7 @@ console.log = function(...a) {
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

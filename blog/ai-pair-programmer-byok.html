@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="Use AI in a browser code editor with your own Groq, Gemini, OpenRouter, OpenAI or SambaNova key. Setup steps, what is sent, and how edits are reviewed.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-03-ai-pair-programmer.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-03-ai-pair-programmer.webp","headline":"AI Code Editor With Your Own API Key: Setup and Privacy","description":"Use AI in a browser code editor with your own Groq, Gemini, OpenRouter, OpenAI or SambaNova key. Setup steps, what is sent, and how edits are reviewed.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/ai-pair-programmer-byok.html","mainEntityOfPage":"https://nitroide.com/blog/ai-pair-programmer-byok.html","datePublished":"2026-10-06","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-03-ai-pair-programmer.webp","headline":"AI Code Editor With Your Own API Key: Setup and Privacy","description":"Use AI in a browser code editor with your own Groq, Gemini, OpenRouter, OpenAI or SambaNova key. Setup steps, what is sent, and how edits are reviewed.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/ai-pair-programmer-byok.html","mainEntityOfPage":"https://nitroide.com/blog/ai-pair-programmer-byok.html","datePublished":"2026-10-06","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does bring-your-own-key mean?", "acceptedAnswer": {"@type": "Answer", "text": "You paste your own API key for Groq, Gemini, OpenRouter, OpenAI or SambaNova. NitroIDE keeps it in your browser, and no NitroIDE server stores your code or key."}}, {"@type": "Question", "name": "Does the AI rewrite whole files?", "acceptedAnswer": {"@type": "Answer", "text": "No — it proposes surgical find/replace edits with diff previews, and you apply only what you approve."}}, {"@type": "Question", "name": "What happens if the AI is unsure about an edit?", "acceptedAnswer": {"@type": "Answer", "text": "Trust controls refuse ambiguous changes instead of guessing, and a checkpoint is saved before every apply so you can restore."}}, {"@type": "Question", "name": "Does NitroIDE use an AI backend or proxy?", "acceptedAnswer": {"@type": "Answer", "text": "For Groq, Gemini, OpenRouter, and OpenAI your key goes direct to the provider; SambaNova passes through a non-storing Cloudflare Worker proxy."}}, {"@type": "Question", "name": "Does the AI cost extra?", "acceptedAnswer": {"@type": "Answer", "text": "NitroIDE charges nothing for AI — you use your own provider key, and Groq, Gemini, and OpenRouter all have free tiers."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does bring-your-own-key mean?", "acceptedAnswer": {"@type": "Answer", "text": "You paste your own API key for Groq, Gemini, OpenRouter, OpenAI or SambaNova. NitroIDE keeps it in your browser, and no NitroIDE server stores your code or key."}}, {"@type": "Question", "name": "Does the AI rewrite whole files?", "acceptedAnswer": {"@type": "Answer", "text": "No — it proposes surgical find/replace edits with diff previews, and you apply only what you approve."}}, {"@type": "Question", "name": "What happens if the AI is unsure about an edit?", "acceptedAnswer": {"@type": "Answer", "text": "Trust controls refuse ambiguous changes instead of guessing, and a checkpoint is saved before every apply so you can restore."}}, {"@type": "Question", "name": "Does the AI cost extra?", "acceptedAnswer": {"@type": "Answer", "text": "NitroIDE charges nothing for AI — you use your own provider key, and Groq, Gemini, and OpenRouter all have free tiers."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">AI • <time datetime="2026-10-06">October 6, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>An AI Code Editor That Uses Your Own API Key.</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> The line above the message box now names who receives which files. Text that looks like a secret key is removed first, you can stop other providers from answering, and a new key is forgotten when you close the tab unless you choose to keep it.</aside>
 
     <p>The most useful bug report I got this year was one sentence long: <em>"AI always add and change things in script."</em> Not a stack trace, not a repro — just the lived experience of every developer who has watched an AI assistant confidently rewrite the wrong file, touch code it wasn't asked about, and leave no way back.</p>
 
@@ -94,7 +95,7 @@
     <h2>The privacy design: your key, your provider</h2>
     <p>NitroIDE has no AI backend of its own. For Groq, Gemini, OpenRouter, and OpenAI there is no proxy or relay — your browser talks directly to the provider you chose. (SambaNova passes through a non-storing Cloudflare Worker proxy.)</p>
     <p style="text-align: center; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin: 24px 0;">you → NitroIDE (browser) → Groq / Gemini / OpenRouter / OpenAI</p>
-    <p>Keys live in your browser's own <code>localStorage</code>, namespaced per provider, and are never stored on NitroIDE servers. For Groq, Gemini, OpenRouter, and OpenAI there is no proxy code path; SambaNova passes through a non-storing Cloudflare Worker proxy. Groq, OpenRouter, and OpenAI go out as Bearer headers; Gemini uses the <code>?key=</code> query parameter because that's what Google's API requires (and the setup UI says so openly).</p>
+    <p>Keys stay in your browser: until you close the tab, or, if you tick “Keep my keys”, in <code>localStorage</code>. They are not encrypted, are kept apart per provider, and are never stored on NitroIDE servers. For Groq, Gemini, OpenRouter, and OpenAI there is no proxy code path; SambaNova passes through a non-storing Cloudflare Worker proxy. Groq, OpenRouter, and OpenAI go out as Bearer headers; Gemini gets its key in the <code>x-goog-api-key</code> header, so it is never part of an address.</p>
     <p>Bring your own key also means bring your own billing: Groq, Gemini, and OpenRouter all have free tiers, so the AI pair programmer costs nothing to try. The setup modal auto-detects the provider from your key and lists that key's actual models — no typed model IDs to get wrong.</p>
 
     <h2>Surgical edits, not full-file rewrites</h2>
@@ -127,19 +128,16 @@
 
     <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>What does bring-your-own-key mean?</h3>
-    <p>You paste your own API key for Groq, Gemini, OpenRouter, OpenAI or SambaNova. NitroIDE keeps it in your browser, and no NitroIDE server stores your code or key.</p>
-    <h3>Does the AI rewrite whole files?</h3>
-    <p>No — it proposes surgical find/replace edits with diff previews, and you apply only what you approve.</p>
-    <h3>What happens if the AI is unsure about an edit?</h3>
-    <p>Trust controls refuse ambiguous changes instead of guessing, and a checkpoint is saved before every apply so you can restore.</p>
-    <h3>Does NitroIDE use an AI backend or proxy?</h3>
-    <p>For Groq, Gemini, OpenRouter, and OpenAI your key goes direct to the provider; SambaNova passes through a non-storing Cloudflare Worker proxy.</p>
-    <h3>Does the AI cost extra?</h3>
-    <p>NitroIDE charges nothing for AI — you use your own provider key, and Groq, Gemini, and OpenRouter all have free tiers.</p>
-
-    <!-- Newsletter signup -->
+<h2>Frequently asked questions</h2>
+<h3>What does bring-your-own-key mean?</h3>
+<p>You paste your own API key for Groq, Gemini, OpenRouter, OpenAI or SambaNova. NitroIDE keeps it in your browser, and no NitroIDE server stores your code or key.</p>
+<h3>Does the AI rewrite whole files?</h3>
+<p>No — it proposes surgical find/replace edits with diff previews, and you apply only what you approve.</p>
+<h3>What happens if the AI is unsure about an edit?</h3>
+<p>Trust controls refuse ambiguous changes instead of guessing, and a checkpoint is saved before every apply so you can restore.</p>
+<h3>Does the AI cost extra?</h3>
+<p>NitroIDE charges nothing for AI — you use your own provider key, and Groq, Gemini, and OpenRouter all have free tiers.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -183,7 +181,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

@@ -30,12 +30,12 @@
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-13-typescript-online-compiler.webp","headline":"TypeScript Online: Where to Compile It (Not in NitroIDE)","description":"NitroIDE doesn't compile TypeScript — no tsc, no emit, no .ts files. It type-checks your code. Compile in the TS Playground or StackBlitz. The honest setup.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html","mainEntityOfPage":"https://nitroide.com/blog/typescript-online-compiler-multi-file-ide.html","datePublished":"2026-11-13","dateModified":"2026-12-28"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE compile TypeScript?", "acceptedAnswer": {"@type": "Answer", "text": "No. It has no TypeScript compiler \u2014 the editor's TypeScript service is configured with noEmit: true, so it type-checks your code and never emits JavaScript. Compile in the TS Playground, in StackBlitz, or locally with tsc."}}, {"@type": "Question", "name": "Can I open a .ts file in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "No \u2014 the file creator accepts .html, .css and .js only, and rejects anything else. If you paste TypeScript into the JavaScript pane, the type annotations are syntax errors to the JavaScript parser and the preview breaks. That's expected, not a bug."}}, {"@type": "Question", "name": "What's the fastest way to compile TypeScript in a browser?", "acceptedAnswer": {"@type": "Answer", "text": "The official TS Playground at typescriptlang.org/play. Paste your code, it compiles to JavaScript in the panel, and you can run it right there \u2014 single file, free, no account. For a multi-file project, use StackBlitz."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I open a .ts file in NitroIDE?", "acceptedAnswer": {"@type": "Answer", "text": "No — the file creator accepts .html, .css and .js only, and rejects anything else. If you paste TypeScript into the JavaScript pane, the type annotations are syntax errors to the JavaScript parser and the preview breaks. That's expected, not a bug."}}, {"@type": "Question", "name": "What's the fastest way to compile TypeScript in a browser?", "acceptedAnswer": {"@type": "Answer", "text": "The official TS Playground at typescriptlang.org/play. Paste your code, it compiles to JavaScript in the panel, and you can run it right there — single file, free, no account. For a multi-file project, use StackBlitz."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -116,14 +116,11 @@ greet(42); // red squiggle: Argument of type 'number' is not
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
 <h2>Frequently asked questions</h2>
-<h3>Does NitroIDE compile TypeScript?</h3>
-<p>No. It has no TypeScript compiler — the editor's TypeScript service is configured with <code>noEmit: true</code>, so it type-checks your code and never emits JavaScript. Compile in the TS Playground, in StackBlitz, or locally with <code>tsc</code>.</p>
 <h3>Can I open a .ts file in NitroIDE?</h3>
 <p>No — the file creator accepts <code>.html</code>, <code>.css</code> and <code>.js</code> only, and rejects anything else. If you paste TypeScript into the JavaScript pane, the type annotations are syntax errors to the JavaScript parser and the preview breaks. That's expected, not a bug.</p>
 <h3>What's the fastest way to compile TypeScript in a browser?</h3>
 <p>The official TS Playground at typescriptlang.org/play. Paste your code, it compiles to JavaScript in the panel, and you can run it right there — single file, free, no account. For a multi-file project, use StackBlitz.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -167,7 +164,7 @@ greet(42); // red squiggle: Argument of type 'number' is not
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

@@ -29,13 +29,11 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-20-vanilla-js-blog-engine.webp","headline":"I Built a Blog Engine With No Build Step | NitroIDE","description":"42 posts, zero build step — how blog-data.json, a <noscript> archive list, a hand-gated RSS feed, and git-derived sitemap dates run NitroIDE's blog.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/vanilla-js-blog-engine.html","mainEntityOfPage":"https://nitroide.com/blog/vanilla-js-blog-engine.html","datePublished":"2026-10-20","dateModified":"2026-10-20"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do you run a blog with no CMS and no build step?", "acceptedAnswer": {"@type": "Answer", "text": "With five files: one JSON file (blog-data.json) as the index, one self-contained HTML page per post, a client-side-rendered index page, a hand-edited RSS file, and a sitemap. The publishing checklist replaces the build step — every post is verified against each file before it ships."}}, {"@type": "Question", "name": "How do search engines read a blog index that renders with JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "They don't have to: blog/index.html carries a <noscript> block with every article as a plain link, regenerated from blog-data.json at publish time. JS visitors see the card grid instead — the page never shows both."}}, {"@type": "Question", "name": "How do you keep a hand-edited RSS feed from breaking?", "acceptedAnswer": {"@type": "Answer", "text": "With a validation gate before every commit: the file must parse as XML, and the count of <item> opens must equal closes. The gate exists because the live feed broke three times — Sep 2026, Oct 8, and Oct 10 — a missing closing tag each time."}}, {"@type": "Question", "name": "Where do the sitemap's lastmod dates come from?", "acceptedAnswer": {"@type": "Answer", "text": "From git history: each URL's lastmod is derived from `git log -1 --format=%cs` for that file. A sitemap that claims everything changed today teaches crawlers to stop trusting it."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -88,17 +86,7 @@
 
     <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>How do you run a blog with no CMS and no build step?</h3>
-    <p>With five files: one JSON file (<code>blog-data.json</code>) as the index, one self-contained HTML page per post, a client-side-rendered index page, a hand-edited RSS file, and a sitemap. The publishing checklist replaces the build step — every post is verified against each file before it ships.</p>
-    <h3>How do search engines read a blog index that renders with JavaScript?</h3>
-    <p>They don't have to: <code>blog/index.html</code> carries a <code>&lt;noscript&gt;</code> block with every article as a plain link, regenerated from <code>blog-data.json</code> at publish time. JS visitors see the card grid instead — the page never shows both.</p>
-    <h3>How do you keep a hand-edited RSS feed from breaking?</h3>
-    <p>With a validation gate before every commit: the file must parse as XML, and the count of <code>&lt;item&gt;</code> opens must equal closes. The gate exists because the live feed broke three times — Sep 2026, Oct 8, and Oct 10 — a missing closing tag each time.</p>
-    <h3>Where do the sitemap's lastmod dates come from?</h3>
-    <p>From git history: each URL's <code>&lt;lastmod&gt;</code> is derived from <code>git log -1 --format=%cs</code> for that file. A sitemap that claims everything changed today teaches crawlers to stop trusting it.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -142,7 +130,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

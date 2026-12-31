@@ -29,13 +29,11 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-24-contact-form-no-backend.webp","headline":"The Contact Form With No Backend: One Cloudflare Worker Instead of a Form Service","description":"NitroIDE replaced its third-party form service with a Cloudflare Worker at /api/contact: one endpoint for contact + feedback, honeypot spam defence, server-side limits, base64 attachments, KV archive, Resend delivery — and its honest limits.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/contact-form-no-backend.html","mainEntityOfPage":"https://nitroide.com/blog/contact-form-no-backend.html","datePublished":"2026-12-24","dateModified":"2026-12-28"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE's contact form use a third-party form service?", "acceptedAnswer": {"@type": "Answer", "text": "No. Submissions POST to a Cloudflare Worker at nitroide.com/api/contact, are archived in Workers KV, and are emailed via Resend. The form service that used to see and store every submission is gone from the path; Resend only delivers the mail."}}, {"@type": "Question", "name": "How does the form stop spam without a CAPTCHA?", "acceptedAnswer": {"@type": "Answer", "text": "Four cheap layers: a honeypot field that returns fake success to bots, server-side 10–5,000 character limits, a tripwire rejecting messages with more than 3 URLs, and a Cloudflare rate limit of 10 requests per 10 seconds per IP."}}, {"@type": "Question", "name": "What are the honest limits of the no-backend contact form?", "acceptedAnswer": {"@type": "Answer", "text": "Resend still delivers the mail, the KV archive and auto-reply are best-effort so a mail outage can cause a duplicate on retry, base64 attachments inflate payloads by roughly a third, and anonymous feedback sometimes arrives with no way to follow up."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -93,15 +91,9 @@
 <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24">https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24</a> — and the form itself is at <a href="https://nitroide.com/contact.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24">https://nitroide.com/contact.html?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-24</a></p>
 <h2>Try it</h2>
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
-<h2>Frequently asked questions</h2>
-<h3>Does NitroIDE&#x27;s contact form use a third-party form service?</h3>
-<p>No. Submissions POST to a Cloudflare Worker at nitroide.com/api/contact, are archived in Workers KV, and are emailed via Resend. The form service that used to see and store every submission is gone from the path; Resend only delivers the mail.</p>
-<h3>How does the form stop spam without a CAPTCHA?</h3>
-<p>Four cheap layers: a honeypot field that returns fake success to bots, server-side 10–5,000 character limits, a tripwire rejecting messages with more than 3 URLs, and a Cloudflare rate limit of 10 requests per 10 seconds per IP.</p>
-<h3>What are the honest limits of the no-backend contact form?</h3>
+<h2>What are the honest limits of the no-backend contact form?</h2>
 <p>Resend still delivers the mail, the KV archive and auto-reply are best-effort so a mail outage can cause a duplicate on retry, base64 attachments inflate payloads by roughly a third, and anonymous feedback sometimes arrives with no way to follow up.</p>
-
-        <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -145,7 +137,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

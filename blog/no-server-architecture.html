@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="NitroIDE's IDE runs fully client-side — no accounts, no backend stores your code. How that reshapes storage, identity, sharing, and trust, plus the exceptions.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-08-no-server-architecture.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-08-no-server-architecture.webp","headline":"No-Server IDE: Your Code Runs Only in Your Browser","description":"NitroIDE's IDE runs fully client-side — no accounts, no backend stores your code. How that reshapes storage, identity, sharing, and trust, plus the exceptions.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/no-server-architecture.html","mainEntityOfPage":"https://nitroide.com/blog/no-server-architecture.html","datePublished":"2026-10-08","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-08-no-server-architecture.webp","headline":"No-Server IDE: Your Code Runs Only in Your Browser","description":"NitroIDE's IDE runs fully client-side — no accounts, no backend stores your code. How that reshapes storage, identity, sharing, and trust, plus the exceptions.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/no-server-architecture.html","mainEntityOfPage":"https://nitroide.com/blog/no-server-architecture.html","datePublished":"2026-10-08","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE really have no servers?", "acceptedAnswer": {"@type": "Answer", "text": "Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. None of them receive your code, except that opening a share link sends it to the web host in the address."}}, {"@type": "Question", "name": "Where are my projects stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser's localStorage under versioned keys. There is no account or sync, so export to ZIP to move projects between devices."}}, {"@type": "Question", "name": "Where do my AI keys go?", "acceptedAnswer": {"@type": "Answer", "text": "They live in your browser's localStorage and go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)"}}, {"@type": "Question", "name": "Can I share a project without a backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — share links put the compressed project in the URL itself, so the recipient opens a running app with no signup or fetch."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does NitroIDE really have no servers?", "acceptedAnswer": {"@type": "Answer", "text": "Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. We send none of them your code. Only an old ?code= link sends its code to the web host, as part of the address; links made since version 32 do not."}}, {"@type": "Question", "name": "Where are my projects stored?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser, in IndexedDB since version 32. There is no account or sync, so use Back Up Project to move projects between devices."}}, {"@type": "Question", "name": "Where do my AI keys go?", "acceptedAnswer": {"@type": "Answer", "text": "They stay in your browser, until you close the tab or, if you choose so, until you remove them. They go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)"}}, {"@type": "Question", "name": "Can I share a project without a backend?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — share links put the compressed project in the URL itself, so the recipient opens a running app with no signup or fetch."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">ARCHITECTURE • <time datetime="2026-10-08">October 8, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>No-Server IDE: Your Code Runs Only in Your Browser</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Projects are now kept in IndexedDB, and shared code no longer reaches our web host, because links carry it after a <code>#</code>. The rest of the picture is the same: there is still no server that holds your work.</aside>
 
     <p>NitroIDE has no servers that store your code. Not "serverless" — there is no backend for your code at all. No API, no database, no accounts, no containers, no WebSocket tier. The entire IDE — Monaco editor, live preview, console, state watcher, project storage — runs inside your browser tab. Deployment is static files on GitHub Pages behind Cloudflare.</p>
 
@@ -120,11 +121,11 @@
 
     <h2>Frequently asked questions</h2>
     <h3>Does NitroIDE really have no servers?</h3>
-    <p>Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. None of them receive your code, except that opening a share link sends it to the web host in the address.</p>
+    <p>Your code runs only in your browser — no NitroIDE server stores it. The server-shaped pieces are Cloudflare Workers for the contact form and for SambaNova requests, CDN configuration, static files, and third-party services such as Google Analytics, AdSense, Sentry and the Buttondown newsletter. We send none of them your code. Only an old ?code= link sends its code to the web host, as part of the address; links made since version 32 do not.</p>
     <h3>Where are my projects stored?</h3>
-    <p>In your browser's localStorage under versioned keys. There is no account or sync, so export to ZIP to move projects between devices.</p>
+    <p>In your browser, in IndexedDB since version 32. There is no account or sync, so use Back Up Project to move projects between devices.</p>
     <h3>Where do my AI keys go?</h3>
-    <p>They live in your browser's localStorage and go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)</p>
+    <p>They stay in your browser, until you close the tab or, if you choose so, until you remove them. They go straight to the provider you choose; no NitroIDE server stores them. (SambaNova passes through a non-storing Cloudflare Worker proxy.)</p>
     <h3>Can I share a project without a backend?</h3>
     <p>Yes — share links put the compressed project in the URL itself, so the recipient opens a running app with no signup or fetch.</p>
 
@@ -172,7 +173,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

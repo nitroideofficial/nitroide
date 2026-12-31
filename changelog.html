@@ -34,7 +34,7 @@
   
   <link rel="manifest" href="manifest.json">
   <link rel="alternate" type="application/rss+xml" title="NitroIDE Changelog" href="/rss-changelog.xml">
-  <link rel="stylesheet" href="styles.css?v=314">
+  <link rel="stylesheet" href="styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
 <script>if(localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light-mode');</script>
 
@@ -91,6 +91,40 @@
   </div>
 
   <div class="timeline">
+
+    <!-- V32.0 UPDATE -->
+    <div class="log-entry">
+      <div class="log-dot"></div>
+      <span class="log-date">December 2026</span>
+      <h2 class="log-version" id="v32.0">v32.0 <span class="log-badge">The Foundation Update</span></h2>
+      <div class="log-content">
+        <p class="changelog-desc">A new base under the same editor. Your projects, restore points, settings and AI keys are carried over, and your old links still open.</p>
+        <ul>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Website projects:</strong> Folders, several linked pages, images, fonts and ES modules between your own files. Import a ZIP or a folder, and export it with every path unchanged. npm packages are not installed.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>NitroLens:</strong> Click something in the preview to see its line in your HTML and the CSS rules behind it. The rule under your cursor outlines everything it styles.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Paste HTML:</strong> Paste a page or a whole chat answer from ChatGPT or Claude and run it. Complete pages run exactly as written.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Preview tools:</strong> Exact screen sizes, zoom, full screen, a phone view beside the main one, a picture of the preview as a PNG (Chrome and Edge), and a Problems list that takes you to the line.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Trash:</strong> Deleted projects stay for 30 days. You can also search, pin, rename and duplicate projects.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Phones:</strong> Full code, full preview or both, and a bar of brackets, quotes, Tab and undo above the keyboard.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Lightweight mode:</strong> Fewer background checks for computers with little memory. Off unless you turn it on.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag new">NEW</span> <strong>Homepage, “Code takes shape”:</strong> A lightning bolt of crystal and polished metal, made of 29 plain HTML elements. Watch it being built from HTML, CSS and JavaScript, turn it, change its material, and open it with NitroLens to see the line behind each facet. Then take the same three files into the editor.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Faster to your page:</strong> The preview appears while the code editor is still loading. In our test (Chromium, a 10 Mbit/s connection, first visit) that took 0.3 seconds instead of 1.8. The code editor itself is not faster; on a slow processor it is ready a moment later than before.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Lighter pages:</strong> The rest of the site no longer downloads the editor’s code. Its shared script went from 245 to 50 KB.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Storage:</strong> Projects live in IndexedDB, which has far more room than before. Switching projects no longer reloads the page, and each file keeps its own undo history.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Share links:</strong> The project now sits after a # sign, which browsers do not send to our web host. It is still readable by anyone who has the link.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>AI chat:</strong> It names who receives which files before you send, removes text that looks like a secret key, lets you tick which files to change, and does not apply an answer to code that has changed since. Falling back to another provider can be switched off.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>AI keys:</strong> A new key is forgotten when you close the tab. Tick “Keep my keys” if you want it saved in this browser. Keys that are already saved stay.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>No outside scripts in the editor:</strong> Ads no longer load there. Google Analytics and error reporting run in a sealed frame that cannot read your projects or keys.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>You are asked first:</strong> Google Analytics, error reports and the ad script load only after you say yes. Error reports no longer contain the text of an error.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">UPDATE</span> <strong>Clearer menus:</strong> The Menu is grouped by task, and History shows which files a version would change.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Unsaved work:</strong> Typing and closing the tab at once keeps your work, also with several tabs open. If two versions exist, you get both.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Endless loops:</strong> In plain JavaScript, a loop that never ends is stopped after four seconds and its line is named. It used to freeze the whole tab.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Todo and Countdown templates:</strong> They could not save, and Todo could not add a task. Pages in the preview now have a working localStorage of their own.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Errors in WebKit:</strong> WebKit, the engine of Safari, showed only “Script error.” It now shows the message and the line.</div></li>
+          <li><i class="ph-bold ph-check"></i> <div><span class="tag">FIX</span> <strong>Keyboard:</strong> Closed dialogs and panels could still be reached with Tab. Panel dividers now work with the arrow keys.</div></li>
+        </ul>
+      </div>
+    </div>
 
     <!-- V31.2 UPDATE -->
     <div class="log-entry">
@@ -447,6 +481,6 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script defer src="script.js?v=314"></script>
+<script defer src="script.js?v=320"></script>
 </body>
 </html>

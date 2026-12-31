@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp","headline":"localStorage Is My Database: Patterns, Limits, Graduation","description":"NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/localstorage-as-database.html","mainEntityOfPage":"https://nitroide.com/blog/localstorage-as-database.html","datePublished":"2026-10-22","dateModified":"2026-10-22"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-22-localstorage-as-database.webp","headline":"localStorage Is My Database: Patterns, Limits, Graduation","description":"NitroIDE keeps projects, preferences and history in localStorage. How the keys are organised, how history is capped, and what happens when it fills up.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/localstorage-as-database.html","mainEntityOfPage":"https://nitroide.com/blog/localstorage-as-database.html","datePublished":"2026-10-22","dateModified":"2026-12-30"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much can localStorage actually hold?", "acceptedAnswer": {"@type": "Answer", "text": "About 5 MB per origin, counted roughly in UTF-16 code units, so non-ASCII text costs more than you think. There is no way to buy more — when the store is full, writes throw QuotaExceededError."}}, {"@type": "Question", "name": "Why does NitroIDE save whole documents instead of individual files?", "acceptedAnswer": {"@type": "Answer", "text": "One key per JSON document keeps reads to two parses and writes to one stringify. The cost is that every save rewrites the whole document, which is why saves are batched instead of fired per keystroke."}}, {"@type": "Question", "name": "What should never go in localStorage?", "acceptedAnswer": {"@type": "Answer", "text": "Tokens and secrets: any script on your origin can read the whole store, so an XSS anywhere reads everything. NitroIDE's preview iframe runs on an opaque origin precisely so user code cannot reach the parent's store."}}, {"@type": "Question", "name": "When should I switch from localStorage to IndexedDB?", "acceptedAnswer": {"@type": "Answer", "text": "When you need queries or indexes, more than a few megabytes, binary data, or safe multi-tab writes. If you catch yourself building an index, a migration, or a merge strategy on top of localStorage, you have already outgrown it."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +54,10 @@
 
     <div class="post-kicker">ENGINEERING • <time datetime="2026-10-22">October 22, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-10-22">October 22, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>localStorage Is My Database: Patterns, Limits, Graduation</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> NitroIDE has graduated. With images, folders and a Trash, projects outgrew the 5 MB this article is about, and they now live in IndexedDB. Settings stayed in <code>localStorage</code>, where they fit. The rule of thumb at the end held up: we moved when saves became too big to rewrite whole.</aside>
 
 <p>NitroIDE has no server and no database. Your projects still survive a browser restart, a closed tab, and a Monday morning. The entire persistence layer is localStorage &mdash; one API, string keys, string values, about 5 MB per origin.</p>
 
@@ -99,17 +98,7 @@
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>How much can localStorage actually hold?</h3>
-    <p>About 5 MB per origin, counted roughly in UTF-16 code units, so non-ASCII text costs more than you think. There is no way to buy more &mdash; when the store is full, writes throw <code>QuotaExceededError</code>.</p>
-    <h3>Why does NitroIDE save whole documents instead of individual files?</h3>
-    <p>One key per JSON document keeps reads to two parses and writes to one stringify. The cost is that every save rewrites the whole document, which is why saves are batched instead of fired per keystroke.</p>
-    <h3>What should never go in localStorage?</h3>
-    <p>Tokens and secrets: any script on your origin can read the whole store, so an XSS anywhere reads everything. NitroIDE's preview iframe runs on an opaque origin precisely so user code cannot reach the parent's store.</p>
-    <h3>When should I switch from localStorage to IndexedDB?</h3>
-    <p>When you need queries or indexes, more than a few megabytes, binary data, or safe multi-tab writes. If you catch yourself building an index, a migration, or a merge strategy on top of localStorage, you have already outgrown it.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -153,7 +142,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

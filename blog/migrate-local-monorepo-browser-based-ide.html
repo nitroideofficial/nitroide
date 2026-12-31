@@ -30,12 +30,12 @@
   <meta name="twitter:description" content="NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.">
   <meta name="twitter:image" content="https://nitroide.com/og-banner.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Monorepos in a Browser Editor: What Works and What Does Not","description":"NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","mainEntityOfPage":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","datePublished":"2026-07-17","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/og-banner.png","headline":"Monorepos in a Browser Editor: What Works and What Does Not","description":"NitroIDE cannot open or run a monorepo. See which browser tools can, and how to pull one component out of a large repo to prototype it on its own.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","mainEntityOfPage":"https://nitroide.com/blog/migrate-local-monorepo-browser-based-ide.html","datePublished":"2026-07-17","dateModified":"2026-12-30"}
   </script>
   
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -59,7 +59,7 @@
 
     <div class="post-kicker">ENTERPRISE ARCHITECTURE • <time datetime="2026-07-17">July 17, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
     
     <h1>Monorepos in a Browser Editor: What Works and What Does Not.</h1>
     
@@ -90,7 +90,7 @@
 <p>If the code already sits in a public Gist or a raw GitHub file, you can open it directly with <code>?gist=</code> or <code>?url=</code>. The <a href="../docs.html">docs</a> show both.</p>
 <h2>Limits to know before you start</h2>
 <ul>
-<li>NitroIDE projects have no folders. Every file sits in one flat list.</li>
+<li>Website projects keep folders, up to 2,000 files and 50 MB of images. A monorepo with its packages will not fit, and its build step will not run.</li>
 <li>JavaScript files share one global scope. Imports between your own files do not work.</li>
 <li>Projects live in one browser, in localStorage. That usually means a few megabytes in total.</li>
 <li>Do not paste proprietary code into a share link. The link contains the code, and anyone with the link can read it.</li>
@@ -155,7 +155,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

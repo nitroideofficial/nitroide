@@ -29,13 +29,11 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-12-10-service-worker-version-dance.webp","headline":"The Service Worker Version Dance: Shipping Updates Without Trapping Users on Old Code","description":"NitroIDE's service worker bumps its cache version about four times a day. Two caches — a disposable app shell and a stable vendor cache — keep Monaco downloaded once while fresh code still wins on every refresh.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/service-worker-version-dance.html","mainEntityOfPage":"https://nitroide.com/blog/service-worker-version-dance.html","datePublished":"2026-12-10","dateModified":"2026-12-10"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does every Pulse post bump the service worker version?", "acceptedAnswer": {"@type": "Answer", "text": "Because the version is the cache name. The publishing pipeline bumps the number in sw.js on every Pulse update — roughly four times a day — so the browser installs a new worker and the new app shell ships with it."}}, {"@type": "Question", "name": "Why is Monaco cached separately from the app shell?", "acceptedAnswer": {"@type": "Answer", "text": "Monaco is about 10 MB. When one cache held everything, every version bump wiped it and returning visitors re-downloaded the whole editor. A stable vendor cache means Monaco downloads once and survives deploys; only the app shell wipes on every update."}}, {"@type": "Question", "name": "Why doesn't the update toast appear on my first visit?", "acceptedAnswer": {"@type": "Answer", "text": "The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -91,15 +89,9 @@ const VENDOR_CACHE = 'nitroide-vendor-v2'; // vendor — stable across deploys</
 <p>I build NitroIDE — a browser IDE that runs your code in your own browser: <a href="https://nitroide.com?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=daily-2026-12-10">nitroide.com</a></p>
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
-<h2>Frequently asked questions</h2>
-<h3>Why does every Pulse post bump the service worker version?</h3>
-<p>Because the version is the cache name. The publishing pipeline bumps the number in sw.js on every Pulse update — roughly four times a day — so the browser installs a new worker and the new app shell ships with it.</p>
-<h3>Why is Monaco cached separately from the app shell?</h3>
-<p>Monaco is about 10 MB. When one cache held everything, every version bump wiped it and returning visitors re-downloaded the whole editor. A stable vendor cache means Monaco downloads once and survives deploys; only the app shell wipes on every update.</p>
-<h3>Why doesn't the update toast appear on my first visit?</h3>
+<h2>Why doesn't the update toast appear on my first visit?</h2>
 <p>The toast fires on controllerchange, which only happens when a previous worker already controlled the page. On a first visit there is no old worker to replace, so there is nothing to update from — and the toast only appears on navigation, not while a tab stays open.</p>
-
-        <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -143,7 +135,7 @@ const VENDOR_CACHE = 'nitroide-vendor-v2'; // vendor — stable across deploys</
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

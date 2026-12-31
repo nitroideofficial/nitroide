@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="NitroIDE has no sign-in, no accounts, no cloud sync — by design. What that buys you in speed and privacy, and what it honestly costs in sync, collaboration and backups.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-10-zero-backend-accounts.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-10-zero-backend-accounts.webp","headline":"Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In","description":"NitroIDE has no sign-in, no accounts, no cloud sync — by design. What that buys you in speed and privacy, and what it honestly costs in sync, collaboration and backups.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/zero-backend-accounts.html","mainEntityOfPage":"https://nitroide.com/blog/zero-backend-accounts.html","datePublished":"2026-11-10","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-10-zero-backend-accounts.webp","headline":"Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In","description":"NitroIDE has no sign-in, no accounts, no cloud sync — by design. What that buys you in speed and privacy, and what it honestly costs in sync, collaboration and backups.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/zero-backend-accounts.html","mainEntityOfPage":"https://nitroide.com/blog/zero-backend-accounts.html","datePublished":"2026-11-10","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't NitroIDE have user accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Accounts need a server and a user database, and NitroIDE has neither by design. With no accounts there is no user table to breach, no passwords to leak, and no server that could see your code — but it also means no cloud sync and no live collaboration."}}, {"@type": "Question", "name": "What happens to my projects if I clear my browser data?", "acceptedAnswer": {"@type": "Answer", "text": "Projects live in your browser's localStorage, so clearing browser data deletes them. There is no account to restore them from. Export to ZIP bundles the whole workspace into a file you own — one click, and it's the honest version of a backup when there is no cloud to back up to."}}, {"@type": "Question", "name": "Can I use NitroIDE on two devices?", "acceptedAnswer": {"@type": "Answer", "text": "There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is the share link: the ?code= link carries the whole workspace compressed into the URL itself, so opening it on another device gives you a running copy instantly — no account needed on either side."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why doesn't NitroIDE have user accounts?", "acceptedAnswer": {"@type": "Answer", "text": "Accounts need a server and a user database, and NitroIDE has neither by design. With no accounts there is no user table to breach, no passwords to leak, and no server that could see your code — but it also means no cloud sync and no live collaboration."}}, {"@type": "Question", "name": "What happens to my projects if I clear my browser data?", "acceptedAnswer": {"@type": "Answer", "text": "Projects live in your browser, so clearing browser data deletes them. There is no account to restore them from. Use Back Up Project or Back Up All: it makes one file with everything, which NitroIDE can read back. The website ZIP is for publishing, not for backups."}}, {"@type": "Question", "name": "Can I use NitroIDE on two devices?", "acceptedAnswer": {"@type": "Answer", "text": "There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is a backup file, or a share link: it carries the code of the project, but no images, and opening it on another device gives you a copy."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">NO-SERVER ARCHITECTURE • <time datetime="2026-11-10">November 10, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>Zero-Backend Accounts: What NitroIDE Gives Up by Never Asking You to Log In</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Projects have moved from <code>localStorage</code> to IndexedDB. Clearing browser data still deletes them, so the advice about backups stands. Deleting a project by mistake no longer does: it stays in the Trash for 30 days.</aside>
 
 
 <p>Every tool you use asks you to log in before it does anything useful. Email, password, verify your inbox, pick a plan, maybe a credit card "just for verification". By the time you've done all of that, the idea you opened the tab for has already cooled off.</p>
@@ -93,9 +94,9 @@
     <h3>Why doesn't NitroIDE have user accounts?</h3>
     <p>Accounts need a server and a user database, and NitroIDE has neither by design. With no accounts there is no user table to breach, no passwords to leak, and no server that could see your code — but it also means no cloud sync and no live collaboration.</p>
     <h3>What happens to my projects if I clear my browser data?</h3>
-    <p>Projects live in your browser's localStorage, so clearing browser data deletes them. There is no account to restore them from. Export to ZIP bundles the whole workspace into a file you own — one click, and it's the honest version of a backup when there is no cloud to back up to.</p>
+    <p>Projects live in your browser, so clearing browser data deletes them. There is no account to restore them from. Use Back Up Project or Back Up All: it makes one file with everything, which NitroIDE can read back. The website ZIP is for publishing, not for backups.</p>
     <h3>Can I use NitroIDE on two devices?</h3>
-    <p>There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is the share link: the <code>?code=</code> link carries the whole workspace compressed into the URL itself, so opening it on another device gives you a running copy instantly — no account needed on either side.</p>
+    <p>There is no cloud sync, so a project on your laptop is invisible to your phone. The workaround is a backup file, or a share link: it carries the code of the project, but no images, and opening it on another device gives you a copy.</p>
 
 
     <!-- Newsletter signup -->
@@ -142,7 +143,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

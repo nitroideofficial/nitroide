@@ -29,13 +29,11 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-17-measuring-feedback-loop.webp","headline":"Measuring the Feedback Loop: Keystroke to Pixels, Timed End to End","description":"NitroIDE's live preview, timed with real keystrokes: CSS edits apply in 150ms, HTML edits paint in 550ms, a manual Run in 61ms. The loop is debounce-bound, not render-bound — the 500ms pause is a design choice.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/measuring-feedback-loop.html","mainEntityOfPage":"https://nitroide.com/blog/measuring-feedback-loop.html","datePublished":"2026-11-17","dateModified":"2026-11-17"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast is NitroIDE's live preview?", "acceptedAnswer": {"@type": "Answer", "text": "Measured with real keystrokes into the real editor, medians of five trials on a small document: a CSS edit applies in 150ms, an HTML edit paints in 550ms, and a manual Run click paints in 61ms."}}, {"@type": "Question", "name": "Why does an HTML edit take 550ms if the rebuild is only 50-70ms?", "acceptedAnswer": {"@type": "Answer", "text": "Because of the 500ms debounce. Each HTML rebuild is a new iframe and a fresh JavaScript context, so rebuilding on every keystroke would thrash — typing 'hello' would be five rebuilds, five script re-runs, five paints, most of them thrown away. The debounce trades half a second of latency for zero wasted work."}}, {"@type": "Question", "name": "Does a bigger page slow the preview down?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in the rebuild step: big JavaScript, CDN scripts and a large DOM all land in the 50-70ms rebuild, which grows with your document. The 150ms and 500ms debounces are constants from the code and hold everywhere, whatever you type."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -93,15 +91,9 @@
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-<h2>Frequently asked questions</h2>
-<h3>How fast is NitroIDE's live preview?</h3>
-<p>Measured with real keystrokes into the real editor, medians of five trials on a small document: a CSS edit applies in 150ms, an HTML edit paints in 550ms, and a manual Run click paints in 61ms.</p>
-<h3>Why does an HTML edit take 550ms if the rebuild is only 50-70ms?</h3>
-<p>Because of the 500ms debounce. Each HTML rebuild is a new iframe and a fresh JavaScript context, so rebuilding on every keystroke would thrash — typing "hello" would be five rebuilds, five script re-runs, five paints, most of them thrown away. The debounce trades half a second of latency for zero wasted work.</p>
-<h3>Does a bigger page slow the preview down?</h3>
+<h2>Does a bigger page slow the preview down?</h2>
 <p>Yes, in the rebuild step: big JavaScript, CDN scripts and a large DOM all land in the 50-70ms rebuild, which grows with your document. The 150ms and 500ms debounces are constants from the code and hold everywhere, whatever you type.</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -145,7 +137,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

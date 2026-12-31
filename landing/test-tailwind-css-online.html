@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" href="https://nitroide.com/apple-touch-icon.png">
   
   <link rel="manifest" href="../manifest.json">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/duotone/style.css" media="print" onload="this.media='all'">
@@ -154,7 +154,7 @@
     
     <div class="premium-hero" id="heroSection">
       <div class="badge-row">
-        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v31.2</div>
+        <div class="reveal-1 badge badge-primary"><i class="ph-bold ph-rocket-launch"></i> v32.0</div>
         <div class="reveal-1 badge badge-secondary"><i class="ph-bold ph-lightning"></i> Free, No Account</div>
       </div>
       
@@ -228,148 +228,33 @@
         <p>Stop wrestling with PostCSS and npm installs just to test a button design. Type a class in the HTML pane and see what it does.</p>
       </div>
       
-      <div class="bento-grid">
-        <div class="bento-card bento-large">
-          <i class="ph-duotone ph-code bento-icon"></i>
-          <h2>The Official Monaco Editor Engine</h2>
-          <div class="bento-content-swap">
-            <p class="bento-text">NitroIDE uses Monaco, the open-source editor component from VS Code: the same highlighting, multi-cursor editing and bracket matching. VS Code extensions do not run here.</p>
-            <div class="bento-code">
-              <span class="code-comment">// The editor component used by VS Code</span><br>
-              <span class="code-keyword">import</span> * <span class="code-keyword">as</span> monaco <span class="code-keyword">from</span> <span class="code-string">'monaco-editor'</span>;<br>
-              monaco.editor.<span class="code-func">create</span>(document.<span class="code-func">getElementById</span>(<span class="code-string">'container'</span>));
-            </div>
-          </div>
-        </div>
-        
-        <div class="bento-card">
-          <i class="ph-duotone ph-keyboard bento-icon"></i>
-          <h2>Native Emmet Pre-Installed</h2>
-          <div class="bento-content-swap">
-            <p class="bento-text">No extensions required. Type an Emmet abbreviation in the HTML or CSS pane and press Tab to expand it.</p>
-            <div class="bento-code">
-              <span class="code-comment">&lt;!-- Type: nav>ul>li*3>a --&gt;</span><br>
-              <span class="code-prompt">&gt;</span> <span class="code-keyword">Press Tab</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="bento-card">
-          <i class="ph-duotone ph-cpu bento-icon"></i>
-          <h2>One Tab, Nothing to Install</h2>
-          <div class="bento-content-swap">
-            <p class="bento-text">There is no desktop app, local server or node_modules folder. In our test (Chromium, starter project, December 2026) the editor tab used about 300 MB of memory.</p>
-            <div class="bento-code">
-              <span class="code-prompt">&gt;</span> Task Manager<br>
-              <span style="color: var(--success);">⚡ NitroIDE: about 300 MB in our test</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="bento-card">
-          <i class="ph-duotone ph-wifi-slash bento-icon"></i>
-          <h2>Works Offline</h2>
-          <div class="bento-content-swap">
-            <p class="bento-text">Open the workspace once while online and it is cached. After that the editor, preview and saved projects work without a connection. Libraries loaded from a CDN still need one.</p>
-            <div class="bento-code">
-              <span class="code-comment">// Network Status: Disconnected</span><br>
-              <span class="code-func">compileLocal</span>(<span class="code-string">'index.html'</span>);<br>
-              <span style="color: var(--success);">⚡ Rendered successfully.</span>
-            </div>
-          </div>
-        </div>
-        
-        <div class="bento-card">
-          <i class="ph-duotone ph-plugs-connected bento-icon"></i>
-          <h2>Libraries Without npm</h2>
-          <div class="bento-content-swap">
-            <p class="bento-text">Add React, GSAP, jQuery or Tailwind from the dependency manager or by typing <code>install react</code> in the console. npm packages that need a bundler will not work.</p>
-            <div class="bento-code">
-              <span class="code-prompt">&gt;</span> install react<br>
-              <span style="color: var(--success);">⚡ React Ready.</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div class="landing-prose">
+<p>The Tailwind here is the Play CDN, version 3.4.17, and we host the file ourselves. It reads the classes on your page and writes the CSS while you type, so there is no build and no <code>npx</code>. It also works offline.</p>
+<figure class="landing-shot"><img src="../assets/landing/tailwind-test.webp" width="1280" height="720" loading="lazy" decoding="async" alt="A Tailwind layout running in NitroIDE at phone size"><figcaption>A layout at 390 pixels wide. The page really sees that width, so sm: and md: switch where they should.</figcaption></figure>
+<h3>Test a theme change</h3>
+<p>Put this in the HTML pane, above your markup. The new class works at once.</p>
+<pre class="landing-code"><code>&lt;script&gt;
+  tailwind.config = {
+    theme: { extend: { colors: { brand: "#0e7490" } } }
+  };
+&lt;/script&gt;
+&lt;button class="bg-brand text-white px-4 py-2 rounded"&gt;Save&lt;/button&gt;</code></pre>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">You want to test</th><th scope="col">Works here?</th></tr></thead>
+<tbody>
+<tr><th scope="row">Utilities, variants such as <code>hover:</code> and <code>dark:</code></th><td>Yes</td></tr>
+<tr><th scope="row">Arbitrary values such as <code>w-[137px]</code></th><td>Yes</td></tr>
+<tr><th scope="row">A theme in <code>tailwind.config</code></th><td>Yes, inline</td></tr>
+<tr><th scope="row">Breakpoints</th><td>Yes. Pick a width in the preview bar, or type one</td></tr>
+<tr><th scope="row">Tailwind 4 syntax (<code>@theme</code>, <code>@import "tailwindcss"</code>)</th><td>No. This is version 3</td></tr>
+<tr><th scope="row">Plugins from npm</th><td>No</td></tr>
+<tr><th scope="row">The size of the final CSS file</th><td>No. Only a real build can tell you</td></tr>
+</tbody>
+</table></div>
+
+</div>
     </div>
 
-    <div class="feature-showcase reveal-7">
-      <div class="showcase-text">
-        <div class="badge"><i class="ph-bold ph-terminal"></i> Command & Control</div>
-        <h2>A Console Beside Your Code.</h2>
-        <p>The console shows logs, warnings and errors from your page, and accepts a few commands such as install, export and format.</p>
-        <ul class="feature-list">
-  <li>
-    <i class="ph-bold ph-check"></i> 
-    <span><strong>Native Object Serialization:</strong> Objects, arrays, errors, Maps and Sets print as readable values.</span>
-  </li>
-  <li>
-    <i class="ph-bold ph-check"></i> 
-    <span><strong>Clickable errors:</strong> Click an error to open the file and line it came from.</span>
-  </li>
-  <li>
-    <i class="ph-bold ph-check"></i> 
-    <span><strong>Integrated CLI:</strong> Type <code>install gsap</code>, <code>export zip</code>, or <code>format</code> directly into the console to control the workspace.</span>
-  </li>
-</ul>
-      </div>
-      <div class="showcase-visual">
-        <div class="mockup-window">
-          <div class="mockup-header mockup-header-flex">
-            <div class="mockup-dots">
-              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-            </div>
-            <div class="terminal-tabs">
-               <span class="term-tab active">Terminal</span>
-            </div>
-          </div>
-          <div class="mockup-panel" id="terminalMockupBody">
-            <div class="terminal-comment">// Interactive CLI Session</div>
-            <div class="terminal-line"><span class="terminal-prompt">&gt;</span> <span id="termCmd1">install tailwind</span></div>
-            <div class="terminal-success">⚡ Success: Injected tailwind.</div>
-            <div class="terminal-line"><span class="terminal-prompt">&gt;</span> <span>export zip</span></div>
-            <div class="terminal-success">📦 Bundling ZIP...</div>
-            <div class="terminal-line"><span class="terminal-prompt">&gt;</span> <span class="cursor-blink">|</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature-showcase reveal-8 reverse">
-      <div class="showcase-text">
-        <div class="badge"><i class="ph-bold ph-drop"></i> Aesthetic Engineering</div>
-        <h2>A Familiar Editor Layout.</h2>
-        <p>HTML, CSS and JavaScript sit side by side above the preview, in dark or light mode. Panels resize and collapse.</p>
-        <ul class="feature-list">
-  <li>
-    <i class="ph-bold ph-check"></i> 
-    <span><strong>Monaco Editor Engine:</strong> Uses the same text-editing component as VS Code, with Emmet added.</span>
-  </li>
-  <li>
-    <i class="ph-bold ph-check"></i> 
-    <span><strong>Device Emulation:</strong> Switch the live preview between Desktop, Tablet, and Mobile breakpoints.</span>
-  </li>
-  <li>
-    <i class="ph-bold ph-check"></i> 
-    <span><strong>Virtual File System:</strong> Add extra .js, .css and .html files in the sidebar. They are joined into one page when the preview runs.</span>
-  </li>
-</ul>
-      </div>
-      <div class="showcase-visual">
-         <div class="mockup-window glass-mockup">
-          <div class="mockup-header">
-            <div class="mockup-title">style.css</div>
-          </div>
-          <div class="mockup-panel code-panel">
-            <div class="code-line"><span class="code-tag">.workspace</span> <span class="code-text">{</span></div>
-            <div class="code-line ml-1"><span class="code-attr">backdrop-filter</span><span class="code-text">: </span><span class="code-str">blur(24px)</span><span class="code-text">;</span></div>
-            <div class="code-line ml-1"><span class="code-attr">border</span><span class="code-text">: </span><span class="code-str">1px solid rgba(255,255,255,0.1)</span><span class="code-text">;</span></div>
-            <div class="code-line ml-1"><span class="code-attr">box-shadow</span><span class="code-text">: </span><span class="code-str">0 30px 60px rgba(0,0,0,0.5)</span><span class="code-text">;</span></div>
-            <div class="code-line"><span class="code-text">}</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     
     <div class="reveal-6 content-section">
@@ -384,6 +269,7 @@
         <div class="faq-item"><h3>Can I take my code into a real project?</h3><p>Yes. Export the workspace as a ZIP — the classes are standard utilities, so nothing needs converting.</p></div>
       </div>
     </div>
+<p class="intent-links landing-more">Also useful: <a href="tailwind-online-editor.html">start with a Tailwind template</a></p>
 <div class="pricing-section reveal-8" id="statsRow">
       <div class="section-header">
         <h2>Full Workspace. $0.</h2>
@@ -450,7 +336,7 @@
 </nitro-footer>
 </footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 <!-- Pre-load Tailwind CDN config logic (for this specific page).
      Note: cdnLinks/defaultVfs are declared globally by ../script.js,

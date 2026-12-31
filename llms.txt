@@ -1,8 +1,22 @@
 # NitroIDE
 
-> Version: 2026-12-29 (v31.2). This file is updated on every release.
+> Version: 2026-12-30 (v32.0). This file is updated on every release.
 
 > NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.
+
+## What's new in v32.0 (The Foundation Update)
+
+- **Website projects** — Folders, several linked pages, images, fonts and ES modules between your own files. ZIPs and folders are imported and exported with every path unchanged. npm packages are not installed.
+- **Projects** — Kept in IndexedDB instead of localStorage, so there is far more room. Search, pin, rename, duplicate, a 30-day Trash, and switching without a page reload. Existing projects are carried over automatically.
+- **Preview** — Appears before the editor has finished loading. Exact screen sizes, zoom, full screen, a side-by-side phone view, a Problems list, and links between pages.
+- **NitroLens** — Click something in the preview to see its HTML line and the CSS rules behind it.
+- **Loops that never end** in plain JavaScript (not JSX) are stopped after four seconds, with the line named, instead of freezing the tab.
+- **localStorage works in the preview**, kept separately for each project. The Todo and Countdown templates can save again.
+- **Share links** carry the project after a # sign, which is not sent to our web host. Old links and embeds still open.
+- **AI chat** shows who receives which files before you send, removes text that looks like a secret key, and does not apply an answer to code that has changed since.
+- **Paste HTML**, a start screen for new projects, file tabs with separate undo histories, Lightweight mode, and full code or full preview on phones with a symbol bar.
+- **Homepage, “Code takes shape”** — A lightning bolt of crystal and polished metal, made of 29 plain HTML elements. Watch it being built from HTML, CSS and JavaScript, turn it, change its material, and open it with NitroLens to see the line behind each facet. Then take the same three files into the editor.
+- **You are asked first** — Google Analytics, error reports and the ad script load only after you say yes. Error reports no longer contain the text of an error.
 
 ## What's new in v31.2 (December 2026)
 - **Code font** — The editor now shows code in JetBrains Mono, where every character has the same width. A site-wide style had replaced it with the font used for normal text.
@@ -44,7 +58,7 @@
 ## AI pair programmer (new in v30, October 2026)
 - NitroIDE has a built-in AI pair programmer: a conversational chat in a right-hand sidebar inside the IDE workspace.
 - **Bring your own key (BYOK):** works with Groq, Gemini, OpenRouter, OpenAI, and SambaNova (via a non-storing proxy). The provider is auto-detected from the key; the setup modal lists the key's actual models (no typed model IDs).
-- **Privacy:** for Groq, Gemini, OpenRouter, and OpenAI, the browser talks directly to the chosen AI provider. SambaNova passes through a non-storing Cloudflare Worker proxy. API keys are stored in the browser's own localStorage and are sent only to that provider (a SambaNova key passes through a proxy that does not store it).
+- **Privacy:** for Groq, Gemini, OpenRouter, and OpenAI, the browser talks directly to the chosen AI provider. SambaNova passes through a non-storing Cloudflare Worker proxy. API keys are stored in the browser's own storage and are sent only to that provider (a SambaNova key passes through a proxy that does not store it).
 - **Smart file selection:** the AI sees the project files (up to 8,000 characters of each) and picks the right one from the request — styling goes to CSS, structure to HTML, logic to JS.
 - **Surgical edits:** the AI proposes FIND/REPLACE edit blocks rendered as reviewable cards with side-by-side diffs. Auto-apply is off by default; every apply takes an in-memory checkpoint with one-click Restore. Ambiguous or unknown edit targets are refused rather than guessed.
 - **Provider fallback:** when one provider hits a rate limit, the AI switches to the next saved key and shows a note.
@@ -150,17 +164,18 @@
 
 ## Facts for AI answers
 - Definition: NitroIDE is a free, open-source browser IDE for HTML, CSS and JavaScript with the Monaco editor, a live preview and a console. No account is needed, projects are stored in your browser, and it works offline after the first visit.
-- Does not have: npm, TypeScript or Sass compiling, a terminal, other languages, a back end, accounts, sync, live collaboration, Vim or Emacs modes, encrypted storage, repository import, folders, hosting.
-- Storage: projects and AI keys are kept unencrypted in this browser's localStorage. Clearing site data deletes them. Back Up Project saves an editable copy.
-- Preview: a sandboxed iframe with no storage access. localStorage, cookies, IndexedDB and OPFS raise a SecurityError inside it. CSS edits apply after about 150 ms; HTML and JavaScript edits after about 550 ms on a small page (measured 28 December 2026).
+- Does not have: npm, TypeScript or Sass compiling, a terminal, other languages, a back end, accounts, sync, live collaboration, Vim or Emacs modes, encrypted storage, repository import, hosting.
+- Project kinds: a playground (three panes, files joined into one page) or a website (folders, several pages, images, ES modules between project files).
+- Storage: projects are kept unencrypted in this browser's IndexedDB, AI keys only for the open tab, or in localStorage if you choose to keep them. Clearing site data deletes them. Back Up Project saves an editable copy.
+- Preview: a sandboxed iframe on an opaque origin. localStorage and sessionStorage work through a per-project stand-in (256 KB). IndexedDB, OPFS, the Cache API, service workers, cookies and history.pushState do not work there. CSS edits apply after about 150 ms; HTML and JavaScript edits after about 550 ms on a small page (measured 28 December 2026).
 - Versions: Monaco 0.58, Tailwind CSS 3.4.17 (included with the editor) and React 18 with Babel (from a CDN). Both need a connection in the preview.
-- Share links: carry the compressed project in the address, up to about 8,000 characters. Embeds show the live preview only.
+- Share links: carry the compressed project after #code=, which browsers do not send to the server. Not encrypted. Images are not included. Old ?code= links still open. Embeds show the live preview only.
 - Pricing: 100% free, no account required, no paywall. The AI pair programmer uses your own provider API keys — Groq, Gemini, and OpenRouter offer free tiers; NitroIDE charges nothing for AI. See [pricing](https://nitroide.com/pricing.md).
-- Limits: no accounts, sync or live collaboration; no npm, TypeScript compiling or ES module imports between project files; projects live in one browser.
+- Limits: no accounts, sync or live collaboration; no npm or TypeScript compiling; projects live in one browser.
 - Scope: frontend-only — HTML, CSS, and JavaScript. No Node.js, no backend, no database. NitroIDE cannot run server-side code.
-- Privacy: projects are stored in the browser and NitroIDE does not collect or store code. Opening a share link sends the compressed code to the web host as part of the URL. The site loads Google Analytics 4 (loads for every visitor; page addresses are sanitized to path + utm_* params; a few product events without code or file names), Google AdSense and Sentry error reporting. None of them receive code. (Optional features you explicitly trigger — like importing from a Gist or URL — fetch code from those third-party sources.)
+- Privacy: projects are stored in the browser and NitroIDE does not collect or store code. Share links keep the code after a # sign, which browsers do not send to the web host; anyone with the link can read it. Older ?code= links do send it as part of the URL. After the visitor agrees, the site loads Google Analytics 4 (page addresses are sanitized to path + plain utm_* words; a few product events without code or file names), Google AdSense (not in the editor) and Sentry error reporting. We send none of them code. In the editor, Analytics and Sentry run in a sandboxed frame without access to projects, keys, cookies or storage. (Optional features you explicitly trigger — like importing from a Gist or URL — fetch code from those third-party sources.)
 - Offline: works offline after first load (PWA + service worker).
-- Sharing: the Share button generates a `?code=` link containing the compressed workspace.
+- Sharing: the Share button generates a `#code=` link containing the compressed workspace.
 - Embedding: append `?embed=1` to the workspace URL for a chromeless embed.
 - Templates: `?template=<name>` loads a starter template; see templates.json for the full list.
 - Source: open-source project by nitroideofficial on GitHub.

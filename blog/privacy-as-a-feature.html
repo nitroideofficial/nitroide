@@ -27,15 +27,13 @@
   <meta name="twitter:description" content="Privacy as a feature: NitroIDE has no server and no database. Projects live in your browser's localStorage, and a sandboxed preview keeps shared code away.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-11-01-privacy-as-a-feature.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-01-privacy-as-a-feature.webp","headline":"Privacy as a Feature: What Stays on Your Device","description":"Privacy as a feature: NitroIDE has no server and no database. Projects live in your browser's localStorage, and a sandboxed preview keeps shared code away.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/privacy-as-a-feature.html","mainEntityOfPage":"https://nitroide.com/blog/privacy-as-a-feature.html","datePublished":"2026-11-01","dateModified":"2026-12-28"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-01-privacy-as-a-feature.webp","headline":"Privacy as a Feature: What Stays on Your Device","description":"Privacy as a feature: NitroIDE has no server and no database. Projects live in your browser's localStorage, and a sandboxed preview keeps shared code away.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/privacy-as-a-feature.html","mainEntityOfPage":"https://nitroide.com/blog/privacy-as-a-feature.html","datePublished":"2026-11-01","dateModified":"2026-12-30"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Where does NitroIDE store my projects?", "acceptedAnswer": {"@type": "Answer", "text": "In your browser's localStorage, on the same machine you typed them on. There is no server and no database, so nothing is uploaded anywhere."}}, {"@type": "Question", "name": "Can someone else's shared code read my saved projects?", "acceptedAnswer": {"@type": "Answer", "text": "No. The preview runs in a sandboxed iframe with an opaque origin, so code in a share link or preview cannot reach the editor's localStorage or your project list."}}, {"@type": "Question", "name": "What is the catch with local-first storage?", "acceptedAnswer": {"@type": "Answer", "text": "Your projects live in one browser: no cross-device sync, and clearing site data removes them. ZIP export is the portable backup. And a share link hands your code to whoever receives it, so never put secrets in a project you plan to share."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +54,10 @@
 
     <div class="post-kicker">NO-SERVER ARCHITECTURE • <time datetime="2026-11-01">November 1, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-28">December 28, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>Privacy as a Feature: What Stays on Your Device and What Does Not</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> Share links changed for the better. They used to send the code to our web host as part of the address; now it sits after a <code>#</code> and stays in the browser. Projects are kept in IndexedDB, still unencrypted, still only on your device.</aside>
 
     <p>Your code is the most personal thing you type all day. It holds half-formed ideas, client work, passwords you meant to move, and the project you have not told anyone about yet. Most online editors treat that as cargo: the moment you type, it travels to a server, gets stored in someone else's database, and is governed by someone else's retention policy and breach history.</p>
 
@@ -95,15 +94,9 @@
 
     <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>Where does NitroIDE store my projects?</h3>
-    <p>In your browser's localStorage, on the same machine you typed them on. There is no server and no database, so nothing is uploaded anywhere.</p>
-    <h3>Can someone else's shared code read my saved projects?</h3>
-    <p>No. The preview runs in a sandboxed iframe with an opaque origin, so code in a share link or preview cannot reach the editor's localStorage or your project list.</p>
-    <h3>What is the catch with local-first storage?</h3>
-    <p>Your projects live in one browser: no cross-device sync, and clearing site data removes them. ZIP export is the portable backup. And a share link hands your code to whoever receives it, so never put secrets in a project you plan to share.</p>
-
-    <!-- Newsletter signup -->
+<h2>Where does NitroIDE store my projects?</h2>
+<p>In your browser, on the machine you typed them on: in IndexedDB since version 32, before that in localStorage. They are not encrypted, and they are not uploaded unless you share, deploy or use the AI chat.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -147,7 +140,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

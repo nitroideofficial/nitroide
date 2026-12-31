@@ -27,15 +27,15 @@
   <meta name="twitter:description" content="One call — Nitro.watch('cart', cart) — renders a live JSON tree in NitroIDE's State tab. The postMessage bridge, escape-first highlighter, and limits.">
   <meta name="twitter:image" content="https://nitroide.com/assets/pulse/2026-10-10-state-watcher.webp">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-10-state-watcher.webp","headline":"Nitro.watch(): A Live State Panel for My Browser IDE","description":"One call — Nitro.watch('cart', cart) — renders a live JSON tree in NitroIDE's State tab. The postMessage bridge, escape-first highlighter, and limits.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/state-watcher.html","mainEntityOfPage":"https://nitroide.com/blog/state-watcher.html","datePublished":"2026-10-10","dateModified":"2026-10-10"}
+  {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-10-10-state-watcher.webp","headline":"Nitro.watch(): A Live State Panel for My Browser IDE","description":"One call — Nitro.watch('cart', cart) — renders a live JSON tree in NitroIDE's State tab. The postMessage bridge, escape-first highlighter, and limits.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/state-watcher.html","mainEntityOfPage":"https://nitroide.com/blog/state-watcher.html","datePublished":"2026-10-10","dateModified":"2026-12-30"}
   </script>
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does Nitro.watch() do?", "acceptedAnswer": {"@type": "Answer", "text": "One call — Nitro.watch('name', value) — renders the value as a live, syntax-highlighted JSON tree in NitroIDE's State tab, updating on every call with the same name."}}, {"@type": "Question", "name": "Does Nitro.watch() work with circular objects?", "acceptedAnswer": {"@type": "Answer", "text": "No — JSON.stringify runs in your preview code, so a circular object throws at the watch() call itself before anything is sent."}}, {"@type": "Question", "name": "Can a watched value inject HTML into the IDE?", "acceptedAnswer": {"@type": "Answer", "text": "No — the watch name is HTML-escaped, and the data is re-parsed as JSON and escaped before highlighting, so markup renders as harmless text."}}, {"@type": "Question", "name": "Does watching a value slow down my app?", "acceptedAnswer": {"@type": "Answer", "text": "Each call stringifies, sends, parses, and re-renders the panel, so watch on state transitions rather than every frame for large objects."}}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Nitro.watch() work with circular objects?", "acceptedAnswer": {"@type": "Answer", "text": "No — JSON.stringify runs in your preview code, so a circular object throws at the watch() call itself before anything is sent."}}, {"@type": "Question", "name": "Does watching a value slow down my app?", "acceptedAnswer": {"@type": "Answer", "text": "Each call stringifies, sends, parses, and re-renders the panel, so watch on state transitions rather than every frame for large objects."}}]}
   </script>
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -56,9 +56,10 @@
 
     <div class="post-kicker">DEBUGGING • <time datetime="2026-10-10">October 10, 2026</time></div>
 
-    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-10-10">October 10, 2026</time></div>
+    <div class="post-meta">By <a href="https://nitroide.com/about.html#author">Yash Panchal</a> · Last updated: <time datetime="2026-12-30">December 30, 2026</time></div>
 
     <h1>Nitro.watch(): A Live State Panel for My Browser IDE</h1>
+<aside class="article-note"><strong>Changed in version 32, December 2026.</strong> The State tab now also shows the value before the current one and how often it changed. <code>Nitro.watch()</code> returns what you pass it, so you can wrap it around an expression.</aside>
 
     <p>You know the ritual. You scatter <code>console.log</code> through your code, reload, and then do archaeology: scroll up through the noise, squint at timestamps, try to remember which log came from which branch, and hope the interesting one didn't get buried under a loop that fired 400 times. In vanilla JS there's no Redux DevTools to lean on — just you and the dig site.</p>
 
@@ -112,17 +113,12 @@ setInterval(() =&gt; {
 
     <p>⭐ If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-    <h2>Frequently asked questions</h2>
-    <h3>What does Nitro.watch() do?</h3>
-    <p>One call — <code>Nitro.watch('name', value)</code> — renders the value as a live, syntax-highlighted JSON tree in NitroIDE's State tab, updating on every call with the same name.</p>
-    <h3>Does Nitro.watch() work with circular objects?</h3>
-    <p>No — <code>JSON.stringify</code> runs in your preview code, so a circular object throws at the <code>watch()</code> call itself before anything is sent.</p>
-    <h3>Can a watched value inject HTML into the IDE?</h3>
-    <p>No — the watch name is HTML-escaped, and the data is re-parsed as JSON and escaped before highlighting, so markup renders as harmless text.</p>
-    <h3>Does watching a value slow down my app?</h3>
-    <p>Each call stringifies, sends, parses, and re-renders the panel, so watch on state transitions rather than every frame for large objects.</p>
-
-    <!-- Newsletter signup -->
+<h2>Frequently asked questions</h2>
+<h3>Does Nitro.watch() work with circular objects?</h3>
+<p>No — <code>JSON.stringify</code> runs in your preview code, so a circular object throws at the <code>watch()</code> call itself before anything is sent.</p>
+<h3>Does watching a value slow down my app?</h3>
+<p>Each call stringifies, sends, parses, and re-renders the panel, so watch on state transitions rather than every frame for large objects.</p>
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -166,7 +162,7 @@ setInterval(() =&gt; {
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>

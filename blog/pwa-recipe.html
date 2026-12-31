@@ -29,13 +29,11 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BlogPosting","image":"https://nitroide.com/assets/pulse/2026-11-24-pwa-recipe.webp","headline":"The PWA Recipe: Manifest, Service Worker, and Install Prompt for a Static Site","description":"The three-piece PWA recipe for a static site: a 15-line manifest, a two-cache service worker (network-first pages, cache-first vendor), and an install prompt with an iOS fallback — as shipped on NitroIDE.","author":{"@type":"Person","name":"Yash Panchal","url":"https://nitroide.com/about.html#author"},"publisher":{"@type":"Organization","name":"NitroIDE","logo":{"@type":"ImageObject","url":"https://nitroide.com/logo/logo_white.png"}},"url":"https://nitroide.com/blog/pwa-recipe.html","mainEntityOfPage":"https://nitroide.com/blog/pwa-recipe.html","datePublished":"2026-11-24","dateModified":"2026-12-28"}
   </script>
-  <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does NitroIDE use two service worker caches?", "acceptedAnswer": {"@type": "Answer", "text": "The app-shell cache is bumped on every deploy, which happens several times a day \u2014 and every wipe used to force a full re-download of Monaco, about 10MB, on the next editor visit. The vendor cache only changes when a file under /vendor/ actually changes, so deploys stay cheap and the editor stays fast."}}, {"@type": "Question", "name": "Why isn't Monaco precached?", "acceptedAnswer": {"@type": "Answer", "text": "A homepage visitor who never opens the IDE used to download ~10MB of editor during service-worker install. Now Monaco is runtime-cached on first IDE use instead. Precaching is for the app shell, not for the heaviest thing you own."}}, {"@type": "Question", "name": "How do I install NitroIDE on iOS?", "acceptedAnswer": {"@type": "Answer", "text": "iOS has no beforeinstallprompt event, so there is no install button to catch. In the IDE, open the Prefs menu and choose \"Install App\" \u2014 on iOS it shows the hint instead: tap Share, then \"Add to Home Screen\"."}}]}
-  </script>
+  
 
   <link rel="icon" type="image/png" href="../logo/logo_white.png">
   <link rel="apple-touch-icon" href="../logo/logo_white.png">
-  <link rel="stylesheet" href="../styles.css?v=314">
+  <link rel="stylesheet" href="../styles.css?v=320">
     <link rel="stylesheet" href="/vendor/icons/phosphor/bold/style.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/vendor/icons/phosphor/fill/style.css" media="print" onload="this.media='all'">
   <script type="application/ld+json">
@@ -104,7 +102,7 @@
   deferredPrompt = e;
   showInstallButton();
 });</code></pre>
-<p>NitroIDE's install lives in the IDE itself — an "Install App" item in the Prefs menu — because that is where a user decides the tool is worth keeping. The button appears when the event fires and disappears on <code>appinstalled</code>. The part people forget is the platforms that never fire the event at all: iOS has no <code>beforeinstallprompt</code>, so the same menu item shows a hint instead — "To install on iOS: tap Share, then 'Add to Home Screen'." And on desktop browsers without the event, the fallback points at the browser menu. One menu item, three paths, no dead ends.</p>
+<p>NitroIDE's install lives in the IDE itself — an "Install App" item in the Menu — because that is where a user decides the tool is worth keeping. The button appears when the event fires and disappears on <code>appinstalled</code>. The part people forget is the platforms that never fire the event at all: iOS has no <code>beforeinstallprompt</code>, so the same menu item shows a hint instead — "To install on iOS: tap Share, then 'Add to Home Screen'." And on desktop browsers without the event, the fallback points at the browser menu. One menu item, three paths, no dead ends.</p>
 
 <h2>The update dance — the part that traps users on old code</h2>
 <p>A new service worker does not take over immediately. It installs, waits, and only activates when every tab using the old one closes — which, for a tool people leave open, can be never. The fix is a small handshake: the worker calls <code>skipWaiting()</code> after a successful precache, and the page listens for <code>controllerchange</code> and shows a toast — "New version available" with a Refresh button. Registration itself is two lines with one guard that matters: only on HTTPS, and <code>updateViaCache: "none"</code> so the browser always checks for a new worker instead of serving a cached copy of the worker itself. Skip that option and your update check can be cached for a day, which is exactly how users end up running last week's code and reporting bugs you already fixed.</p>
@@ -128,15 +126,7 @@
 
 <p>&#11088; If you enjoyed this, star NitroIDE on GitHub: <a href="https://github.com/nitroideofficial/nitroide">github.com/nitroideofficial/nitroide</a></p>
 
-<h2>Frequently asked questions</h2>
-<h3>Why does NitroIDE use two service worker caches?</h3>
-<p>The app-shell cache is bumped on every deploy, which happens several times a day — and every wipe used to force a full re-download of Monaco, about 10MB, on the next editor visit. The vendor cache only changes when a file under /vendor/ actually changes, so deploys stay cheap and the editor stays fast.</p>
-<h3>Why isn't Monaco precached?</h3>
-<p>A homepage visitor who never opens the IDE used to download ~10MB of editor during service-worker install. Now Monaco is runtime-cached on first IDE use instead. Precaching is for the app shell, not for the heaviest thing you own.</p>
-<h3>How do I install NitroIDE on iOS?</h3>
-<p>iOS has no beforeinstallprompt event, so there is no install button to catch. In the IDE, open the Prefs menu and choose "Install App" — on iOS it shows the hint instead: tap Share, then "Add to Home Screen".</p>
-
-    <!-- Newsletter signup -->
+<!-- Newsletter signup -->
     <div class="post-news">
       <p>Get new articles in your inbox</p>
       <p>One short email when we publish. No spam, unsubscribe anytime.</p>
@@ -180,7 +170,7 @@
 </nav>
 </nitro-footer>
 <nitro-modals></nitro-modals>
-<script src="../script.js?v=314" defer></script>
+<script src="../script.js?v=320" defer></script>
 
 </body>
 </html>
