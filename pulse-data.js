@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 31, 2026",
+  platform: "Hashnode",
+  icon: "ph-hash",
+  color: "#2962ff",
+  title: "What Do You Use to Run HTML an AI Gave You?",
+  link: "https://nitroide.hashnode.dev/what-do-you-use-to-run-html-an-ai-gave-you"
+},
+  {
   date: "Dec 30, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
