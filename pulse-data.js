@@ -1,6 +1,14 @@
 // pulse-data.js,  Your Central Ecosystem Database
 const pulseLogs = [
   {
+  date: "Dec 30, 2026",
+  platform: "Peerlist",
+  icon: "ph-leaf",
+  color: "#00aa45",
+  title: "Emmet in one line: div>ul>li*3 and Tab",
+  link: "https://peerlist.io/scroll/post/ACTHJKN6BA8PBPGG7IMR6APEK66O7M"
+},
+  {
   date: "Dec 29, 2026",
   platform: "Peerlist",
   icon: "ph-leaf",
